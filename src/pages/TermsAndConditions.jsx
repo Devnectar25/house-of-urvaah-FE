@@ -75,10 +75,10 @@ export const TermsAndConditions = () => {
               1. About House of Urvaah
             </h2>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
-              References to &quot;House of Urvaah&quot;, &quot;the Company&quot;, &quot;we&quot;, &quot;us&quot; or &quot;our&quot; mean House of Urvaah, the owner and operator of the Platform, with its registered office at Eastern Winds, 1402, E Wing, Kurla East, Mumbai 400070. References to &quot;you&quot;, &quot;your&quot;, &quot;User&quot; or &quot;Customer&quot; mean any person who accesses, browses or uses the Platform, including anyone who places an order.
+              References to &quot;House of Urvaah&quot;, &quot;the Company&quot;, &quot;we&quot;, &quot;us&quot; or &quot;our&quot; mean House of Urvaah, the owner and operator of the Platform, with its registered office at Mumbai, Maharashtra, India 400070. References to &quot;you&quot;, &quot;your&quot;, &quot;User&quot; or &quot;Customer&quot; mean any person who accesses, browses or uses the Platform, including anyone who places an order.
             </p>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
-              House of Urvaah is an online fashion retailer offering women&apos;s clothing, apparel and accessories (&quot;Products&quot;) for sale through the Platform. Except where a product is expressly identified as being sold by a third-party seller, House of Urvaah is the seller of the Products listed on the Platform.
+              House of Urvaah is an online fashion retailer offering women&apos;s clothing (&quot;Products&quot;) for sale through the Platform. Except where a product is expressly identified as being sold by a third-party seller, House of Urvaah is the seller of the Products listed on the Platform.
             </p>
             <div className="space-y-2 pt-2">
               <h3 className="text-sm sm:text-base font-serif font-semibold text-neutral-900 text-left">
@@ -273,7 +273,7 @@ export const TermsAndConditions = () => {
                 We are not responsible for payment failures, delays, or declines caused by your bank, payment provider, or other third parties beyond our control.
               </li>
               <li>
-                If you notice an incorrect charge on your order, please contact us within [Insert Timeframe] so we can look into it.
+                If you notice an incorrect charge on your order, please contact or write to us.
               </li>
             </ul>
           </div>
@@ -465,19 +465,19 @@ export const TermsAndConditions = () => {
               23. Grievance Redressal
             </h2>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
-              For complaints, please contact our Grievance Officer: [Name],{' '}
+              For complaints, please write to us on{' '}
               <a
                 href="mailto:houseofurvaah@yahoo.com"
                 className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors break-all sm:break-normal"
               >
                 houseofurvaah@yahoo.com
-              </a>
-              ,{' '}
+              </a>{' '}
+              or contact us on{' '}
               <a
                 href="tel:+919833325657"
                 className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors whitespace-nowrap"
               >
-                +91 9833325657
+                9833325657
               </a>
               . As required under the Consumer Protection (E-Commerce) Rules, 2020, we will acknowledge your complaint within 48 hours and resolve it within one month.
             </p>

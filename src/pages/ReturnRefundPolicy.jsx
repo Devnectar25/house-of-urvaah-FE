@@ -103,9 +103,6 @@ export const ReturnRefundPolicy = () => {
               <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
                 Cancellation requests are accepted only until your order moves to the &quot;Packed&quot; or &quot;Shipped&quot; stage. You can check your order&apos;s current status anytime under &quot;Track Order.&quot;
               </p>
-              <div className="border-l-2 border-neutral-900 pl-4 sm:pl-5 py-1 text-xs sm:text-sm text-neutral-600 leading-relaxed italic my-2 text-left sm:text-justify [text-justify:inter-word]">
-                Cut-off window for cancellation: [Insert Cancellation Time Limit]
-              </div>
             </div>
           </div>
 
@@ -134,7 +131,7 @@ export const ReturnRefundPolicy = () => {
                 We want you to be completely happy with your purchase. If you&apos;re not satisfied with an item, you may request a return within:
               </p>
               <div className="border-l-2 border-neutral-900 pl-4 sm:pl-5 py-1 text-xs sm:text-sm text-neutral-600 leading-relaxed italic my-2 text-left sm:text-justify [text-justify:inter-word]">
-                [Insert Return Period, e.g. 7 / 10 / 14 days] from the date of delivery.
+                Return Period - 2 days from the date of delivery.
               </div>
               <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
                 To be eligible for a return, the item must be:
@@ -183,10 +180,10 @@ export const ReturnRefundPolicy = () => {
               If you&apos;d like a different size or color of the same item, you can request an exchange instead of a return.
             </p>
             <ul className="space-y-2.5 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
-              <li>Exchange requests must be raised within [Insert Exchange Period] of delivery, following the same process as returns.</li>
+              <li>Exchange requests must be raised within 2 days of delivery, following the same process as returns.</li>
               <li>Exchanges are subject to stock availability. If the requested size/color is unavailable, we&apos;ll offer a refund or store credit instead.</li>
               <li>The item being exchanged must meet the same condition requirements listed in Section 4.1.</li>
-              <li>[Insert Details — e.g. &quot;One exchange is allowed per item&quot; / &quot;Exchanges are available for size only, not style&quot;]</li>
+              <li>&quot;One exchange is allowed per item&quot; / &quot;Exchanges are available for size and style&quot;.</li>
             </ul>
           </div>
 
@@ -219,10 +216,8 @@ export const ReturnRefundPolicy = () => {
               For hygiene, safety, and quality reasons, the following items are not eligible for return or exchange, unless they arrive damaged, defective, or incorrect (as per Section 6):
             </p>
             <ul className="space-y-2.5 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
-              <li>Innerwear, lingerie, and swimwear;</li>
-              <li>Earrings and other pierced accessories;</li>
               <li>Items marked &quot;Final Sale&quot; or &quot;Non-Returnable&quot; on the product page;</li>
-              <li>Products purchased using [Insert Details, e.g. gift cards / certain promotional codes], if specified at the time of purchase;</li>
+              <li>Products purchased using gift cards / certain promotional codes, if specified at the time of purchase;</li>
               <li>Items where tags, labels, or original packaging have been removed or damaged;</li>
               <li>Products showing signs of use, wash, or alteration.</li>
             </ul>
@@ -236,7 +231,6 @@ export const ReturnRefundPolicy = () => {
             <ul className="space-y-2.5 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
               <li>Items purchased during a sale or with a discount code are eligible for return/exchange under the same conditions as regular-priced items, unless specifically marked as &quot;Final Sale&quot; on the product page at the time of purchase.</li>
               <li>If a promotional discount or offer was applied to your order, the refunded amount will reflect the actual price paid, not the original listed price.</li>
-              <li>[Insert Details if store credit or other special terms apply to sale items]</li>
             </ul>
           </div>
 
@@ -262,10 +256,7 @@ export const ReturnRefundPolicy = () => {
                 9.2 Refund Method
               </h3>
               <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
-                Refunds are credited back to your original payment method (card, UPI, net banking, wallet, etc.). For orders paid via Cash on Delivery, the refund will be processed to [Insert Details — e.g. your provided bank account / UPI ID].
-              </p>
-              <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
-                [Insert Details if store credit or a wallet system is offered as an alternative refund option]
+                Refunds are credited back to your original payment method (card, UPI, net banking, wallet, etc.). For orders paid via, Card, UPI, net banking the refund will be processed to, Insert Details — e.g. your provided bank account / UPI ID.
               </p>
             </div>
 
@@ -294,10 +285,10 @@ export const ReturnRefundPolicy = () => {
             </h2>
             <ul className="space-y-2.5 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
               <li>
-                <strong className="font-semibold text-neutral-900">Return pickup:</strong> [Insert Details — e.g. &quot;Free reverse pickup is available in most locations&quot; / &quot;A nominal return shipping fee of ₹__ may apply in certain areas&quot;].
+                <strong className="font-semibold text-neutral-900">Return pickup:</strong> &quot;Free reverse pickup is available in most locations&quot; / &quot;A nominal return shipping fee of ₹200 may apply in certain areas&quot;.
               </li>
               <li>
-                <strong className="font-semibold text-neutral-900">Original shipping charges:</strong> [Insert Details — e.g. &quot;Non-refundable, except in cases of damaged, defective, or incorrect items&quot;].
+                <strong className="font-semibold text-neutral-900">Original shipping charges:</strong> &quot;Non-refundable, except in cases of damaged, defective, or incorrect items&quot;.
               </li>
               <li>If self-shipping is required for your return (in areas where reverse pickup isn&apos;t available), please retain proof of shipment until your return is confirmed as received.</li>
             </ul>
@@ -313,7 +304,6 @@ export const ReturnRefundPolicy = () => {
             </p>
             <ul className="space-y-2.5 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
               <li>Once received back at our facility, a refund will be processed for the product amount. Original shipping charges may not be refunded in such cases.</li>
-              <li>For orders paid via Cash on Delivery that are returned undelivered, no refund is applicable since no payment was collected; however, [Insert Details if any charges apply for failed COD attempts].</li>
             </ul>
           </div>
 
