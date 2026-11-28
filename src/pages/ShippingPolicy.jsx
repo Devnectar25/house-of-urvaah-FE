@@ -100,10 +100,12 @@ export const ShippingPolicy = () => {
             <ul className="space-y-2.5 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
               <li>Orders are typically processed and dispatched within 2–7 business days of payment/order confirmation (business days exclude Sundays and public holidays).</li>
               <li>Made-to-order or customized items may take 7–15 business days to prepare; this will be mentioned on the product page.</li>
-              <li>Orders placed after [Insert Details, e.g. cut-off time] or on weekends/public holidays will begin processing on the next business day.</li>
+              <li>Orders placed after 6PM or on weekends/public holidays will begin processing on the next business day.</li>
               <li>During sale periods, festive seasons or new-collection launches, processing times may take slightly longer than usual due to higher order volumes. We appreciate your patience during these times.</li>
-              <li>You will receive an order confirmation email/SMS once your order is placed, and a dispatch confirmation with tracking details once it leaves our facility.</li>
             </ul>
+            <p className="text-neutral-700 leading-relaxed pt-1 text-left sm:text-justify [text-justify:inter-word]">
+              You will receive an order confirmation email/SMS once your order is placed, and a dispatch confirmation with tracking details once it leaves our facility.
+            </p>
           </div>
 
           {/* 4. SHIPPING TIMELINES */}
@@ -365,7 +367,9 @@ export const ShippingPolicy = () => {
               .
             </p>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
-              Orders placed on the Platform are intended for personal use only and not for resale or commercial redistribution.
+              <strong className="font-semibold text-neutral-900">
+                Orders placed on the Platform are intended for personal use only and not for resale or commercial redistribution.
+              </strong>
             </p>
           </div>
 

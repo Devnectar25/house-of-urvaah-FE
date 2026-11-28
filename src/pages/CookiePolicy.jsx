@@ -270,15 +270,6 @@ export const CookiePolicy = () => {
             </p>
             <div className="space-y-2 text-neutral-700 leading-relaxed text-left">
               <p>
-                <strong className="font-semibold text-neutral-900">Direct Inquiries:</strong>{' '}
-                <a
-                  href="mailto:houseofurvaah@yahoo.com"
-                  className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors break-all sm:break-normal"
-                >
-                  houseofurvaah@yahoo.com
-                </a>
-              </p>
-              <p>
                 <strong className="font-semibold text-neutral-900">Customer Support:</strong>{' '}
                 <a
                   href="mailto:houseofurvaah@yahoo.com"
