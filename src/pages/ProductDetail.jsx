@@ -1945,7 +1945,7 @@ export const ProductDetail = () => {
                 )}
 
               {/* Care Instructions Accordion */}
-              {(product.careInstructions || product.care_instructions) && (
+              {hasVisibleRichText(product.careInstructions || product.care_instructions) && (
                 <div className="border-b border-neutral-200/80 pb-2.5 pt-1">
                   <button
                     type="button"
@@ -1957,9 +1957,10 @@ export const ProductDetail = () => {
                     {openAccordions['care'] ? <Minus className="w-4 h-4 stroke-[2]" /> : <Plus className="w-4 h-4 stroke-[2]" />}
                   </button>
                   {openAccordions['care'] && (
-                    <div className="mt-2 text-xs sm:text-sm text-neutral-600 font-sans leading-relaxed pr-2 space-y-1.5">
-                      {product.careInstructions || product.care_instructions}
-                    </div>
+                    <RichTextRenderer
+                      content={product.careInstructions || product.care_instructions}
+                      className="mt-2 text-xs sm:text-sm pr-2"
+                    />
                   )}
                 </div>
               )}
