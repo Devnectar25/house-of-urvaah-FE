@@ -40,6 +40,8 @@ import { fetchRecommendationStatus } from '../../constants/recommendations';
 import { getLegacyDetailRows, productDetailsToRichText, richTextToProductDetails } from '../../utils/productDetailsContent';
 import { uploadVideoDirect } from '../../lib/directVideoUpload';
 import ColorWiseImages from './ColorWiseImages';
+import ProductSeoFields from './ProductSeoFields';
+import { normalizeUrlSlug } from '../../utils/productUrl';
 
 
 const DEFAULT_CATEGORIES = [
@@ -102,7 +104,11 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
     specifications: [],
     careInstructions: '',
     images: [],
-    video_url: ''
+    video_url: '',
+    metaTitle: '',
+    metaDescription: '',
+    imageAlt: '',
+    urlSlug: ''
   });
 
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
@@ -256,7 +262,11 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
           images: Array.isArray(data.images) && data.images.length > 0
             ? data.images
             : (data.image ? [data.image] : []),
-          video_url: data.video_url || data.videoUrl || data.video || product?.video_url || product?.videoUrl || ''
+          video_url: data.video_url || data.videoUrl || data.video || product?.video_url || product?.videoUrl || '',
+          metaTitle: data.metaTitle || data.meta_title || product?.metaTitle || product?.meta_title || '',
+          metaDescription: data.metaDescription || data.meta_description || product?.metaDescription || product?.meta_description || '',
+          imageAlt: data.imageAlt || data.image_alt || product?.imageAlt || product?.image_alt || '',
+          urlSlug: data.urlSlug || data.url_slug || product?.urlSlug || product?.url_slug || ''
         });
         const initialColorImages = Array.isArray(data.colorImages) ? data.colorImages : (Array.isArray(data.color_images) ? data.color_images : []);
         setColorImages(initialColorImages);
@@ -328,7 +338,11 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
           specifications: [],
           careInstructions: product.careInstructions || '',
           images: Array.isArray(product.images) ? product.images : (product.image ? [product.image] : []),
-          video_url: product?.video_url || product?.videoUrl || product?.video || ''
+          video_url: product?.video_url || product?.videoUrl || product?.video || '',
+          metaTitle: product?.metaTitle || product?.meta_title || '',
+          metaDescription: product?.metaDescription || product?.meta_description || '',
+          imageAlt: product?.imageAlt || product?.image_alt || '',
+          urlSlug: product?.urlSlug || product?.url_slug || ''
         });
         const fallbackColorImages = Array.isArray(product?.colorImages) ? product.colorImages : (Array.isArray(product?.color_images) ? product.color_images : []);
         setColorImages(fallbackColorImages);
@@ -840,7 +854,15 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
         video_url: formData.video_url || '',
         videoUrl: formData.video_url || '',
         colorImages: colorImages,
-        color_images: colorImages
+        color_images: colorImages,
+        metaTitle: (formData.metaTitle || '').trim(),
+        meta_title: (formData.metaTitle || '').trim(),
+        metaDescription: (formData.metaDescription || '').trim(),
+        meta_description: (formData.metaDescription || '').trim(),
+        imageAlt: (formData.imageAlt || '').trim(),
+        image_alt: (formData.imageAlt || '').trim(),
+        urlSlug: normalizeUrlSlug(formData.urlSlug),
+        url_slug: normalizeUrlSlug(formData.urlSlug)
       };
 
       const res = await apiClient(`/api/products/${product.id}`, {
@@ -1280,6 +1302,9 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                   badgeText="RICH EDITOR"
                   rows={6}
                 />
+                <p className="text-[11px] text-neutral-500">
+                  SEO Tip: Use the primary keyword once in the first sentence and secondary keywords naturally further down. Avoid repeating the same phrase.
+                </p>
               </div>
 
 
@@ -2128,6 +2153,13 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                   </div>
                 )}
               </div>
+              {/* 13. SEO & Search Engine Metadata */}
+              <ProductSeoFields
+                formData={formData}
+                setFormData={setFormData}
+                itemId={product?.id}
+                mode="product"
+              />
             </form>
           )}
         </div>

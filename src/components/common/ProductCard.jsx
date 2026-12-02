@@ -4,7 +4,7 @@ import { Heart, Eye, ShoppingBag, Bell, X, Check, CheckCircle2 } from 'lucide-re
 import { useCart } from '../../context/CartContext';
 import { StockNotificationModal } from '../product/StockNotificationModal';
 import { getSwatchCss } from '../../utils/colorValidator';
-import { getProductUrl } from '../../utils/productUrl';
+import { getProductUrl, getProductImageAlt } from '../../utils/productUrl';
 
 export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOriginalPrice = false }) => {
   const [isHovered, setIsHovered] = useState(false);
@@ -186,7 +186,7 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
             <img
               key={src}
               src={src}
-              alt={`${product.name} ${i}`}
+              alt={i === 0 ? getProductImageAlt(product) : `${getProductImageAlt(product)} — view ${i + 1}`}
               className={`absolute inset-0 w-full h-full object-cover object-top filter brightness-[0.98] contrast-[1.02] transition-opacity duration-1000 ease-in-out ${
                 i === carouselIndex ? 'opacity-100' : 'opacity-0'
               } transform ${!isModalOpen ? 'group-hover:scale-105' : ''} transition-transform duration-700 ease-out`}
@@ -197,7 +197,7 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
           <div className="relative w-full h-full">
             <img
               src={product.image}
-              alt={product.name}
+              alt={getProductImageAlt(product)}
               className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-500 ease-out transform ${
                 !isModalOpen ? 'group-hover:scale-105' : ''
               } ${product.hoverImage && activeHover ? 'opacity-0' : 'opacity-100'}`}
@@ -206,7 +206,7 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
             {product.hoverImage && (
               <img
                 src={product.hoverImage}
-                alt={`${product.name} hover view`}
+                alt={`${getProductImageAlt(product)} alternate view`}
                 className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-500 ease-out transform ${
                   !isModalOpen ? 'group-hover:scale-105' : ''
                 } ${activeHover ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}

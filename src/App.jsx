@@ -1,5 +1,5 @@
-import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -58,6 +58,54 @@ import { AdminErrorMonitoring } from './pages/admin/AdminErrorMonitoring';
 import { AdminEmailNotifications } from './pages/admin/AdminEmailNotifications';
 import { StockUnsubscribe } from './pages/StockUnsubscribe';
 import { getAdminStoredUser, getStoredUser } from './lib/apiClient';
+import { SEO_PRODUCT_MAPPINGS, getProductUrl } from './utils/productUrl';
+import { productApi } from './services/productApi';
+
+// Resolves root-level product SEO slugs (e.g. /firoza-aqua-gold-embroidered-crop-top-sharara-set)
+// to their canonical /product/:id/:slug route, falling back to Home for unknown routes.
+const SlugOrHomeFallback = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const candidate = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  const isSingleSegment = Boolean(candidate) && !candidate.includes('/');
+
+  const staticMatch = isSingleSegment
+    ? Object.values(SEO_PRODUCT_MAPPINGS).find((m) => m.slug === candidate)
+    : null;
+
+  const [checkingRemote, setCheckingRemote] = useState(Boolean(isSingleSegment && !staticMatch));
+
+  useEffect(() => {
+    if (!isSingleSegment || staticMatch) return;
+    let active = true;
+    productApi
+      .getProductById(candidate)
+      .then((data) => {
+        if (!active) return;
+        if (data && (data.id || data.product_id)) {
+          navigate(`${getProductUrl(data)}${location.search}${location.hash}`, { replace: true });
+        } else {
+          setCheckingRemote(false);
+        }
+      })
+      .catch(() => {
+        if (active) setCheckingRemote(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [candidate, isSingleSegment, staticMatch, location.search, location.hash, navigate]);
+
+  if (staticMatch) {
+    return <Navigate to={`${staticMatch.url}${location.search}${location.hash}`} replace />;
+  }
+
+  if (checkingRemote) {
+    return <div className="w-full min-h-screen bg-white" />;
+  }
+
+  return <Home />;
+};
 
 function PermissionGuard({ moduleKey, children }) {
   const user = getAdminStoredUser() || getStoredUser();
@@ -172,7 +220,7 @@ export function StorefrontLayout() {
           <Route path="/account-details" element={<Account />} />
           <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path="/login" element={<Home />} />
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<SlugOrHomeFallback />} />
         </Routes>
       </div>
 

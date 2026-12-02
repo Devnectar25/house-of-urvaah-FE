@@ -6,6 +6,7 @@ import { Button } from './Button';
 import { useModalScrollLock } from '../../hooks/useModalScrollLock';
 import { StockNotificationModal } from '../product/StockNotificationModal';
 import RichTextRenderer from './RichTextRenderer';
+import { getProductImageAlt } from '../../utils/productUrl';
 
 export const QuickViewModal = () => {
   const { quickViewProduct, setQuickViewProduct, addToCart, toggleWishlist, isInWishlist, user } = useCart();
@@ -128,7 +129,7 @@ export const QuickViewModal = () => {
           <div className="w-full md:w-1/2 bg-neutral-100 relative aspect-[3/4]">
             <img
               src={quickViewProduct.image}
-              alt={quickViewProduct.name}
+              alt={getProductImageAlt(quickViewProduct)}
               className="w-full h-full object-cover object-top"
             />
             {quickViewProduct.tag && (

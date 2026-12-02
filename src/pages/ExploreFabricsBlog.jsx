@@ -184,7 +184,17 @@ export const ExploreFabricsBlog = () => {
         title="Choosing the Right Fabric for Ethnic Wear: Comfort Meets Elegance | House of Urvaah"
         description="Discover the complete fabric guide for ethnic wear by House of Urvaah. Compare embroidered sequin fabric, breathable Cora cotton with lining, and royal raw tissue silk with gold zari."
         keywords="Ethnic wear fabrics, Cora cotton with lining, Raw tissue silk with gold zari, embroidered sequin fabric, ethnic clothing fabrics guide, House of Urvaah textile artistry"
+        canonicalUrl="https://houseofurvaah.com/explore-fabrics"
         ogImage="/assets/Images/fabrics/fabric-hero.jpg"
+        ogImageAlt="House of Urvaah fabric guide featuring Cora cotton, raw tissue silk, and sequin embroidery"
+        ogType="article"
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: 'Choosing the Right Fabric for Ethnic Wear: Comfort Meets Elegance',
+          description: 'Discover the complete fabric guide for ethnic wear by House of Urvaah.',
+          author: { '@type': 'Organization', name: 'House of Urvaah' }
+        }}
       />
 
       {/* Top Animated Reading Progress Bar */}
