@@ -64,6 +64,16 @@ export const SEO_PRODUCT_MAPPINGS = {
     description: 'Shop the Firoza hand-embroidered crop top sharara set with a bead-tassel dupatta. Lined, padded, with pockets. Sizes S to L or customised.',
     imageAlt: 'Aqua blue gold embroidered crop top sharara set with dupatta',
     keywords: 'firoza aqua gold embroidered crop top sharara set, hand embroidered gharara set, sharara set with bead tassel dupatta, festive ethnic wear, house of urvaah'
+  },
+  '96': {
+    id: '96',
+    slug: 'sona-co-ord-set',
+    url: '/product/96/sona-co-ord-set',
+    canonicalUrl: 'https://houseofurvaah.com/product/96/sona-co-ord-set',
+    title: 'Sona Ivory Tissue Gold Embroidered Co-Ord Set | House of Urvaah',
+    description: 'Shop the Sona Co-Ord Set in ivory tissue with golden butti embroidery, beaded fringe halter corset top and matching mini skirt. Sizes XS to M.',
+    imageAlt: 'Ivory tissue halter corset top and mini skirt co-ord set with golden beaded fringe',
+    keywords: 'sona co-ord set, ivory tissue corset top mini skirt, gold embroidered co-ord set, party wear co-ord set, house of urvaah'
   }
 };
 
@@ -206,6 +216,16 @@ export const resolveProductCanonical = (productOrId) => {
     upperName.includes('FIROZA')
   ) {
     return applyAdminSeoOverrides(SEO_PRODUCT_MAPPINGS['81'], prodObj);
+  }
+
+  // 7. Match Sona Co-Ord Set (96)
+  if (
+    cleanId === '96' ||
+    cleanId === 'sona-co-ord-set' ||
+    upperName.includes('SONA CO-ORD') ||
+    upperName === 'SONA'
+  ) {
+    return applyAdminSeoOverrides(SEO_PRODUCT_MAPPINGS['96'], prodObj);
   }
 
   // Dynamic fallback for any other catalog product (supports admin SEO fields)

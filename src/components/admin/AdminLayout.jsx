@@ -88,6 +88,7 @@ export const AdminLayout = () => {
   const [currentUser, setCurrentUser] = useState(() => getAdminStoredUser());
   const [modifyUiOpen, setModifyUiOpen] = useState(() => location.pathname.startsWith('/admin/modify-ui'));
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const [stockAlertsCount, setStockAlertsCount] = useState(0);
 
   const userDropdownRef = useRef(null);
 
@@ -182,6 +183,46 @@ export const AdminLayout = () => {
 
   const isSuperAdmin = !currentUser?.role || currentUser?.role === 'super_admin' || currentUser?.username === 'Admin';
   const userPermissions = Array.isArray(currentUser?.permissions) ? currentUser.permissions : [];
+  const hasStockAlertsAccess = isSuperAdmin || userPermissions.includes('stock-notifications');
+
+  // Keep Stock Alerts active notification count synced for the sidebar badge
+  useEffect(() => {
+    if (!hasStockAlertsAccess) {
+      setStockAlertsCount(0);
+      return;
+    }
+
+    let isMounted = true;
+    const loadStockAlertsCount = async () => {
+      try {
+        const res = await apiClient('/api/stock-notifications/admin/metrics', { isAdmin: true });
+        if (isMounted && res?.success && res?.data) {
+          const count = (res.data.activeSubscriptions || 0) + (res.data.pendingSubscriptions || 0);
+          setStockAlertsCount(count);
+        }
+      } catch (err) {
+        console.warn('[AdminLayout] Failed to load stock alerts count:', err.message);
+      }
+    };
+
+    const handleStockAlertsUpdated = (event) => {
+      if (typeof event?.detail?.count === 'number') {
+        setStockAlertsCount(event.detail.count);
+      } else {
+        loadStockAlertsCount();
+      }
+    };
+
+    loadStockAlertsCount();
+    const intervalId = setInterval(loadStockAlertsCount, 60000);
+    window.addEventListener('urvaah:stock-alerts:updated', handleStockAlertsUpdated);
+
+    return () => {
+      isMounted = false;
+      clearInterval(intervalId);
+      window.removeEventListener('urvaah:stock-alerts:updated', handleStockAlertsUpdated);
+    };
+  }, [hasStockAlertsAccess, location.pathname]);
 
   const adminUsername = currentUser?.username || currentUser?.name || 'Admin';
   const adminEmail = currentUser?.email || 'admin@houseofurvaah.com';
@@ -499,9 +540,27 @@ export const AdminLayout = () => {
                       <span className="font-admin tracking-tight">{item.name}</span>
                     </div>
 
-                    {isActive && (
-                      <ChevronRight className="w-4 h-4 text-neutral-500 shrink-0" />
-                    )}
+                    <div className="flex items-center gap-2 shrink-0">
+                      {item.key === 'stock-notifications' && stockAlertsCount > 0 && (
+                        <span
+                          className={`
+                            inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold leading-none tabular-nums shadow-2xs
+                            ${isActive
+                              ? 'bg-neutral-950 text-white'
+                              : 'bg-neutral-900 text-white'
+                            }
+                          `}
+                          title={`${stockAlertsCount} active stock notification${stockAlertsCount === 1 ? '' : 's'}`}
+                          aria-label={`${stockAlertsCount} active stock alert notifications`}
+                        >
+                          {stockAlertsCount > 99 ? '99+' : stockAlertsCount}
+                        </span>
+                      )}
+
+                      {isActive && (
+                        <ChevronRight className="w-4 h-4 text-neutral-500 shrink-0" />
+                      )}
+                    </div>
                   </NavLink>
                 );
               })}
