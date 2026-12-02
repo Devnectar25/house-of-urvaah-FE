@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /account-details
+Disallow: /cart
+Disallow: /checkout
+Disallow: /wishlist
+Disallow: /auth/
+
+Sitemap: https://houseofurvaah.com/sitemap.xml

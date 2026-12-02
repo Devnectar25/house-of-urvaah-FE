@@ -5,7 +5,7 @@ import { useCart } from '../../context/CartContext';
 
 import { useNavigate } from 'react-router-dom';
 import { productApi } from '../../services/productApi';
-import { getProductUrl } from '../../utils/productUrl';
+import { getProductUrl, getProductImageAlt } from '../../utils/productUrl';
 import { startVisiblePolling } from '../../lib/livePolling';
 import { MIN_RECOMMENDED_PRODUCTS } from '../../constants/recommendations';
 
@@ -359,7 +359,7 @@ export const CategoryGrid = () => {
               >
                 <img
                   src={getRecommendedCover(product)}
-                  alt={product.name}
+                  alt={getProductImageAlt(product)}
                   className="w-full h-full object-cover object-top filter brightness-[0.98] transition-transform duration-500 group-hover/card:scale-105"
                   loading="lazy"
                 />

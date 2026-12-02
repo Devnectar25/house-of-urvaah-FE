@@ -42,7 +42,7 @@ import { StockNotificationModal } from '../components/product/StockNotificationM
 import { useModalScrollLock } from '../hooks/useModalScrollLock';
 import RichTextRenderer from '../components/common/RichTextRenderer';
 import { getColorName, getSwatchCss, compareColorNames, POPULAR_FASHION_COLORS } from '../utils/colorValidator';
-import { resolveProductCanonical, getProductUrl } from '../utils/productUrl';
+import { resolveProductCanonical, getProductUrl, getProductImageAlt } from '../utils/productUrl';
 import { getLegacyDetailRows, productDetailsToRichText, hasVisibleRichText } from '../utils/productDetailsContent';
 
 
@@ -111,6 +111,16 @@ const findLocalProduct = (id) => {
   ) {
     const p = ALL_CATALOG_PRODUCTS.find((p) => p.id === 'bs-105');
     return p ? { ...p, id: '109' } : null;
+  }
+
+  // 6. Firoza Aqua Gold Hand-Embroidered Gharara / Crop Top Sharara Set (81)
+  if (
+    strId === '81' ||
+    strId === 'firoza-aqua-gold-embroidered-crop-top-sharara-set' ||
+    strId === 'firoza-aqua-gold-hand-embroidered-gharara-set'
+  ) {
+    const p = ALL_CATALOG_PRODUCTS.find((p) => String(p.id) === '81');
+    return p ? { ...p, id: '81' } : null;
   }
 
   if (strId === '108' || strId === 'bs-108') {
@@ -374,7 +384,11 @@ export const ProductDetail = () => {
               description: (data.description !== undefined && data.description !== '') ? data.description : (prev?.description || ''),
               fullDescription: (data.fullDescription !== undefined && data.fullDescription !== '') ? data.fullDescription : (data.full_description || prev?.fullDescription || ''),
               full_description: (data.full_description !== undefined && data.full_description !== '') ? data.full_description : (data.fullDescription || prev?.full_description || ''),
-              additionalInfo: (data.additionalInfo !== undefined && data.additionalInfo !== '') ? data.additionalInfo : (data.additional_info || prev?.additionalInfo || '')
+              additionalInfo: (data.additionalInfo !== undefined && data.additionalInfo !== '') ? data.additionalInfo : (data.additional_info || prev?.additionalInfo || ''),
+              metaTitle: data.metaTitle || data.meta_title || prev?.metaTitle || '',
+              metaDescription: data.metaDescription || data.meta_description || prev?.metaDescription || '',
+              imageAlt: data.imageAlt || data.image_alt || prev?.imageAlt || '',
+              urlSlug: data.urlSlug || data.url_slug || prev?.urlSlug || ''
             });
           } else if (isMounted) {
             fallbackProduct(id);
@@ -1213,11 +1227,15 @@ export const ProductDetail = () => {
     }
   ];
 
+  const productImageAlt = getProductImageAlt(product);
+
   return (
     <div className="w-full bg-white font-serif text-brand-dark min-h-screen pt-24 sm:pt-28 pb-20 selection:bg-brand-dark selection:text-white">
       <SEOHead
-        title={canonicalInfo?.title || `${product.name} | House of Urvaah`}
+        title={product.metaTitle || product.meta_title || canonicalInfo?.title || `${product.name} | House of Urvaah`}
         description={
+          product.metaDescription ||
+          product.meta_description ||
           canonicalInfo?.description ||
           product.shortDescription ||
           (product.description ? product.description.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : '') ||
@@ -1227,6 +1245,7 @@ export const ProductDetail = () => {
         canonicalUrl={canonicalInfo?.canonicalUrl}
         schema={productSchema}
         ogImage={product.image || (gallery && gallery[0])}
+        ogImageAlt={productImageAlt}
         ogType="product"
       />
 
@@ -1271,7 +1290,7 @@ export const ProductDetail = () => {
                   >
                     <img
                       src={imgUrl}
-                      alt={`${product.name} view ${idx + 1}`}
+                      alt={idx === 0 ? productImageAlt : `${productImageAlt} — view ${idx + 1}`}
                       className="w-full h-full object-contain object-center"
                       onError={(e) => {
                         e.currentTarget.parentElement.style.display = 'none';
@@ -1370,7 +1389,7 @@ export const ProductDetail = () => {
                   >
                     <img
                       src={imgUrl}
-                      alt={product.name}
+                      alt={`${productImageAlt} thumbnail ${idx + 1}`}
                       onError={(e) => {
                         e.currentTarget.parentElement.style.display = 'none';
                       }}
@@ -1441,7 +1460,7 @@ export const ProductDetail = () => {
                 >
                   <img
                     src={selectedImage || gallery[0]}
-                    alt={product.name}
+                    alt={productImageAlt}
                     className="w-full h-full object-contain object-center select-none pointer-events-none will-change-transform"
                     style={{
                       transformOrigin: `${zoomCoords.x}% ${zoomCoords.y}%`,
@@ -2256,7 +2275,7 @@ export const ProductDetail = () => {
               ) : (
                 <img
                   src={selectedImage || gallery[0]}
-                  alt={product.name}
+                  alt={productImageAlt}
                   draggable={false}
                   className="max-w-full max-h-[75vh] object-contain drop-shadow-2xl pointer-events-none select-none"
                 />

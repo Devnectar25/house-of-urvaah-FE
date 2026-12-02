@@ -11,6 +11,8 @@ import {
 import { apiClient } from '../../lib/apiClient';
 import { getSupabaseMediaUrl } from '../../lib/supabase';
 import { useModalScrollLock } from '../../hooks/useModalScrollLock';
+import ProductSeoFields from './ProductSeoFields';
+import { normalizeUrlSlug } from '../../utils/productUrl';
 
 export const CategoryModal = ({ category, existingCategories = [], isOpen, onClose, onCategorySaved }) => {
   // Lock background scrolling on both window and admin layout content container
@@ -24,7 +26,11 @@ export const CategoryModal = ({ category, existingCategories = [], isOpen, onClo
   const [formData, setFormData] = useState({
     name: '',
     description: '',
-    active: true
+    active: true,
+    metaTitle: '',
+    metaDescription: '',
+    imageAlt: '',
+    slug: ''
   });
 
   // Category Image Management State
@@ -53,7 +59,11 @@ export const CategoryModal = ({ category, existingCategories = [], isOpen, onClo
         setFormData({
           name: category.name || '',
           description: category.description || '',
-          active: category.active !== undefined ? Boolean(category.active) : (category.is_active !== undefined ? Boolean(category.is_active) : true)
+          active: category.active !== undefined ? Boolean(category.active) : (category.is_active !== undefined ? Boolean(category.is_active) : true),
+          metaTitle: category.metaTitle || category.meta_title || '',
+          metaDescription: category.metaDescription || category.meta_description || '',
+          imageAlt: category.imageAlt || category.image_alt || '',
+          slug: category.slug || ''
         });
         setInitialImageUrl(existingImg);
         setCurrentImagePreview(existingImg);
@@ -61,7 +71,11 @@ export const CategoryModal = ({ category, existingCategories = [], isOpen, onClo
         setFormData({
           name: '',
           description: '',
-          active: true
+          active: true,
+          metaTitle: '',
+          metaDescription: '',
+          imageAlt: '',
+          slug: ''
         });
         setInitialImageUrl('');
         setCurrentImagePreview('');
@@ -262,7 +276,14 @@ export const CategoryModal = ({ category, existingCategories = [], isOpen, onClo
         name: formData.name.trim(),
         description: formData.description.trim(),
         category_image: finalCategoryImageUrl ? finalCategoryImageUrl.trim() : '',
-        active: Boolean(formData.active)
+        active: Boolean(formData.active),
+        slug: normalizeUrlSlug(formData.slug),
+        metaTitle: (formData.metaTitle || '').trim(),
+        meta_title: (formData.metaTitle || '').trim(),
+        metaDescription: (formData.metaDescription || '').trim(),
+        meta_description: (formData.metaDescription || '').trim(),
+        imageAlt: (formData.imageAlt || '').trim(),
+        image_alt: (formData.imageAlt || '').trim()
       };
 
       // 3. Send request to backend
@@ -537,6 +558,14 @@ export const CategoryModal = ({ category, existingCategories = [], isOpen, onClo
               Active categories are displayed in customer storefront filters and navigation.
             </p>
           </div>
+
+          {/* SEO & Search Engine Metadata */}
+          <ProductSeoFields
+            formData={formData}
+            setFormData={setFormData}
+            itemId={category?.category_id || category?.id}
+            mode="category"
+          />
 
           </div>
 

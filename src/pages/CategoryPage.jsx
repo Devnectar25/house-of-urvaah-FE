@@ -365,12 +365,42 @@ export const CategoryPage = ({ defaultCategory }) => {
   const toggleSize = (sz) => selectOnly('size', sz);
   const toggleWearItTwoWays = () => selectOnly('twoWays', true);
 
+  const matchedCategoryObj = useMemo(() => {
+    const norm = currentSlug.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
+    return categories.find((c) => {
+      const cSlug = (c.slug || c.name || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
+      return cSlug === norm;
+    }) || null;
+  }, [currentSlug, categories]);
+
+  const canonicalCategoryPath = useMemo(() => {
+    const known = CANONICAL_COLLECTIONS.find((c) => c.slug === currentSlug);
+    if (known) return known.path;
+    return currentSlug ? `/category/${currentSlug}` : '/category/all';
+  }, [currentSlug]);
+
+  const seoMetaTitle = (matchedCategoryObj?.metaTitle || matchedCategoryObj?.meta_title || '').trim() || `${categoryTitle} Collection | House of Urvaah`;
+  const seoMetaDescription = (matchedCategoryObj?.metaDescription || matchedCategoryObj?.meta_description || '').trim()
+    || (matchedCategoryObj?.description ? matchedCategoryObj.description.trim().slice(0, 160) : '')
+    || `Explore the ${categoryTitle} collection at House of Urvaah. Handcrafted festive ensembles, minimalist co-ord sets, and contemporary women's designer apparel.`;
+  const seoImageAlt = (matchedCategoryObj?.imageAlt || matchedCategoryObj?.image_alt || '').trim() || `${categoryTitle} collection by House of Urvaah`;
+
   return (
     <main className="w-full min-h-screen bg-white font-serif select-none pt-24 sm:pt-28 md:pt-32 pb-20">
       <SEOHead
-        title={`${categoryTitle} Collection | House of Urvaah`}
-        description={`Explore the ${categoryTitle} collection at House of Urvaah. Handcrafted festive ensembles, minimalist co-ord sets, and contemporary women's designer apparel.`}
+        title={seoMetaTitle}
+        description={seoMetaDescription}
         keywords={`House of Urvaah, ${categoryTitle}, luxury clothing, designer fashion`}
+        canonicalUrl={`https://houseofurvaah.com${canonicalCategoryPath}`}
+        ogImage={matchedCategoryObj?.category_image || matchedCategoryObj?.image_url || undefined}
+        ogImageAlt={seoImageAlt}
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: seoMetaTitle,
+          description: seoMetaDescription,
+          url: `https://houseofurvaah.com${canonicalCategoryPath}`
+        }}
       />
 
       <div className="max-w-[1800px] mx-auto px-4 sm:px-6 md:px-12">

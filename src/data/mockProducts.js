@@ -283,6 +283,10 @@ const RAW_BEST_SELLERS_PRODUCTS = [
   {
     id: '81',
     name: 'Firoza Aqua Gold Hand-Embroidered Gharara Set',
+    metaTitle: 'Firoza Aqua Gold Embroidered Crop Top Sharara Set | House of Urvaah',
+    metaDescription: 'Shop the Firoza hand-embroidered crop top sharara set with a bead-tassel dupatta. Lined, padded, with pockets. Sizes S to L or customised.',
+    imageAlt: 'Aqua blue gold embroidered crop top sharara set with dupatta',
+    urlSlug: 'firoza-aqua-gold-embroidered-crop-top-sharara-set',
     price: 5000,
     originalPrice: 7990,
     category: 'FESTIVE WEAR',

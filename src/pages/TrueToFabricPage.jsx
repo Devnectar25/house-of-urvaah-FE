@@ -382,6 +382,12 @@ export const TrueToFabricPage = () => {
             : `Explore the True to Fabric showcase at House of Urvaah. Pure Cora cotton, raw tissue silk with gold zari, and embroidered sequin fabrics.`
         }
         keywords={`House of Urvaah, ${displayTitle}, ${displayTag || 'textile artistry'}, luxury ethnic fabrics`}
+        canonicalUrl={
+          activeFabric
+            ? `https://houseofurvaah.com/true-to-fabric/${activeFabric.slug}`
+            : `https://houseofurvaah.com/true-to-fabric`
+        }
+        ogImageAlt={`${displayTitle} by House of Urvaah`}
       />
 
       <div className="max-w-[1800px] mx-auto px-4 sm:px-6 md:px-12">
