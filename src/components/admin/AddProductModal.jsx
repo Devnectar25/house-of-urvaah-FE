@@ -37,8 +37,6 @@ import { fetchRecommendationStatus } from '../../constants/recommendations';
 import { richTextToProductDetails, hasVisibleRichText } from '../../utils/productDetailsContent';
 import { uploadVideoDirect } from '../../lib/directVideoUpload';
 import ColorWiseImages from './ColorWiseImages';
-import ProductSeoFields from './ProductSeoFields';
-import { normalizeUrlSlug } from '../../utils/productUrl';
 
 
 const DEFAULT_ADDITIONAL_INFO_TEMPLATE = [
@@ -87,11 +85,7 @@ export const AddProductModal = ({ isOpen, onClose, onProductCreated }) => {
     specifications: [],
     careInstructions: '',
     images: [],
-    video_url: '',
-    metaTitle: '',
-    metaDescription: '',
-    imageAlt: '',
-    urlSlug: ''
+    video_url: ''
   });
 
 const DEFAULT_CATEGORIES = [
@@ -628,15 +622,7 @@ const DEFAULT_CATEGORIES = [
         video_url: formData.video_url || '',
         videoUrl: formData.video_url || '',
         colorImages: colorImages,
-        color_images: colorImages,
-        metaTitle: (formData.metaTitle || '').trim(),
-        meta_title: (formData.metaTitle || '').trim(),
-        metaDescription: (formData.metaDescription || '').trim(),
-        meta_description: (formData.metaDescription || '').trim(),
-        imageAlt: (formData.imageAlt || '').trim(),
-        image_alt: (formData.imageAlt || '').trim(),
-        urlSlug: normalizeUrlSlug(formData.urlSlug),
-        url_slug: normalizeUrlSlug(formData.urlSlug)
+        color_images: colorImages
       };
 
       const res = await apiClient('/api/products', {
@@ -805,9 +791,6 @@ const DEFAULT_CATEGORIES = [
                 badgeText="RICH EDITOR"
                 rows={6}
               />
-              <p className="text-[11px] text-neutral-500">
-                SEO Tip: Use the primary keyword once in the first sentence and secondary keywords naturally further down. Avoid repeating the same phrase.
-              </p>
             </div>
 
 
@@ -1609,12 +1592,6 @@ const DEFAULT_CATEGORIES = [
                 </div>
               )}
             </div>
-            {/* 13. SEO & Search Engine Metadata */}
-            <ProductSeoFields
-              formData={formData}
-              setFormData={setFormData}
-              mode="product"
-            />
           </form>
         </div>
 
