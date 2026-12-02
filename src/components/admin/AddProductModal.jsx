@@ -34,7 +34,7 @@ import ProductFilterPicker from './ProductFilterPicker';
 import { newArrivalToOption, NEW_ARRIVAL_DAYS } from '../../utils/newArrival';
 import { readProductFilters, buildFilterPayload } from '../../constants/productFilters';
 import { fetchRecommendationStatus } from '../../constants/recommendations';
-import { richTextToProductDetails } from '../../utils/productDetailsContent';
+import { richTextToProductDetails, hasVisibleRichText } from '../../utils/productDetailsContent';
 import { uploadVideoDirect } from '../../lib/directVideoUpload';
 import ColorWiseImages from './ColorWiseImages';
 import ProductSeoFields from './ProductSeoFields';
@@ -581,6 +581,7 @@ const DEFAULT_CATEGORIES = [
       const validSpecs = formData.specifications.filter(s => s.label.trim() || s.value.trim());
       const validNameOptions = formData.nameOptions.map(n => n.trim()).filter(Boolean);
       const validProductDetails = richTextToProductDetails(formData.productDetailsText);
+      const validCareInstructions = hasVisibleRichText(formData.careInstructions) ? String(formData.careInstructions).trim() : '';
 
       const payload = {
         title: formData.name.trim(),
@@ -620,8 +621,8 @@ const DEFAULT_CATEGORIES = [
         specifications: validSpecs,
         additionalInfo: validSpecs,
         additional_info: validSpecs,
-        careInstructions: formData.careInstructions,
-        care_instructions: formData.careInstructions,
+        careInstructions: validCareInstructions,
+        care_instructions: validCareInstructions,
         images: formData.images,
         image: formData.images[0] || '',
         video_url: formData.video_url || '',
@@ -1375,15 +1376,14 @@ const DEFAULT_CATEGORIES = [
 
             {/* 10. Care Instructions */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider">
-                Care Instructions (Optional)
-              </label>
-              <textarea
-                rows={2}
-                value={formData.careInstructions}
-                onChange={(e) => setFormData(prev => ({ ...prev, careInstructions: e.target.value }))}
-                placeholder="e.g. Dry clean only. Iron on low heat on reverse side."
-                className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-sans text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-brand-dark transition-all"
+              <RichDescriptionEditor
+                id="careInstructions"
+                value={formData.careInstructions || ''}
+                onChange={(val) => setFormData(prev => ({ ...prev, careInstructions: val }))}
+                placeholder="e.g. Dry clean only. Steam press on reverse side. Store in a breathable muslin bag."
+                title="CARE INSTRUCTIONS (OPTIONAL)"
+                badgeText="RICH EDITOR"
+                rows={4}
               />
             </div>
 
