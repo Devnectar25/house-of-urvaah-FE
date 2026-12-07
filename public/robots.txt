@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+
+# Private, Admin, Auth & Transaction Routes
 Disallow: /admin
 Disallow: /account
 Disallow: /account-details
@@ -7,5 +9,9 @@ Disallow: /cart
 Disallow: /checkout
 Disallow: /wishlist
 Disallow: /auth/
+Disallow: /login
+Disallow: /stock-notifications/
+Disallow: /api/
+Disallow: /sidemap
 
 Sitemap: https://houseofurvaah.com/sitemap.xml
