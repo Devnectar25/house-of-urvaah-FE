@@ -34,9 +34,10 @@ import ProductFilterPicker from './ProductFilterPicker';
 import { newArrivalToOption, NEW_ARRIVAL_DAYS } from '../../utils/newArrival';
 import { readProductFilters, buildFilterPayload } from '../../constants/productFilters';
 import { fetchRecommendationStatus } from '../../constants/recommendations';
-import { richTextToProductDetails, hasVisibleRichText } from '../../utils/productDetailsContent';
+import { richTextToProductDetails, productDetailsToRichText, hasVisibleRichText } from '../../utils/productDetailsContent';
 import { uploadVideoDirect } from '../../lib/directVideoUpload';
 import ColorWiseImages from './ColorWiseImages';
+import ReferenceProductsPicker from './ReferenceProductsPicker';
 
 
 const DEFAULT_ADDITIONAL_INFO_TEMPLATE = [
@@ -47,7 +48,120 @@ const DEFAULT_ADDITIONAL_INFO_TEMPLATE = [
   { label: 'Top', value: 'Lightly Padded' }
 ];
 
-export const AddProductModal = ({ isOpen, onClose, onProductCreated }) => {
+const createEmptyProductForm = () => ({
+  shopFilters: readProductFilters(null),
+  new_arrival_option: 'auto',
+  name: '',
+  category_id: '',
+  subCategory: '',
+  shortDescription: '',
+  description: '',
+  fullDescription: '',
+  nameOptions: [''],
+  productDetailsText: '',
+  originalPrice: '',
+  discountPercent: '',
+  price: '',
+  stockQuantity: '',
+  sizeStock: {},
+  active: true,
+  promoted: false,
+  is_recommended: true,
+  sizes: [],
+  colors: [],
+  specifications: [],
+  careInstructions: '',
+  images: [],
+  video_url: ''
+});
+
+const buildFormFromSourceProduct = (src) => {
+  if (!src) return createEmptyProductForm();
+
+  const origPrice = src.originalPrice ?? src.originalprice ?? src.sale_price ?? src.price ?? '';
+  const currPrice = src.price ?? '';
+  const origNum = parseFloat(origPrice);
+  const currNum = parseFloat(currPrice);
+  const calcDiscount = (!isNaN(origNum) && !isNaN(currNum) && origNum > currNum && origNum > 0)
+    ? Math.round(((origNum - currNum) / origNum) * 100)
+    : (src.discount ?? src.discountPercent ?? 0);
+
+  let specPairs = [];
+  if (Array.isArray(src.specifications) && src.specifications.length > 0) {
+    specPairs = src.specifications.map((s) => ({
+      label: s.label || s.title || '',
+      value: s.value || ''
+    }));
+  }
+
+  let nameOpts = src.nameOptions || src.name_options || [];
+  if (typeof nameOpts === 'string') {
+    try { nameOpts = JSON.parse(nameOpts); } catch { nameOpts = []; }
+  }
+  if (!Array.isArray(nameOpts) || nameOpts.length === 0) nameOpts = [''];
+
+  let prodDetails = src.productDetails || src.product_details || [];
+  if (typeof prodDetails === 'string') {
+    try { prodDetails = JSON.parse(prodDetails); } catch { prodDetails = []; }
+  }
+  if (!Array.isArray(prodDetails)) prodDetails = [];
+
+  const validSizes = Array.isArray(src.sizes) && src.sizes.length > 0
+    ? filterValidSizes(src.sizes)
+    : [];
+  const rawSizeStock = (src.sizeStock || src.size_stock || {});
+  const normalizedSizeStock = {};
+  validSizes.forEach((sz) => {
+    if (rawSizeStock[sz] !== undefined) {
+      normalizedSizeStock[sz] = Math.max(0, parseInt(rawSizeStock[sz], 10) || 0);
+    } else {
+      const found = Object.keys(rawSizeStock).find((k) => k.trim().toUpperCase() === sz.toUpperCase());
+      normalizedSizeStock[sz] = found !== undefined ? Math.max(0, parseInt(rawSizeStock[found], 10) || 0) : 0;
+    }
+  });
+  const totalStock = Object.keys(normalizedSizeStock).length > 0
+    ? Object.values(normalizedSizeStock).reduce((acc, v) => acc + v, 0)
+    : (Number(src.stockQuantity ?? src.quantity ?? src.stock) || 0);
+
+  const validColors = Array.isArray(src.colors) && src.colors.length > 0
+    ? normalizePresetColors(filterValidColors(src.colors))
+    : [];
+
+  const rawImages = Array.isArray(src.images) && src.images.length > 0
+    ? src.images.filter((img) => typeof img === 'string' && img.trim().length > 0)
+    : (src.image ? [src.image] : []);
+
+  const baseName = (src.name || src.title || '').trim();
+
+  return {
+    shopFilters: readProductFilters(src),
+    new_arrival_option: newArrivalToOption(src.new_arrival),
+    name: baseName ? `${baseName} (Copy)` : '',
+    category_id: src.categoryId || src.category_id || '',
+    subCategory: src.subCategory || src.subcategory_name || '',
+    shortDescription: src.shortDescription || src.shortdescription || '',
+    description: src.fullDescription || src.full_description || src.fulldescription || src.description || '',
+    fullDescription: src.fullDescription || src.full_description || src.fulldescription || src.description || '',
+    nameOptions: nameOpts,
+    productDetailsText: productDetailsToRichText(prodDetails, src.specifications),
+    originalPrice: origPrice,
+    discountPercent: calcDiscount,
+    price: currPrice,
+    stockQuantity: totalStock,
+    sizeStock: normalizedSizeStock,
+    active: true,
+    promoted: Boolean(src.promoted || src.is_featured),
+    is_recommended: Boolean(src.is_recommended || src.isRecommended),
+    sizes: validSizes,
+    colors: validColors,
+    specifications: specPairs,
+    careInstructions: src.careInstructions || src.care_instructions || '',
+    images: rawImages,
+    video_url: src.video_url || src.videoUrl || src.video || ''
+  };
+};
+
+export const AddProductModal = ({ isOpen, onClose, onProductCreated, initialProduct = null }) => {
   useModalScrollLock(isOpen, onClose);
 
   const imagesRef = useRef(null);
@@ -61,32 +175,7 @@ export const AddProductModal = ({ isOpen, onClose, onProductCreated }) => {
     fetchRecommendationStatus().then((st) => { if (active) setRecommendationStatus(st); }).catch(() => {});
     return () => { active = false; };
   }, [isOpen]);
-  const [formData, setFormData] = useState({
-    shopFilters: readProductFilters(null),
-    new_arrival_option: 'auto',
-    name: '',
-    category_id: '',
-    subCategory: '',
-    shortDescription: '',
-    description: '',
-    fullDescription: '',
-    nameOptions: [''],
-    productDetailsText: '',
-    originalPrice: '',
-    discountPercent: '',
-    price: '',
-    stockQuantity: '',
-    sizeStock: {},
-    active: true,
-    promoted: false,
-    is_recommended: true,
-    sizes: [],
-    colors: [],
-    specifications: [],
-    careInstructions: '',
-    images: [],
-    video_url: ''
-  });
+  const [formData, setFormData] = useState(createEmptyProductForm);
 
 const DEFAULT_CATEGORIES = [
   { id: 1, category_id: 1, name: 'CORSET TOPS' },
@@ -103,6 +192,42 @@ const DEFAULT_CATEGORIES = [
   const [uploadingVideo, setUploadingVideo] = useState(false);
   const [submitError, setSubmitError] = useState(null);
   const [colorImages, setColorImages] = useState([]);
+  const [referenceProducts, setReferenceProducts] = useState([]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setFormData(createEmptyProductForm());
+      setColorImages([]);
+      setReferenceProducts([]);
+      setErrors({});
+      setSubmitError(null);
+      return;
+    }
+
+    if (initialProduct) {
+      setFormData(buildFormFromSourceProduct(initialProduct));
+      const srcColorImages = Array.isArray(initialProduct.colorImages)
+        ? initialProduct.colorImages
+        : (Array.isArray(initialProduct.color_images) ? initialProduct.color_images : []);
+      setColorImages(srcColorImages.map((ci) => ({
+        ...ci,
+        images: Array.isArray(ci.images) ? [...ci.images] : [],
+        sizeStock: ci.sizeStock ? { ...ci.sizeStock } : {}
+      })));
+      const srcRefs = Array.isArray(initialProduct.referenceProducts)
+        ? initialProduct.referenceProducts
+        : (Array.isArray(initialProduct.reference_products) ? initialProduct.reference_products : []);
+      setReferenceProducts(srcRefs.filter((r) => String(r?.id) !== String(initialProduct.id)));
+      setErrors({});
+      setSubmitError(null);
+    } else {
+      setFormData(createEmptyProductForm());
+      setColorImages([]);
+      setReferenceProducts([]);
+      setErrors({});
+      setSubmitError(null);
+    }
+  }, [isOpen, initialProduct]);
 
   // Size, Color, Image & Video URL input buffers
   const [sizeInput, setSizeInput] = useState('');
@@ -622,7 +747,8 @@ const DEFAULT_CATEGORIES = [
         video_url: formData.video_url || '',
         videoUrl: formData.video_url || '',
         colorImages: colorImages,
-        color_images: colorImages
+        color_images: colorImages,
+        referenceProductIds: referenceProducts.map((p) => p.id)
       };
 
       const res = await apiClient('/api/products', {
@@ -631,6 +757,7 @@ const DEFAULT_CATEGORIES = [
       });
 
       if (res?.success || res?.data) {
+        setReferenceProducts([]);
         onProductCreated(res.data || payload);
         onClose();
       } else {
@@ -669,9 +796,13 @@ const DEFAULT_CATEGORIES = [
         <div className="px-6 py-4 border-b border-neutral-200 flex items-center justify-between bg-neutral-50/90 shrink-0">
 
           <div>
-            <h2 className="text-lg font-bold font-admin text-brand-dark">Add Product</h2>
+            <h2 className="text-lg font-bold font-admin text-brand-dark">
+              {initialProduct ? 'Copy Product' : 'Add Product'}
+            </h2>
             <p className="text-xs text-neutral-500 font-admin">
-              Create a new luxury item in your House of Urvaah catalog.
+              {initialProduct
+                ? `Creating a new product from "${initialProduct.name || initialProduct.title || 'selected item'}". Review details before saving.`
+                : 'Create a new luxury item in your House of Urvaah catalog.'}
             </p>
           </div>
           <button
@@ -953,6 +1084,13 @@ const DEFAULT_CATEGORIES = [
                 )}
               </div>
             </div>
+
+            {/* 4.75 Reference Products (Complete the Look - Optional) */}
+            <ReferenceProductsPicker
+              selectedProducts={referenceProducts}
+              onChange={setReferenceProducts}
+              disabled={creating}
+            />
 
             {/* 5. Pricing & Stock Row */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-neutral-50/60 p-4 rounded-xl border border-neutral-200/80">
