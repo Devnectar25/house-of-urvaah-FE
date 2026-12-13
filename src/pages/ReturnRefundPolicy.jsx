@@ -193,7 +193,7 @@ export const ReturnRefundPolicy = () => {
               6. Damaged, Defective, or Incorrect Items
             </h2>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
-              We&apos;re sorry if something went wrong with your order! If you receive a product that is damaged, defective, or different from what you ordered, please let us know within [Insert Reporting Window, e.g. 48 hours] of delivery, along with:
+              We&apos;re sorry if something went wrong with your order! If you receive a product that is damaged, defective, or different from what you ordered, please let us know within 48 hours of delivery, along with:
             </p>
             <ul className="space-y-2.5 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
               <li>Clear photos/videos of the product and its packaging;</li>
@@ -269,8 +269,8 @@ export const ReturnRefundPolicy = () => {
                 Once your return is approved:
               </p>
               <ul className="space-y-2 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
-                <li>Refunds are typically initiated within [Insert Refund Processing Time, e.g. 3–5 business days] of the item passing quality check.</li>
-                <li>Depending on your bank or payment provider, it may take an additional [Insert Additional Bank Processing Time, e.g. 5–7 business days] for the amount to reflect in your account.</li>
+                <li>Refunds are typically initiated within 3-5 business days of the item passing quality check.</li>
+                <li>Depending on your bank or payment provider, it may take an additional 5-7 business days for the amount to reflect in your account.</li>
               </ul>
               <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
                 You will receive an email/SMS confirmation once your refund has been initiated.
@@ -290,6 +290,7 @@ export const ReturnRefundPolicy = () => {
               <li>
                 <strong className="font-semibold text-neutral-900">Original shipping charges:</strong> &quot;Non-refundable, except in cases of damaged, defective, or incorrect items&quot;.
               </li>
+              <li>Shipping charges shall be refunded in cases of cancellation or non-delivery attributable to the Company, subject to applicable law and the Refund Policy.</li>
               <li>If self-shipping is required for your return (in areas where reverse pickup isn&apos;t available), please retain proof of shipment until your return is confirmed as received.</li>
             </ul>
           </div>

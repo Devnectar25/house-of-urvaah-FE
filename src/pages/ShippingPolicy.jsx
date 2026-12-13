@@ -188,6 +188,7 @@ export const ShippingPolicy = () => {
                 <strong className="font-semibold text-neutral-900">Cash on Delivery:</strong> Currently not available.
               </li>
               <li>Any promotional or discounted shipping offers will be clearly communicated at checkout and are subject to the specific terms of that offer.</li>
+              <li>Applicable shipping charges shall be disclosed separately at checkout. Shipping charges and related taxes shall be appropriately reflected in the invoice.</li>
               <li>
                 Shipping charges (where applicable) are non-refundable except in cases where the return or non-delivery is due to an error on our part, as detailed in our{' '}
                 <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
