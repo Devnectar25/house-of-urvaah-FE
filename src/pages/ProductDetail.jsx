@@ -317,7 +317,7 @@ export const ProductDetail = () => {
     const targetSize = size || selectedSize || 'all';
     try {
       localStorage.setItem(`urvaah_stock_notified_${targetId}_${targetSize}`, 'true');
-    } catch (e) {}
+    } catch (e) { }
     setHasSubscribedStock(true);
   };
 
@@ -488,9 +488,9 @@ export const ProductDetail = () => {
         (product?.gallery && product.gallery.length > 0
           ? product.gallery
           : (product?.images && product.images.length > 0
-              ? product.images
-              : [product?.image, product?.hoverImage]
-            )
+            ? product.images
+            : [product?.image, product?.hoverImage]
+          )
         ).filter(Boolean)
       )
     );
@@ -712,6 +712,9 @@ export const ProductDetail = () => {
     if (enabledPieceOptions.length === 0 || !selectedPieceOption) return null;
     return enabledPieceOptions.find((o) => o.key === selectedPieceOption) || null;
   }, [enabledPieceOptions, selectedPieceOption]);
+
+  const isTopSizeView = selectedPieceOption === 'top' || (!selectedPieceOption && pieceOptionQuery === 'top');
+  const isBottomSizeView = selectedPieceOption === 'bottom' || (!selectedPieceOption && pieceOptionQuery === 'bottom');
 
   // Active size stock: piece-option stock if enabled, else colour-specific stock, else product default size stock
   const activeSizeStock = useMemo(() => {
@@ -979,7 +982,7 @@ export const ProductDetail = () => {
       setSelectedSize('');
       setSelectedPieceOption(
         (pieceOptionQuery === 'top' || pieceOptionQuery === 'bottom') &&
-        enabledPieceOptions.some((o) => o.key === pieceOptionQuery)
+          enabledPieceOptions.some((o) => o.key === pieceOptionQuery)
           ? pieceOptionQuery
           : ''
       );
@@ -1060,15 +1063,15 @@ export const ProductDetail = () => {
 
     const cartProductPayload = activePieceOptionObj
       ? {
-          ...product,
-          price: activeDisplayPrice,
-          originalPrice: activeDisplayOriginalPrice || activeDisplayPrice,
-          sizeStock: activeSizeStock,
-          sizes: availableSizes,
-          stockQuantity: totalStock,
-          pieceOption: activePieceOptionObj.key,
-          pieceLabel: activePieceOptionObj.label
-        }
+        ...product,
+        price: activeDisplayPrice,
+        originalPrice: activeDisplayOriginalPrice || activeDisplayPrice,
+        sizeStock: activeSizeStock,
+        sizes: availableSizes,
+        stockQuantity: totalStock,
+        pieceOption: activePieceOptionObj.key,
+        pieceLabel: activePieceOptionObj.label
+      }
       : product;
 
     addToCart(cartProductPayload, selectedSize, {
@@ -1120,7 +1123,7 @@ export const ProductDetail = () => {
       name: 'WhatsApp',
       icon: (
         <svg className="w-5 h-5 fill-current text-[#25D366]" viewBox="0 0 24 24">
-          <path d="M17.472 14.382c-.301-.15-1.78-.879-2.056-.98-.276-.1-.477-.15-.678.15-.2.301-.778.98-.954 1.18-.176.2-.352.226-.653.075-.301-.15-1.272-.469-2.423-1.496-.896-.799-1.501-1.786-1.677-2.087-.176-.301-.019-.464.132-.614.136-.135.301-.352.452-.527.15-.175.2-.301.301-.502.1-.2.05-.376-.025-.526-.075-.15-.678-1.634-.929-2.238-.244-.589-.493-.509-.678-.519-.176-.01-.376-.01-.577-.01-.201 0-.527.075-.803.376s-1.054 1.03-1.054 2.511 1.08 2.912 1.23 3.113c.15.2 2.125 3.245 5.148 4.551.719.311 1.28.497 1.719.636.723.23 1.381.197 1.901.12.579-.087 1.78-.727 2.031-1.43.251-.703.251-1.305.176-1.43-.076-.126-.276-.201-.577-.352zM12 2C6.477 2 2 6.477 2 12c0 1.891.526 3.662 1.442 5.177L2.163 21.84l4.801-1.258A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.2c-1.637 0-3.159-.494-4.428-1.341l-.317-.214-2.85.747.76-2.778-.235-.374A8.167 8.167 0 013.8 12c0-4.522 3.678-8.2 8.2-8.2s8.2 3.678 8.2 8.2-3.678 8.2-8.2 8.2z"/>
+          <path d="M17.472 14.382c-.301-.15-1.78-.879-2.056-.98-.276-.1-.477-.15-.678.15-.2.301-.778.98-.954 1.18-.176.2-.352.226-.653.075-.301-.15-1.272-.469-2.423-1.496-.896-.799-1.501-1.786-1.677-2.087-.176-.301-.019-.464.132-.614.136-.135.301-.352.452-.527.15-.175.2-.301.301-.502.1-.2.05-.376-.025-.526-.075-.15-.678-1.634-.929-2.238-.244-.589-.493-.509-.678-.519-.176-.01-.376-.01-.577-.01-.201 0-.527.075-.803.376s-1.054 1.03-1.054 2.511 1.08 2.912 1.23 3.113c.15.2 2.125 3.245 5.148 4.551.719.311 1.28.497 1.719.636.723.23 1.381.197 1.901.12.579-.087 1.78-.727 2.031-1.43.251-.703.251-1.305.176-1.43-.076-.126-.276-.201-.577-.352zM12 2C6.477 2 2 6.477 2 12c0 1.891.526 3.662 1.442 5.177L2.163 21.84l4.801-1.258A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.2c-1.637 0-3.159-.494-4.428-1.341l-.317-.214-2.85.747.76-2.778-.235-.374A8.167 8.167 0 013.8 12c0-4.522 3.678-8.2 8.2-8.2s8.2 3.678 8.2 8.2-3.678 8.2-8.2 8.2z" />
         </svg>
       ),
       action: () => {
@@ -1132,7 +1135,7 @@ export const ProductDetail = () => {
       name: 'Facebook',
       icon: (
         <svg className="w-5 h-5 fill-current text-[#1877F2]" viewBox="0 0 24 24">
-          <path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.592 0 9 1.583 9 4.615V8z"/>
+          <path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.592 0 9 1.583 9 4.615V8z" />
         </svg>
       ),
       action: () => {
@@ -1144,7 +1147,7 @@ export const ProductDetail = () => {
       name: 'Pinterest',
       icon: (
         <svg className="w-5 h-5 fill-current text-[#E60023]" viewBox="0 0 24 24">
-          <path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.627 0 12-5.373 12-12C24 5.372 18.627 0 12 0z"/>
+          <path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.627 0 12-5.373 12-12C24 5.372 18.627 0 12 0z" />
         </svg>
       ),
       action: () => {
@@ -1156,7 +1159,7 @@ export const ProductDetail = () => {
       name: 'X (Twitter)',
       icon: (
         <svg className="w-4 h-4 fill-current text-black" viewBox="0 0 24 24">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
         </svg>
       ),
       action: () => {
@@ -1391,7 +1394,7 @@ export const ProductDetail = () => {
 
         {/* Main Product Layout Container (Left Gallery 55% + Right Product Details 45%, 30px Gap) */}
         <div className="flex flex-col lg:flex-row items-start gap-6 lg:gap-[30px]">
-          
+
           {/* LEFT SIDE: Image Gallery (~55% Desktop Width) */}
           <div className="w-full lg:w-[55%] flex flex-col items-start shrink-0">
             {/* MOBILE VIEW (< md): Horizontal side-scrolling carousel slider matching reference */}
@@ -1501,11 +1504,10 @@ export const ProductDetail = () => {
                       setSelectedImage(imgUrl);
                       setIsZoomed(false);
                     }}
-                    className={`w-16 h-20 flex-shrink-0 bg-neutral-100 overflow-hidden transition-all relative cursor-pointer ${
-                      selectedMediaType === 'image' && (selectedImage === imgUrl || (!selectedImage && idx === 0))
-                        ? 'ring-1.5 ring-black ring-offset-1 opacity-100 shadow-sm'
-                        : 'border border-neutral-200 opacity-60 hover:opacity-100 hover:border-neutral-400'
-                    }`}
+                    className={`w-16 h-20 flex-shrink-0 bg-neutral-100 overflow-hidden transition-all relative cursor-pointer ${selectedMediaType === 'image' && (selectedImage === imgUrl || (!selectedImage && idx === 0))
+                      ? 'ring-1.5 ring-black ring-offset-1 opacity-100 shadow-sm'
+                      : 'border border-neutral-200 opacity-60 hover:opacity-100 hover:border-neutral-400'
+                      }`}
                   >
                     <img
                       src={imgUrl}
@@ -1527,11 +1529,10 @@ export const ProductDetail = () => {
                       setSelectedMediaType('video');
                       setIsZoomed(false);
                     }}
-                    className={`w-16 h-20 flex-shrink-0 bg-white overflow-hidden transition-all relative group cursor-pointer ${
-                      selectedMediaType === 'video'
-                        ? 'ring-1.5 ring-black ring-offset-1 opacity-100 shadow-sm'
-                        : 'border border-neutral-200 opacity-70 hover:opacity-100 hover:border-neutral-400'
-                    }`}
+                    className={`w-16 h-20 flex-shrink-0 bg-white overflow-hidden transition-all relative group cursor-pointer ${selectedMediaType === 'video'
+                      ? 'ring-1.5 ring-black ring-offset-1 opacity-100 shadow-sm'
+                      : 'border border-neutral-200 opacity-70 hover:opacity-100 hover:border-neutral-400'
+                      }`}
                     title={isFabricVideo ? `Watch ${selectedColor} fabric video` : "Watch product video"}
                   >
                     <video
@@ -1570,9 +1571,8 @@ export const ProductDetail = () => {
               ) : (
                 <div
                   ref={desktopImageContainerRef}
-                  className={`flex-1 w-full relative aspect-[3/4] max-w-[620px] bg-[#F5F5F0] overflow-hidden shadow-xs border border-neutral-200/60 flex items-center justify-center p-2 group transition-all duration-200 ${
-                    isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
-                  } ${isFading ? 'opacity-70' : 'opacity-100'}`}
+                  className={`flex-1 w-full relative aspect-[3/4] max-w-[620px] bg-[#F5F5F0] overflow-hidden shadow-xs border border-neutral-200/60 flex items-center justify-center p-2 group transition-all duration-200 ${isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
+                    } ${isFading ? 'opacity-70' : 'opacity-100'}`}
                   onMouseMove={handleMainMouseMove}
                   onMouseLeave={handleMainMouseLeave}
                   onClick={handleMainImageClick}
@@ -1771,15 +1771,14 @@ export const ProductDetail = () => {
                         onMouseLeave={() => setHoveredPieceOption('')}
                         onFocus={() => setHoveredPieceOption(opt.key)}
                         onBlur={() => setHoveredPieceOption('')}
-                        className={`relative px-4 py-2 border text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer overflow-hidden ${
-                          isSelected
-                            ? isOptOut
-                              ? 'bg-neutral-800 text-neutral-300 border-neutral-900 shadow-sm'
-                              : 'bg-black text-white border-black shadow-sm'
-                            : isOptOut
-                              ? 'bg-neutral-100 text-neutral-400 border-neutral-200 hover:border-neutral-400'
-                              : 'bg-white text-brand-dark border-neutral-300 hover:border-black'
-                        }`}
+                        className={`relative px-4 py-2 border text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer overflow-hidden ${isSelected
+                          ? isOptOut
+                            ? 'bg-neutral-800 text-neutral-300 border-neutral-900 shadow-sm'
+                            : 'bg-black text-white border-black shadow-sm'
+                          : isOptOut
+                            ? 'bg-neutral-100 text-neutral-400 border-neutral-200 hover:border-neutral-400'
+                            : 'bg-white text-brand-dark border-neutral-300 hover:border-black'
+                          }`}
                       >
                         <span className={isOptOut ? 'line-through opacity-75' : ''}>{opt.label}</span>
                         {isOptOut && (
@@ -1836,15 +1835,14 @@ export const ProductDetail = () => {
                         setSelectedSize(sz);
                         setSelectionValidationError((prev) => ({ ...prev, size: '' }));
                       }}
-                      className={`relative w-11 h-11 sm:w-12 sm:h-12 border flex items-center justify-center text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all cursor-pointer overflow-hidden ${
-                        isSelected
-                          ? isSizeOut
-                            ? 'bg-neutral-800 text-neutral-300 border-neutral-900 shadow-sm scale-105'
-                            : 'bg-black text-white border-black shadow-sm scale-105'
-                          : isSizeOut
-                            ? 'bg-neutral-100 text-neutral-400 border-neutral-200 hover:border-neutral-400'
-                            : 'bg-white text-brand-dark border-neutral-300 hover:border-black'
-                      }`}
+                      className={`relative w-11 h-11 sm:w-12 sm:h-12 border flex items-center justify-center text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all cursor-pointer overflow-hidden ${isSelected
+                        ? isSizeOut
+                          ? 'bg-neutral-800 text-neutral-300 border-neutral-900 shadow-sm scale-105'
+                          : 'bg-black text-white border-black shadow-sm scale-105'
+                        : isSizeOut
+                          ? 'bg-neutral-100 text-neutral-400 border-neutral-200 hover:border-neutral-400'
+                          : 'bg-white text-brand-dark border-neutral-300 hover:border-black'
+                        }`}
                       title={isSizeOut ? `Size ${sz} (Out of Stock)` : `Size ${sz}`}
                     >
                       <span className={isSizeOut ? 'line-through opacity-70' : ''}>{sz}</span>
@@ -1900,11 +1898,10 @@ export const ProductDetail = () => {
                           key={name}
                           type="button"
                           onClick={() => handleColorChange(name)}
-                          className={`inline-flex items-center gap-2 h-8 pl-1.5 pr-3 border rounded-full text-xs transition-all cursor-pointer ${
-                            isSelected
-                              ? 'border-black ring-1 ring-black text-black font-semibold bg-neutral-50 shadow-xs'
-                              : 'border-neutral-200 text-neutral-800 hover:border-neutral-400 bg-white'
-                          }`}
+                          className={`inline-flex items-center gap-2 h-8 pl-1.5 pr-3 border rounded-full text-xs transition-all cursor-pointer ${isSelected
+                            ? 'border-black ring-1 ring-black text-black font-semibold bg-neutral-50 shadow-xs'
+                            : 'border-neutral-200 text-neutral-800 hover:border-neutral-400 bg-white'
+                            }`}
                           title={isSelected ? `Click to unselect ${name} and view original product` : `View in ${name}`}
                         >
                           <span className="w-5 h-5 rounded-full border border-neutral-300 flex-shrink-0" style={{ background: swatch }} />
@@ -1932,8 +1929,8 @@ export const ProductDetail = () => {
               const totalStock = activePieceOptionObj
                 ? activePieceOptionObj.totalStock
                 : (enabledPieceOptions.length > 0
-                    ? enabledPieceOptions.reduce((sum, o) => sum + (o.totalStock || 0), 0)
-                    : Number(product.stockQuantity ?? product.quantity ?? product.stock ?? 0));
+                  ? enabledPieceOptions.reduce((sum, o) => sum + (o.totalStock || 0), 0)
+                  : Number(product.stockQuantity ?? product.quantity ?? product.stock ?? 0));
               const sizeStock = activeSizeStock;
               const matchKey = selectedSize
                 ? Object.keys(sizeStock).find(k => k.trim().toUpperCase() === String(selectedSize).trim().toUpperCase())
@@ -1949,11 +1946,10 @@ export const ProductDetail = () => {
                       <button
                         type="button"
                         onClick={() => setIsStockModalOpen(true)}
-                        className={`flex-1 h-11 sm:h-12.5 px-4 text-xs sm:text-sm font-bold tracking-[0.16em] uppercase transition-all shadow-sm flex items-center justify-center gap-2.5 font-sans cursor-pointer group ${
-                          hasSubscribedStock
-                            ? 'bg-neutral-900 text-white hover:bg-black border border-neutral-900'
-                            : 'bg-neutral-900 text-white hover:bg-black'
-                        }`}
+                        className={`flex-1 h-11 sm:h-12.5 px-4 text-xs sm:text-sm font-bold tracking-[0.16em] uppercase transition-all shadow-sm flex items-center justify-center gap-2.5 font-sans cursor-pointer group ${hasSubscribedStock
+                          ? 'bg-neutral-900 text-white hover:bg-black border border-neutral-900'
+                          : 'bg-neutral-900 text-white hover:bg-black'
+                          }`}
                         title={
                           hasSubscribedStock
                             ? `Alert registered for size ${selectedSize}. Click to view or update contact details.`
@@ -1973,39 +1969,38 @@ export const ProductDetail = () => {
                         )}
                       </button>
 
-                    {/* Wishlist Heart Icon Button */}
-                    <button
-                      onClick={() => toggleWishlist(product.id)}
-                      className={`w-11 h-11 sm:w-12.5 sm:h-12.5 border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
-                        isWishlisted
+                      {/* Wishlist Heart Icon Button */}
+                      <button
+                        onClick={() => toggleWishlist(product.id)}
+                        className={`w-11 h-11 sm:w-12.5 sm:h-12.5 border flex items-center justify-center transition-all cursor-pointer shrink-0 ${isWishlisted
                           ? 'border-red-600 bg-red-50 text-red-600'
                           : 'border-neutral-300 text-brand-dark hover:border-black'
-                      }`}
-                      aria-label="Wishlist toggle"
-                      title="Save to Wishlist"
-                    >
-                      <Heart className={`w-4.5 h-4.5 ${isWishlisted ? 'fill-red-600 text-red-600' : 'stroke-[1.5]'}`} />
-                    </button>
+                          }`}
+                        aria-label="Wishlist toggle"
+                        title="Save to Wishlist"
+                      >
+                        <Heart className={`w-4.5 h-4.5 ${isWishlisted ? 'fill-red-600 text-red-600' : 'stroke-[1.5]'}`} />
+                      </button>
 
-                    {/* Share Icon Button */}
-                    <button
-                      onClick={handleOpenShare}
-                      className="w-11 h-11 sm:w-12.5 sm:h-12.5 border border-neutral-300 text-brand-dark flex items-center justify-center hover:border-black hover:bg-neutral-50 transition-all relative cursor-pointer shrink-0"
-                      aria-label="Share product"
-                      title="Share product with friends"
-                    >
-                      <Share2 className="w-4.5 h-4.5 stroke-[1.5]" />
-                    </button>
+                      {/* Share Icon Button */}
+                      <button
+                        onClick={handleOpenShare}
+                        className="w-11 h-11 sm:w-12.5 sm:h-12.5 border border-neutral-300 text-brand-dark flex items-center justify-center hover:border-black hover:bg-neutral-50 transition-all relative cursor-pointer shrink-0"
+                        aria-label="Share product"
+                        title="Share product with friends"
+                      >
+                        <Share2 className="w-4.5 h-4.5 stroke-[1.5]" />
+                      </button>
+                    </div>
+
+                    {hasSubscribedStock && (
+                      <p className="text-[11px] text-neutral-600 font-sans tracking-wide flex items-center gap-1.5 pl-0.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>You are registered for restock alerts on size {selectedSize}. Click the button above to view or update details.</span>
+                      </p>
+                    )}
                   </div>
-
-                  {hasSubscribedStock && (
-                    <p className="text-[11px] text-neutral-600 font-sans tracking-wide flex items-center gap-1.5 pl-0.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>You are registered for restock alerts on size {selectedSize}. Click the button above to view or update details.</span>
-                    </p>
-                  )}
-                </div>
-              );
+                );
               }
 
               const availableStock = sizeQty !== null ? sizeQty : (totalStock > 0 ? totalStock : 99);
@@ -2021,11 +2016,10 @@ export const ProductDetail = () => {
                       type="button"
                       onClick={isMaxStockInCart ? () => setIsCartOpen(true) : handleAddToCart}
                       disabled={isMaxStockInCart}
-                      className={`flex-1 h-11 sm:h-12.5 px-4 sm:px-6 text-xs sm:text-sm font-bold tracking-[0.14em] uppercase transition-all shadow-sm flex items-center justify-center gap-2 font-sans ${
-                        isMaxStockInCart
-                          ? 'bg-neutral-200 text-neutral-500 cursor-not-allowed border border-neutral-300'
-                          : 'cursor-pointer bg-neutral-950 text-white hover:bg-neutral-800'
-                      }`}
+                      className={`flex-1 h-11 sm:h-12.5 px-4 sm:px-6 text-xs sm:text-sm font-bold tracking-[0.14em] uppercase transition-all shadow-sm flex items-center justify-center gap-2 font-sans ${isMaxStockInCart
+                        ? 'bg-neutral-200 text-neutral-500 cursor-not-allowed border border-neutral-300'
+                        : 'cursor-pointer bg-neutral-950 text-white hover:bg-neutral-800'
+                        }`}
                       title={isMaxStockInCart ? `All available stock (${availableStock} units) in size ${selectedSize} is already in your bag` : undefined}
                     >
                       <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0" />
@@ -2037,11 +2031,10 @@ export const ProductDetail = () => {
                     {/* Wishlist Heart Icon Button */}
                     <button
                       onClick={() => toggleWishlist(product.id)}
-                      className={`w-11 h-11 sm:w-12.5 sm:h-12.5 border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
-                        isWishlisted
-                          ? 'border-red-600 bg-red-50 text-red-600'
-                          : 'border-neutral-300 text-brand-dark hover:border-black'
-                      }`}
+                      className={`w-11 h-11 sm:w-12.5 sm:h-12.5 border flex items-center justify-center transition-all cursor-pointer shrink-0 ${isWishlisted
+                        ? 'border-red-600 bg-red-50 text-red-600'
+                        : 'border-neutral-300 text-brand-dark hover:border-black'
+                        }`}
                       aria-label="Wishlist toggle"
                       title="Save to Wishlist"
                     >
@@ -2105,7 +2098,21 @@ export const ProductDetail = () => {
                 </button>
                 {openAccordions['sizedetails'] && (
                   <div className="mt-2 text-xs sm:text-sm text-neutral-600 font-sans leading-relaxed pr-2 space-y-1.5">
-                    {product.sizeDetailsText ? (
+                    {isTopSizeView ? (
+                      <>
+                        <div>XS: Bust: 32&quot;, Waist: 26&quot;</div>
+                        <div>S: Bust: 34&quot;, Waist: 28&quot;</div>
+                        <div>M: Bust: 36&quot;, Waist: 30&quot;</div>
+                        <div>L: Bust: 38&quot;, Waist: 32&quot;</div>
+                      </>
+                    ) : isBottomSizeView ? (
+                      <>
+                        <div>XS: Waist: 26&quot;, Hips: 34&quot;</div>
+                        <div>S: Waist: 28&quot;, Hips: 36&quot;</div>
+                        <div>M: Waist: 30&quot;, Hips: 38&quot;</div>
+                        <div>L: Waist: 32&quot;, Hips: 40&quot;</div>
+                      </>
+                    ) : product.sizeDetailsText ? (
                       <div className="whitespace-pre-line">{product.sizeDetailsText}</div>
                     ) : (
                       <>
@@ -2122,55 +2129,54 @@ export const ProductDetail = () => {
 
               {/* Product Details: rich text and/or the specification table - only shown when admin has added content */}
               {(hasProductDetails || hasSpecRows) && (
-                  <div className="border-b border-neutral-200 pb-2.5 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => toggleAccordion('pdetails')}
-                      className="w-full flex justify-between items-center text-xs sm:text-sm font-bold tracking-widest uppercase text-brand-dark hover:opacity-75 transition-opacity text-left cursor-pointer"
-                      aria-expanded={Boolean(openAccordions['pdetails'])}
-                    >
-                      <span>PRODUCT DETAILS</span>
-                      {openAccordions['pdetails'] ? <Minus className="w-4 h-4 stroke-[2]" /> : <Plus className="w-4 h-4 stroke-[2]" />}
-                    </button>
-                    {openAccordions['pdetails'] && hasProductDetails && (
-                      <RichTextRenderer
-                        content={productDetailsHtml}
-                        className="mt-2 text-xs sm:text-sm pr-2"
-                      />
-                    )}
-                    {openAccordions['pdetails'] && hasSpecRows && (
-                      <div className={`mt-3 overflow-hidden rounded-lg border border-neutral-200/80 bg-white shadow-2xs`}>
-                        <table className="w-full text-xs sm:text-sm font-sans text-left border-collapse">
-                          <tbody className="divide-y divide-neutral-200/70">
-                            {additionalInfoList.map((row, idx) => (
-                              <tr
-                                key={idx}
-                                className={`transition-colors hover:bg-neutral-50/80 ${
-                                  idx % 2 === 0 ? 'bg-white' : 'bg-neutral-50/50'
+                <div className="border-b border-neutral-200 pb-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => toggleAccordion('pdetails')}
+                    className="w-full flex justify-between items-center text-xs sm:text-sm font-bold tracking-widest uppercase text-brand-dark hover:opacity-75 transition-opacity text-left cursor-pointer"
+                    aria-expanded={Boolean(openAccordions['pdetails'])}
+                  >
+                    <span>PRODUCT DETAILS</span>
+                    {openAccordions['pdetails'] ? <Minus className="w-4 h-4 stroke-[2]" /> : <Plus className="w-4 h-4 stroke-[2]" />}
+                  </button>
+                  {openAccordions['pdetails'] && hasProductDetails && (
+                    <RichTextRenderer
+                      content={productDetailsHtml}
+                      className="mt-2 text-xs sm:text-sm pr-2"
+                    />
+                  )}
+                  {openAccordions['pdetails'] && hasSpecRows && (
+                    <div className={`mt-3 overflow-hidden rounded-lg border border-neutral-200/80 bg-white shadow-2xs`}>
+                      <table className="w-full text-xs sm:text-sm font-sans text-left border-collapse">
+                        <tbody className="divide-y divide-neutral-200/70">
+                          {additionalInfoList.map((row, idx) => (
+                            <tr
+                              key={idx}
+                              className={`transition-colors hover:bg-neutral-50/80 ${idx % 2 === 0 ? 'bg-white' : 'bg-neutral-50/50'
                                 }`}
-                              >
-                                {row.title ? (
-                                  <>
-                                    <td className="py-2 px-3 sm:px-3.5 font-semibold text-neutral-900 w-28 sm:w-36 align-top border-r border-neutral-200/60 shrink-0 whitespace-nowrap">
-                                      {row.title}
-                                    </td>
-                                    <td className="py-2 px-3 sm:px-3.5 text-neutral-600 align-top">
-                                      {row.value}
-                                    </td>
-                                  </>
-                                ) : (
-                                  <td colSpan={2} className="py-2 px-3 sm:px-3.5 text-neutral-600 align-top">
+                            >
+                              {row.title ? (
+                                <>
+                                  <td className="py-2 px-3 sm:px-3.5 font-semibold text-neutral-900 w-28 sm:w-36 align-top border-r border-neutral-200/60 shrink-0 whitespace-nowrap">
+                                    {row.title}
+                                  </td>
+                                  <td className="py-2 px-3 sm:px-3.5 text-neutral-600 align-top">
                                     {row.value}
                                   </td>
-                                )}
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    )}
-                  </div>
-                )}
+                                </>
+                              ) : (
+                                <td colSpan={2} className="py-2 px-3 sm:px-3.5 text-neutral-600 align-top">
+                                  {row.value}
+                                </td>
+                              )}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Care Instructions Accordion */}
               {hasVisibleRichText(product.careInstructions || product.care_instructions) && (
@@ -2244,54 +2250,120 @@ export const ProductDetail = () => {
             </h2>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs font-sans border-collapse">
-                <thead>
-                  <tr className="border-b border-black bg-neutral-50 font-semibold tracking-wider uppercase text-neutral-700">
-                    <th className="p-2">SIZE</th>
-                    <th className="p-2">BUST</th>
-                    <th className="p-2">WAIST</th>
-                    <th className="p-2">HIPS</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-neutral-200">
-                  <tr>
-                    <td className="p-2 font-bold">26 (XS)</td>
-                    <td className="p-2">32"</td>
-                    <td className="p-2">25"</td>
-                    <td className="p-2">35"</td>
-                  </tr>
-                  <tr>
-                    <td className="p-2 font-bold">28 (S)</td>
-                    <td className="p-2">34"</td>
-                    <td className="p-2">27"</td>
-                    <td className="p-2">37"</td>
-                  </tr>
-                  <tr>
-                    <td className="p-2 font-bold">30 (M)</td>
-                    <td className="p-2">36"</td>
-                    <td className="p-2">29"</td>
-                    <td className="p-2">39"</td>
-                  </tr>
-                  <tr>
-                    <td className="p-2 font-bold">32 (L)</td>
-                    <td className="p-2">38"</td>
-                    <td className="p-2">31"</td>
-                    <td className="p-2">41"</td>
-                  </tr>
-                  <tr>
-                    <td className="p-2 font-bold">34 (XL)</td>
-                    <td className="p-2">40"</td>
-                    <td className="p-2">33"</td>
-                    <td className="p-2">43"</td>
-                  </tr>
-                  <tr>
-                    <td className="p-2 font-bold">36 (XXL)</td>
-                    <td className="p-2">42"</td>
-                    <td className="p-2">35"</td>
-                    <td className="p-2">45"</td>
-                  </tr>
-                </tbody>
-              </table>
+              {isTopSizeView ? (
+                <table className="w-full text-left text-xs font-sans border-collapse">
+                  <thead>
+                    <tr className="border-b border-black bg-neutral-50 font-semibold tracking-wider uppercase text-neutral-700">
+                      <th className="p-2">SIZES</th>
+                      <th className="p-2">BUST</th>
+                      <th className="p-2">WAIST</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-neutral-200">
+                    <tr>
+                      <td className="p-2 font-bold">XS</td>
+                      <td className="p-2">32</td>
+                      <td className="p-2">26</td>
+                    </tr>
+                    <tr>
+                      <td className="p-2 font-bold">S</td>
+                      <td className="p-2">34</td>
+                      <td className="p-2">28</td>
+                    </tr>
+                    <tr>
+                      <td className="p-2 font-bold">M</td>
+                      <td className="p-2">36</td>
+                      <td className="p-2">30</td>
+                    </tr>
+                    <tr>
+                      <td className="p-2 font-bold">L</td>
+                      <td className="p-2">38</td>
+                      <td className="p-2">32</td>
+                    </tr>
+                  </tbody>
+                </table>
+              ) : isBottomSizeView ? (
+                <table className="w-full text-left text-xs font-sans border-collapse">
+                  <thead>
+                    <tr className="border-b border-black bg-neutral-50 font-semibold tracking-wider uppercase text-neutral-700">
+                      <th className="p-2">SIZES</th>
+                      <th className="p-2">WAIST</th>
+                      <th className="p-2">HIPS</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-neutral-200">
+                    <tr>
+                      <td className="p-2 font-bold">XS</td>
+                      <td className="p-2">26</td>
+                      <td className="p-2">34</td>
+                    </tr>
+                    <tr>
+                      <td className="p-2 font-bold">S</td>
+                      <td className="p-2">28</td>
+                      <td className="p-2">36</td>
+                    </tr>
+                    <tr>
+                      <td className="p-2 font-bold">M</td>
+                      <td className="p-2">30</td>
+                      <td className="p-2">38</td>
+                    </tr>
+                    <tr>
+                      <td className="p-2 font-bold">L</td>
+                      <td className="p-2">32</td>
+                      <td className="p-2">40</td>
+                    </tr>
+                  </tbody>
+                </table>
+              ) : (
+                <table className="w-full text-left text-xs font-sans border-collapse">
+                  <thead>
+                    <tr className="border-b border-black bg-neutral-50 font-semibold tracking-wider uppercase text-neutral-700">
+                      <th className="p-2">SIZE</th>
+                      <th className="p-2">BUST</th>
+                      <th className="p-2">WAIST</th>
+                      <th className="p-2">HIPS</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-neutral-200">
+                    <tr>
+                      <td className="p-2 font-bold">26 (XS)</td>
+                      <td className="p-2">32"</td>
+                      <td className="p-2">26"</td>
+                      <td className="p-2">34"</td>
+                    </tr>
+                    <tr>
+                      <td className="p-2 font-bold">28 (S)</td>
+                      <td className="p-2">34"</td>
+                      <td className="p-2">28"</td>
+                      <td className="p-2">36"</td>
+                    </tr>
+                    <tr>
+                      <td className="p-2 font-bold">30 (M)</td>
+                      <td className="p-2">36"</td>
+                      <td className="p-2">30"</td>
+                      <td className="p-2">38"</td>
+                    </tr>
+                    <tr>
+                      <td className="p-2 font-bold">32 (L)</td>
+                      <td className="p-2">38"</td>
+                      <td className="p-2">32"</td>
+                      <td className="p-2">40"</td>
+                    </tr>
+                    {/* /*<tr>
+                      <td className="p-2 font-bold">34 (XL)</td>
+                      <td className="p-2">40"</td>
+                      <td className="p-2">33"</td>
+                      <td className="p-2">43"</td>
+                    </tr>
+                    <tr>
+                      <td className="p-2 font-bold">36 (XXL)</td>
+                      <td className="p-2">42"</td>
+                      <td className="p-2">35"</td>
+                      <td className="p-2">45"</td>
+                    </tr>*/}
+                  </tbody>
+                </table>
+              )}
             </div>
 
             <p className="text-[10px] text-neutral-500 font-sans mt-3 italic">
@@ -2459,9 +2531,8 @@ export const ProductDetail = () => {
 
           {/* Center Main Zoom Stage */}
           <div
-            className={`relative flex-1 w-full overflow-hidden flex items-center justify-center p-4 ${
-              lightboxZoom > 1 ? (isDraggingLightbox ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-zoom-in'
-            }`}
+            className={`relative flex-1 w-full overflow-hidden flex items-center justify-center p-4 ${lightboxZoom > 1 ? (isDraggingLightbox ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-zoom-in'
+              }`}
             onMouseDown={handleLightboxMouseDown}
             onMouseMove={handleLightboxMouseMove}
             onMouseUp={handleLightboxMouseUp}
@@ -2546,11 +2617,10 @@ export const ProductDetail = () => {
                   setLightboxSelectedMedia('image');
                   setLightboxPan({ x: 0, y: 0 });
                 }}
-                className={`w-12 h-14 sm:w-14 sm:h-16 overflow-hidden rounded border transition-all cursor-pointer ${
-                  lightboxSelectedMedia === 'image' && (selectedImage || gallery[0]) === imgUrl
-                    ? 'border-[#E6C687] ring-2 ring-[#E6C687]/40 scale-105 opacity-100'
-                    : 'border-white/20 opacity-50 hover:opacity-100 hover:border-white/50'
-                }`}
+                className={`w-12 h-14 sm:w-14 sm:h-16 overflow-hidden rounded border transition-all cursor-pointer ${lightboxSelectedMedia === 'image' && (selectedImage || gallery[0]) === imgUrl
+                  ? 'border-[#E6C687] ring-2 ring-[#E6C687]/40 scale-105 opacity-100'
+                  : 'border-white/20 opacity-50 hover:opacity-100 hover:border-white/50'
+                  }`}
               >
                 <img
                   src={imgUrl}
@@ -2569,11 +2639,10 @@ export const ProductDetail = () => {
                   setLightboxSelectedMedia('video');
                   setLightboxPan({ x: 0, y: 0 });
                 }}
-                className={`w-12 h-14 sm:w-14 sm:h-16 overflow-hidden rounded border transition-all cursor-pointer relative bg-neutral-900 ${
-                  lightboxSelectedMedia === 'video'
-                    ? 'border-[#E6C687] ring-2 ring-[#E6C687]/40 scale-105 opacity-100'
-                    : 'border-white/20 opacity-60 hover:opacity-100 hover:border-white/50'
-                }`}
+                className={`w-12 h-14 sm:w-14 sm:h-16 overflow-hidden rounded border transition-all cursor-pointer relative bg-neutral-900 ${lightboxSelectedMedia === 'video'
+                  ? 'border-[#E6C687] ring-2 ring-[#E6C687]/40 scale-105 opacity-100'
+                  : 'border-white/20 opacity-60 hover:opacity-100 hover:border-white/50'
+                  }`}
                 title="Watch video"
               >
                 <video

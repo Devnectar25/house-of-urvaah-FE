@@ -38,11 +38,18 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
       ? Number(activePieceObj.originalPrice)
       : product?.originalPrice;
 
-  const qty = Number(
-    product?.stockQuantity !== undefined && product?.stockQuantity !== null
-      ? product.stockQuantity
-      : (product?.stock_quantity ?? product?.stock ?? product?.quantity ?? 0)
-  );
+  const effectiveSizeStock =
+    activePieceObj?.sizeStock && typeof activePieceObj.sizeStock === 'object'
+      ? activePieceObj.sizeStock
+      : (product?.sizeStock || product?.size_stock || {});
+
+  const qty = activePieceObj
+    ? Object.values(effectiveSizeStock).reduce((sum, v) => sum + Math.max(0, parseInt(v, 10) || 0), 0)
+    : Number(
+        product?.stockQuantity !== undefined && product?.stockQuantity !== null
+          ? product.stockQuantity
+          : (product?.stock_quantity ?? product?.stock ?? product?.quantity ?? 0)
+      );
 
   const isOutOfStock = Boolean(
     qty <= 0 ||
@@ -52,12 +59,15 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
     product?.status === 'out_of_stock'
   );
 
-  const availableSizes = Array.isArray(product?.sizes) && product.sizes.length > 0
-    ? product.sizes
-    : ['XS', 'S', 'M', 'L', 'XL'];
+  const availableSizes =
+    activePieceObj?.sizes && Array.isArray(activePieceObj.sizes) && activePieceObj.sizes.length > 0
+      ? activePieceObj.sizes
+      : (Array.isArray(product?.sizes) && product.sizes.length > 0
+          ? product.sizes
+          : ['XS', 'S', 'M', 'L', 'XL']);
 
   const getFirstInStockSize = () => {
-    const sizeStock = product?.sizeStock || product?.size_stock || {};
+    const sizeStock = effectiveSizeStock;
     if (sizeStock && typeof sizeStock === 'object' && Object.keys(sizeStock).length > 0) {
       const matchInStock = availableSizes.find(sz => {
         const matchK = Object.keys(sizeStock).find(k => k.trim().toUpperCase() === sz.trim().toUpperCase());
@@ -132,7 +142,7 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
     const sizeToUse = overrideSize || selectedSize || getFirstInStockSize();
 
     // Check if this size is actually in stock
-    const sizeStock = product?.sizeStock || product?.size_stock || {};
+    const sizeStock = effectiveSizeStock;
     let isSizeOut = false;
     if (sizeStock && typeof sizeStock === 'object' && Object.keys(sizeStock).length > 0) {
       const matchK = Object.keys(sizeStock).find(k => k.trim().toUpperCase() === String(sizeToUse).trim().toUpperCase());
@@ -146,8 +156,21 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
       return;
     }
 
+    const cartProductPayload = activePieceKey
+      ? {
+          ...product,
+          price: displayPrice,
+          originalPrice: displayOriginalPrice,
+          sizeStock: effectiveSizeStock,
+          sizes: availableSizes,
+          stockQuantity: qty,
+          pieceOption: activePieceKey,
+          pieceLabel: activePieceKey === 'top' ? 'Top' : 'Bottom'
+        }
+      : product;
+
     setIsAdding(true);
-    addToCart(product, sizeToUse);
+    addToCart(cartProductPayload, sizeToUse, activePieceKey ? { pieceOption: activePieceKey } : {});
 
     setTimeout(() => {
       setIsAdding(false);
@@ -362,7 +385,7 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
             {/* Size options buttons */}
             <div className="flex flex-wrap items-center gap-1.5 justify-center">
               {availableSizes.map((sz) => {
-                const sizeStock = product.sizeStock || product.size_stock || {};
+                const sizeStock = effectiveSizeStock;
                 const matchK = Object.keys(sizeStock).find(k => k.trim().toUpperCase() === String(sz).trim().toUpperCase());
                 const isSizeOut = matchK !== undefined && (parseInt(sizeStock[matchK], 10) || 0) <= 0;
                 const isSelected = selectedSize === sz;
@@ -397,7 +420,7 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
 
             {/* Add to Bag Action Button / Out of Stock for selected size */}
             {(() => {
-              const sizeStock = product.sizeStock || product.size_stock || {};
+              const sizeStock = effectiveSizeStock;
               const matchK = Object.keys(sizeStock).find(k => k.trim().toUpperCase() === String(selectedSize).trim().toUpperCase());
               const isSelectedSizeOut = matchK !== undefined && (parseInt(sizeStock[matchK], 10) || 0) <= 0;
 
