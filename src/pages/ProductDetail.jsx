@@ -36,6 +36,7 @@ import { productApi } from '../services/productApi';
 import { shippingApi } from '../services/shippingApi';
 import { SEOHead } from '../components/common/SEOHead';
 import { ProductReviews } from '../components/common/ProductReviews';
+import { CompleteTheLook } from '../components/product/CompleteTheLook';
 import { RelatedProducts } from '../components/product/RelatedProducts';
 import { DeliveryReminderWidget } from '../components/product/DeliveryReminderWidget';
 import { StockNotificationModal } from '../components/product/StockNotificationModal';
@@ -388,7 +389,10 @@ export const ProductDetail = () => {
               metaTitle: data.metaTitle || data.meta_title || prev?.metaTitle || '',
               metaDescription: data.metaDescription || data.meta_description || prev?.metaDescription || '',
               imageAlt: data.imageAlt || data.image_alt || prev?.imageAlt || '',
-              urlSlug: data.urlSlug || data.url_slug || prev?.urlSlug || ''
+              urlSlug: data.urlSlug || data.url_slug || prev?.urlSlug || '',
+              referenceProducts: Array.isArray(data.referenceProducts)
+                ? data.referenceProducts
+                : (Array.isArray(data.reference_products) ? data.reference_products : [])
             });
           } else if (isMounted) {
             fallbackProduct(id);
@@ -1592,8 +1596,6 @@ export const ProductDetail = () => {
               </span>
             </div>
 
-
-
             {/* 5 & 6. SIZE SECTION & SIZE CHART */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
@@ -1658,6 +1660,13 @@ export const ProductDetail = () => {
                 </button>
               </div>
             </div>
+
+            {/* COMPLETE THE LOOK (Reference Products Thumbnail Selector) */}
+            <CompleteTheLook
+              key={product.id}
+              currentProduct={product}
+              currentImage={gallery[0] || product.image}
+            />
 
             {/* Colours the admin set on this product (each colour once, in the admin preset order) */}
             {(() => {

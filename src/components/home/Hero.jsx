@@ -107,11 +107,12 @@ export const Hero = () => {
     }
   }, [currentMediaUrl, isMobile, isLoaded]);
 
-  // Mobile (< 768px) & Desktop (>= 768px): full viewport height (h-screen / 100dvh).
-  // A 9:20 vertical video fills 100% of the mobile phone screen edge-to-edge with
-  // object-cover and zero blank white space.
+  // Mobile (< 768px): full viewport height (h-screen / 100dvh) with object-center — unchanged.
+  // Desktop (>= 768px): 16:9 aspect-video with min-h-[100dvh] and md:object-top so the
+  // 16:9 landscape hero media renders uncropped on laptop/desktop viewports without
+  // slicing off the top of the model's head when browser toolbars reduce 100dvh below 16:9.
   return (
-    <section className="relative w-full h-screen supports-[height:100dvh]:h-[100dvh] overflow-hidden bg-white text-brand-dark font-serif select-none">
+    <section className="relative w-full max-md:h-screen max-md:supports-[height:100dvh]:h-[100dvh] md:aspect-video md:min-h-screen md:supports-[height:100dvh]:min-h-[100dvh] overflow-hidden bg-white text-brand-dark font-serif select-none">
       {/* Full-bleed Looping Cinematic Media Background */}
       <div className="absolute inset-0 z-0 bg-[#ede1e0]">
         {!isLoaded ? null : isVideo ? (
@@ -125,7 +126,7 @@ export const Hero = () => {
             playsInline
             webkit-playsinline="true"
             preload="auto"
-            className="block w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.02]"
+            className="block w-full h-full object-cover object-center md:object-top filter brightness-[0.98] contrast-[1.02]"
           >
             <source src={currentMediaUrl} type="video/mp4" />
             {!isMobile && !activeSlide && <source src={localFallbackSrc} type="video/mp4" />}
@@ -136,7 +137,7 @@ export const Hero = () => {
             src={currentMediaUrl}
             alt={activeSlide?.heading || 'House of Urvaah'}
             fetchPriority="high"
-            className="block w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.02]"
+            className="block w-full h-full object-cover object-center md:object-top filter brightness-[0.98] contrast-[1.02]"
           />
         )}
 

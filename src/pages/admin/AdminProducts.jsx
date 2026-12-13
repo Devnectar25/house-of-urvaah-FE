@@ -12,7 +12,8 @@ import {
   CheckCircle2,
   XCircle,
   FolderTree,
-  Pencil
+  Pencil,
+  Copy
 } from 'lucide-react';
 import { apiClient } from '../../lib/apiClient';
 import { EditProductModal } from '../../components/admin/EditProductModal';
@@ -50,6 +51,8 @@ export const AdminProducts = () => {
   const [selectedProductForEdit, setSelectedProductForEdit] = useState(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [copiedProduct, setCopiedProduct] = useState(null);
+  const [copyingId, setCopyingId] = useState(null);
 
   // Debounce search input (300ms)
   useEffect(() => {
@@ -210,6 +213,23 @@ export const AdminProducts = () => {
     fetchProducts();
   };
 
+  const handleCopyProduct = async (product) => {
+    if (!product?.id) return;
+    setCopyingId(product.id);
+    try {
+      const res = await apiClient(`/api/products/${product.id}?includeInactiveRefs=true`);
+      const fullProduct = res?.data || res || product;
+      setCopiedProduct(fullProduct);
+      setIsAddModalOpen(true);
+    } catch (err) {
+      console.warn('Falling back to row data for copy:', err);
+      setCopiedProduct(product);
+      setIsAddModalOpen(true);
+    } finally {
+      setCopyingId(null);
+    }
+  };
+
   return (
     <div className="space-y-6 pb-12">
       {/* Toast Notification Banner */}
@@ -237,10 +257,14 @@ export const AdminProducts = () => {
         onProductDeleted={handleProductDeleted}
       />
 
-      {/* Add Product Modal */}
+      {/* Add Product Modal (also used for Copy Product) */}
       <AddProductModal
         isOpen={isAddModalOpen}
-        onClose={() => setIsAddModalOpen(false)}
+        initialProduct={copiedProduct}
+        onClose={() => {
+          setIsAddModalOpen(false);
+          setCopiedProduct(null);
+        }}
         onProductCreated={handleProductCreated}
       />
 
@@ -251,7 +275,10 @@ export const AdminProducts = () => {
         actions={
           <button
             type="button"
-            onClick={() => setIsAddModalOpen(true)}
+            onClick={() => {
+              setCopiedProduct(null);
+              setIsAddModalOpen(true);
+            }}
             className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-neutral-950 hover:bg-neutral-800 active:bg-black text-white rounded-xl text-xs sm:text-sm font-semibold tracking-tight shadow-sm transition-all duration-200 shrink-0 cursor-pointer whitespace-nowrap"
           >
             <Plus className="w-4 h-4 stroke-[2.5] shrink-0" />
@@ -438,8 +465,10 @@ export const AdminProducts = () => {
                       statusLabel={statusLabel}
                       statusStyle={statusStyle}
                       togglingId={togglingId}
+                      copyingId={copyingId}
                       handleToggleActive={handleToggleActive}
                       onOpenEditModal={handleOpenEditModal}
+                      onCopyProduct={handleCopyProduct}
                     />
                   );
                 })
@@ -493,8 +522,10 @@ const ProductTableRow = ({
   statusLabel,
   statusStyle,
   togglingId,
+  copyingId,
   handleToggleActive,
   onOpenEditModal,
+  onCopyProduct,
 }) => {
   const [imgError, setImgError] = useState(false);
 
@@ -618,17 +649,34 @@ const ProductTableRow = ({
         </button>
       </td>
 
-      {/* Actions: Proper Edit Button */}
+      {/* Actions: Copy & Edit Buttons */}
       <td className="py-3.5 px-4 text-center whitespace-nowrap">
-        <button
-          type="button"
-          onClick={() => onOpenEditModal(product)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-900 hover:bg-neutral-800 active:bg-black text-white rounded-lg text-xs font-semibold tracking-tight transition-all duration-150 shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer no-underline hover:no-underline"
-          title="Edit product"
-        >
-          <Pencil className="w-3.5 h-3.5 stroke-[2]" />
-          <span className="no-underline">Edit</span>
-        </button>
+        <div className="inline-flex items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => onCopyProduct(product)}
+            disabled={copyingId === product.id}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-neutral-100 active:bg-neutral-200 text-neutral-800 border border-neutral-300 rounded-lg text-xs font-semibold tracking-tight transition-all duration-150 shadow-2xs active:scale-95 cursor-pointer disabled:opacity-50"
+            title="Copy product"
+          >
+            {copyingId === product.id ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Copy className="w-3.5 h-3.5 stroke-[2]" />
+            )}
+            <span>Copy</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenEditModal(product)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-900 hover:bg-neutral-800 active:bg-black text-white rounded-lg text-xs font-semibold tracking-tight transition-all duration-150 shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer no-underline hover:no-underline"
+            title="Edit product"
+          >
+            <Pencil className="w-3.5 h-3.5 stroke-[2]" />
+            <span className="no-underline">Edit</span>
+          </button>
+        </div>
       </td>
     </tr>
   );

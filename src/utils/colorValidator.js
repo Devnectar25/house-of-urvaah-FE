@@ -301,19 +301,76 @@ export function filterValidColors(colorList) {
   return result;
 }
 
+const HEX_NAME_OVERRIDES = {
+  '#111111': 'Black',
+  '#000000': 'Black',
+  '#FFFFFF': 'White',
+  '#4A3B32': 'Mocha Brown',
+  '#F5F5F0': 'Ivory',
+  '#FFFFF0': 'Ivory',
+  '#8B0000': 'Wine Red',
+  '#722F37': 'Wine Red',
+  '#50C878': 'Emerald Green',
+  '#000080': 'Navy Blue',
+  '#FFDB58': 'Mustard',
+  '#FFD1DC': 'Blush Pink',
+};
+
+const hexToRgb = (hex) => {
+  let clean = hex.replace('#', '');
+  if (clean.length === 3) {
+    clean = clean.split('').map((ch) => ch + ch).join('');
+  }
+  const num = parseInt(clean, 16);
+  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+};
+
+const titleCase = (str) =>
+  str
+    .split(/\s+/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join(' ');
+
 /**
- * Shopper-facing name for a color the admin picked: a preset (stored as its name or its HEX) or a
- * typed color name. Returns null for the "Default" placeholder and for HEX codes that are not one
- * of the admin presets (old seeded values the admin never chose), so filters only offer real picks.
+ * Shopper-facing name for a color: resolves preset names, known HEX codes,
+ * APPAREL_COLOR_MAP hexes, or nearest apparel color name for any custom HEX.
  */
 export function getColorName(colorStr) {
   if (!colorStr || typeof colorStr !== 'string') return null;
   const clean = colorStr.trim();
   if (!clean || clean.toLowerCase() === 'default') return null;
   if (!isHexColor(clean) && !isBareHex(clean)) return normalizeColor(clean);
-  const hex = normalizeColor(clean);
+
+  let hex = normalizeColor(clean);
+  if (hex.length === 4) {
+    hex = `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}`.toUpperCase();
+  }
+
+  if (HEX_NAME_OVERRIDES[hex]) return HEX_NAME_OVERRIDES[hex];
+
   const preset = POPULAR_FASHION_COLORS.find((c) => c.hex.toUpperCase() === hex);
-  return preset ? preset.name : null;
+  if (preset) return preset.name;
+
+  for (const [name, mapHex] of Object.entries(APPAREL_COLOR_MAP)) {
+    if (typeof mapHex === 'string' && mapHex.startsWith('#') && mapHex.toUpperCase() === hex) {
+      return titleCase(name);
+    }
+  }
+
+  // Nearest named apparel color by RGB distance so raw HEX codes are never shown
+  const [r1, g1, b1] = hexToRgb(hex);
+  let bestName = null;
+  let bestDist = Infinity;
+  for (const [name, mapHex] of Object.entries(APPAREL_COLOR_MAP)) {
+    if (typeof mapHex !== 'string' || !mapHex.startsWith('#') || name === 'default') continue;
+    const [r2, g2, b2] = hexToRgb(mapHex);
+    const dist = (r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2;
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestName = name;
+    }
+  }
+  return bestName ? titleCase(bestName) : null;
 }
 
 /** Sort color names in the admin preset order (Black, White, Wine Red...), then A-Z */

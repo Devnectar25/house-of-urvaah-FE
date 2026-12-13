@@ -50,41 +50,20 @@ export const ShipmentTrackingModal = ({
         : await shippingApi.trackShipment(lookupKey);
 
       if (res && res.tracking_data) {
-        setTrackingData(res.tracking_data);
+        setTrackingData({
+          ...res.tracking_data,
+          is_demo: Boolean(res.is_demo || res.tracking_data.is_demo || res.mode === 'demo' || res.tracking_data.mode === 'demo')
+        });
       } else if (res && res.data) {
         setTrackingData(res.data);
       } else {
-        // Fallback simulated tracking state if initial sync is pending
-        setTrackingData({
-          awb_code: lookupKey,
-          current_status: fallbackStatus || 'IN TRANSIT',
-          origin: isReturn ? 'Customer Doorstep' : 'House of Urvaah (Mumbai)',
-          destination: isReturn ? 'House of Urvaah Central Store' : 'Destination Hub',
-          scans: [
-            {
-              date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-              activity: isReturn ? 'Reverse Pickup Assigned' : 'Shipment Registered with Courier Partner',
-              location: isReturn ? 'Customer City' : 'Mumbai Store'
-            }
-          ]
-        });
+        setTrackingData(null);
+        setError(res?.message || 'No tracking information returned from courier yet.');
       }
     } catch (err) {
       console.warn('[ShipmentTrackingModal] Tracking fetch warning:', err.message);
-      // Graceful fallback display so user gets immediate context
-      setTrackingData({
-        awb_code: lookupKey,
-        current_status: fallbackStatus || 'PROCESSING',
-        origin: isReturn ? 'Customer Doorstep' : 'House of Urvaah (Mumbai)',
-        destination: isReturn ? 'House of Urvaah Central Store' : 'Destination Hub',
-        scans: [
-          {
-            date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-            activity: 'Shipment Created and Awaiting Next Hub Scan',
-            location: 'Central Logistics Hub'
-          }
-        ]
-      });
+      setTrackingData(null);
+      setError(err.message || 'Unable to fetch live shipment tracking right now.');
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -239,7 +218,12 @@ export const ShipmentTrackingModal = ({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {trackingData?.is_demo && (
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-sans font-bold tracking-[0.14em] uppercase border bg-amber-50 text-amber-900 border-amber-300">
+                        DEMO TRACKING
+                      </span>
+                    )}
                     <span className={`px-3 py-1 rounded-full text-[11px] font-sans font-bold tracking-[0.16em] uppercase border flex items-center gap-1.5 ${
                       isDelivered
                         ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
@@ -258,7 +242,7 @@ export const ShipmentTrackingModal = ({
                           ? 'bg-amber-500 animate-pulse'
                           : 'bg-neutral-400'
                       }`} />
-                      <span>{statusUpper || 'IN TRANSIT'}</span>
+                      <span>{trackingData?.current_status ? statusUpper : 'NO STATUS YET'}</span>
                     </span>
                   </div>
                 </div>

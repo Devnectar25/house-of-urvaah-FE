@@ -40,6 +40,7 @@ import { fetchRecommendationStatus } from '../../constants/recommendations';
 import { getLegacyDetailRows, productDetailsToRichText, richTextToProductDetails, hasVisibleRichText } from '../../utils/productDetailsContent';
 import { uploadVideoDirect } from '../../lib/directVideoUpload';
 import ColorWiseImages from './ColorWiseImages';
+import ReferenceProductsPicker from './ReferenceProductsPicker';
 
 
 const DEFAULT_CATEGORIES = [
@@ -117,6 +118,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [colorImages, setColorImages] = useState([]);
+  const [referenceProducts, setReferenceProducts] = useState([]);
 
   // Size, Color, Image & Video input buffers
   const [sizeInput, setSizeInput] = useState('');
@@ -159,7 +161,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
       setColorInput('');
       setColorError(null);
       try {
-        const res = await apiClient(`/api/products/${product.id}`);
+        const res = await apiClient(`/api/products/${product.id}?includeInactiveRefs=true`);
         const data = res?.data || res || product;
 
         // Map backend product data to modal state
@@ -260,6 +262,10 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
         });
         const initialColorImages = Array.isArray(data.colorImages) ? data.colorImages : (Array.isArray(data.color_images) ? data.color_images : []);
         setColorImages(initialColorImages);
+        const initialRefs = Array.isArray(data.referenceProducts)
+          ? data.referenceProducts
+          : (Array.isArray(data.reference_products) ? data.reference_products : []);
+        setReferenceProducts(initialRefs);
       } catch (err) {
         console.warn('Falling back to list row product data:', err);
         let nameOpts = product?.nameOptions || product?.name_options || [];
@@ -332,6 +338,10 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
         });
         const fallbackColorImages = Array.isArray(product?.colorImages) ? product.colorImages : (Array.isArray(product?.color_images) ? product.color_images : []);
         setColorImages(fallbackColorImages);
+        const fallbackRefs = Array.isArray(product?.referenceProducts)
+          ? product.referenceProducts
+          : (Array.isArray(product?.reference_products) ? product.reference_products : []);
+        setReferenceProducts(fallbackRefs);
       } finally {
         setFetchingDetail(false);
       }
@@ -841,7 +851,8 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
         video_url: formData.video_url || '',
         videoUrl: formData.video_url || '',
         colorImages: colorImages,
-        color_images: colorImages
+        color_images: colorImages,
+        referenceProductIds: referenceProducts.map((p) => p.id)
       };
 
       const res = await apiClient(`/api/products/${product.id}`, {
@@ -1443,6 +1454,14 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                   )}
                 </div>
               </div>
+
+              {/* 4.75 Reference Products (Complete the Look - Optional) */}
+              <ReferenceProductsPicker
+                selectedProducts={referenceProducts}
+                onChange={setReferenceProducts}
+                currentProductId={product?.id}
+                disabled={updating}
+              />
 
               {/* 5. Pricing & Stock Row */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-neutral-50/60 p-4 rounded-xl border border-neutral-200/80">

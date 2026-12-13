@@ -33,7 +33,6 @@ import { UpdateRefundModal } from '../../components/admin/UpdateRefundModal';
 import { PaymentDetailsModal } from '../../components/admin/PaymentDetailsModal';
 import { CustomerBankDetailsModal } from '../../components/admin/CustomerBankDetailsModal';
 import { AdminPageHeader } from '../../components/admin/AdminPageHeader';
-import { ShiprocketRefundDeskView } from '../../components/admin/ShiprocketRefundDeskView';
 import * as XLSX from 'xlsx';
 
 const STATUS_OPTIONS = [
@@ -199,19 +198,6 @@ function escapeXml(str) {
 
 export const AdminRefundDesk = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-
-  // Active View Tab: 'payouts' (default refunds desk) vs 'shiprocket' (live reverse logistics)
-  const activeViewTab = searchParams.get('view') === 'shiprocket' ? 'shiprocket' : 'payouts';
-
-  const handleTabChange = (tab) => {
-    const next = new URLSearchParams(searchParams);
-    if (tab === 'shiprocket') {
-      next.set('view', 'shiprocket');
-    } else {
-      next.delete('view');
-    }
-    setSearchParams(next);
-  };
 
   // Read search or orderNumber query params on mount
   const querySearch = searchParams.get('search') || searchParams.get('order') || searchParams.get('orderNumber') || '';
@@ -667,37 +653,31 @@ export const AdminRefundDesk = () => {
       {/* 1. PAGE HEADER BANNER (Compact)                                           */}
       {/* ========================================================================= */}
       <AdminPageHeader
-        title={activeViewTab === 'shiprocket' ? 'Return Logistics & Shiprocket Reverse Desk' : 'Refund Desk'}
-        subtitle={
-          activeViewTab === 'shiprocket'
-            ? 'Manage Doorstep QC pickups, reverse AWBs, store restock verification, and size replacements.'
-            : 'Track and process customer refunds, cancellations, and return payouts.'
-        }
+        title="Refund Desk"
+        subtitle="Track and process customer refunds, cancellations, and return payouts."
         className="py-2.5 px-4 sm:py-3 sm:px-5 rounded-xl"
         actions={
           <div className="flex items-center gap-2">
-            {/* Export Excel Button (Only for Payouts View) */}
-            {activeViewTab === 'payouts' && (
-              <button
-                type="button"
-                onClick={handleExportExcel}
-                disabled={isExporting || loading || refunds.length === 0}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-neutral-200/90 rounded-lg text-xs font-semibold text-brand-dark hover:bg-neutral-50 hover:border-neutral-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark transition-all duration-150 cursor-pointer shadow-2xs disabled:opacity-50 disabled:cursor-not-allowed"
-                title="Export filtered refund cases to Excel"
-              >
-                {isExporting ? (
-                  <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-neutral-500" />
-                    <span>Exporting...</span>
-                  </>
-                ) : (
-                  <>
-                    <Download className="w-3.5 h-3.5 text-neutral-600" />
-                    <span>Export Excel</span>
-                  </>
-                )}
-              </button>
-            )}
+            {/* Export Excel Button */}
+            <button
+              type="button"
+              onClick={handleExportExcel}
+              disabled={isExporting || loading || refunds.length === 0}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-neutral-200/90 rounded-lg text-xs font-semibold text-brand-dark hover:bg-neutral-50 hover:border-neutral-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark transition-all duration-150 cursor-pointer shadow-2xs disabled:opacity-50 disabled:cursor-not-allowed"
+              title="Export filtered refund cases to Excel"
+            >
+              {isExporting ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-neutral-500" />
+                  <span>Exporting...</span>
+                </>
+              ) : (
+                <>
+                  <Download className="w-3.5 h-3.5 text-neutral-600" />
+                  <span>Export Excel</span>
+                </>
+              )}
+            </button>
 
             {/* Refresh Button */}
             <button
@@ -714,60 +694,9 @@ export const AdminRefundDesk = () => {
         }
       />
 
-      {/* View Switcher: Refunds & Payouts vs Shiprocket Reverse Logistics */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200/90 pb-3">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => handleTabChange('payouts')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-              activeViewTab === 'payouts'
-                ? 'bg-brand-dark text-white shadow-xs ring-1 ring-brand-dark'
-                : 'bg-white text-neutral-600 hover:text-brand-dark hover:bg-neutral-50 border border-neutral-200/80'
-            }`}
-          >
-            <Banknote className="w-3.5 h-3.5" />
-            <span>Refunds & Payouts Desk</span>
-            {totalCount !== undefined && (
-              <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${
-                activeViewTab === 'payouts' ? 'bg-white/20 text-white' : 'bg-neutral-100 text-neutral-700'
-              }`}>
-                {totalCount}
-              </span>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleTabChange('shiprocket')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-              activeViewTab === 'shiprocket'
-                ? 'bg-brand-dark text-white shadow-xs ring-1 ring-brand-dark'
-                : 'bg-white text-neutral-600 hover:text-brand-dark hover:bg-neutral-50 border border-neutral-200/80'
-            }`}
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Shiprocket Reverse & Returns Desk</span>
-            <span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-purple-900 border border-purple-300">
-              Reverse Logistics
-            </span>
-          </button>
-        </div>
-
-        <div className="text-[11px] text-neutral-500 font-medium">
-          {activeViewTab === 'payouts'
-            ? 'Manage customer bank refunds, payment gateway reversal UTRs, and payout approvals'
-            : 'Manage Doorstep QC pickups, reverse AWBs, store restock verification, and size replacements'}
-        </div>
-      </div>
-
-      {activeViewTab === 'shiprocket' ? (
-        <ShiprocketRefundDeskView onSelectOrder={(ord) => handleOpenOrderDetail(ord?.id || ord?.order_number)} />
-      ) : (
-        <>
-          {/* ========================================================================= */}
-          {/* 2. COMPACT SEARCH & FILTERS ROW                                           */}
-          {/* ========================================================================= */}
+      {/* ========================================================================= */}
+      {/* 2. COMPACT SEARCH & FILTERS ROW                                           */}
+      {/* ========================================================================= */}
           <div className="bg-white border border-neutral-200/80 rounded-xl px-3.5 py-2.5 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
         {/* Search Input */}
         <div className="relative flex-1">
@@ -1307,8 +1236,6 @@ export const AdminRefundDesk = () => {
           </div>
         </div>
       </div>
-      </>
-      )}
 
       {/* ========================================================================= */}
       {/* 4. MODALS: Order Details Modal + Process Refund Modal                     */}
