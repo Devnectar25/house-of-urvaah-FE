@@ -201,6 +201,8 @@ export const ProductDetail = () => {
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [selectedPieceOption, setSelectedPieceOption] = useState('');
+  const [hoveredPieceOption, setHoveredPieceOption] = useState('');
   // Route id that `product` was loaded for; guards against acting on the previous product during navigation
   const loadedIdRef = useRef(null);
 
@@ -270,7 +272,8 @@ export const ProductDetail = () => {
   const dragStartRef = useRef({ x: 0, y: 0 });
 
   // Size Selection State
-  const [selectedSize, setSelectedSize] = useState('M');
+  const [selectedSize, setSelectedSize] = useState('');
+  const [selectionValidationError, setSelectionValidationError] = useState({ option: '', size: '' });
   const [isSizeChartOpen, setIsSizeChartOpen] = useState(false);
 
   // Interactive UI States
@@ -392,7 +395,8 @@ export const ProductDetail = () => {
               urlSlug: data.urlSlug || data.url_slug || prev?.urlSlug || '',
               referenceProducts: Array.isArray(data.referenceProducts)
                 ? data.referenceProducts
-                : (Array.isArray(data.reference_products) ? data.reference_products : [])
+                : (Array.isArray(data.reference_products) ? data.reference_products : []),
+              pieceVariants: data.pieceVariants || data.piece_variants || prev?.pieceVariants || null
             });
           } else if (isMounted) {
             fallbackProduct(id);
@@ -658,18 +662,99 @@ export const ProductDetail = () => {
 
   const productVideo = activeVideo;
 
-  // Active size stock: colour-specific size stock if present, otherwise product's default size stock
+  // Dynamic Set / Top / Bottom option support (when enabled in Admin)
+  const pieceOptionQuery = (searchParams.get('option') || '').trim().toLowerCase();
+  const enabledPieceOptions = useMemo(() => {
+    const pv = product?.pieceVariants || product?.piece_variants;
+    if (!pv || !pv.enabled || !pv.options) return [];
+    const defs = [
+      { key: 'set', label: 'Set' },
+      { key: 'top', label: 'Top' },
+      { key: 'bottom', label: 'Bottom' }
+    ];
+    const allEnabled = defs
+      .filter(({ key }) => pv.options[key]?.enabled)
+      .map(({ key, label }) => {
+        const optData = pv.options[key];
+        const optStock = Object.values(optData?.sizeStock || {}).reduce(
+          (sum, v) => sum + Math.max(0, parseInt(v, 10) || 0),
+          0
+        );
+        return { key, label, data: optData, totalStock: optStock, isOutOfStock: optStock <= 0 };
+      });
+
+    if (pieceOptionQuery === 'top' || pieceOptionQuery === 'bottom') {
+      const scoped = allEnabled.filter((o) => o.key === pieceOptionQuery);
+      if (scoped.length > 0) return scoped;
+    }
+
+    return allEnabled;
+  }, [product, pieceOptionQuery]);
+
+  useEffect(() => {
+    if (enabledPieceOptions.length === 0) {
+      if (selectedPieceOption) setSelectedPieceOption('');
+      return;
+    }
+    if ((pieceOptionQuery === 'top' || pieceOptionQuery === 'bottom') && enabledPieceOptions.some((o) => o.key === pieceOptionQuery)) {
+      if (selectedPieceOption !== pieceOptionQuery) {
+        setSelectedPieceOption(pieceOptionQuery);
+      }
+      return;
+    }
+    const stillValid = enabledPieceOptions.some((o) => o.key === selectedPieceOption);
+    if (selectedPieceOption && !stillValid) {
+      setSelectedPieceOption('');
+    }
+  }, [enabledPieceOptions, selectedPieceOption, pieceOptionQuery]);
+
+  const activePieceOptionObj = useMemo(() => {
+    if (enabledPieceOptions.length === 0 || !selectedPieceOption) return null;
+    return enabledPieceOptions.find((o) => o.key === selectedPieceOption) || null;
+  }, [enabledPieceOptions, selectedPieceOption]);
+
+  // Active size stock: piece-option stock if enabled, else colour-specific stock, else product default size stock
   const activeSizeStock = useMemo(() => {
+    if (activePieceOptionObj?.data?.sizeStock && typeof activePieceOptionObj.data.sizeStock === 'object') {
+      return activePieceOptionObj.data.sizeStock;
+    }
     const colStock = activeColorEntry?.sizeStock || activeColorEntry?.size_stock;
     if (colStock && typeof colStock === 'object' && Object.keys(colStock).length > 0) {
       return colStock;
     }
     return product?.sizeStock || product?.size_stock || {};
-  }, [activeColorEntry, product]);
+  }, [activePieceOptionObj, activeColorEntry, product]);
 
   const totalMobileSlides = gallery.length + (productVideo ? 1 : 0);
 
-  const availableSizes = product?.sizes || ['XS', 'S', 'M', 'L', 'XL'];
+  const availableSizes = useMemo(() => {
+    if (activePieceOptionObj?.data?.sizes && Array.isArray(activePieceOptionObj.data.sizes) && activePieceOptionObj.data.sizes.length > 0) {
+      return activePieceOptionObj.data.sizes;
+    }
+    return product?.sizes || ['XS', 'S', 'M', 'L', 'XL'];
+  }, [activePieceOptionObj, product]);
+
+  const activeDisplayPrice = useMemo(() => {
+    const pvPrice = parseFloat(activePieceOptionObj?.data?.price);
+    if (activePieceOptionObj && !isNaN(pvPrice) && pvPrice > 0) return pvPrice;
+    return product?.price;
+  }, [activePieceOptionObj, product]);
+
+  const activeDisplayOriginalPrice = useMemo(() => {
+    if (activePieceOptionObj) {
+      const pvOrig = parseFloat(activePieceOptionObj.data?.originalPrice);
+      return !isNaN(pvOrig) && pvOrig > 0 ? pvOrig : null;
+    }
+    return product?.originalPrice;
+  }, [activePieceOptionObj, product]);
+
+  // Keep selectedSize valid when switching Top / Bottom / Set (never auto-select if unselected)
+  useEffect(() => {
+    if (!selectedSize || !availableSizes || availableSizes.length === 0) return;
+    if (!availableSizes.includes(selectedSize)) {
+      setSelectedSize('');
+    }
+  }, [availableSizes, selectedSize]);
 
   const mobileScrollRef = useRef(null);
   const [mobileSlideIndex, setMobileSlideIndex] = useState(0);
@@ -891,14 +976,14 @@ export const ProductDetail = () => {
       if (gallery && gallery.length > 0) {
         setSelectedImage(gallery[0]);
       }
-      if (availableSizes && availableSizes.length > 0) {
-        const sizeStock = activeSizeStock;
-        const firstInStock = availableSizes.find(sz => {
-          const matchK = Object.keys(sizeStock).find(k => k.trim().toUpperCase() === sz.trim().toUpperCase());
-          return matchK !== undefined ? (parseInt(sizeStock[matchK], 10) || 0) > 0 : false;
-        });
-        setSelectedSize(firstInStock || availableSizes[0] || 'M');
-      }
+      setSelectedSize('');
+      setSelectedPieceOption(
+        (pieceOptionQuery === 'top' || pieceOptionQuery === 'bottom') &&
+        enabledPieceOptions.some((o) => o.key === pieceOptionQuery)
+          ? pieceOptionQuery
+          : ''
+      );
+      setSelectionValidationError({ option: '', size: '' });
     }
   }, [product?.id]);
 
@@ -946,8 +1031,23 @@ export const ProductDetail = () => {
   const isWishlisted = isInWishlist(product.id);
 
   const handleAddToCart = () => {
+    const needsOption = enabledPieceOptions.length > 0 && !activePieceOptionObj;
+    const needsSize = !selectedSize || !String(selectedSize).trim();
+
+    if (needsOption || needsSize) {
+      setSelectionValidationError({
+        option: needsOption ? 'Please select an option (Set, Top, or Bottom) before adding to bag.' : '',
+        size: needsSize ? 'Please select a size before adding to bag.' : ''
+      });
+      return;
+    }
+
+    setSelectionValidationError({ option: '', size: '' });
+
     // Check if the currently selected size is in stock
-    const totalStock = Number(product.stockQuantity ?? product.quantity ?? product.stock ?? 0);
+    const totalStock = activePieceOptionObj
+      ? Object.values(activeSizeStock || {}).reduce((acc, v) => acc + Math.max(0, parseInt(v, 10) || 0), 0)
+      : Number(product.stockQuantity ?? product.quantity ?? product.stock ?? 0);
     const sizeStock = activeSizeStock;
     const matchKey = Object.keys(sizeStock).find(k => k.trim().toUpperCase() === String(selectedSize).trim().toUpperCase());
     const sizeQty = matchKey !== undefined ? Math.max(0, parseInt(sizeStock[matchKey], 10) || 0) : null;
@@ -958,7 +1058,23 @@ export const ProductDetail = () => {
       return;
     }
 
-    addToCart(product, selectedSize, { selectOnlyThis: true });
+    const cartProductPayload = activePieceOptionObj
+      ? {
+          ...product,
+          price: activeDisplayPrice,
+          originalPrice: activeDisplayOriginalPrice || activeDisplayPrice,
+          sizeStock: activeSizeStock,
+          sizes: availableSizes,
+          stockQuantity: totalStock,
+          pieceOption: activePieceOptionObj.key,
+          pieceLabel: activePieceOptionObj.label
+        }
+      : product;
+
+    addToCart(cartProductPayload, selectedSize, {
+      selectOnlyThis: true,
+      pieceOption: activePieceOptionObj?.key || ''
+    });
     setIsAdded(true);
     setIsCartOpen(true);
     setTimeout(() => setIsAdded(false), 2000);
@@ -1571,19 +1687,19 @@ export const ProductDetail = () => {
             <div className="border-b border-neutral-200 pb-3.5">
               <div className="flex items-baseline gap-3">
                 <span className="text-2xl sm:text-3xl font-normal tracking-wider text-brand-dark font-sans">
-                  {formatPrice(product.price)}
+                  {formatPrice(activeDisplayPrice)}
                 </span>
                 {(() => {
-                  const pNum = parseFloat(String(product.price || '').replace(/[^0-9.]/g, ''));
-                  const opNum = parseFloat(String(product.originalPrice || '').replace(/[^0-9.]/g, ''));
+                  const pNum = parseFloat(String(activeDisplayPrice || '').replace(/[^0-9.]/g, ''));
+                  const opNum = parseFloat(String(activeDisplayOriginalPrice || '').replace(/[^0-9.]/g, ''));
                   if (!isNaN(pNum) && !isNaN(opNum) && opNum > pNum) {
                     return (
                       <>
                         <span className="text-sm sm:text-base text-neutral-400 line-through font-sans">
-                          {formatPrice(product.originalPrice)}
+                          {formatPrice(activeDisplayOriginalPrice)}
                         </span>
                         <span className="text-xs font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded font-sans tracking-wide">
-                          {product.discount || Math.round(((opNum - pNum) / opNum) * 100)}% OFF
+                          {Math.round(((opNum - pNum) / opNum) * 100)}% OFF
                         </span>
                       </>
                     );
@@ -1596,13 +1712,101 @@ export const ProductDetail = () => {
               </span>
             </div>
 
+            {/* 4.5 SET / TOP / BOTTOM OPTION SELECTOR (Above Size Selection) */}
+            {enabledPieceOptions.length > 0 && (
+              <div className="space-y-2 pb-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold tracking-wider uppercase text-brand-dark block font-sans">
+                    SELECT OPTION:{' '}
+                    <span className={activePieceOptionObj ? 'font-semibold text-black' : 'font-normal text-neutral-400 normal-case'}>
+                      {activePieceOptionObj ? activePieceOptionObj.label : 'Please select an option'}
+                    </span>
+                  </span>
+                  {activePieceOptionObj?.isOutOfStock && (
+                    <span className="text-[11px] font-bold text-rose-600 uppercase tracking-wide font-sans">
+                      {activePieceOptionObj.label} is Out of Stock
+                    </span>
+                  )}
+                </div>
+                <div className="relative flex flex-wrap gap-2 font-sans">
+                  {hoveredPieceOption && (() => {
+                    const hoveredOpt = enabledPieceOptions.find((o) => o.key === hoveredPieceOption);
+                    if (!hoveredOpt) return null;
+                    const tooltipMsg = hoveredOpt.key === 'top'
+                      ? 'Please note: You are selecting only the Top piece (Bottom is not included).'
+                      : hoveredOpt.key === 'bottom'
+                        ? 'Please note: You are selecting only the Bottom piece (Top is not included).'
+                        : 'Complete Set: Includes both the matching Top and Bottom pieces.';
+                    return (
+                      <div
+                        role="tooltip"
+                        className="absolute bottom-full left-0 mb-2 z-30 max-w-full w-max px-3 py-2 bg-neutral-950 text-white text-[11px] leading-snug font-sans rounded-md shadow-lg pointer-events-none"
+                      >
+                        <span className="font-semibold uppercase tracking-wider">{hoveredOpt.label}: </span>
+                        <span>
+                          {tooltipMsg}
+                          {hoveredOpt.isOutOfStock ? ' (Currently out of stock)' : ''}
+                        </span>
+                      </div>
+                    );
+                  })()}
+                  {enabledPieceOptions.map((opt) => {
+                    const isSelected = activePieceOptionObj?.key === opt.key;
+                    const isOptOut = opt.isOutOfStock;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        onClick={() => {
+                          setSelectedPieceOption(opt.key);
+                          setSelectionValidationError((prev) => ({ ...prev, option: '' }));
+                          if (typeof window !== 'undefined' && window.matchMedia?.('(hover: none)').matches) {
+                            setHoveredPieceOption(opt.key);
+                            setTimeout(() => {
+                              setHoveredPieceOption((prev) => (prev === opt.key ? '' : prev));
+                            }, 2200);
+                          }
+                        }}
+                        onMouseEnter={() => setHoveredPieceOption(opt.key)}
+                        onMouseLeave={() => setHoveredPieceOption('')}
+                        onFocus={() => setHoveredPieceOption(opt.key)}
+                        onBlur={() => setHoveredPieceOption('')}
+                        className={`relative px-4 py-2 border text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer overflow-hidden ${
+                          isSelected
+                            ? isOptOut
+                              ? 'bg-neutral-800 text-neutral-300 border-neutral-900 shadow-sm'
+                              : 'bg-black text-white border-black shadow-sm'
+                            : isOptOut
+                              ? 'bg-neutral-100 text-neutral-400 border-neutral-200 hover:border-neutral-400'
+                              : 'bg-white text-brand-dark border-neutral-300 hover:border-black'
+                        }`}
+                      >
+                        <span className={isOptOut ? 'line-through opacity-75' : ''}>{opt.label}</span>
+                        {isOptOut && (
+                          <span className="absolute top-0 right-0 w-2 h-2 bg-rose-500 rounded-bl-sm" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+                {selectionValidationError.option && (
+                  <p className="text-[11px] font-semibold text-rose-600 font-sans">
+                    {selectionValidationError.option}
+                  </p>
+                )}
+              </div>
+            )}
+
             {/* 5 & 6. SIZE SECTION & SIZE CHART */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold tracking-wider uppercase text-brand-dark block font-sans">
-                  SIZE: <span className="font-semibold text-black">{selectedSize}</span>
+                  SIZE:{' '}
+                  <span className={selectedSize ? 'font-semibold text-black' : 'font-normal text-neutral-400 normal-case'}>
+                    {selectedSize || 'Please select a size'}
+                  </span>
                 </span>
-                {(() => {
+                {selectedSize && (() => {
                   const sizeStock = activeSizeStock;
                   const matchKey = Object.keys(sizeStock).find(k => k.trim().toUpperCase() === String(selectedSize).trim().toUpperCase());
                   const sizeQty = matchKey !== undefined ? Math.max(0, parseInt(sizeStock[matchKey], 10) || 0) : null;
@@ -1628,7 +1832,10 @@ export const ProductDetail = () => {
                   return (
                     <button
                       key={sz}
-                      onClick={() => setSelectedSize(sz)}
+                      onClick={() => {
+                        setSelectedSize(sz);
+                        setSelectionValidationError((prev) => ({ ...prev, size: '' }));
+                      }}
                       className={`relative w-11 h-11 sm:w-12 sm:h-12 border flex items-center justify-center text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all cursor-pointer overflow-hidden ${
                         isSelected
                           ? isSizeOut
@@ -1648,6 +1855,12 @@ export const ProductDetail = () => {
                   );
                 })}
               </div>
+
+              {selectionValidationError.size && (
+                <p className="text-[11px] font-semibold text-rose-600 font-sans">
+                  {selectionValidationError.size}
+                </p>
+              )}
 
               {/* Size Chart Button (Positioned directly below size buttons) */}
               <div className="pt-1.5">
@@ -1716,11 +1929,17 @@ export const ProductDetail = () => {
 
             {/* 7. ACTION BUTTON ROW: ADD TO CART OR NOTIFY ME + WISHLIST + SHARE */}
             {(() => {
-              const totalStock = Number(product.stockQuantity ?? product.quantity ?? product.stock ?? 0);
+              const totalStock = activePieceOptionObj
+                ? activePieceOptionObj.totalStock
+                : (enabledPieceOptions.length > 0
+                    ? enabledPieceOptions.reduce((sum, o) => sum + (o.totalStock || 0), 0)
+                    : Number(product.stockQuantity ?? product.quantity ?? product.stock ?? 0));
               const sizeStock = activeSizeStock;
-              const matchKey = Object.keys(sizeStock).find(k => k.trim().toUpperCase() === String(selectedSize).trim().toUpperCase());
+              const matchKey = selectedSize
+                ? Object.keys(sizeStock).find(k => k.trim().toUpperCase() === String(selectedSize).trim().toUpperCase())
+                : undefined;
               const sizeQty = matchKey !== undefined ? Math.max(0, parseInt(sizeStock[matchKey], 10) || 0) : null;
-              const isSelectedSizeOut = (sizeQty !== null && sizeQty <= 0) || totalStock <= 0 || (product.inStock === false && totalStock <= 0);
+              const isSelectedSizeOut = (Boolean(selectedSize) && sizeQty !== null && sizeQty <= 0) || totalStock <= 0 || (product.inStock === false && totalStock <= 0);
 
               if (isSelectedSizeOut) {
                 const sizeLabel = selectedSize ? `FOR SIZE ${selectedSize}` : 'WHEN AVAILABLE';

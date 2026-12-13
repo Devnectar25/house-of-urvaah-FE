@@ -6,7 +6,7 @@ import { StockNotificationModal } from '../product/StockNotificationModal';
 import { getSwatchCss } from '../../utils/colorValidator';
 import { getProductUrl, getProductImageAlt } from '../../utils/productUrl';
 
-export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOriginalPrice = false }) => {
+export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOriginalPrice = false, pieceOptionParam = '' }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [isStockModalOpen, setIsStockModalOpen] = useState(false);
@@ -20,6 +20,23 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
   const isWishlisted = Boolean(isInWishlist && product?.id && isInWishlist(product.id));
   const isModalOpen = Boolean(pdpProduct || quickViewProduct);
   const activeHover = isHovered && !isModalOpen && !isStockModalOpen;
+
+  const pv = product?.pieceVariants || product?.piece_variants;
+  const activePieceKey =
+    (pieceOptionParam === 'top' || pieceOptionParam === 'bottom') &&
+    pv?.enabled &&
+    pv?.options?.[pieceOptionParam]?.enabled
+      ? pieceOptionParam
+      : null;
+  const activePieceObj = activePieceKey ? pv.options[activePieceKey] : null;
+  const displayPrice =
+    activePieceObj && activePieceObj.price !== '' && activePieceObj.price !== null && activePieceObj.price !== undefined
+      ? Number(activePieceObj.price)
+      : product?.price;
+  const displayOriginalPrice =
+    activePieceObj && activePieceObj.originalPrice !== '' && activePieceObj.originalPrice !== null && activePieceObj.originalPrice !== undefined
+      ? Number(activePieceObj.originalPrice)
+      : product?.originalPrice;
 
   const qty = Number(
     product?.stockQuantity !== undefined && product?.stockQuantity !== null
@@ -149,7 +166,7 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
         sessionStorage.setItem('urvaah_home_scroll_y', String(window.scrollY || 0));
         sessionStorage.setItem('urvaah_home_should_restore', 'true');
       } catch (err) {}
-      navigate(getProductUrl(product), {
+      navigate(getProductUrl(product, pieceOptionParam ? `?option=${encodeURIComponent(pieceOptionParam)}` : ''), {
         state: { fromSection: sectionId, fromScrollY: window.scrollY || 0 }
       });
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -438,12 +455,12 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
         </div>
 
         {(() => {
-          const priceNum = typeof product.price === 'number'
-            ? product.price
-            : parseFloat(String(product.price || '').replace(/[^0-9.]/g, ''));
-          const origPriceNum = typeof product.originalPrice === 'number'
-            ? product.originalPrice
-            : parseFloat(String(product.originalPrice || '').replace(/[^0-9.]/g, ''));
+          const priceNum = typeof displayPrice === 'number'
+            ? displayPrice
+            : parseFloat(String(displayPrice || '').replace(/[^0-9.]/g, ''));
+          const origPriceNum = typeof displayOriginalPrice === 'number'
+            ? displayOriginalPrice
+            : parseFloat(String(displayOriginalPrice || '').replace(/[^0-9.]/g, ''));
           const showOriginal = !hideOriginalPrice &&
             !isNaN(origPriceNum) &&
             !isNaN(priceNum) &&
@@ -452,11 +469,11 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
           return (
             <div className="flex items-center gap-2 text-xs tracking-wide">
               <span className="font-medium text-brand-dark font-sans tabular-nums">
-                {formatPrice(product.price)}
+                {formatPrice(displayPrice)}
               </span>
               {showOriginal && (
                 <span className="text-neutral-400 line-through text-[11px] font-sans tabular-nums">
-                  {formatPrice(product.originalPrice)}
+                  {formatPrice(displayOriginalPrice)}
                 </span>
               )}
             </div>

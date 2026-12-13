@@ -198,6 +198,9 @@ export function StorefrontLayout() {
           <Route path="/collections" element={<CategoryPage defaultCategory="all" />} />
           <Route path="/new-arrivals" element={<CategoryPage defaultCategory="new-arrivals" />} />
           <Route path="/co-ord-sets" element={<CategoryPage defaultCategory="co-ord-sets" />} />
+          <Route path="/top" element={<CategoryPage defaultCategory="top" />} />
+          <Route path="/bottom" element={<CategoryPage defaultCategory="bottom" />} />
+          <Route path="/bottoms" element={<CategoryPage defaultCategory="bottom" />} />
           <Route path="/festive-wear" element={<CategoryPage defaultCategory="festive-wear" />} />
           <Route path="/kurtis-and-dresses" element={<CategoryPage defaultCategory="kurtis-and-dresses" />} />
           <Route path="/corset-tops" element={<CategoryPage defaultCategory="corset-tops" />} />

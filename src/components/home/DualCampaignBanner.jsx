@@ -47,13 +47,38 @@ const getBannerImages = (bannerData, defaultImages) => {
 export const DualCampaignBanner = () => {
   const navigate = useNavigate();
 
-  const handleBannerClick = (slug) => {
+  const handleBannerClick = (rawLink) => {
     try {
       sessionStorage.setItem('urvaah_home_last_section', 'hero-campaign');
       sessionStorage.setItem('urvaah_home_scroll_y', String(window.scrollY || 0));
       sessionStorage.setItem('urvaah_home_should_restore', 'true');
     } catch (err) {}
-    navigate(getProductUrl(slug), {
+
+    const trimmed = String(rawLink || '').trim();
+    let targetPath = '';
+
+    if (/^https?:\/\//i.test(trimmed)) {
+      try {
+        const parsed = new URL(trimmed);
+        const host = parsed.hostname.toLowerCase();
+        if (host.includes('houseofurvaah.com') || host.includes('localhost') || host.includes('vercel.app')) {
+          targetPath = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+        } else {
+          window.open(trimmed, '_blank', 'noopener,noreferrer');
+          return;
+        }
+      } catch {
+        targetPath = '';
+      }
+    } else if (/^\/product\/[^/]+\/[^/]+/i.test(trimmed) || trimmed.startsWith('/category') || trimmed.startsWith('/collection')) {
+      targetPath = trimmed;
+    }
+
+    if (!targetPath) {
+      targetPath = getProductUrl(trimmed);
+    }
+
+    navigate(targetPath, {
       state: { fromSection: 'hero-campaign', fromScrollY: window.scrollY || 0 }
     });
     window.scrollTo({ top: 0, behavior: 'instant' });

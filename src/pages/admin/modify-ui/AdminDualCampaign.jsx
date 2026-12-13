@@ -103,18 +103,22 @@ export const AdminDualCampaign = () => {
   const [sections, setSections] = useState({
     top_left: {
       images: SECTION_CONFIGS[0].defaultImages,
+      link: '/product/bs-102',
       is_active: true
     },
     top_right: {
       images: SECTION_CONFIGS[1].defaultImages,
+      link: '/product/bs-101',
       is_active: true
     },
     bottom_left: {
       images: SECTION_CONFIGS[2].defaultImages,
+      link: '/product/bs-104',
       is_active: true
     },
     bottom_right: {
       images: SECTION_CONFIGS[3].defaultImages,
+      link: '/product/bs-103',
       is_active: true
     }
   });
@@ -160,6 +164,7 @@ export const AdminDualCampaign = () => {
 
             nextSections[cfg.key] = {
               images: itemImages.length > 0 ? itemImages : cfg.defaultImages,
+              link: item.link || '',
               is_active: item.is_active ?? true
             };
           }
@@ -315,6 +320,7 @@ export const AdminDualCampaign = () => {
       const payload = {
         image: validImages[0],
         images: validImages,
+        link: (data.link || '').trim(),
         is_active: data.is_active
       };
 
@@ -352,6 +358,7 @@ export const AdminDualCampaign = () => {
         const payload = {
           image: validImages[0],
           images: validImages,
+          link: (data.link || '').trim(),
           is_active: data.is_active
         };
 
@@ -683,6 +690,35 @@ export const AdminDualCampaign = () => {
                         );
                       })}
                     </div>
+                  </div>
+
+                  {/* Product Redirect URL (Below Slide 3) */}
+                  <div className="space-y-1.5 pt-1">
+                    <label
+                      htmlFor={`link_${cfg.key}`}
+                      className="block text-[11px] font-bold uppercase tracking-wider text-neutral-700"
+                    >
+                      Product URL (Redirect on Image Click)
+                    </label>
+                    <input
+                      id={`link_${cfg.key}`}
+                      type="text"
+                      value={data.link || ''}
+                      onChange={(e) =>
+                        setSections((prev) => ({
+                          ...prev,
+                          [cfg.key]: {
+                            ...prev[cfg.key],
+                            link: e.target.value
+                          }
+                        }))
+                      }
+                      placeholder="e.g. /product/bs-102/teal-embroidered-floral-co-ord-set or full product URL"
+                      className="w-full px-3 py-2 text-xs bg-white border border-neutral-200 rounded-xl text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/15 focus:border-neutral-900 transition-all"
+                    />
+                    <p className="text-[11px] text-neutral-500">
+                      Clicking this banner card on the homepage will redirect shoppers to this product URL.
+                    </p>
                   </div>
 
                   {/* Active Storefront Toggle */}

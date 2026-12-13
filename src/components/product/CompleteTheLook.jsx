@@ -114,13 +114,13 @@ export const CompleteTheLook = ({ currentProduct, currentImage }) => {
     <section
       id="complete-the-look"
       data-section-id="complete-the-look"
-      aria-label="Complete the Look"
+      aria-label="Variants"
       className="space-y-2.5 pt-0.5 pb-1 border-b border-neutral-200/80"
     >
       {/* Header Label */}
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-bold tracking-wider uppercase text-brand-dark font-sans">
-          COMPLETE THE LOOK
+          Variants
         </span>
         <span className="text-[11px] text-neutral-500 font-sans truncate max-w-[60%]">
           {hoveredItem
