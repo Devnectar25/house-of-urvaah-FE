@@ -78,12 +78,28 @@ export const MobileMenu = () => {
           ];
         }
 
-        const CANONICAL_ORDER = ['new-arrivals', 'co-ord-sets', 'festive-wear', 'kurtis-and-dresses', 'corset-tops'];
+        const hasTop = activeCats.some((c) => {
+          const s = (c.slug || c.name || '').toLowerCase().trim();
+          return s === 'top' || s === 'tops';
+        });
+        if (!hasTop) {
+          activeCats.push({ id: 'menu-top', name: 'TOP', slug: 'top' });
+        }
+
+        const hasBottom = activeCats.some((c) => {
+          const s = (c.slug || c.name || '').toLowerCase().trim();
+          return s === 'bottom' || s === 'bottoms';
+        });
+        if (!hasBottom) {
+          activeCats.push({ id: 'menu-bottom', name: 'BOTTOM', slug: 'bottom' });
+        }
+
+        const CANONICAL_ORDER = ['new-arrivals', 'co-ord-sets', 'top', 'bottom', 'festive-wear', 'kurtis-and-dresses', 'corset-tops'];
         activeCats.sort((a, b) => {
           const slugA = (a.slug || a.name || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
           const slugB = (b.slug || b.name || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
-          const idxA = CANONICAL_ORDER.findIndex(o => slugA.includes(o) || o.includes(slugA));
-          const idxB = CANONICAL_ORDER.findIndex(o => slugB.includes(o) || o.includes(slugB));
+          const idxA = CANONICAL_ORDER.findIndex(o => slugA === o || (o.length > 3 && (slugA.includes(o) || o.includes(slugA))));
+          const idxB = CANONICAL_ORDER.findIndex(o => slugB === o || (o.length > 3 && (slugB.includes(o) || o.includes(slugB))));
           if (idxA !== -1 && idxB !== -1) return idxA - idxB;
           if (idxA !== -1) return -1;
           if (idxB !== -1) return 1;
@@ -314,6 +330,8 @@ export const MobileMenu = () => {
                   let targetRoute = `/category/${catSlug}`;
                   if (catSlug.includes('new-arrival')) targetRoute = '/new-arrivals';
                   else if (catSlug.includes('co-ord')) targetRoute = '/co-ord-sets';
+                  else if (catSlug === 'top' || catSlug === 'tops') targetRoute = '/top';
+                  else if (catSlug === 'bottom' || catSlug === 'bottoms') targetRoute = '/bottom';
                   else if (catSlug.includes('festive') || catSlug.includes('ethnic')) targetRoute = '/festive-wear';
                   else if (catSlug.includes('kurti') || catSlug.includes('dress')) targetRoute = '/kurtis-and-dresses';
                   else if (catSlug.includes('corset')) targetRoute = '/corset-tops';

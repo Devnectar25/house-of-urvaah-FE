@@ -33,8 +33,14 @@ export const productApi = {
   /**
    * Fetch featured / best seller products
    */
-  async getFeaturedProducts() {
-    const res = await apiFetch('/api/products/featured');
+  async getFeaturedProducts(params = {}) {
+    const query = new URLSearchParams();
+    if (params.recentlyViewed) query.append('recentlyViewed', Array.isArray(params.recentlyViewed) ? params.recentlyViewed.join(',') : params.recentlyViewed);
+    if (params.cart) query.append('cart', Array.isArray(params.cart) ? params.cart.join(',') : params.cart);
+    if (params.wishlist) query.append('wishlist', Array.isArray(params.wishlist) ? params.wishlist.join(',') : params.wishlist);
+    if (params.userId) query.append('userId', params.userId);
+    const qs = query.toString();
+    const res = await apiFetch(`/api/products/featured${qs ? `?${qs}` : ''}`);
     return res?.data || res || [];
   },
 

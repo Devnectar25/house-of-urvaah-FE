@@ -4,15 +4,51 @@ import { BEST_SELLERS_PRODUCTS } from '../../data/mockProducts';
 import { ProductCard } from '../common/ProductCard';
 import { productApi } from '../../services/productApi';
 import { startVisiblePolling } from '../../lib/livePolling';
+import { useCart } from '../../context/CartContext';
 
 export const BestSellers = ({ onQuickView }) => {
-  const [products, setProducts] = useState(BEST_SELLERS_PRODUCTS);
-  const [loading, setLoading] = useState(true);
+  const { cart, wishlist, user } = useCart();
+  const [products, setProducts] = useState(() => {
+    try {
+      const cached = sessionStorage.getItem('urvaah_best_sellers_cache');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const filtered = parsed.filter((item) => !item.name?.toLowerCase().includes('ivory heart corset'));
+          const sonaIdx = filtered.findIndex((p) => p.name?.trim().toLowerCase() === 'sona co-ord set');
+          if (sonaIdx > 0) {
+            const [sona] = filtered.splice(sonaIdx, 1);
+            filtered.unshift(sona);
+          }
+          return filtered.slice(0, 5);
+        }
+      }
+    } catch {}
+    return [];
+  });
+  const [loading, setLoading] = useState(() => products.length === 0);
 
   useEffect(() => {
     let isMounted = true;
     const fetchBestSellers = () => {
-      productApi.getFeaturedProducts()
+      let recentlyViewed = [];
+      try {
+        const raw = localStorage.getItem('urvaah_recently_viewed');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) recentlyViewed = parsed.filter(Boolean);
+        }
+      } catch {}
+
+      const cartIds = (cart || []).map((it) => it?.product?.id || it?.id).filter(Boolean);
+      const wishlistIds = (wishlist || []).map((it) => it?.id || it?.product?.id || it).filter(Boolean);
+
+      productApi.getFeaturedProducts({
+        recentlyViewed,
+        cart: cartIds,
+        wishlist: wishlistIds,
+        userId: user?.id || user?.username || ''
+      })
         .then((data) => {
           if (isMounted && data && data.length > 0) {
             const seenNames = new Set();
@@ -27,17 +63,34 @@ export const BestSellers = ({ onQuickView }) => {
             if (uniqueProducts.length < 5) {
               for (const item of BEST_SELLERS_PRODUCTS) {
                 const normName = item.name.trim().toLowerCase();
+                if (normName.includes('ivory heart corset')) continue;
                 if (!seenNames.has(normName)) {
                   seenNames.add(normName);
                   uniqueProducts.push(item);
                 }
               }
             }
-            setProducts(uniqueProducts.slice(0, 5));
+            const finalProducts = uniqueProducts.slice(0, 5);
+            const sonaIdx = finalProducts.findIndex((p) => p.name?.trim().toLowerCase() === 'sona co-ord set');
+            if (sonaIdx > 0) {
+              const [sona] = finalProducts.splice(sonaIdx, 1);
+              finalProducts.unshift(sona);
+            }
+            setProducts(finalProducts);
+            try {
+              sessionStorage.setItem('urvaah_best_sellers_cache', JSON.stringify(finalProducts));
+            } catch {}
           }
         })
         .catch((err) => {
           console.warn('Using fallback best sellers:', err.message);
+          if (isMounted) {
+            setProducts((prev) =>
+              prev.length > 0
+                ? prev
+                : BEST_SELLERS_PRODUCTS.filter((item) => !item.name?.toLowerCase().includes('ivory heart corset')).slice(0, 5)
+            );
+          }
         })
         .finally(() => {
           if (isMounted) setLoading(false);
@@ -58,7 +111,7 @@ export const BestSellers = ({ onQuickView }) => {
       window.removeEventListener('storage', fetchBestSellers);
       stopLivePolling();
     };
-  }, []);
+  }, [cart, wishlist, user?.id]);
 
   return (
     <section id="best-sellers" className="pt-16 md:pt-20 pb-0 bg-white font-serif scroll-mt-20">
@@ -75,17 +128,25 @@ export const BestSellers = ({ onQuickView }) => {
 
         {/* 5-Column Product Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 md:gap-8">
-          {products.map((product, idx) => (
-            <motion.div
-              key={product.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-            >
-              <ProductCard product={product} onQuickView={onQuickView} hideColorDots={true} hideOriginalPrice={true} />
-            </motion.div>
-          ))}
+          {loading && products.length === 0
+            ? Array.from({ length: 5 }).map((_, idx) => (
+                <div key={`skeleton-${idx}`} className="animate-pulse">
+                  <div className="aspect-[3/4] w-full bg-neutral-100 mb-3" />
+                  <div className="h-3 bg-neutral-100 w-3/4 mb-2" />
+                  <div className="h-3 bg-neutral-100 w-1/3" />
+                </div>
+              ))
+            : products.map((product, idx) => (
+                <motion.div
+                  key={product.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: idx * 0.08 }}
+                >
+                  <ProductCard product={product} onQuickView={onQuickView} hideColorDots={true} hideOriginalPrice={true} />
+                </motion.div>
+              ))}
         </div>
       </div>
     </section>

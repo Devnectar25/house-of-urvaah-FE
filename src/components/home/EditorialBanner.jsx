@@ -242,7 +242,7 @@ export const EditorialBanner = () => {
   return (
     <section id="editorial" className="mt-16 md:mt-20 mb-6 md:mb-8 py-10 md:py-12 bg-brand-sand text-brand-dark overflow-hidden font-serif scroll-mt-20">
       <div className="max-w-[1800px] mx-auto px-4 sm:px-6 md:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
           {/* Left Editorial 3-Video Frame */}
           <motion.div
             ref={containerRef}
@@ -250,7 +250,7 @@ export const EditorialBanner = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-8 xl:col-span-8 relative w-full"
+            className="lg:col-span-8 xl:col-span-8 min-w-0 relative w-full"
           >
             {/* Unified Frame Container blending seamlessly into section background (bg-brand-sand) */}
             <div
@@ -418,15 +418,15 @@ export const EditorialBanner = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:col-span-4 xl:col-span-4 flex flex-col justify-center px-4 md:px-6 py-4"
+            className="lg:col-span-4 xl:col-span-4 min-w-0 flex flex-col justify-center px-2 md:px-0 py-4"
           >
-            <span className="text-[11px] md:text-xs tracking-[0.25em] uppercase text-neutral-500 font-serif mb-2">
+            <span className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 font-serif block mb-1">
               {fabricConfig?.subheading || 'EDITORIAL VISION'}
             </span>
-            <h2 className="section-heading-lg font-serif tracking-[0.1em] text-brand-dark mb-5 md:mb-6 uppercase">
+            <h2 className="section-heading font-serif tracking-[0.1em] text-brand-dark mb-5 md:mb-6 uppercase text-[29px] sm:text-[35px] md:text-[41px] lg:text-[clamp(2.0625rem,calc(3vw+5px),53px)] break-words">
               {fabricConfig?.heading || 'LUXURY TEXTILE ARTISTRY'}
             </h2>
-            <p className="text-xs md:text-sm text-neutral-600 tracking-wider leading-relaxed mb-6 font-light max-w-sm">
+            <p className="text-xs md:text-sm text-neutral-600 tracking-wider leading-relaxed mb-6 font-light max-w-md">
               {fabricConfig?.description || 'Discover the sensory elegance of our mastercrafted fabrics: mulberry silk, structured linens, and couture jacquards.'}
             </p>
 

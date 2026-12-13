@@ -22,6 +22,8 @@ const CANONICAL_COLLECTIONS = [
   { slug: 'all', path: '/category/all', label: 'ALL', alwaysShow: true },
   { slug: 'new-arrivals', path: '/new-arrivals', label: 'NEW ARRIVALS', alwaysShow: true },
   { slug: 'co-ord-sets', path: '/co-ord-sets', label: 'CO-ORD SETS' },
+  { slug: 'top', path: '/top', label: 'TOP', alwaysShow: true },
+  { slug: 'bottom', path: '/bottom', label: 'BOTTOM', alwaysShow: true },
   { slug: 'festive-wear', path: '/festive-wear', label: 'FESTIVE WEAR' },
   { slug: 'kurtis-and-dresses', path: '/kurtis-and-dresses', label: 'KURTIS AND DRESSES' },
   { slug: 'corset-tops', path: '/corset-tops', label: 'CORSET TOPS', minProducts: 2 }
@@ -79,6 +81,16 @@ const productMatchesCategory = (product, slug) => {
   if (norm === 'corset-tops' || norm === 'corset') {
     if (normalizedCats.some((c) => c.includes('corset'))) return true;
     return pTitle.includes('corset') || pCatName.includes('corset');
+  }
+
+  if (norm === 'top' || norm === 'tops') {
+    const pv = product.pieceVariants || product.piece_variants;
+    return Boolean(pv?.enabled && pv?.options?.top?.enabled);
+  }
+
+  if (norm === 'bottom' || norm === 'bottoms') {
+    const pv = product.pieceVariants || product.piece_variants;
+    return Boolean(pv?.enabled && pv?.options?.bottom?.enabled);
   }
 
   // Fallback for custom or ID categories
@@ -691,6 +703,11 @@ export const CategoryPage = ({ defaultCategory }) => {
                 product={product}
                 hideColorDots={true}
                 hideOriginalPrice={false}
+                pieceOptionParam={
+                  currentSlug === 'top' || currentSlug === 'tops'
+                    ? 'top'
+                    : (currentSlug === 'bottom' || currentSlug === 'bottoms' ? 'bottom' : '')
+                }
               />
             ))}
           </motion.div>

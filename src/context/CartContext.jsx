@@ -10,7 +10,8 @@ export const getCartItemKey = (item) => {
   if (!item) return '';
   const prodId = item.product?.id || item.id || item.productId || '';
   const size = (item.selectedSize || item.size || 'M').trim().toUpperCase();
-  return `${String(prodId).trim()}_${String(size).trim()}`;
+  const piece = String(item.pieceOption || item.piece_option || item.product?.pieceOption || '').trim().toLowerCase();
+  return piece ? `${String(prodId).trim()}_${String(size).trim()}_${piece}` : `${String(prodId).trim()}_${String(size).trim()}`;
 };
 
 export const CartProvider = ({ children }) => {
@@ -729,7 +730,10 @@ export const CartProvider = ({ children }) => {
     const isGuest = !user && !getAuthToken();
     const userId = user?.id || getStoredUser()?.id || 'guest';
     const cachedKey = isGuest ? 'urvaah_guest_cart' : `urvaah_cart_${userId}`;
-    const targetItemKey = `${String(product.id).trim()}_${String(sizeToUse).trim()}`;
+    const pieceOpt = String(options.pieceOption || product.pieceOption || product.piece_option || '').trim().toLowerCase();
+    const targetItemKey = pieceOpt
+      ? `${String(product.id).trim()}_${String(sizeToUse).trim()}_${pieceOpt}`
+      : `${String(product.id).trim()}_${String(sizeToUse).trim()}`;
 
     // Automatically set the newly chosen product as the single active purchase item by default!
     if (options.selectOnlyThis !== false) {
@@ -742,7 +746,10 @@ export const CartProvider = ({ children }) => {
 
     setCart((prevCart) => {
       const existingIndex = prevCart.findIndex(
-        (item) => String(item.product.id) === String(product.id) && String(item.selectedSize).trim().toUpperCase() === sizeToUse
+        (item) =>
+          String(item.product.id) === String(product.id) &&
+          String(item.selectedSize).trim().toUpperCase() === sizeToUse &&
+          String(item.pieceOption || item.piece_option || '').trim().toLowerCase() === pieceOpt
       );
 
       let updated;
@@ -762,6 +769,7 @@ export const CartProvider = ({ children }) => {
         updated[existingIndex] = {
           ...existing,
           selectedSize: sizeToUse,
+          pieceOption: pieceOpt,
           quantity: newQty
         };
       } else {
@@ -781,9 +789,12 @@ export const CartProvider = ({ children }) => {
               inStock: true,
               stockQuantity: availableStock,
               sizeStock: sizeStock,
-              size_stock: sizeStock
+              size_stock: sizeStock,
+              pieceOption: pieceOpt
             },
             selectedSize: sizeToUse,
+            pieceOption: pieceOpt,
+            pieceLabel: pieceOpt ? pieceOpt.charAt(0).toUpperCase() + pieceOpt.slice(1) : '',
             quantity: qtyToAdd
           }
         ];
@@ -804,7 +815,7 @@ export const CartProvider = ({ children }) => {
         try {
           await apiClient('/api/cart/add', {
             method: 'POST',
-            body: JSON.stringify({ userId, productId: numericId, quantity: options.quantity || 1, size: sizeToUse, setMode: Boolean(options.setQuantity) })
+            body: JSON.stringify({ userId, productId: numericId, quantity: options.quantity || 1, size: sizeToUse, pieceOption: pieceOpt, setMode: Boolean(options.setQuantity) })
           });
         } catch (err) {
           console.warn('Cart add API sync warning:', err.message);
@@ -814,15 +825,20 @@ export const CartProvider = ({ children }) => {
     return true;
   };
 
-  const removeFromCart = async (productId, selectedSize) => {
+  const removeFromCart = async (productId, selectedSize, pieceOption = null) => {
     const isGuest = !user && !getAuthToken();
     const userId = user?.id || getStoredUser()?.id || 'guest';
     const cachedKey = isGuest ? 'urvaah_guest_cart' : `urvaah_cart_${userId}`;
     const cleanSize = (selectedSize ? String(selectedSize).trim().toUpperCase() : null);
+    const cleanPiece = pieceOption !== null && pieceOption !== undefined ? String(pieceOption).trim().toLowerCase() : null;
 
     setCart((prevCart) => {
       const updated = prevCart.filter(
-        (item) => !(String(item.product.id) === String(productId) && (!cleanSize || String(item.selectedSize).trim().toUpperCase() === cleanSize))
+        (item) => !(
+          String(item.product.id) === String(productId) &&
+          (!cleanSize || String(item.selectedSize).trim().toUpperCase() === cleanSize) &&
+          (cleanPiece === null || String(item.pieceOption || item.piece_option || '').trim().toLowerCase() === cleanPiece)
+        )
       );
       localStorage.setItem(cachedKey, JSON.stringify(updated));
       return updated;
@@ -832,8 +848,11 @@ export const CartProvider = ({ children }) => {
       const numericId = parseInt(String(productId).replace(/\D/g, ''), 10);
       if (numericId && !isNaN(numericId)) {
         try {
-          const queryParam = cleanSize ? `?size=${encodeURIComponent(cleanSize)}` : '';
-          await apiClient(`/api/cart/item/${numericId}${queryParam}`, {
+          const qp = new URLSearchParams();
+          if (cleanSize) qp.append('size', cleanSize);
+          if (cleanPiece !== null) qp.append('pieceOption', cleanPiece);
+          const qs = qp.toString();
+          await apiClient(`/api/cart/item/${numericId}${qs ? `?${qs}` : ''}`, {
             method: 'DELETE'
           });
         } catch (err) {
@@ -859,11 +878,12 @@ export const CartProvider = ({ children }) => {
     }
   };
 
-  const updateQuantity = async (productId, selectedSize, delta) => {
+  const updateQuantity = async (productId, selectedSize, delta, pieceOption = null) => {
     const isGuest = !user && !getAuthToken();
     const userId = user?.id || getStoredUser()?.id || 'guest';
     const cachedKey = isGuest ? 'urvaah_guest_cart' : `urvaah_cart_${userId}`;
     const cleanSize = (selectedSize ? String(selectedSize).trim().toUpperCase() : 'M');
+    const cleanPiece = pieceOption !== null && pieceOption !== undefined ? String(pieceOption).trim().toLowerCase() : null;
     let newQty = 0;
 
     setCart((prevCart) => {
@@ -871,7 +891,8 @@ export const CartProvider = ({ children }) => {
         .map((item) => {
           if (
             String(item.product.id) === String(productId) &&
-            String(item.selectedSize).trim().toUpperCase() === cleanSize
+            String(item.selectedSize).trim().toUpperCase() === cleanSize &&
+            (cleanPiece === null || String(item.pieceOption || item.piece_option || '').trim().toLowerCase() === cleanPiece)
           ) {
             const stockStatus = checkItemStockStatus(item);
             const maxStock = stockStatus.availableStock || 99;
