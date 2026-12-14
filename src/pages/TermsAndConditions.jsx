@@ -264,7 +264,7 @@ export const TermsAndConditions = () => {
             </h2>
             <ul className="space-y-2.5 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
               <li>
-                We accept payments through the methods displayed at checkout, which may include credit/debit cards, UPI, net banking, digital wallets, and Cash on Delivery (where available).
+                We accept payments through the methods displayed at checkout, which may include credit/debit cards, UPI, net banking, and digital wallets.
               </li>
               <li>
                 All payments are processed through secure third-party payment gateways. We do not store your full card details.

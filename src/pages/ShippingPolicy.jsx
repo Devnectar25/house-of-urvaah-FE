@@ -184,9 +184,6 @@ export const ShippingPolicy = () => {
               <li>
                 <strong className="font-semibold text-neutral-900">Orders below the free-shipping threshold:</strong> A flat shipping fee of ₹200 applies to orders below ₹3,000.
               </li>
-              <li>
-                <strong className="font-semibold text-neutral-900">Cash on Delivery:</strong> Currently not available.
-              </li>
               <li>Any promotional or discounted shipping offers will be clearly communicated at checkout and are subject to the specific terms of that offer.</li>
               <li>Applicable shipping charges shall be disclosed separately at checkout. Shipping charges and related taxes shall be appropriately reflected in the invoice.</li>
               <li>

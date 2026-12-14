@@ -33,6 +33,7 @@ import { AdminPageHeader } from '../../../components/admin/AdminPageHeader';
 import { getSupabaseMediaUrl } from '../../../lib/supabase';
 import { useModalScrollLock } from '../../../hooks/useModalScrollLock';
 import { uploadVideoDirect } from '../../../lib/directVideoUpload';
+import { getProductUrl } from '../../../utils/productUrl';
 
 const isVideoMedia = (mediaType, url) => {
   if (url && typeof url === 'string') {
@@ -147,7 +148,8 @@ export const AdminTrendingGram = () => {
     product_name: '',
     product_price: '',
     product_id: '',
-    product_gallery: []
+    product_gallery: [],
+    more_info_url: ''
   });
   const [uploadingFile, setUploadingFile] = useState(false);
   const [uploadError, setUploadError] = useState(null);
@@ -220,7 +222,8 @@ export const AdminTrendingGram = () => {
       product_name: 'TEAL EMBROIDERED FLORAL CO-ORD SET',
       product_price: '₹ 10,990',
       product_id: 'bs-102',
-      product_gallery: defaultGallery
+      product_gallery: defaultGallery,
+      more_info_url: ''
     });
     setSelectedPreviewImg(defaultProductImage);
     setSelectedGalleryIdx(0);
@@ -260,7 +263,8 @@ export const AdminTrendingGram = () => {
       product_name: post.product_name || fallbackLook.product_name,
       product_price: post.product_price || fallbackLook.product_price,
       product_id: post.product_id || fallbackLook.product_id,
-      product_gallery: initialGallery
+      product_gallery: initialGallery,
+      more_info_url: post.more_info_url || ''
     });
     setSelectedPreviewImg(initialProductImage);
     setSelectedGalleryIdx(0);
@@ -1393,6 +1397,32 @@ export const AdminTrendingGram = () => {
                     placeholder="bs-102 (opens /product/bs-102)"
                     className="w-full px-2.5 py-1 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-mono text-neutral-800 focus:outline-none focus:ring-1 focus:ring-black"
                   />
+                </div>
+
+                {/* More Info Product Dropdown */}
+                <div className="pt-2 border-t border-neutral-100 flex items-center gap-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 shrink-0">
+                    More Info Product:
+                  </span>
+                  <select
+                    value={formData.more_info_url || ''}
+                    onChange={(e) => setFormData({ ...formData, more_info_url: e.target.value })}
+                    className="w-full px-2.5 py-1.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-neutral-800 focus:outline-none focus:ring-1 focus:ring-black cursor-pointer"
+                  >
+                    <option value="">-- Default (Use Product ID / Slug) --</option>
+                    {catalogProducts.map((prod) => {
+                      const prodUrl = getProductUrl(prod);
+                      return (
+                        <option key={prod.id} value={prodUrl}>
+                          {prod.name} (#{prod.id})
+                        </option>
+                      );
+                    })}
+                    {formData.more_info_url &&
+                      !catalogProducts.some((prod) => getProductUrl(prod) === formData.more_info_url) && (
+                        <option value={formData.more_info_url}>{formData.more_info_url}</option>
+                      )}
+                  </select>
                 </div>
               </div>
 

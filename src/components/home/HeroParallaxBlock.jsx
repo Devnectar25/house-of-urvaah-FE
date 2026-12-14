@@ -87,7 +87,7 @@ export const HeroParallaxBlock = () => {
             }}
           >
             <div
-              className={`inline-flex items-center justify-center select-none h-10 sm:h-20 md:h-36 lg:h-[clamp(120px,22vh,250px)] w-auto max-w-full transition-all duration-500 ease-in-out ${
+              className={`inline-flex items-center justify-center select-none h-[63px] sm:h-[111px] md:h-[175px] lg:h-[clamp(195px,calc(28vh+15px),295px)] w-auto max-w-full transition-all duration-500 ease-in-out ${
                 isMobileMenuOpen
                   ? 'translate-x-0'
                   : '-translate-x-[8px] sm:-translate-x-[20px] md:-translate-x-[34px]'

@@ -731,10 +731,24 @@ export const ProductDetail = () => {
   const totalMobileSlides = gallery.length + (productVideo ? 1 : 0);
 
   const availableSizes = useMemo(() => {
-    if (activePieceOptionObj?.data?.sizes && Array.isArray(activePieceOptionObj.data.sizes) && activePieceOptionObj.data.sizes.length > 0) {
-      return activePieceOptionObj.data.sizes;
-    }
-    return product?.sizes || ['XS', 'S', 'M', 'L', 'XL'];
+    const rawSizes =
+      activePieceOptionObj?.data?.sizes && Array.isArray(activePieceOptionObj.data.sizes) && activePieceOptionObj.data.sizes.length > 0
+        ? activePieceOptionObj.data.sizes
+        : (product?.sizes || ['XS', 'S', 'M', 'L', 'XL']);
+    const SIZE_ORDER = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', '3XL', 'XXXL'];
+    return [...rawSizes].sort((a, b) => {
+      const ua = String(a).trim().toUpperCase();
+      const ub = String(b).trim().toUpperCase();
+      const ia = SIZE_ORDER.indexOf(ua);
+      const ib = SIZE_ORDER.indexOf(ub);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      const na = parseFloat(ua);
+      const nb = parseFloat(ub);
+      if (!isNaN(na) && !isNaN(nb)) return na - nb;
+      return ua.localeCompare(ub);
+    });
   }, [activePieceOptionObj, product]);
 
   const activeDisplayPrice = useMemo(() => {

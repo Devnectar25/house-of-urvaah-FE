@@ -519,6 +519,13 @@ export default function RichDescriptionEditor({
               contentEditable={true}
               data-placeholder={placeholder}
               onInput={handleVisualInput}
+              onPaste={(e) => {
+                e.preventDefault();
+                const plainText = (e.clipboardData || window.clipboardData)?.getData('text/plain') || '';
+                if (plainText) {
+                  document.execCommand('insertText', false, plainText);
+                }
+              }}
               onKeyUp={updateActiveFormats}
               onMouseUp={updateActiveFormats}
               className="rich-description-content visual-editor w-full p-4 text-xs sm:text-sm font-sans text-brand-dark bg-white focus:outline-none transition-all leading-relaxed"

@@ -255,8 +255,8 @@ export const CookiePolicy = () => {
             <h2 className="text-base sm:text-lg md:text-xl font-serif font-bold tracking-[0.1em] text-brand-dark uppercase text-left">
               7. Legal &amp; Compliance Disclaimer
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
-              This Cookie Policy is provided as a starting draft based on standard e-commerce practices and is not a substitute for legal advice. Before publishing, have it reviewed by a qualified legal professional to ensure it accurately reflects House of Urvaah&apos;s actual cookie usage, tracking technologies, and compliance obligations under applicable data protection regulations.
+            <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
+              This Cookie Policy describes how House of Urvaah uses cookies and similar tracking technologies on its website. The policy is intended to provide users with information about cookie usage and related privacy practices in accordance with applicable data protection and privacy laws.
             </p>
           </div>
 

@@ -125,7 +125,9 @@ export const EditorialBanner = () => {
               hasAdminConfiguredRef.current = true;
               setVideos(
                 res.data.videos.map((v, idx) => {
-                  const tag = v.tag || EDITORIAL_VIDEOS[idx]?.tag || '';
+                  const tag = Object.prototype.hasOwnProperty.call(v, 'tag')
+                    ? String(v.tag || '').trim()
+                    : (EDITORIAL_VIDEOS[idx]?.tag || '');
                   const derivedSlug =
                     v.slug ||
                     v.fabric_slug ||
@@ -305,10 +307,12 @@ export const EditorialBanner = () => {
                       aria-label={`Explore all outfits crafted in ${item.tag || item.name} fabric`}
                       className="relative block flex-shrink-0 w-full min-w-full sm:min-w-[calc(50%-5px)] sm:w-[calc(50%-5px)] md:min-w-[calc(33.333%-7px)] md:w-[calc(33.333%-7px)] snap-start aspect-[9/14] overflow-hidden bg-[#EBEBE6] group select-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-black focus:ring-offset-2 transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 text-left"
                     >
-                      {/* Individual Video Tag with subtle hover state */}
-                      <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-20 bg-white/95 backdrop-blur-md px-2.5 sm:px-3 py-1 text-[8px] sm:text-[9px] md:text-[9.5px] tracking-[0.22em] sm:tracking-[0.25em] font-serif uppercase text-brand-dark shadow-sm pointer-events-none select-none whitespace-nowrap transition-colors duration-200 group-hover:bg-black group-hover:text-white">
-                        {item.tag}
-                      </div>
+                      {/* Individual Video Tag with subtle hover state (only shown when tag/title is set) */}
+                      {item.tag && item.tag.trim() && (
+                        <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-20 bg-white/95 backdrop-blur-md px-2.5 sm:px-3 py-1 text-[8px] sm:text-[9px] md:text-[9.5px] tracking-[0.22em] sm:tracking-[0.25em] font-serif uppercase text-brand-dark shadow-sm pointer-events-none select-none whitespace-nowrap transition-colors duration-200 group-hover:bg-black group-hover:text-white">
+                          {item.tag.trim()}
+                        </div>
+                      )}
 
                     {/* Warm sand neutral loading skeleton/background (4% darker than section bg) */}
                     {!videoLoaded[item.id] && !videoErrors[item.id] && (
