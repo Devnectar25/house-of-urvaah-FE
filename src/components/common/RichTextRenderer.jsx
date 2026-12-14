@@ -22,6 +22,21 @@ function sanitizeHtml(rawHtml) {
   // Remove javascript: URLs
   clean = clean.replace(/href\s*=\s*(['"])javascript:[^'"]*\1/gi, 'href="#"');
 
+  // Unwrap <font ...> tags and strip pasted font-family/font-size/color/line-height inline styles
+  // so admin-entered paragraphs always use the store's uniform font-family and font-size.
+  clean = clean.replace(/<\/?font\b[^>]*>/gi, '');
+  clean = clean.replace(/\sstyle\s*=\s*(['"])(.*?)\1/gi, (_match, quote, styleBody) => {
+    const kept = String(styleBody || '')
+      .split(';')
+      .map((decl) => decl.trim())
+      .filter((decl) => {
+        if (!decl) return false;
+        const prop = decl.split(':')[0]?.trim().toLowerCase();
+        return prop === 'font-weight' || prop === 'font-style' || prop === 'text-decoration' || prop === 'text-align';
+      });
+    return kept.length > 0 ? ` style=${quote}${kept.join('; ')}${quote}` : '';
+  });
+
   return clean;
 }
 

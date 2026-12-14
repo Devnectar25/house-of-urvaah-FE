@@ -283,34 +283,6 @@ export const MobileMenu = () => {
               </div>
             </div>
 
-            {/* 2. CATEGORY TABS ROW: Horizontal Tabs (WOMAN) */}
-            <div className="border-b border-neutral-200 bg-white overflow-x-auto no-scrollbar">
-              <div className="flex items-center px-4 gap-6 min-w-max text-xs font-serif tracking-[0.2em] uppercase">
-                {TABS.map((tab) => {
-                  const isActive = activeTab === tab;
-                  return (
-                    <button
-                      key={tab}
-                      onClick={() => setActiveTab(tab)}
-                      className={`py-3.5 transition-all relative cursor-pointer ${
-                        isActive
-                          ? 'text-black font-semibold'
-                          : 'text-neutral-500 hover:text-black font-normal'
-                      }`}
-                    >
-                      {tab}
-                      {isActive && (
-                        <motion.div
-                          layoutId="activeTabUnderline"
-                          className="absolute bottom-0 inset-x-0 h-[2px] bg-black"
-                          transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                        />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
             {/* SCROLLABLE MENU BODY */}
             <div
               style={{ overscrollBehavior: 'contain' }}

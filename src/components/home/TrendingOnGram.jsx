@@ -446,6 +446,9 @@ const ShopTheLookModal = ({ look, currentIndex, totalLooks, onClose, onPrev, onN
   const [videoProgress, setVideoProgress] = useState(0);
   const [isFullVideoMode, setIsFullVideoMode] = useState(false);
   const [mobileTab, setMobileTab] = useState('video'); // 'video' | 'product'
+  const [selectedSize, setSelectedSize] = useState('');
+  const [sizeError, setSizeError] = useState('');
+  const [liveProductDetails, setLiveProductDetails] = useState(null);
   const { addToCart, setPdpProduct, setIsCartOpen } = useCart();
   const navigate = useNavigate();
 
@@ -456,6 +459,25 @@ const ShopTheLookModal = ({ look, currentIndex, totalLooks, onClose, onPrev, onN
     setSelectedImgIndex(0);
     setVideoProgress(0);
     setMobileTab('video');
+    setSelectedSize('');
+    setSizeError('');
+    setLiveProductDetails(null);
+
+    let cancelled = false;
+    const customUrl = String(look?.more_info_url || '').trim();
+    const urlIdMatch = customUrl.match(/\/product\/([^/?#]+)/i);
+    const lookupId = (urlIdMatch && urlIdMatch[1]) || look?.product?.id;
+    if (lookupId) {
+      apiClient(`/api/products/${encodeURIComponent(lookupId)}`)
+        .then((res) => {
+          const data = res?.data || res;
+          if (!cancelled && data && (data.id || data.name)) {
+            setLiveProductDetails(data);
+          }
+        })
+        .catch(() => {});
+    }
+
     if (modalVideoRef.current && isVideo) {
       modalVideoRef.current.muted = isMuted;
       modalVideoRef.current.currentTime = 0;
@@ -463,6 +485,9 @@ const ShopTheLookModal = ({ look, currentIndex, totalLooks, onClose, onPrev, onN
         .then(() => setIsPlaying(true))
         .catch(() => setIsPlaying(false));
     }
+    return () => {
+      cancelled = true;
+    };
   }, [look, isVideo]);
 
   useEffect(() => {
@@ -541,16 +566,31 @@ const ShopTheLookModal = ({ look, currentIndex, totalLooks, onClose, onPrev, onN
     setSelectedImage(gallery[nextIdx]);
   };
 
+  const effectiveProduct = liveProductDetails
+    ? {
+        ...look.product,
+        ...liveProductDetails,
+        name: look.product.name || liveProductDetails.name,
+        formattedPrice: look.product.formattedPrice || liveProductDetails.formattedPrice,
+        image: look.product.image || liveProductDetails.image,
+        gallery: look.product.gallery?.length ? look.product.gallery : (liveProductDetails.gallery || [])
+      }
+    : look.product;
+
+  const availableSizes = Array.isArray(effectiveProduct?.sizes) && effectiveProduct.sizes.length > 0
+    ? effectiveProduct.sizes
+    : ['XS', 'S', 'M', 'L'];
+  const effectiveSizeStock = effectiveProduct?.sizeStock || effectiveProduct?.size_stock || {};
+
   const handleAddToCart = (e) => {
     if (e) e.stopPropagation();
-    const sizeStock = look.product?.sizeStock || look.product?.size_stock || {};
-    const sizes = Array.isArray(look.product?.sizes) && look.product.sizes.length > 0 ? look.product.sizes : ['XS', 'S', 'M', 'L', 'XL'];
-    const sizeToUse = sizes.find(sz => {
-      const matchK = Object.keys(sizeStock).find(k => k.trim().toUpperCase() === sz.trim().toUpperCase());
-      return matchK !== undefined ? (parseInt(sizeStock[matchK], 10) || 0) > 0 : true;
-    }) || 'M';
+    if (!selectedSize) {
+      setSizeError('Please select a size.');
+      return;
+    }
 
-    addToCart(look.product, sizeToUse);
+    setSizeError('');
+    addToCart(effectiveProduct, selectedSize);
     setIsAdded(true);
     setTimeout(() => {
       setIsAdded(false);
@@ -558,6 +598,40 @@ const ShopTheLookModal = ({ look, currentIndex, totalLooks, onClose, onPrev, onN
   };
 
   const handleMoreInfo = () => {
+    const customUrl = String(look?.more_info_url || '').trim();
+    if (customUrl) {
+      try {
+        sessionStorage.setItem('urvaah_home_last_section', 'trending');
+        sessionStorage.setItem('urvaah_home_scroll_y', String(window.scrollY || 0));
+        sessionStorage.setItem('urvaah_home_should_restore', 'true');
+      } catch (err) {}
+
+      if (/^https?:\/\//i.test(customUrl)) {
+        try {
+          const parsed = new URL(customUrl);
+          if (parsed.origin === window.location.origin || parsed.pathname.startsWith('/product/')) {
+            navigate(`${parsed.pathname}${parsed.search}${parsed.hash}`, {
+              state: { fromSection: 'trending', fromScrollY: window.scrollY || 0 }
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            onClose();
+            return;
+          }
+        } catch (_) {}
+        window.location.assign(customUrl);
+        onClose();
+        return;
+      }
+
+      const targetPath = customUrl.startsWith('/') ? customUrl : `/product/${customUrl}`;
+      navigate(targetPath, {
+        state: { fromSection: 'trending', fromScrollY: window.scrollY || 0 }
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      onClose();
+      return;
+    }
+
     if (look?.product) {
       try {
         sessionStorage.setItem('urvaah_home_last_section', 'trending');
@@ -883,6 +957,55 @@ const ShopTheLookModal = ({ look, currentIndex, totalLooks, onClose, onPrev, onN
                   })}
                 </div>
               </div>
+
+              {/* Size Selection */}
+              <div className="pt-2 border-t border-neutral-100">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[11px] font-semibold text-neutral-800 uppercase tracking-wider font-sans">
+                    Size:{' '}
+                    <span className="font-normal text-neutral-500 normal-case">
+                      {selectedSize || 'Please select a size'}
+                    </span>
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {availableSizes.map((sz) => {
+                    const matchK = Object.keys(effectiveSizeStock).find(
+                      (k) => k.trim().toUpperCase() === String(sz).trim().toUpperCase()
+                    );
+                    const isSizeOut =
+                      matchK !== undefined && (parseInt(effectiveSizeStock[matchK], 10) || 0) <= 0;
+                    const isSelected = selectedSize === sz;
+
+                    return (
+                      <button
+                        key={sz}
+                        type="button"
+                        disabled={isSizeOut}
+                        onClick={() => {
+                          if (isSizeOut) return;
+                          setSelectedSize(sz);
+                          if (sizeError) setSizeError('');
+                        }}
+                        className={`min-w-[40px] h-9 px-3 rounded-md border text-xs font-semibold tracking-wider transition-all ${
+                          isSizeOut
+                            ? 'bg-neutral-100 text-neutral-400 border-neutral-200 line-through cursor-not-allowed'
+                            : isSelected
+                              ? 'bg-black text-white border-black cursor-pointer'
+                              : 'bg-white text-neutral-900 border-neutral-300 hover:border-black cursor-pointer'
+                        }`}
+                      >
+                        {sz}
+                      </button>
+                    );
+                  })}
+                </div>
+                {sizeError && (
+                  <p className="text-[11px] text-red-600 font-medium mt-1.5 font-sans">
+                    {sizeError}
+                  </p>
+                )}
+              </div>
             </div>
 
             {/* Sticky Action Buttons Bar at the Bottom */}
@@ -990,6 +1113,7 @@ export const TrendingOnGram = () => {
             category: item.caption ? item.caption.split('•')[0].trim() : fallback.category,
             handle: '@houseofurvaah',
             link: item.post_link || fallback.link,
+            more_info_url: item.more_info_url || '',
             product: dynamicProduct
           };
         });
@@ -1017,6 +1141,9 @@ export const TrendingOnGram = () => {
   }, []);
 
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+  const [isDesktopHovered, setIsDesktopHovered] = useState(false);
   const carouselRef = useRef(null);
   const sectionRef = useRef(null);
   const [isSectionInView, setIsSectionInView] = useState(false);
@@ -1082,7 +1209,47 @@ export const TrendingOnGram = () => {
     scrollToCard(nextIdx);
   };
 
+  const updateScrollButtons = () => {
+    const el = carouselRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener('resize', updateScrollButtons);
+    return () => window.removeEventListener('resize', updateScrollButtons);
+  }, [gramPosts.length, isMobile]);
+
+  const handleDesktopScroll = (direction) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const firstCard = el.children?.[0];
+    const step = firstCard ? firstCard.offsetWidth + 32 : el.clientWidth / 5;
+    if (direction === 'right') {
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    } else {
+      el.scrollBy({ left: -step, behavior: 'smooth' });
+    }
+  };
+
+  useEffect(() => {
+    if (isMobile || gramPosts.length <= 5 || isDesktopHovered || activeModalIndex !== null || !isSectionInView) {
+      return;
+    }
+    const timer = setInterval(() => {
+      handleDesktopScroll('right');
+    }, 1800);
+    return () => clearInterval(timer);
+  }, [isMobile, gramPosts.length, isDesktopHovered, activeModalIndex, isSectionInView]);
+
   const handleCarouselScroll = () => {
+    updateScrollButtons();
     if (!carouselRef.current || !isMobile) return;
     const container = carouselRef.current;
     const scrollLeft = container.scrollLeft;
@@ -1158,33 +1325,63 @@ export const TrendingOnGram = () => {
       </div>
 
       {/* Responsive Video Cards:
-          - Desktop (lg): Dynamic column grid spanning full container width
+          - Desktop (lg): 5-card horizontal carousel with right-side arrow
           - Mobile / Tablet (< lg): Full/focused card covering the mobile view with auto-advance on finish
       */}
       <div
-        ref={carouselRef}
-        onScroll={handleCarouselScroll}
-        className={`w-full flex lg:grid ${getGridColsClass(gramPosts.length)} gap-4 sm:gap-6 md:gap-8 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-4 lg:pb-0 scrollbar-none`}
+        className="relative group"
+        onMouseEnter={() => setIsDesktopHovered(true)}
+        onMouseLeave={() => setIsDesktopHovered(false)}
       >
-        {gramPosts.map((item, idx) => (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: idx * 0.08 }}
-            className="snap-center flex-shrink-0 w-full min-w-full sm:min-w-[48vw] sm:w-[48vw] md:min-w-[38vw] md:w-[38vw] lg:w-full lg:min-w-0"
+        {!isMobile && gramPosts.length > 5 && canScrollLeft && (
+          <button
+            type="button"
+            onClick={() => handleDesktopScroll('left')}
+            className="hidden lg:flex absolute left-2 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-white/95 shadow-lg text-brand-dark border border-neutral-200/80 items-center justify-center hover:bg-white hover:scale-105 transition-all cursor-pointer"
+            aria-label="Previous video"
           >
-            <VideoCard
-              item={item}
-              isActive={idx === activeVideoIndex}
-              isMobile={isMobile}
-              isSectionInView={isSectionInView}
-              onOpenLook={() => handleOpenModal(idx)}
-              onEnded={() => handleVideoEnded(idx)}
-            />
-          </motion.div>
-        ))}
+            <ChevronLeft className="w-5 h-5 stroke-[2]" />
+          </button>
+        )}
+
+        {!isMobile && gramPosts.length > 5 && (
+          <button
+            type="button"
+            onClick={() => handleDesktopScroll('right')}
+            className={`hidden lg:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-white/95 shadow-lg text-brand-dark border border-neutral-200/80 items-center justify-center hover:bg-white hover:scale-105 transition-all cursor-pointer ${
+              canScrollRight || gramPosts.length > 5 ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
+            aria-label="Next video"
+          >
+            <ChevronRight className="w-5 h-5 stroke-[2]" />
+          </button>
+        )}
+
+        <div
+          ref={carouselRef}
+          onScroll={handleCarouselScroll}
+          className="w-full flex gap-4 sm:gap-6 md:gap-8 overflow-x-auto snap-x snap-mandatory pb-4 lg:pb-0 scrollbar-none"
+        >
+          {gramPosts.map((item, idx) => (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: idx * 0.08 }}
+              className="snap-center lg:snap-start flex-shrink-0 w-full min-w-full sm:min-w-[48vw] sm:w-[48vw] md:min-w-[38vw] md:w-[38vw] lg:w-[calc((100%-8rem)/5)] lg:min-w-[calc((100%-8rem)/5)]"
+            >
+              <VideoCard
+                item={item}
+                isActive={idx === activeVideoIndex}
+                isMobile={isMobile}
+                isSectionInView={isSectionInView}
+                onOpenLook={() => handleOpenModal(idx)}
+                onEnded={() => handleVideoEnded(idx)}
+              />
+            </motion.div>
+          ))}
+        </div>
       </div>
 
       {/* Mobile / Tablet Carousel Dot Indicators */}

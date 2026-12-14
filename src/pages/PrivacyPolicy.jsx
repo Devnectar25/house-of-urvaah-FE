@@ -311,15 +311,6 @@ export const PrivacyPolicy = () => {
             </p>
             <div className="space-y-2 text-neutral-700 leading-relaxed text-left">
               <p>
-                <span className="font-semibold text-neutral-900">Grievance Inquiries:</span>{' '}
-                <a
-                  href="mailto:houseofurvaah@yahoo.com"
-                  className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors break-all sm:break-normal"
-                >
-                  houseofurvaah@yahoo.com
-                </a>
-              </p>
-              <p>
                 <span className="font-semibold text-neutral-900">Customer Support:</span>{' '}
                 <a
                   href="mailto:houseofurvaah@yahoo.com"
