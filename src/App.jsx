@@ -1,5 +1,5 @@
-import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -36,11 +36,9 @@ import { AdminDashboard } from './pages/admin/AdminDashboard';
 import { AdminProducts } from './pages/admin/AdminProducts';
 import { AdminCategories } from './pages/admin/AdminCategories';
 import { AdminOrders } from './pages/admin/AdminOrders';
-import { AdminShiprocketOrderDesk } from './pages/admin/AdminShiprocketOrderDesk';
 import { AdminCancellationFlowDemo } from './pages/admin/AdminCancellationFlowDemo';
 import { AdminCoupons } from './pages/admin/AdminCoupons';
 import { AdminRefundDesk } from './pages/admin/AdminRefundDesk';
-import { AdminShiprocketRefundDesk } from './pages/admin/AdminShiprocketRefundDesk';
 import { AdminCustomers } from './pages/admin/AdminCustomers';
 import { AdminLeads } from './pages/admin/AdminLeads';
 import { AdminReviews } from './pages/admin/AdminReviews';
@@ -58,6 +56,54 @@ import { AdminErrorMonitoring } from './pages/admin/AdminErrorMonitoring';
 import { AdminEmailNotifications } from './pages/admin/AdminEmailNotifications';
 import { StockUnsubscribe } from './pages/StockUnsubscribe';
 import { getAdminStoredUser, getStoredUser } from './lib/apiClient';
+import { SEO_PRODUCT_MAPPINGS, getProductUrl } from './utils/productUrl';
+import { productApi } from './services/productApi';
+
+// Resolves root-level product SEO slugs (e.g. /firoza-aqua-gold-embroidered-crop-top-sharara-set)
+// to their canonical /product/:id/:slug route, falling back to Home for unknown routes.
+const SlugOrHomeFallback = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const candidate = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  const isSingleSegment = Boolean(candidate) && !candidate.includes('/');
+
+  const staticMatch = isSingleSegment
+    ? Object.values(SEO_PRODUCT_MAPPINGS).find((m) => m.slug === candidate)
+    : null;
+
+  const [checkingRemote, setCheckingRemote] = useState(Boolean(isSingleSegment && !staticMatch));
+
+  useEffect(() => {
+    if (!isSingleSegment || staticMatch) return;
+    let active = true;
+    productApi
+      .getProductById(candidate)
+      .then((data) => {
+        if (!active) return;
+        if (data && (data.id || data.product_id)) {
+          navigate(`${getProductUrl(data)}${location.search}${location.hash}`, { replace: true });
+        } else {
+          setCheckingRemote(false);
+        }
+      })
+      .catch(() => {
+        if (active) setCheckingRemote(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [candidate, isSingleSegment, staticMatch, location.search, location.hash, navigate]);
+
+  if (staticMatch) {
+    return <Navigate to={`${staticMatch.url}${location.search}${location.hash}`} replace />;
+  }
+
+  if (checkingRemote) {
+    return <div className="w-full min-h-screen bg-white" />;
+  }
+
+  return <Home />;
+};
 
 function PermissionGuard({ moduleKey, children }) {
   const user = getAdminStoredUser() || getStoredUser();
@@ -152,6 +198,9 @@ export function StorefrontLayout() {
           <Route path="/collections" element={<CategoryPage defaultCategory="all" />} />
           <Route path="/new-arrivals" element={<CategoryPage defaultCategory="new-arrivals" />} />
           <Route path="/co-ord-sets" element={<CategoryPage defaultCategory="co-ord-sets" />} />
+          <Route path="/top" element={<CategoryPage defaultCategory="top" />} />
+          <Route path="/bottom" element={<CategoryPage defaultCategory="bottom" />} />
+          <Route path="/bottoms" element={<CategoryPage defaultCategory="bottom" />} />
           <Route path="/festive-wear" element={<CategoryPage defaultCategory="festive-wear" />} />
           <Route path="/kurtis-and-dresses" element={<CategoryPage defaultCategory="kurtis-and-dresses" />} />
           <Route path="/corset-tops" element={<CategoryPage defaultCategory="corset-tops" />} />
@@ -172,7 +221,7 @@ export function StorefrontLayout() {
           <Route path="/account-details" element={<Account />} />
           <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path="/login" element={<Home />} />
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<SlugOrHomeFallback />} />
         </Routes>
       </div>
 
@@ -259,14 +308,12 @@ export function AppContent() {
 
         <Route path="categories" element={<PermissionGuard moduleKey="categories"><AdminCategories /></PermissionGuard>} />
         <Route path="orders" element={<PermissionGuard moduleKey="orders"><AdminOrders /></PermissionGuard>} />
-        <Route path="shiprocket-order-desk" element={<Navigate to="/admin/orders?view=shiprocket" replace />} />
         <Route path="cancellation-flow" element={<PermissionGuard moduleKey="orders"><AdminCancellationFlowDemo /></PermissionGuard>} />
         {/* <Route path="coupons" element={<PermissionGuard moduleKey="coupons"><AdminCoupons /></PermissionGuard>} /> */}
         <Route path="customers" element={<PermissionGuard moduleKey="customers"><AdminCustomers /></PermissionGuard>} />
         <Route path="leads" element={<PermissionGuard moduleKey="leads"><AdminLeads /></PermissionGuard>} />
         <Route path="refunds" element={<PermissionGuard moduleKey="refunds"><AdminRefundDesk /></PermissionGuard>} />
         <Route path="refund-desk" element={<PermissionGuard moduleKey="refunds"><AdminRefundDesk /></PermissionGuard>} />
-        <Route path="shiprocket-refund-desk" element={<Navigate to="/admin/refunds?view=shiprocket" replace />} />
         <Route path="email-notifications" element={<PermissionGuard moduleKey="email-notifications"><AdminEmailNotifications /></PermissionGuard>} />
         <Route path="stock-notifications" element={<PermissionGuard moduleKey="stock-notifications"><AdminStockNotifications /></PermissionGuard>} />
         <Route path="reviews" element={<PermissionGuard moduleKey="reviews"><AdminReviews /></PermissionGuard>} />

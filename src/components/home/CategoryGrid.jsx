@@ -5,14 +5,9 @@ import { useCart } from '../../context/CartContext';
 
 import { useNavigate } from 'react-router-dom';
 import { productApi } from '../../services/productApi';
-import { getProductUrl } from '../../utils/productUrl';
+import { getProductUrl, getProductImageAlt } from '../../utils/productUrl';
 import { startVisiblePolling } from '../../lib/livePolling';
 import { MIN_RECOMMENDED_PRODUCTS } from '../../constants/recommendations';
-
-// Recommended cards normally show the product's main photo; some products read better with
-// another gallery shot as the first view. Gallery index per product id (the API serves the
-// Mocha Brown set, product 105, as id 101).
-const RECOMMENDED_COVER_INDEX = { '101': 2, '105': 2 };
 
 const getFormattedPrice = (p) => {
   if (!p) return '';
@@ -29,8 +24,7 @@ const getFormattedPrice = (p) => {
 
 const getRecommendedCover = (product) => {
   const gallery = Array.isArray(product?.images) && product.images.length ? product.images : (product?.gallery || []);
-  const idx = RECOMMENDED_COVER_INDEX[String(product?.id)];
-  return (idx !== undefined && gallery[idx]) || product?.image;
+  return gallery[0] || product?.image;
 };
 
 export const CategoryGrid = () => {
@@ -64,9 +58,9 @@ export const CategoryGrid = () => {
   useEffect(() => {
     let isMounted = true;
 
-    const loadRecommendedProducts = async () => {
+    const loadRecommendedProducts = async (forceRefresh = false) => {
       try {
-        const res = await productApi.getRecommendations({ limit: 10 });
+        const res = await productApi.getRecommendations({ limit: 7 });
         const data = Array.isArray(res) ? res : (res?.data || []);
         if (isMounted) {
           const dbProductsMapped = data.map((p) => ({
@@ -74,6 +68,9 @@ export const CategoryGrid = () => {
             formattedPrice: getFormattedPrice(p),
           }));
           setProductsList((prev) => {
+            if (!forceRefresh && prev.length >= 7) {
+              return prev;
+            }
             if (
               prev.length === dbProductsMapped.length &&
               prev.every(
@@ -93,18 +90,18 @@ export const CategoryGrid = () => {
       }
     };
 
-    loadRecommendedProducts();
+    loadRecommendedProducts(true);
 
     // Custom event & storage listeners for instant updates when Admin modifies products
     const handleProductUpdate = () => {
-      loadRecommendedProducts();
+      loadRecommendedProducts(true);
     };
 
     window.addEventListener('urvaah_products_updated', handleProductUpdate);
     window.addEventListener('storage', handleProductUpdate);
 
     // Sync periodically with Admin panel updates
-    const stopLivePolling = startVisiblePolling(loadRecommendedProducts);
+    const stopLivePolling = startVisiblePolling(() => loadRecommendedProducts(false));
 
     return () => {
       isMounted = false;
@@ -359,7 +356,7 @@ export const CategoryGrid = () => {
               >
                 <img
                   src={getRecommendedCover(product)}
-                  alt={product.name}
+                  alt={getProductImageAlt(product)}
                   className="w-full h-full object-cover object-top filter brightness-[0.98] transition-transform duration-500 group-hover/card:scale-105"
                   loading="lazy"
                 />

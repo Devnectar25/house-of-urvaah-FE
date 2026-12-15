@@ -34,9 +34,11 @@ import ProductFilterPicker from './ProductFilterPicker';
 import { newArrivalToOption, NEW_ARRIVAL_DAYS } from '../../utils/newArrival';
 import { readProductFilters, buildFilterPayload } from '../../constants/productFilters';
 import { fetchRecommendationStatus } from '../../constants/recommendations';
-import { richTextToProductDetails } from '../../utils/productDetailsContent';
+import { richTextToProductDetails, productDetailsToRichText, hasVisibleRichText } from '../../utils/productDetailsContent';
 import { uploadVideoDirect } from '../../lib/directVideoUpload';
 import ColorWiseImages from './ColorWiseImages';
+import ReferenceProductsPicker from './ReferenceProductsPicker';
+import PieceVariantsEditor, { buildDefaultPieceVariants, normalizePieceVariantsForForm } from './PieceVariantsEditor';
 
 
 const DEFAULT_ADDITIONAL_INFO_TEMPLATE = [
@@ -47,7 +49,120 @@ const DEFAULT_ADDITIONAL_INFO_TEMPLATE = [
   { label: 'Top', value: 'Lightly Padded' }
 ];
 
-export const AddProductModal = ({ isOpen, onClose, onProductCreated }) => {
+const createEmptyProductForm = () => ({
+  shopFilters: readProductFilters(null),
+  new_arrival_option: 'auto',
+  name: '',
+  category_id: '',
+  subCategory: '',
+  shortDescription: '',
+  description: '',
+  fullDescription: '',
+  nameOptions: [''],
+  productDetailsText: '',
+  originalPrice: '',
+  discountPercent: '',
+  price: '',
+  stockQuantity: '',
+  sizeStock: {},
+  active: true,
+  promoted: false,
+  is_recommended: true,
+  sizes: [],
+  colors: [],
+  specifications: [],
+  careInstructions: '',
+  images: [],
+  video_url: ''
+});
+
+const buildFormFromSourceProduct = (src) => {
+  if (!src) return createEmptyProductForm();
+
+  const origPrice = src.originalPrice ?? src.originalprice ?? src.sale_price ?? src.price ?? '';
+  const currPrice = src.price ?? '';
+  const origNum = parseFloat(origPrice);
+  const currNum = parseFloat(currPrice);
+  const calcDiscount = (!isNaN(origNum) && !isNaN(currNum) && origNum > currNum && origNum > 0)
+    ? Math.round(((origNum - currNum) / origNum) * 100)
+    : (src.discount ?? src.discountPercent ?? 0);
+
+  let specPairs = [];
+  if (Array.isArray(src.specifications) && src.specifications.length > 0) {
+    specPairs = src.specifications.map((s) => ({
+      label: s.label || s.title || '',
+      value: s.value || ''
+    }));
+  }
+
+  let nameOpts = src.nameOptions || src.name_options || [];
+  if (typeof nameOpts === 'string') {
+    try { nameOpts = JSON.parse(nameOpts); } catch { nameOpts = []; }
+  }
+  if (!Array.isArray(nameOpts) || nameOpts.length === 0) nameOpts = [''];
+
+  let prodDetails = src.productDetails || src.product_details || [];
+  if (typeof prodDetails === 'string') {
+    try { prodDetails = JSON.parse(prodDetails); } catch { prodDetails = []; }
+  }
+  if (!Array.isArray(prodDetails)) prodDetails = [];
+
+  const validSizes = Array.isArray(src.sizes) && src.sizes.length > 0
+    ? filterValidSizes(src.sizes)
+    : [];
+  const rawSizeStock = (src.sizeStock || src.size_stock || {});
+  const normalizedSizeStock = {};
+  validSizes.forEach((sz) => {
+    if (rawSizeStock[sz] !== undefined) {
+      normalizedSizeStock[sz] = Math.max(0, parseInt(rawSizeStock[sz], 10) || 0);
+    } else {
+      const found = Object.keys(rawSizeStock).find((k) => k.trim().toUpperCase() === sz.toUpperCase());
+      normalizedSizeStock[sz] = found !== undefined ? Math.max(0, parseInt(rawSizeStock[found], 10) || 0) : 0;
+    }
+  });
+  const totalStock = Object.keys(normalizedSizeStock).length > 0
+    ? Object.values(normalizedSizeStock).reduce((acc, v) => acc + v, 0)
+    : (Number(src.stockQuantity ?? src.quantity ?? src.stock) || 0);
+
+  const validColors = Array.isArray(src.colors) && src.colors.length > 0
+    ? normalizePresetColors(filterValidColors(src.colors))
+    : [];
+
+  const rawImages = Array.isArray(src.images) && src.images.length > 0
+    ? src.images.filter((img) => typeof img === 'string' && img.trim().length > 0)
+    : (src.image ? [src.image] : []);
+
+  const baseName = (src.name || src.title || '').trim();
+
+  return {
+    shopFilters: readProductFilters(src),
+    new_arrival_option: newArrivalToOption(src.new_arrival),
+    name: baseName ? `${baseName} (Copy)` : '',
+    category_id: src.categoryId || src.category_id || '',
+    subCategory: src.subCategory || src.subcategory_name || '',
+    shortDescription: src.shortDescription || src.shortdescription || '',
+    description: src.fullDescription || src.full_description || src.fulldescription || src.description || '',
+    fullDescription: src.fullDescription || src.full_description || src.fulldescription || src.description || '',
+    nameOptions: nameOpts,
+    productDetailsText: productDetailsToRichText(prodDetails, src.specifications),
+    originalPrice: origPrice,
+    discountPercent: calcDiscount,
+    price: currPrice,
+    stockQuantity: totalStock,
+    sizeStock: normalizedSizeStock,
+    active: true,
+    promoted: Boolean(src.promoted || src.is_featured),
+    is_recommended: Boolean(src.is_recommended || src.isRecommended),
+    sizes: validSizes,
+    colors: validColors,
+    specifications: specPairs,
+    careInstructions: src.careInstructions || src.care_instructions || '',
+    images: rawImages,
+    video_url: src.video_url || src.videoUrl || src.video || ''
+  };
+};
+
+export const AddProductModal = ({ isOpen, onClose, onProductCreated, initialProduct = null }) => {
   useModalScrollLock(isOpen, onClose);
 
   const imagesRef = useRef(null);
@@ -61,32 +176,7 @@ export const AddProductModal = ({ isOpen, onClose, onProductCreated }) => {
     fetchRecommendationStatus().then((st) => { if (active) setRecommendationStatus(st); }).catch(() => {});
     return () => { active = false; };
   }, [isOpen]);
-  const [formData, setFormData] = useState({
-    shopFilters: readProductFilters(null),
-    new_arrival_option: 'auto',
-    name: '',
-    category_id: '',
-    subCategory: '',
-    shortDescription: '',
-    description: '',
-    fullDescription: '',
-    nameOptions: [''],
-    productDetailsText: '',
-    originalPrice: '',
-    discountPercent: '',
-    price: '',
-    stockQuantity: '',
-    sizeStock: {},
-    active: true,
-    promoted: false,
-    is_recommended: true,
-    sizes: [],
-    colors: [],
-    specifications: [],
-    careInstructions: '',
-    images: [],
-    video_url: ''
-  });
+  const [formData, setFormData] = useState(createEmptyProductForm);
 
 const DEFAULT_CATEGORIES = [
   { id: 1, category_id: 1, name: 'CORSET TOPS' },
@@ -103,6 +193,56 @@ const DEFAULT_CATEGORIES = [
   const [uploadingVideo, setUploadingVideo] = useState(false);
   const [submitError, setSubmitError] = useState(null);
   const [colorImages, setColorImages] = useState([]);
+  const [referenceProducts, setReferenceProducts] = useState([]);
+  const [pieceVariants, setPieceVariants] = useState(() => buildDefaultPieceVariants());
+
+  useEffect(() => {
+    if (!isOpen) {
+      setFormData(createEmptyProductForm());
+      setColorImages([]);
+      setReferenceProducts([]);
+      setPieceVariants(buildDefaultPieceVariants());
+      setErrors({});
+      setSubmitError(null);
+      return;
+    }
+
+    if (initialProduct) {
+      const builtForm = buildFormFromSourceProduct(initialProduct);
+      setFormData(builtForm);
+      const srcColorImages = Array.isArray(initialProduct.colorImages)
+        ? initialProduct.colorImages
+        : (Array.isArray(initialProduct.color_images) ? initialProduct.color_images : []);
+      setColorImages(srcColorImages.map((ci) => ({
+        ...ci,
+        images: Array.isArray(ci.images) ? [...ci.images] : [],
+        sizeStock: ci.sizeStock ? { ...ci.sizeStock } : {}
+      })));
+      const srcRefs = Array.isArray(initialProduct.referenceProducts)
+        ? initialProduct.referenceProducts
+        : (Array.isArray(initialProduct.reference_products) ? initialProduct.reference_products : []);
+      setReferenceProducts(srcRefs.filter((r) => String(r?.id) !== String(initialProduct.id)));
+      setPieceVariants(
+        normalizePieceVariantsForForm(
+          initialProduct.pieceVariants ?? initialProduct.piece_variants,
+          builtForm.price,
+          builtForm.originalPrice,
+          builtForm.sizes,
+          builtForm.sizeStock
+        )
+      );
+      setErrors({});
+      setSubmitError(null);
+    } else {
+      setFormData(createEmptyProductForm());
+      setColorImages([]);
+      setReferenceProducts([]);
+      setPieceVariants(buildDefaultPieceVariants());
+      setReferenceProducts([]);
+      setErrors({});
+      setSubmitError(null);
+    }
+  }, [isOpen, initialProduct]);
 
   // Size, Color, Image & Video URL input buffers
   const [sizeInput, setSizeInput] = useState('');
@@ -575,6 +715,7 @@ const DEFAULT_CATEGORIES = [
       const validSpecs = formData.specifications.filter(s => s.label.trim() || s.value.trim());
       const validNameOptions = formData.nameOptions.map(n => n.trim()).filter(Boolean);
       const validProductDetails = richTextToProductDetails(formData.productDetailsText);
+      const validCareInstructions = hasVisibleRichText(formData.careInstructions) ? String(formData.careInstructions).trim() : '';
 
       const payload = {
         title: formData.name.trim(),
@@ -614,14 +755,17 @@ const DEFAULT_CATEGORIES = [
         specifications: validSpecs,
         additionalInfo: validSpecs,
         additional_info: validSpecs,
-        careInstructions: formData.careInstructions,
-        care_instructions: formData.careInstructions,
+        careInstructions: validCareInstructions,
+        care_instructions: validCareInstructions,
         images: formData.images,
         image: formData.images[0] || '',
         video_url: formData.video_url || '',
         videoUrl: formData.video_url || '',
         colorImages: colorImages,
-        color_images: colorImages
+        color_images: colorImages,
+        referenceProductIds: referenceProducts.map((p) => p.id),
+        pieceVariants: pieceVariants,
+        piece_variants: pieceVariants
       };
 
       const res = await apiClient('/api/products', {
@@ -630,6 +774,7 @@ const DEFAULT_CATEGORIES = [
       });
 
       if (res?.success || res?.data) {
+        setReferenceProducts([]);
         onProductCreated(res.data || payload);
         onClose();
       } else {
@@ -668,9 +813,13 @@ const DEFAULT_CATEGORIES = [
         <div className="px-6 py-4 border-b border-neutral-200 flex items-center justify-between bg-neutral-50/90 shrink-0">
 
           <div>
-            <h2 className="text-lg font-bold font-admin text-brand-dark">Add Product</h2>
+            <h2 className="text-lg font-bold font-admin text-brand-dark">
+              {initialProduct ? 'Copy Product' : 'Add Product'}
+            </h2>
             <p className="text-xs text-neutral-500 font-admin">
-              Create a new luxury item in your House of Urvaah catalog.
+              {initialProduct
+                ? `Creating a new product from "${initialProduct.name || initialProduct.title || 'selected item'}". Review details before saving.`
+                : 'Create a new luxury item in your House of Urvaah catalog.'}
             </p>
           </div>
           <button
@@ -952,6 +1101,13 @@ const DEFAULT_CATEGORIES = [
                 )}
               </div>
             </div>
+
+            {/* 4.75 Reference Products (Complete the Look - Optional) */}
+            <ReferenceProductsPicker
+              selectedProducts={referenceProducts}
+              onChange={setReferenceProducts}
+              disabled={creating}
+            />
 
             {/* 5. Pricing & Stock Row */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-neutral-50/60 p-4 rounded-xl border border-neutral-200/80">
@@ -1256,117 +1412,23 @@ const DEFAULT_CATEGORIES = [
               )}
             </div>
 
-            {/* 8. Available Colors (Tag/Chip Input) */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider">
-                  Colors Available
-                </label>
-                <span className="text-[11px] text-neutral-400">
-                  HEX (e.g. #8B0000) or apparel color name
-                </span>
-              </div>
-
-              {/* Quick Add Color Presets */}
-              <div className="flex flex-wrap items-center gap-1.5 pb-0.5">
-                <span className="text-[10px] uppercase font-semibold text-neutral-400 mr-0.5">Presets:</span>
-                {POPULAR_FASHION_COLORS.map(({ name, hex }) => {
-                  const isSelected = formData.colors.some(
-                    c => c.toLowerCase() === name.toLowerCase() || c.toLowerCase() === hex.toLowerCase()
-                  );
-                  return (
-                    <button
-                      key={name}
-                      type="button"
-                      onClick={() => handleTogglePresetColor(name)}
-                      className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-md font-semibold transition-all border ${
-                        isSelected
-                          ? 'bg-brand-dark text-white border-brand-dark shadow-2xs'
-                          : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-400 hover:text-black'
-                      }`}
-                    >
-                      <span
-                        className={`w-2.5 h-2.5 rounded-full border shrink-0 ${isSelected ? 'border-white/80' : 'border-black/20'}`}
-                        style={{ background: hex }}
-                      />
-                      <span>{isSelected ? `✓ ${name}` : `+ ${name}`}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div
-                className={`flex flex-wrap items-center gap-2 p-2.5 bg-neutral-50 border rounded-xl min-h-[44px] transition-colors ${
-                  colorError
-                    ? 'border-rose-400 ring-1 ring-rose-400/20'
-                    : 'border-neutral-200 focus-within:border-neutral-400'
-                }`}
-              >
-                {/* Presets are toggled above; only custom colors are listed here */}
-                  {formData.colors.filter((col) => !POPULAR_FASHION_COLORS.some(({ name, hex }) => col.toLowerCase() === name.toLowerCase() || col.toLowerCase() === hex.toLowerCase())).map((col) => (
-                  <span
-                    key={col}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white border border-neutral-200 text-brand-dark text-xs font-semibold rounded-md shadow-2xs"
-                  >
-                    <span
-                      className="w-3 h-3 rounded-full border border-black/20 shrink-0 shadow-2xs"
-                      style={{ background: getSwatchCss(col) }}
-                      aria-hidden="true"
-                    />
-                    <span>{col}</span>
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveColor(col)}
-                      className="text-neutral-400 hover:text-rose-600 transition-colors ml-0.5"
-                      title={`Remove ${col}`}
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                ))}
-                <div className="flex-1 flex items-center min-w-[200px] gap-1.5">
-                  <input
-                    type="text"
-                    value={colorInput}
-                    onChange={(e) => {
-                      setColorInput(e.target.value);
-                      if (colorError) setColorError(null);
-                    }}
-                    onKeyDown={handleAddColor}
-                    placeholder="Type color (e.g. Emerald Green) & press Enter..."
-                    className="flex-1 bg-transparent text-xs text-brand-dark focus:outline-none placeholder-neutral-400"
-                  />
-                  {colorInput.trim() && (
-                    <button
-                      type="button"
-                      onClick={handleAddColor}
-                      className="shrink-0 px-2.5 py-1 text-xs font-semibold bg-brand-dark text-white rounded-md hover:bg-black transition-colors"
-                    >
-                      Add
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {colorError && (
-                <div className="flex items-center gap-1.5 text-xs text-rose-600 font-medium pt-0.5 animate-in fade-in">
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                  <span>{colorError}</span>
-                </div>
-              )}
-            </div>
+            {/* 7c. Top / Bottom / Set Options (Optional) */}
+            <PieceVariantsEditor
+              value={pieceVariants}
+              onChange={setPieceVariants}
+              productSizes={formData.sizes}
+            />
 
             {/* 10. Care Instructions */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider">
-                Care Instructions (Optional)
-              </label>
-              <textarea
-                rows={2}
-                value={formData.careInstructions}
-                onChange={(e) => setFormData(prev => ({ ...prev, careInstructions: e.target.value }))}
-                placeholder="e.g. Dry clean only. Iron on low heat on reverse side."
-                className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-sans text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-brand-dark transition-all"
+              <RichDescriptionEditor
+                id="careInstructions"
+                value={formData.careInstructions || ''}
+                onChange={(val) => setFormData(prev => ({ ...prev, careInstructions: val }))}
+                placeholder="e.g. Dry clean only. Steam press on reverse side. Store in a breathable muslin bag."
+                title="CARE INSTRUCTIONS (OPTIONAL)"
+                badgeText="RICH EDITOR"
+                rows={4}
               />
             </div>
 
@@ -1485,14 +1547,6 @@ const DEFAULT_CATEGORIES = [
                 )}
               </div>
             </div>
-
-            {/* 11b. Colour-Wise Images (Optional) */}
-            <ColorWiseImages
-              colors={formData.colors}
-              sizes={formData.sizes}
-              colorImages={colorImages}
-              onChange={setColorImages}
-            />
 
             {/* 12. Product Video (Single Video) */}
             <div className="space-y-3 pt-3 border-t border-neutral-100">

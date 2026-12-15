@@ -5,11 +5,11 @@ export const Logo = ({ className = "h-14 md:h-18", variant = "dark" }) => {
   return (
     <div className={`inline-flex items-center justify-center select-none ${className}`}>
       <img
-        src="/assets/logo.png"
+        src="/assets/logo2.png"
         alt="House of Urvaah"
         onError={(e) => {
           e.target.onerror = null;
-          e.target.src = getSupabaseMediaUrl('logo.png');
+          e.target.src = getSupabaseMediaUrl('logo2.png');
         }}
         className="h-full w-auto object-contain transition-all duration-300 hover:opacity-90 shrink-0"
         style={{

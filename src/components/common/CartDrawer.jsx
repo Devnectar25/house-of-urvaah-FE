@@ -292,7 +292,7 @@ export const CartDrawer = () => {
                             {/* Remove from cart button */}
                             <button
                               type="button"
-                              onClick={() => removeFromCart(item.product.id, item.selectedSize)}
+                              onClick={() => removeFromCart(item.product.id, item.selectedSize, item.pieceOption)}
                               className="text-neutral-400 hover:text-red-700 transition-colors p-1 rounded-full hover:bg-neutral-100 cursor-pointer"
                               title="Remove item"
                               aria-label="Remove item"
@@ -302,6 +302,11 @@ export const CartDrawer = () => {
                           </div>
                         </div>
                         <p className="text-[11px] text-neutral-600 tracking-wider mt-1 font-medium">
+                          {(item.pieceLabel || item.pieceOption) && (
+                            <span className="mr-2">
+                              OPTION: <span className="font-bold text-neutral-900 uppercase">{item.pieceLabel || item.pieceOption}</span> &bull;
+                            </span>
+                          )}
                           SIZE: <span className="font-bold text-neutral-900">{item.selectedSize}</span>
                         </p>
                         <p className="text-xs font-semibold text-neutral-900 mt-1">
@@ -324,7 +329,7 @@ export const CartDrawer = () => {
                               </span>
                               <button
                                 type="button"
-                                onClick={() => removeFromCart(item.product.id, item.selectedSize)}
+                                onClick={() => removeFromCart(item.product.id, item.selectedSize, item.pieceOption)}
                                 className="text-[10px] text-neutral-400 hover:text-rose-600 transition-colors uppercase font-sans font-bold tracking-wider cursor-pointer"
                               >
                                 REMOVE
@@ -339,7 +344,7 @@ export const CartDrawer = () => {
                               <div className="flex items-center border border-neutral-300 text-xs">
                                 <button
                                   type="button"
-                                  onClick={() => updateQuantity(item.product.id, item.selectedSize, -1)}
+                                  onClick={() => updateQuantity(item.product.id, item.selectedSize, -1, item.pieceOption)}
                                   className="p-1.5 px-2 hover:bg-neutral-100 transition-colors cursor-pointer"
                                   title="Decrease quantity"
                                   aria-label="Decrease quantity"
@@ -349,7 +354,7 @@ export const CartDrawer = () => {
                                 <span className="px-3 font-semibold text-xs text-neutral-900">{item.quantity}</span>
                                 <button
                                   type="button"
-                                  onClick={() => updateQuantity(item.product.id, item.selectedSize, 1)}
+                                  onClick={() => updateQuantity(item.product.id, item.selectedSize, 1, item.pieceOption)}
                                   disabled={isMaxStockReached}
                                   className={`p-1.5 px-2 transition-colors ${
                                     isMaxStockReached

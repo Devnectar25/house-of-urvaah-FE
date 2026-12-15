@@ -116,7 +116,16 @@ export const Home = () => {
         title="House of Urvaah | Official Online Store & Luxury House"
         description="Explore House of Urvaah: high-fashion runway tailoring, luxury silk dresses, minimalist co-ord sets, and timeless women's designer apparel."
         keywords="House of Urvaah, luxury clothing, architectural tailoring, silk dresses, co-ord sets, women fashion house"
+        canonicalUrl="https://houseofurvaah.com/"
         ogImage="/assets/Images/Brown01.png"
+        ogImageAlt="House of Urvaah luxury embroidered co-ord sets and festive couture"
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'House of Urvaah',
+          url: 'https://houseofurvaah.com',
+          logo: 'https://houseofurvaah.com/assets/brand-logo.png'
+        }}
       />
       {/* Hero Video + Dual Campaign Banner Parallax Block with Pinned Logo Overlay */}
       <div id="hero-campaign">

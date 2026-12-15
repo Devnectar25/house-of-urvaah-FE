@@ -4,9 +4,9 @@ import { Heart, Eye, ShoppingBag, Bell, X, Check, CheckCircle2 } from 'lucide-re
 import { useCart } from '../../context/CartContext';
 import { StockNotificationModal } from '../product/StockNotificationModal';
 import { getSwatchCss } from '../../utils/colorValidator';
-import { getProductUrl } from '../../utils/productUrl';
+import { getProductUrl, getProductImageAlt } from '../../utils/productUrl';
 
-export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOriginalPrice = false }) => {
+export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOriginalPrice = false, pieceOptionParam = '' }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [isStockModalOpen, setIsStockModalOpen] = useState(false);
@@ -21,11 +21,35 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
   const isModalOpen = Boolean(pdpProduct || quickViewProduct);
   const activeHover = isHovered && !isModalOpen && !isStockModalOpen;
 
-  const qty = Number(
-    product?.stockQuantity !== undefined && product?.stockQuantity !== null
-      ? product.stockQuantity
-      : (product?.stock_quantity ?? product?.stock ?? product?.quantity ?? 0)
-  );
+  const pv = product?.pieceVariants || product?.piece_variants;
+  const activePieceKey =
+    (pieceOptionParam === 'top' || pieceOptionParam === 'bottom') &&
+    pv?.enabled &&
+    pv?.options?.[pieceOptionParam]?.enabled
+      ? pieceOptionParam
+      : null;
+  const activePieceObj = activePieceKey ? pv.options[activePieceKey] : null;
+  const displayPrice =
+    activePieceObj && activePieceObj.price !== '' && activePieceObj.price !== null && activePieceObj.price !== undefined
+      ? Number(activePieceObj.price)
+      : product?.price;
+  const displayOriginalPrice =
+    activePieceObj && activePieceObj.originalPrice !== '' && activePieceObj.originalPrice !== null && activePieceObj.originalPrice !== undefined
+      ? Number(activePieceObj.originalPrice)
+      : product?.originalPrice;
+
+  const effectiveSizeStock =
+    activePieceObj?.sizeStock && typeof activePieceObj.sizeStock === 'object'
+      ? activePieceObj.sizeStock
+      : (product?.sizeStock || product?.size_stock || {});
+
+  const qty = activePieceObj
+    ? Object.values(effectiveSizeStock).reduce((sum, v) => sum + Math.max(0, parseInt(v, 10) || 0), 0)
+    : Number(
+        product?.stockQuantity !== undefined && product?.stockQuantity !== null
+          ? product.stockQuantity
+          : (product?.stock_quantity ?? product?.stock ?? product?.quantity ?? 0)
+      );
 
   const isOutOfStock = Boolean(
     qty <= 0 ||
@@ -35,12 +59,15 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
     product?.status === 'out_of_stock'
   );
 
-  const availableSizes = Array.isArray(product?.sizes) && product.sizes.length > 0
-    ? product.sizes
-    : ['XS', 'S', 'M', 'L', 'XL'];
+  const availableSizes =
+    activePieceObj?.sizes && Array.isArray(activePieceObj.sizes) && activePieceObj.sizes.length > 0
+      ? activePieceObj.sizes
+      : (Array.isArray(product?.sizes) && product.sizes.length > 0
+          ? product.sizes
+          : ['XS', 'S', 'M', 'L', 'XL']);
 
   const getFirstInStockSize = () => {
-    const sizeStock = product?.sizeStock || product?.size_stock || {};
+    const sizeStock = effectiveSizeStock;
     if (sizeStock && typeof sizeStock === 'object' && Object.keys(sizeStock).length > 0) {
       const matchInStock = availableSizes.find(sz => {
         const matchK = Object.keys(sizeStock).find(k => k.trim().toUpperCase() === sz.trim().toUpperCase());
@@ -115,7 +142,7 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
     const sizeToUse = overrideSize || selectedSize || getFirstInStockSize();
 
     // Check if this size is actually in stock
-    const sizeStock = product?.sizeStock || product?.size_stock || {};
+    const sizeStock = effectiveSizeStock;
     let isSizeOut = false;
     if (sizeStock && typeof sizeStock === 'object' && Object.keys(sizeStock).length > 0) {
       const matchK = Object.keys(sizeStock).find(k => k.trim().toUpperCase() === String(sizeToUse).trim().toUpperCase());
@@ -129,8 +156,21 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
       return;
     }
 
+    const cartProductPayload = activePieceKey
+      ? {
+          ...product,
+          price: displayPrice,
+          originalPrice: displayOriginalPrice,
+          sizeStock: effectiveSizeStock,
+          sizes: availableSizes,
+          stockQuantity: qty,
+          pieceOption: activePieceKey,
+          pieceLabel: activePieceKey === 'top' ? 'Top' : 'Bottom'
+        }
+      : product;
+
     setIsAdding(true);
-    addToCart(product, sizeToUse);
+    addToCart(cartProductPayload, sizeToUse, activePieceKey ? { pieceOption: activePieceKey } : {});
 
     setTimeout(() => {
       setIsAdding(false);
@@ -149,7 +189,7 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
         sessionStorage.setItem('urvaah_home_scroll_y', String(window.scrollY || 0));
         sessionStorage.setItem('urvaah_home_should_restore', 'true');
       } catch (err) {}
-      navigate(getProductUrl(product), {
+      navigate(getProductUrl(product, pieceOptionParam ? `?option=${encodeURIComponent(pieceOptionParam)}` : ''), {
         state: { fromSection: sectionId, fromScrollY: window.scrollY || 0 }
       });
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -186,7 +226,7 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
             <img
               key={src}
               src={src}
-              alt={`${product.name} ${i}`}
+              alt={i === 0 ? getProductImageAlt(product) : `${getProductImageAlt(product)} — view ${i + 1}`}
               className={`absolute inset-0 w-full h-full object-cover object-top filter brightness-[0.98] contrast-[1.02] transition-opacity duration-1000 ease-in-out ${
                 i === carouselIndex ? 'opacity-100' : 'opacity-0'
               } transform ${!isModalOpen ? 'group-hover:scale-105' : ''} transition-transform duration-700 ease-out`}
@@ -197,7 +237,7 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
           <div className="relative w-full h-full">
             <img
               src={product.image}
-              alt={product.name}
+              alt={getProductImageAlt(product)}
               className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-500 ease-out transform ${
                 !isModalOpen ? 'group-hover:scale-105' : ''
               } ${product.hoverImage && activeHover ? 'opacity-0' : 'opacity-100'}`}
@@ -206,7 +246,7 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
             {product.hoverImage && (
               <img
                 src={product.hoverImage}
-                alt={`${product.name} hover view`}
+                alt={`${getProductImageAlt(product)} alternate view`}
                 className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-500 ease-out transform ${
                   !isModalOpen ? 'group-hover:scale-105' : ''
                 } ${activeHover ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
@@ -216,27 +256,12 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
           </div>
         )}
 
-        {/* Top-Left Badges: Wear It Two Ways / Editorial Tag */}
-        {(() => {
-          const hasTwoWays =
-            (Array.isArray(product.tags) && product.tags.some(t => t.toLowerCase().includes('two ways'))) ||
-            (typeof product.tag === 'string' && product.tag.toLowerCase().includes('two ways'));
-          if (hasTwoWays) {
-            return (
-              <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 px-2 py-1 bg-white/95 text-neutral-900 border border-neutral-200 text-[9px] sm:text-[10px] font-sans font-medium uppercase tracking-[0.15em] shadow-2xs backdrop-blur-xs">
-                Wear it 2 ways
-              </span>
-            );
-          }
-          if (product.tag) {
-            return (
-              <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 px-2 py-0.5 bg-neutral-900/90 text-white text-[9px] font-sans font-medium uppercase tracking-[0.18em] shadow-2xs">
-                {product.tag}
-              </span>
-            );
-          }
-          return null;
-        })()}
+        {/* Top-Left Badge: Editorial Tag */}
+        {product.tag && !String(product.tag).toLowerCase().includes('two ways') && (
+          <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 px-2 py-0.5 bg-neutral-900/90 text-white text-[9px] font-sans font-medium uppercase tracking-[0.18em] shadow-2xs">
+            {product.tag}
+          </span>
+        )}
 
         {/* Wishlist Icon Button */}
         <button
@@ -360,7 +385,7 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
             {/* Size options buttons */}
             <div className="flex flex-wrap items-center gap-1.5 justify-center">
               {availableSizes.map((sz) => {
-                const sizeStock = product.sizeStock || product.size_stock || {};
+                const sizeStock = effectiveSizeStock;
                 const matchK = Object.keys(sizeStock).find(k => k.trim().toUpperCase() === String(sz).trim().toUpperCase());
                 const isSizeOut = matchK !== undefined && (parseInt(sizeStock[matchK], 10) || 0) <= 0;
                 const isSelected = selectedSize === sz;
@@ -395,7 +420,7 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
 
             {/* Add to Bag Action Button / Out of Stock for selected size */}
             {(() => {
-              const sizeStock = product.sizeStock || product.size_stock || {};
+              const sizeStock = effectiveSizeStock;
               const matchK = Object.keys(sizeStock).find(k => k.trim().toUpperCase() === String(selectedSize).trim().toUpperCase());
               const isSelectedSizeOut = matchK !== undefined && (parseInt(sizeStock[matchK], 10) || 0) <= 0;
 
@@ -453,12 +478,12 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
         </div>
 
         {(() => {
-          const priceNum = typeof product.price === 'number'
-            ? product.price
-            : parseFloat(String(product.price || '').replace(/[^0-9.]/g, ''));
-          const origPriceNum = typeof product.originalPrice === 'number'
-            ? product.originalPrice
-            : parseFloat(String(product.originalPrice || '').replace(/[^0-9.]/g, ''));
+          const priceNum = typeof displayPrice === 'number'
+            ? displayPrice
+            : parseFloat(String(displayPrice || '').replace(/[^0-9.]/g, ''));
+          const origPriceNum = typeof displayOriginalPrice === 'number'
+            ? displayOriginalPrice
+            : parseFloat(String(displayOriginalPrice || '').replace(/[^0-9.]/g, ''));
           const showOriginal = !hideOriginalPrice &&
             !isNaN(origPriceNum) &&
             !isNaN(priceNum) &&
@@ -467,11 +492,11 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
           return (
             <div className="flex items-center gap-2 text-xs tracking-wide">
               <span className="font-medium text-brand-dark font-sans tabular-nums">
-                {formatPrice(product.price)}
+                {formatPrice(displayPrice)}
               </span>
               {showOriginal && (
                 <span className="text-neutral-400 line-through text-[11px] font-sans tabular-nums">
-                  {formatPrice(product.originalPrice)}
+                  {formatPrice(displayOriginalPrice)}
                 </span>
               )}
             </div>

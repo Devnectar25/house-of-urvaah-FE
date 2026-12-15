@@ -82,6 +82,7 @@ export const WhatsHot = () => {
               id: cat.id || cat.category_id || `cat-${idx}`,
               anchorId: anchorId || `cat-${idx}`,
               title: title,
+              imageAlt: cat.imageAlt || cat.image_alt || title,
               image: rawImg ? getSupabaseMediaUrl(rawImg) : '/assets/Images/Blue02.png',
               link: getCanonicalCategoryUrl(anchorId)
             };
@@ -316,7 +317,7 @@ export const WhatsHot = () => {
 
                 <img
                   src={category.image}
-                  alt={category.title}
+                  alt={category.imageAlt || category.title}
                   onError={(e) => {
                     e.target.onerror = null;
                     e.target.src = '/assets/Images/Blue02.png';

@@ -1,14 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { SEOHead } from '../components/common/SEOHead';
 
 export const ReturnRefundPolicy = () => {
   return (
     <div className="w-full max-w-full min-h-screen bg-white text-[#111111] font-serif pt-20 pb-16 md:pt-28 md:pb-24 overflow-x-hidden">
       <SEOHead
-        title="Return & Refund Policy | House of Urvaah"
+        title="Cancellation, Return & Refund Policy | House of Urvaah"
         description="Understand House of Urvaah return, exchange, and refund policies for online purchases. Enjoy hassle-free returns on eligible luxury garments."
-        keywords="House of Urvaah returns, refund policy, exchange policy, garment returns"
+        keywords="House of Urvaah returns, refund policy, exchange policy, garment returns, order cancellations"
       />
       {/* 1. HERO HEADER */}
       <section className="w-full max-w-[960px] mx-auto px-4 sm:px-8 md:px-12 mb-8 md:mb-12">
@@ -25,7 +26,7 @@ export const ReturnRefundPolicy = () => {
             Cancellation, Return &amp; Refund Policy
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 font-serif italic mb-4">
-            Last updated: November 24, 2026
+            Last updated: November 27, 2026
           </p>
           <div className="w-12 h-[1px] bg-neutral-900/30" />
         </motion.div>
@@ -45,7 +46,15 @@ export const ReturnRefundPolicy = () => {
               1. Overview
             </h2>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
-              At House of Urvaah, we want you to love what you order. This policy explains how order cancellations, returns, exchanges and refunds work when you shop with us on our website and mobile application (the &quot;Platform&quot;). It should be read together with our Shipping &amp; Delivery Policy and Terms &amp; Conditions.
+              At House of Urvaah, we want you to love what you order. This policy explains how order cancellations, returns, exchanges and refunds work when you shop with us on our website and mobile application (the &quot;Platform&quot;). It should be read together with our{' '}
+              <Link to="/shipping-delivery-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+                Shipping &amp; Delivery Policy
+              </Link>{' '}
+              and{' '}
+              <Link to="/terms-and-conditions" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+                Terms &amp; Conditions
+              </Link>
+              .
             </p>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
               By placing an order with House of Urvaah, you agree to the terms set out in this policy.
@@ -61,21 +70,21 @@ export const ReturnRefundPolicy = () => {
             {/* 2.1 */}
             <div className="space-y-2 sm:space-y-3">
               <h3 className="text-sm sm:text-base font-serif font-semibold text-neutral-900 text-left">
-                2.1 Before Your Order is Shipped
+                2.1 Before Your Order Is Shipped
               </h3>
               <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
                 You can cancel your order free of cost as long as it hasn&apos;t been packed or dispatched yet.
               </p>
               <ul className="space-y-2 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
                 <li>To cancel, go to &quot;My Orders&quot; on the Platform and select &quot;Cancel Order,&quot; or contact our support team with your order ID.</li>
-                <li>Once cancelled, a full refund will be initiated to your original payment method (see Section 8 for refund timelines).</li>
+                <li>Once cancelled, a full refund will be initiated to your original payment method (see Section 9 for refund timelines).</li>
               </ul>
             </div>
 
             {/* 2.2 */}
             <div className="space-y-2 sm:space-y-3 pt-2">
               <h3 className="text-sm sm:text-base font-serif font-semibold text-neutral-900 text-left">
-                2.2 After Your Order is Shipped
+                2.2 After Your Order Is Shipped
               </h3>
               <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
                 Once your order has been dispatched, it can no longer be cancelled. However, you may:
@@ -94,9 +103,6 @@ export const ReturnRefundPolicy = () => {
               <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
                 Cancellation requests are accepted only until your order moves to the &quot;Packed&quot; or &quot;Shipped&quot; stage. You can check your order&apos;s current status anytime under &quot;Track Order.&quot;
               </p>
-              <div className="border-l-2 border-neutral-900 pl-4 sm:pl-5 py-1 text-xs sm:text-sm text-neutral-600 leading-relaxed italic my-2 text-left sm:text-justify [text-justify:inter-word]">
-                Cut-off window for cancellation: [Insert Cancellation Time Limit]
-              </div>
             </div>
           </div>
 
@@ -125,7 +131,7 @@ export const ReturnRefundPolicy = () => {
                 We want you to be completely happy with your purchase. If you&apos;re not satisfied with an item, you may request a return within:
               </p>
               <div className="border-l-2 border-neutral-900 pl-4 sm:pl-5 py-1 text-xs sm:text-sm text-neutral-600 leading-relaxed italic my-2 text-left sm:text-justify [text-justify:inter-word]">
-                [Insert Return Period, e.g. 7 / 10 / 14 days] from the date of delivery.
+                Return Period - 2 days from the date of delivery.
               </div>
               <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
                 To be eligible for a return, the item must be:
@@ -133,7 +139,7 @@ export const ReturnRefundPolicy = () => {
               <ul className="space-y-2 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
                 <li>Unused, unworn, and unwashed;</li>
                 <li>In its original condition with all tags, labels, and packaging intact;</li>
-                <li>Free from stains, odours, alterations, or damage caused after delivery;</li>
+                <li>Free from stains, odors, alterations, or damage caused after delivery;</li>
                 <li>Accompanied by the original invoice.</li>
               </ul>
             </div>
@@ -174,10 +180,10 @@ export const ReturnRefundPolicy = () => {
               If you&apos;d like a different size or color of the same item, you can request an exchange instead of a return.
             </p>
             <ul className="space-y-2.5 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
-              <li>Exchange requests must be raised within [Insert Exchange Period] of delivery, following the same process as returns.</li>
+              <li>Exchange requests must be raised within 2 days of delivery, following the same process as returns.</li>
               <li>Exchanges are subject to stock availability. If the requested size/color is unavailable, we&apos;ll offer a refund or store credit instead.</li>
               <li>The item being exchanged must meet the same condition requirements listed in Section 4.1.</li>
-              <li>[Insert Details — e.g. &quot;One exchange is allowed per item&quot; / &quot;Exchanges are available for size only, not style&quot;]</li>
+              <li>&quot;One exchange is allowed per item&quot; / &quot;Exchanges are available for size and style&quot;.</li>
             </ul>
           </div>
 
@@ -187,7 +193,7 @@ export const ReturnRefundPolicy = () => {
               6. Damaged, Defective, or Incorrect Items
             </h2>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
-              We&apos;re sorry if something went wrong with your order! If you receive a product that is damaged, defective, or different from what you ordered, please let us know within [Insert Reporting Window, e.g. 48 hours] of delivery, along with:
+              We&apos;re sorry if something went wrong with your order! If you receive a product that is damaged, defective, or different from what you ordered, please let us know within 48 hours of delivery, along with:
             </p>
             <ul className="space-y-2.5 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
               <li>Clear photos/videos of the product and its packaging;</li>
@@ -210,10 +216,8 @@ export const ReturnRefundPolicy = () => {
               For hygiene, safety, and quality reasons, the following items are not eligible for return or exchange, unless they arrive damaged, defective, or incorrect (as per Section 6):
             </p>
             <ul className="space-y-2.5 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
-              <li>Innerwear, lingerie, and swimwear;</li>
-              <li>Earrings and other pierced accessories;</li>
               <li>Items marked &quot;Final Sale&quot; or &quot;Non-Returnable&quot; on the product page;</li>
-              <li>Products purchased using [Insert Details, e.g. gift cards / certain promotional codes], if specified at the time of purchase;</li>
+              <li>Products purchased using gift cards / certain promotional codes, if specified at the time of purchase;</li>
               <li>Items where tags, labels, or original packaging have been removed or damaged;</li>
               <li>Products showing signs of use, wash, or alteration.</li>
             </ul>
@@ -227,7 +231,6 @@ export const ReturnRefundPolicy = () => {
             <ul className="space-y-2.5 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
               <li>Items purchased during a sale or with a discount code are eligible for return/exchange under the same conditions as regular-priced items, unless specifically marked as &quot;Final Sale&quot; on the product page at the time of purchase.</li>
               <li>If a promotional discount or offer was applied to your order, the refunded amount will reflect the actual price paid, not the original listed price.</li>
-              <li>[Insert Details if store credit or other special terms apply to sale items]</li>
             </ul>
           </div>
 
@@ -253,10 +256,7 @@ export const ReturnRefundPolicy = () => {
                 9.2 Refund Method
               </h3>
               <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
-                Refunds are credited back to your original payment method (card, UPI, net banking, wallet, etc.). For orders paid via Cash on Delivery, the refund will be processed to [Insert Details — e.g. your provided bank account / UPI ID].
-              </p>
-              <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
-                [Insert Details if store credit or a wallet system is offered as an alternative refund option]
+                Refunds are credited back to your original payment method (card, UPI, net banking, wallet, etc.). For orders paid via, Card, UPI, net banking the refund will be processed to, Insert Details — e.g. your provided bank account / UPI ID.
               </p>
             </div>
 
@@ -269,8 +269,8 @@ export const ReturnRefundPolicy = () => {
                 Once your return is approved:
               </p>
               <ul className="space-y-2 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
-                <li>Refunds are typically initiated within [Insert Refund Processing Time, e.g. 3–5 business days] of the item passing quality check.</li>
-                <li>Depending on your bank or payment provider, it may take an additional [Insert Additional Bank Processing Time, e.g. 5–7 business days] for the amount to reflect in your account.</li>
+                <li>Refunds are typically initiated within 3-5 business days of the item passing quality check.</li>
+                <li>Depending on your bank or payment provider, it may take an additional 5-7 business days for the amount to reflect in your account.</li>
               </ul>
               <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
                 You will receive an email/SMS confirmation once your refund has been initiated.
@@ -285,11 +285,12 @@ export const ReturnRefundPolicy = () => {
             </h2>
             <ul className="space-y-2.5 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
               <li>
-                <strong className="font-semibold text-neutral-900">Return pickup:</strong> [Insert Details — e.g. &quot;Free reverse pickup is available in most locations&quot; / &quot;A nominal return shipping fee of ₹__ may apply in certain areas&quot;].
+                <strong className="font-semibold text-neutral-900">Return pickup:</strong> &quot;Free reverse pickup is available in most locations&quot; / &quot;A nominal return shipping fee of ₹200 may apply in certain areas&quot;.
               </li>
               <li>
-                <strong className="font-semibold text-neutral-900">Original shipping charges:</strong> [Insert Details — e.g. &quot;Non-refundable, except in cases of damaged, defective, or incorrect items&quot;].
+                <strong className="font-semibold text-neutral-900">Original shipping charges:</strong> &quot;Non-refundable, except in cases of damaged, defective, or incorrect items&quot;.
               </li>
+              <li>Shipping charges shall be refunded in cases of cancellation or non-delivery attributable to the Company, subject to applicable law and the Refund Policy.</li>
               <li>If self-shipping is required for your return (in areas where reverse pickup isn&apos;t available), please retain proof of shipment until your return is confirmed as received.</li>
             </ul>
           </div>
@@ -304,7 +305,6 @@ export const ReturnRefundPolicy = () => {
             </p>
             <ul className="space-y-2.5 pl-5 sm:pl-6 list-disc marker:text-neutral-400 text-left sm:text-justify [text-justify:inter-word]">
               <li>Once received back at our facility, a refund will be processed for the product amount. Original shipping charges may not be refunded in such cases.</li>
-              <li>For orders paid via Cash on Delivery that are returned undelivered, no refund is applicable since no payment was collected; however, [Insert Details if any charges apply for failed COD attempts].</li>
             </ul>
           </div>
 
@@ -331,7 +331,7 @@ export const ReturnRefundPolicy = () => {
                 <span className="font-semibold text-neutral-900">Email:</span>{' '}
                 <a
                   href="mailto:houseofurvaah@yahoo.com"
-                  className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors"
+                  className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors break-all sm:break-normal"
                 >
                   houseofurvaah@yahoo.com
                 </a>
@@ -340,7 +340,7 @@ export const ReturnRefundPolicy = () => {
                 <span className="font-semibold text-neutral-900">Phone:</span>{' '}
                 <a
                   href="tel:+919833325657"
-                  className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors"
+                  className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors break-all sm:break-normal"
                 >
                   +91 98333 25657
                 </a>
@@ -361,13 +361,6 @@ export const ReturnRefundPolicy = () => {
             </h2>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
               House of Urvaah may update this policy from time to time to reflect changes in our processes or applicable regulations. The updated version will be posted on this page with a revised effective date.
-            </p>
-          </div>
-
-          {/* CLOSING NOTICE */}
-          <div className="pt-6 sm:pt-8 border-t border-neutral-200 text-center">
-            <p className="max-w-3xl mx-auto text-xs sm:text-sm text-neutral-500 italic leading-relaxed text-left sm:text-center">
-              This Cancellation, Return, Exchange &amp; Refund Policy is provided as a starting draft and should be reviewed by a qualified legal professional before publishing, to ensure it accurately reflects House of Urvaah&apos;s actual return process, timelines, and compliance with applicable consumer protection laws (including the Consumer Protection Act, 2019 and the Consumer Protection (E-Commerce) Rules, 2020, if operating in India).
             </p>
           </div>
         </motion.article>

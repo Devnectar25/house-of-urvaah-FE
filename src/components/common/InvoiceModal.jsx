@@ -701,7 +701,7 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
               <div className="invoice-header-strip flex flex-col sm:flex-row items-start justify-between pb-6 border-b-2 border-[#141414] gap-4 relative z-10">
                 <div className="flex flex-col items-start gap-1.5">
                   <img
-                    src="/assets/logo.png"
+                    src="/assets/logo2.png"
                     alt="House of Urvaah"
                     className="h-14 sm:h-18 w-auto object-contain"
                     onError={(e) => {

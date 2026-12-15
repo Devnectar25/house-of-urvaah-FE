@@ -37,9 +37,11 @@ import ProductFilterPicker from './ProductFilterPicker';
 import { newArrivalToOption, NEW_ARRIVAL_DAYS } from '../../utils/newArrival';
 import { readProductFilters, buildFilterPayload } from '../../constants/productFilters';
 import { fetchRecommendationStatus } from '../../constants/recommendations';
-import { getLegacyDetailRows, productDetailsToRichText, richTextToProductDetails } from '../../utils/productDetailsContent';
+import { getLegacyDetailRows, productDetailsToRichText, richTextToProductDetails, hasVisibleRichText } from '../../utils/productDetailsContent';
 import { uploadVideoDirect } from '../../lib/directVideoUpload';
 import ColorWiseImages from './ColorWiseImages';
+import ReferenceProductsPicker from './ReferenceProductsPicker';
+import PieceVariantsEditor, { buildDefaultPieceVariants, normalizePieceVariantsForForm } from './PieceVariantsEditor';
 
 
 const DEFAULT_CATEGORIES = [
@@ -117,6 +119,8 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [colorImages, setColorImages] = useState([]);
+  const [referenceProducts, setReferenceProducts] = useState([]);
+  const [pieceVariants, setPieceVariants] = useState(() => buildDefaultPieceVariants());
 
   // Size, Color, Image & Video input buffers
   const [sizeInput, setSizeInput] = useState('');
@@ -159,7 +163,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
       setColorInput('');
       setColorError(null);
       try {
-        const res = await apiClient(`/api/products/${product.id}`);
+        const res = await apiClient(`/api/products/${product.id}?includeInactiveRefs=true`);
         const data = res?.data || res || product;
 
         // Map backend product data to modal state
@@ -260,6 +264,19 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
         });
         const initialColorImages = Array.isArray(data.colorImages) ? data.colorImages : (Array.isArray(data.color_images) ? data.color_images : []);
         setColorImages(initialColorImages);
+        const initialRefs = Array.isArray(data.referenceProducts)
+          ? data.referenceProducts
+          : (Array.isArray(data.reference_products) ? data.reference_products : []);
+        setReferenceProducts(initialRefs);
+        setPieceVariants(
+          normalizePieceVariantsForForm(
+            data.pieceVariants ?? data.piece_variants,
+            data.price ?? '',
+            data.originalPrice ?? data.originalprice ?? '',
+            Array.isArray(data.sizes) && data.sizes.length > 0 ? data.sizes : ['XS', 'S', 'M', 'L'],
+            data.sizeStock || data.size_stock || {}
+          )
+        );
       } catch (err) {
         console.warn('Falling back to list row product data:', err);
         let nameOpts = product?.nameOptions || product?.name_options || [];
@@ -332,6 +349,19 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
         });
         const fallbackColorImages = Array.isArray(product?.colorImages) ? product.colorImages : (Array.isArray(product?.color_images) ? product.color_images : []);
         setColorImages(fallbackColorImages);
+        const fallbackRefs = Array.isArray(product?.referenceProducts)
+          ? product.referenceProducts
+          : (Array.isArray(product?.reference_products) ? product.reference_products : []);
+        setReferenceProducts(fallbackRefs);
+        setPieceVariants(
+          normalizePieceVariantsForForm(
+            product?.pieceVariants ?? product?.piece_variants,
+            product?.price ?? '',
+            product?.originalPrice ?? product?.originalprice ?? '',
+            Array.isArray(product?.sizes) && product.sizes.length > 0 ? product.sizes : ['XS', 'S', 'M', 'L'],
+            product?.sizeStock || product?.size_stock || {}
+          )
+        );
       } finally {
         setFetchingDetail(false);
       }
@@ -794,6 +824,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
       const validNameOptions = (formData.nameOptions || []).map(n => n.trim()).filter(Boolean);
       const validSpecs = (formData.specifications || []).filter(s => (s.label && s.label.trim()) || (s.value && s.value.trim()));
       const validProductDetails = richTextToProductDetails(formData.productDetailsText);
+      const validCareInstructions = hasVisibleRichText(formData.careInstructions) ? String(formData.careInstructions).trim() : '';
 
       const payload = {
         title: formData.name.trim(),
@@ -833,14 +864,17 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
         specifications: validSpecs,
         additionalInfo: validSpecs,
         additional_info: validSpecs,
-        careInstructions: formData.careInstructions,
-        care_instructions: formData.careInstructions,
+        careInstructions: validCareInstructions,
+        care_instructions: validCareInstructions,
         images: formData.images,
         image: formData.images[0] || '',
         video_url: formData.video_url || '',
         videoUrl: formData.video_url || '',
         colorImages: colorImages,
-        color_images: colorImages
+        color_images: colorImages,
+        referenceProductIds: referenceProducts.map((p) => p.id),
+        pieceVariants: pieceVariants,
+        piece_variants: pieceVariants
       };
 
       const res = await apiClient(`/api/products/${product.id}`, {
@@ -1443,6 +1477,14 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                 </div>
               </div>
 
+              {/* 4.75 Reference Products (Complete the Look - Optional) */}
+              <ReferenceProductsPicker
+                selectedProducts={referenceProducts}
+                onChange={setReferenceProducts}
+                currentProductId={product?.id}
+                disabled={updating}
+              />
+
               {/* 5. Pricing & Stock Row */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-neutral-50/60 p-4 rounded-xl border border-neutral-200/80">
                 <div className="space-y-1">
@@ -1792,117 +1834,23 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                 )}
               </div>
 
-              {/* 8. Available Colors (Tag/Chip Input) */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider">
-                    Colors Available
-                  </label>
-                  <span className="text-[11px] text-neutral-400">
-                    HEX (e.g. #8B0000) or apparel color name
-                  </span>
-                </div>
-
-                {/* Quick Add Color Presets */}
-                <div className="flex flex-wrap items-center gap-1.5 pb-0.5">
-                  <span className="text-[10px] uppercase font-semibold text-neutral-400 mr-0.5">Presets:</span>
-                  {POPULAR_FASHION_COLORS.map(({ name, hex }) => {
-                    const isSelected = formData.colors.some(
-                      c => c.toLowerCase() === name.toLowerCase() || c.toLowerCase() === hex.toLowerCase()
-                    );
-                    return (
-                      <button
-                        key={name}
-                        type="button"
-                        onClick={() => handleTogglePresetColor(name)}
-                        className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-md font-semibold transition-all border ${
-                          isSelected
-                            ? 'bg-brand-dark text-white border-brand-dark shadow-2xs'
-                            : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-400 hover:text-black'
-                        }`}
-                      >
-                        <span
-                          className={`w-2.5 h-2.5 rounded-full border shrink-0 ${isSelected ? 'border-white/80' : 'border-black/20'}`}
-                          style={{ background: hex }}
-                        />
-                        <span>{isSelected ? `✓ ${name}` : `+ ${name}`}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div
-                  className={`flex flex-wrap items-center gap-2 p-2.5 bg-neutral-50 border rounded-xl min-h-[44px] transition-colors ${
-                    colorError
-                      ? 'border-rose-400 ring-1 ring-rose-400/20'
-                      : 'border-neutral-200 focus-within:border-neutral-400'
-                  }`}
-                >
-                  {/* Presets are toggled above; only custom colors are listed here */}
-                  {formData.colors.filter((col) => !POPULAR_FASHION_COLORS.some(({ name, hex }) => col.toLowerCase() === name.toLowerCase() || col.toLowerCase() === hex.toLowerCase())).map((col) => (
-                    <span
-                      key={col}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white border border-neutral-200 text-brand-dark text-xs font-semibold rounded-md shadow-2xs"
-                    >
-                      <span
-                        className="w-3 h-3 rounded-full border border-black/20 shrink-0 shadow-2xs"
-                        style={{ background: getSwatchCss(col) }}
-                        aria-hidden="true"
-                      />
-                      <span>{col}</span>
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveColor(col)}
-                        className="text-neutral-400 hover:text-rose-600 transition-colors ml-0.5"
-                        title={`Remove ${col}`}
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  ))}
-                  <div className="flex-1 flex items-center min-w-[200px] gap-1.5">
-                    <input
-                      type="text"
-                      value={colorInput}
-                      onChange={(e) => {
-                        setColorInput(e.target.value);
-                        if (colorError) setColorError(null);
-                      }}
-                      onKeyDown={handleAddColor}
-                      placeholder="Type color (e.g. Emerald Green) & press Enter..."
-                      className="flex-1 bg-transparent text-xs text-brand-dark focus:outline-none placeholder-neutral-400"
-                    />
-                    {colorInput.trim() && (
-                      <button
-                        type="button"
-                        onClick={handleAddColor}
-                        className="shrink-0 px-2.5 py-1 text-xs font-semibold bg-brand-dark text-white rounded-md hover:bg-black transition-colors"
-                      >
-                        Add
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {colorError && (
-                  <div className="flex items-center gap-1.5 text-xs text-rose-600 font-medium pt-0.5 animate-in fade-in">
-                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                    <span>{colorError}</span>
-                  </div>
-                )}
-              </div>
+              {/* 7c. Top / Bottom / Set Options (Optional) */}
+              <PieceVariantsEditor
+                value={pieceVariants}
+                onChange={setPieceVariants}
+                productSizes={formData.sizes}
+              />
 
               {/* 10. Care Instructions */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider">
-                  Care Instructions (Optional)
-                </label>
-                <textarea
-                  rows={2}
-                  value={formData.careInstructions}
-                  onChange={(e) => setFormData(prev => ({ ...prev, careInstructions: e.target.value }))}
-                  placeholder="e.g. Dry clean only. Iron on low heat on reverse side."
-                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-sans text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-brand-dark transition-all"
+                <RichDescriptionEditor
+                  id="careInstructions"
+                  value={formData.careInstructions || ''}
+                  onChange={(val) => setFormData(prev => ({ ...prev, careInstructions: val }))}
+                  placeholder="e.g. Dry clean only. Steam press on reverse side. Store in a breathable muslin bag."
+                  title="CARE INSTRUCTIONS (OPTIONAL)"
+                  badgeText="RICH EDITOR"
+                  rows={4}
                 />
               </div>
 
@@ -2021,14 +1969,6 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                   )}
                 </div>
               </div>
-
-              {/* 11b. Colour-Wise Images (Optional) */}
-              <ColorWiseImages
-                colors={formData.colors}
-                sizes={formData.sizes}
-                colorImages={colorImages}
-                onChange={setColorImages}
-              />
 
               {/* 12. Product Video (Single Video) */}
               <div className="space-y-3 pt-3 border-t border-neutral-100">

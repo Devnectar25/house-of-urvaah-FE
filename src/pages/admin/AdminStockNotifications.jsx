@@ -69,6 +69,8 @@ export const AdminStockNotifications = () => {
       const res = await apiClient('/api/stock-notifications/admin/metrics');
       if (res?.success && res?.data) {
         setMetrics(res.data);
+        const activeCount = (res.data.activeSubscriptions || 0) + (res.data.pendingSubscriptions || 0);
+        window.dispatchEvent(new CustomEvent('urvaah:stock-alerts:updated', { detail: { count: activeCount } }));
       }
     } catch (err) {
       console.error('Failed to load stock notification metrics:', err);

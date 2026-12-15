@@ -78,12 +78,28 @@ export const MobileMenu = () => {
           ];
         }
 
-        const CANONICAL_ORDER = ['new-arrivals', 'co-ord-sets', 'festive-wear', 'kurtis-and-dresses', 'corset-tops'];
+        const hasTop = activeCats.some((c) => {
+          const s = (c.slug || c.name || '').toLowerCase().trim();
+          return s === 'top' || s === 'tops';
+        });
+        if (!hasTop) {
+          activeCats.push({ id: 'menu-top', name: 'TOP', slug: 'top' });
+        }
+
+        const hasBottom = activeCats.some((c) => {
+          const s = (c.slug || c.name || '').toLowerCase().trim();
+          return s === 'bottom' || s === 'bottoms';
+        });
+        if (!hasBottom) {
+          activeCats.push({ id: 'menu-bottom', name: 'BOTTOM', slug: 'bottom' });
+        }
+
+        const CANONICAL_ORDER = ['new-arrivals', 'co-ord-sets', 'top', 'bottom', 'festive-wear', 'kurtis-and-dresses', 'corset-tops'];
         activeCats.sort((a, b) => {
           const slugA = (a.slug || a.name || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
           const slugB = (b.slug || b.name || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
-          const idxA = CANONICAL_ORDER.findIndex(o => slugA.includes(o) || o.includes(slugA));
-          const idxB = CANONICAL_ORDER.findIndex(o => slugB.includes(o) || o.includes(slugB));
+          const idxA = CANONICAL_ORDER.findIndex(o => slugA === o || (o.length > 3 && (slugA.includes(o) || o.includes(slugA))));
+          const idxB = CANONICAL_ORDER.findIndex(o => slugB === o || (o.length > 3 && (slugB.includes(o) || o.includes(slugB))));
           if (idxA !== -1 && idxB !== -1) return idxA - idxB;
           if (idxA !== -1) return -1;
           if (idxB !== -1) return 1;
@@ -267,34 +283,6 @@ export const MobileMenu = () => {
               </div>
             </div>
 
-            {/* 2. CATEGORY TABS ROW: Horizontal Tabs (WOMAN) */}
-            <div className="border-b border-neutral-200 bg-white overflow-x-auto no-scrollbar">
-              <div className="flex items-center px-4 gap-6 min-w-max text-xs font-serif tracking-[0.2em] uppercase">
-                {TABS.map((tab) => {
-                  const isActive = activeTab === tab;
-                  return (
-                    <button
-                      key={tab}
-                      onClick={() => setActiveTab(tab)}
-                      className={`py-3.5 transition-all relative cursor-pointer ${
-                        isActive
-                          ? 'text-black font-semibold'
-                          : 'text-neutral-500 hover:text-black font-normal'
-                      }`}
-                    >
-                      {tab}
-                      {isActive && (
-                        <motion.div
-                          layoutId="activeTabUnderline"
-                          className="absolute bottom-0 inset-x-0 h-[2px] bg-black"
-                          transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                        />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
             {/* SCROLLABLE MENU BODY */}
             <div
               style={{ overscrollBehavior: 'contain' }}
@@ -314,6 +302,8 @@ export const MobileMenu = () => {
                   let targetRoute = `/category/${catSlug}`;
                   if (catSlug.includes('new-arrival')) targetRoute = '/new-arrivals';
                   else if (catSlug.includes('co-ord')) targetRoute = '/co-ord-sets';
+                  else if (catSlug === 'top' || catSlug === 'tops') targetRoute = '/top';
+                  else if (catSlug === 'bottom' || catSlug === 'bottoms') targetRoute = '/bottom';
                   else if (catSlug.includes('festive') || catSlug.includes('ethnic')) targetRoute = '/festive-wear';
                   else if (catSlug.includes('kurti') || catSlug.includes('dress')) targetRoute = '/kurtis-and-dresses';
                   else if (catSlug.includes('corset')) targetRoute = '/corset-tops';

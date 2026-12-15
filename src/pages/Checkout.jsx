@@ -1821,11 +1821,13 @@ export const Checkout = () => {
             price: Number(item.product?.price || item.price || 0),
             quantity: item.quantity || 1,
             size: item.selectedSize || 'M',
+            pieceOption: item.pieceOption || item.piece_option || '',
             image: item.product?.image || item.image || ''
           };
         })
       };
 
+      /* [COD TEMPORARILY COMMENTED OUT] Uncomment to re-enable Cash on Delivery (COD) flow
       // Case 1: Cash on Delivery (COD) -> directly create order & skip Razorpay
       if (paymentMethod === 'cod') {
         try {
@@ -1872,6 +1874,7 @@ export const Checkout = () => {
           return;
         }
       }
+      */
 
       // Case 2: Online / Card Payment via Razorpay
       let createdOrder = null;
@@ -6687,7 +6690,7 @@ export const Checkout = () => {
                   </div>
                 </label>
 
-                {/* Option 3: Cash on Delivery */}
+                {/* Option 3: Cash on Delivery (Commented out — uncomment to re-enable COD)
                 <label
                   onClick={() => {
                     if (shippingServiceability.checked && !shippingServiceability.codAvailable) {
@@ -6739,6 +6742,7 @@ export const Checkout = () => {
                     </div>
                   </div>
                 </label>
+                */}
               </div>
             </section>
 
@@ -6901,6 +6905,11 @@ export const Checkout = () => {
                                 )}
                               </div>
                               <p className="text-[11px] text-neutral-500 tracking-wider mt-0.5">
+                                {(item.pieceLabel || item.pieceOption) && (
+                                  <span className="mr-2">
+                                    OPTION: <span className="font-bold text-neutral-800 uppercase">{item.pieceLabel || item.pieceOption}</span> &bull;
+                                  </span>
+                                )}
                                 SIZE: <span className="font-bold text-neutral-800">{item.selectedSize}</span>
                               </p>
                               {stockInfo.isOutOfStock ? (

@@ -16,6 +16,7 @@ export const SEOHead = ({
   keywords = "House of Urvaah, luxury fashion, women's clothing, architectural tailoring, silk dresses, co-ord sets, high fashion",
   canonicalUrl,
   ogImage = DEFAULT_IMAGE,
+  ogImageAlt,
   ogType = 'website',
   noindex = false,
   schema = null
@@ -28,8 +29,9 @@ export const SEOHead = ({
       document.title = title;
     }
 
-    // Determine current canonical URL
-    const fullCanonicalUrl = canonicalUrl || `${DEFAULT_DOMAIN}${location.pathname}`;
+    // Determine current canonical URL (normalize trailing slash except root)
+    const normalizedPath = location.pathname.length > 1 ? location.pathname.replace(/\/+$/, '') : location.pathname;
+    const fullCanonicalUrl = canonicalUrl || `${DEFAULT_DOMAIN}${normalizedPath}`;
 
     // Helper to create or update meta tags by name or property attribute
     const setMetaTag = (attributeName, attributeValue, contentValue) => {
@@ -79,6 +81,9 @@ export const SEOHead = ({
     if (ogImage) {
       const fullOgImage = ogImage.startsWith('http') ? ogImage : `${DEFAULT_DOMAIN}${ogImage}`;
       setMetaTag('property', 'og:image', fullOgImage);
+      if (ogImageAlt) {
+        setMetaTag('property', 'og:image:alt', ogImageAlt);
+      }
     }
 
     // Twitter Card Tags
@@ -88,6 +93,9 @@ export const SEOHead = ({
     if (ogImage) {
       const fullOgImage = ogImage.startsWith('http') ? ogImage : `${DEFAULT_DOMAIN}${ogImage}`;
       setMetaTag('name', 'twitter:image', fullOgImage);
+      if (ogImageAlt) {
+        setMetaTag('name', 'twitter:image:alt', ogImageAlt);
+      }
     }
 
     // JSON-LD Structured Data
@@ -104,7 +112,7 @@ export const SEOHead = ({
       schemaScript.remove();
     }
 
-  }, [title, description, keywords, canonicalUrl, ogImage, ogType, noindex, schema, location.pathname]);
+  }, [title, description, keywords, canonicalUrl, ogImage, ogImageAlt, ogType, noindex, schema, location.pathname]);
 
   return null;
 };

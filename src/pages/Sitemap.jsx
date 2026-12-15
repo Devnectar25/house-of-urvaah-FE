@@ -20,25 +20,42 @@ export const Sitemap = () => {
       icon: Sparkles,
       links: [
         { name: 'Home', path: '/' },
-        { name: 'Contact Us', path: '/contact' },
         { name: 'About Us', path: '/about' },
+        { name: 'Contact Us', path: '/contact' },
         { name: 'Frequently Asked Questions (FAQs)', path: '/faqs' },
         { name: 'Sitemap', path: '/sitemap' },
       ],
     },
     {
-      title: 'Women’s Collections',
+      title: 'Collections & Categories',
       icon: ShoppingBag,
       links: [
-        { name: 'New In Collection', path: '/new-in' },
-        { name: 'Luxury Dresses', path: '/dresses' },
-        { name: 'Corset & Structured Tops', path: '/tops' },
-        { name: 'Fine Knitwear', path: '/knitwear' },
-        { name: 'Architectural Outerwear', path: '/outerwear' },
-        { name: 'Tailored Trousers', path: '/trousers' },
-        { name: 'Designer Shoes', path: '/shoes' },
-        { name: 'Store Accessories', path: '/accessories' },
-        { name: 'Curated Sale', path: '/sale' },
+        { name: 'All Collections', path: '/collections' },
+        { name: 'New Arrivals', path: '/new-arrivals' },
+        { name: 'Co-ord Sets', path: '/co-ord-sets' },
+        { name: 'Festive Wear', path: '/festive-wear' },
+        { name: 'Kurtis & Dresses', path: '/kurtis-and-dresses' },
+        { name: 'Corset Tops', path: '/corset-tops' },
+      ],
+    },
+    {
+      title: 'Featured Products',
+      icon: User,
+      links: [
+        { name: 'Sage Bloom Embroidered Corset', path: '/product/bs-103/sage-bloom-embroidered-corset' },
+        { name: 'Blush Pink Embroidered Floral Co-Ord Set', path: '/product/bs-104/blush-pink-embroidered-floral-co-ord-set' },
+        { name: 'Teal Embroidered Floral Co-Ord Set', path: '/product/bs-102/teal-embroidered-floral-co-ord-set' },
+        { name: 'Sona Co-Ord Set', path: '/product/96/sona-co-ord-set' },
+        { name: 'Ivory Heart Corset Kurti / Dress', path: '/product/109/ivory-heart-corset-kurti' },
+        { name: 'Firoza Aqua Gold Hand-Embroidered Gharara Set', path: '/product/81/firoza-aqua-gold-embroidered-crop-top-sharara-set' },
+      ],
+    },
+    {
+      title: 'Fabrics & Craftsmanship',
+      icon: Info,
+      links: [
+        { name: 'True to Fabric', path: '/true-to-fabric' },
+        { name: 'Explore Fabrics Guide', path: '/explore-fabrics' },
       ],
     },
     {
@@ -46,19 +63,7 @@ export const Sitemap = () => {
       icon: PhoneCall,
       links: [
         { name: 'Contact Customer Care', path: '/contact' },
-        { name: 'Order Tracking & History', path: '/account' },
-        { name: 'Size & Fit Store Guide', path: '/faqs' },
-        { name: 'Urvaah Bot AI Stylist', path: '/contact' },
-      ],
-    },
-    {
-      title: 'Client Account & Bag',
-      icon: User,
-      links: [
-        { name: 'My Store Account', path: '/account' },
-        { name: 'Private Wishlist', path: '/wishlist' },
-        { name: 'Shopping Bag', path: '/cart' },
-        { name: 'Express Checkout', path: '/checkout' },
+        { name: 'Size, Fit & Order FAQs', path: '/faqs' },
       ],
     },
     {
@@ -70,16 +75,6 @@ export const Sitemap = () => {
         { name: 'Return & Exchange Policy', path: '/return-refund-policy' },
         { name: 'Worldwide Shipping & Delivery Policy', path: '/shipping-policy' },
         { name: 'Cookie Preferences & Policy', path: '/cookie-policy' },
-      ],
-    },
-    {
-      title: 'Heritage & Company',
-      icon: Info,
-      links: [
-        { name: 'The Maison Story', path: '/about' },
-        { name: 'Sustainability & Artisans', path: '/about' },
-        { name: 'Boutique Locations', path: '/contact' },
-        { name: 'Careers & Store Apprenticeships', path: '/about' },
       ],
     },
   ];

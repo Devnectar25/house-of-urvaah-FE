@@ -22,6 +22,8 @@ const CANONICAL_COLLECTIONS = [
   { slug: 'all', path: '/category/all', label: 'ALL', alwaysShow: true },
   { slug: 'new-arrivals', path: '/new-arrivals', label: 'NEW ARRIVALS', alwaysShow: true },
   { slug: 'co-ord-sets', path: '/co-ord-sets', label: 'CO-ORD SETS' },
+  { slug: 'top', path: '/top', label: 'TOP', alwaysShow: true },
+  { slug: 'bottom', path: '/bottom', label: 'BOTTOM', alwaysShow: true },
   { slug: 'festive-wear', path: '/festive-wear', label: 'FESTIVE WEAR' },
   { slug: 'kurtis-and-dresses', path: '/kurtis-and-dresses', label: 'KURTIS AND DRESSES' },
   { slug: 'corset-tops', path: '/corset-tops', label: 'CORSET TOPS', minProducts: 2 }
@@ -79,6 +81,16 @@ const productMatchesCategory = (product, slug) => {
   if (norm === 'corset-tops' || norm === 'corset') {
     if (normalizedCats.some((c) => c.includes('corset'))) return true;
     return pTitle.includes('corset') || pCatName.includes('corset');
+  }
+
+  if (norm === 'top' || norm === 'tops') {
+    const pv = product.pieceVariants || product.piece_variants;
+    return Boolean(pv?.enabled && pv?.options?.top?.enabled);
+  }
+
+  if (norm === 'bottom' || norm === 'bottoms') {
+    const pv = product.pieceVariants || product.piece_variants;
+    return Boolean(pv?.enabled && pv?.options?.bottom?.enabled);
   }
 
   // Fallback for custom or ID categories
@@ -365,12 +377,42 @@ export const CategoryPage = ({ defaultCategory }) => {
   const toggleSize = (sz) => selectOnly('size', sz);
   const toggleWearItTwoWays = () => selectOnly('twoWays', true);
 
+  const matchedCategoryObj = useMemo(() => {
+    const norm = currentSlug.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
+    return categories.find((c) => {
+      const cSlug = (c.slug || c.name || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
+      return cSlug === norm;
+    }) || null;
+  }, [currentSlug, categories]);
+
+  const canonicalCategoryPath = useMemo(() => {
+    const known = CANONICAL_COLLECTIONS.find((c) => c.slug === currentSlug);
+    if (known) return known.path;
+    return currentSlug ? `/category/${currentSlug}` : '/category/all';
+  }, [currentSlug]);
+
+  const seoMetaTitle = (matchedCategoryObj?.metaTitle || matchedCategoryObj?.meta_title || '').trim() || `${categoryTitle} Collection | House of Urvaah`;
+  const seoMetaDescription = (matchedCategoryObj?.metaDescription || matchedCategoryObj?.meta_description || '').trim()
+    || (matchedCategoryObj?.description ? matchedCategoryObj.description.trim().slice(0, 160) : '')
+    || `Explore the ${categoryTitle} collection at House of Urvaah. Handcrafted festive ensembles, minimalist co-ord sets, and contemporary women's designer apparel.`;
+  const seoImageAlt = (matchedCategoryObj?.imageAlt || matchedCategoryObj?.image_alt || '').trim() || `${categoryTitle} collection by House of Urvaah`;
+
   return (
     <main className="w-full min-h-screen bg-white font-serif select-none pt-24 sm:pt-28 md:pt-32 pb-20">
       <SEOHead
-        title={`${categoryTitle} Collection | House of Urvaah`}
-        description={`Explore the ${categoryTitle} collection at House of Urvaah. Handcrafted festive ensembles, minimalist co-ord sets, and contemporary women's designer apparel.`}
+        title={seoMetaTitle}
+        description={seoMetaDescription}
         keywords={`House of Urvaah, ${categoryTitle}, luxury clothing, designer fashion`}
+        canonicalUrl={`https://houseofurvaah.com${canonicalCategoryPath}`}
+        ogImage={matchedCategoryObj?.category_image || matchedCategoryObj?.image_url || undefined}
+        ogImageAlt={seoImageAlt}
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: seoMetaTitle,
+          description: seoMetaDescription,
+          url: `https://houseofurvaah.com${canonicalCategoryPath}`
+        }}
       />
 
       <div className="max-w-[1800px] mx-auto px-4 sm:px-6 md:px-12">
@@ -661,6 +703,11 @@ export const CategoryPage = ({ defaultCategory }) => {
                 product={product}
                 hideColorDots={true}
                 hideOriginalPrice={false}
+                pieceOptionParam={
+                  currentSlug === 'top' || currentSlug === 'tops'
+                    ? 'top'
+                    : (currentSlug === 'bottom' || currentSlug === 'bottoms' ? 'bottom' : '')
+                }
               />
             ))}
           </motion.div>
