@@ -138,7 +138,7 @@ export const StockNotificationModal = ({
 
         {/* Modal Header */}
         <div className="text-center mb-6">
-          <span className="text-[10px] font-serif tracking-[0.25em] text-neutral-400 uppercase block mb-1">
+          <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-1">
             HOUSE OF URVAAH
           </span>
           <h2 id="stock-modal-title" className="text-lg sm:text-xl font-normal font-serif tracking-widest uppercase text-neutral-900">

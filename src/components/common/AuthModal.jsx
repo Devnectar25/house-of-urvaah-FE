@@ -38,6 +38,7 @@ export const AuthModal = () => {
   const [lastName, setLastName] = useState('');
   const [phone, setPhone] = useState('');
   const [isConsentChecked, setIsConsentChecked] = useState(false);
+  const [consentAcceptedAt, setConsentAcceptedAt] = useState(null);
 
   // UI status state
   const [fieldErrors, setFieldErrors] = useState({});
@@ -72,6 +73,7 @@ export const AuthModal = () => {
       setLastName('');
       setPhone('');
       setIsConsentChecked(false);
+      setConsentAcceptedAt(null);
       setOtpDigits(['', '', '', '', '', '']);
       setResendCountdown(60);
       setCanResend(false);
@@ -220,7 +222,11 @@ export const AuthModal = () => {
     try {
       const res = await apiClient('/api/auth/verify-otp', {
         method: 'POST',
-        body: JSON.stringify({ email: email.trim(), otp: otpString }),
+        body: JSON.stringify({
+          email: email.trim(),
+          otp: otpString,
+          policyAcceptedAt: consentAcceptedAt,
+        }),
       });
 
       if (res.requiresDetails) {
@@ -334,6 +340,7 @@ export const AuthModal = () => {
           firstName: firstName.trim(),
           lastName: lastName.trim(),
           phone: cleanPhone,
+          policyAcceptedAt: consentAcceptedAt,
         }),
       });
 
@@ -498,7 +505,9 @@ export const AuthModal = () => {
                             type="checkbox"
                             checked={isConsentChecked}
                             onChange={(e) => {
-                              setIsConsentChecked(e.target.checked);
+                              const checked = e.target.checked;
+                              setIsConsentChecked(checked);
+                              setConsentAcceptedAt(checked ? new Date().toISOString() : null);
                               if (fieldErrors.consent) {
                                 setFieldErrors((prev) => ({ ...prev, consent: '' }));
                               }

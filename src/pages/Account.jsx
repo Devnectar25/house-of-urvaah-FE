@@ -1842,7 +1842,7 @@ export const Account = () => {
   if (!user) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-8 pt-32 text-center font-serif bg-white">
-        <span className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 block mb-2">
+        <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-2">
           HOUSE OF URVAAH
         </span>
         <h1 className="text-2xl sm:text-3xl font-serif tracking-[0.15em] uppercase mb-4 text-brand-dark">
@@ -3447,8 +3447,8 @@ export const Account = () => {
 
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] tracking-[0.25em] font-serif uppercase px-2.5 py-0.5 bg-black text-white font-semibold">
-                  PRIVILÈGE VIP MEMBER
+                <span className="text-[10px] tracking-[0.25em] font-serif uppercase text-[#B8860B] font-semibold">
+                  PRIVILEGE VIP MEMBER
                 </span>
               </div>
               <h1 className="text-xl sm:text-2xl font-serif tracking-[0.12em] uppercase text-black font-semibold">

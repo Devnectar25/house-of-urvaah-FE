@@ -4795,7 +4795,7 @@ export const Checkout = () => {
 
                 {/* Header */}
                 <div className="mb-5">
-                  <span className="text-[10px] font-serif tracking-[0.25em] text-neutral-400 uppercase block mb-1">
+                  <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-1">
                     HOUSE OF URVAAH
                   </span>
                   <div className="flex items-center gap-2.5">
@@ -5979,7 +5979,7 @@ export const Checkout = () => {
 
                 {/* Header */}
                 <div className="mb-5">
-                  <span className="text-[10px] font-serif tracking-[0.25em] text-neutral-400 uppercase block mb-1">
+                  <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-1">
                     HOUSE OF URVAAH
                   </span>
                   <div className="flex items-center gap-2.5">
