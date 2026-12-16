@@ -331,6 +331,7 @@ export const AdminCustomers = () => {
                 <th className="py-2.5 px-3">Contact Info</th>
                 <th className="py-2.5 px-3">Address</th>
                 <th className="py-2.5 px-3 whitespace-nowrap">Joined Date</th>
+                <th className="py-2.5 px-3 whitespace-nowrap">Policy Consent</th>
                 <th className="py-2.5 px-2 text-center whitespace-nowrap">Orders</th>
                 <th className="py-2.5 px-3 whitespace-nowrap">Total Spent</th>
                 <th className="py-2.5 px-2 text-center whitespace-nowrap">Status</th>
@@ -355,6 +356,9 @@ export const AdminCustomers = () => {
                     <td className="py-3 px-3">
                       <div className="h-4 bg-neutral-200 rounded w-20" />
                     </td>
+                    <td className="py-3 px-3">
+                      <div className="h-4 bg-neutral-200 rounded w-24" />
+                    </td>
                     <td className="py-3 px-2 text-center">
                       <div className="h-4 bg-neutral-200 rounded w-8 mx-auto" />
                     </td>
@@ -371,7 +375,7 @@ export const AdminCustomers = () => {
                 ))
               ) : paginatedCustomers.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="py-16 text-center">
+                  <td colSpan={9} className="py-16 text-center">
                     <Users className="w-12 h-12 text-neutral-300 mx-auto mb-3" />
                     <h3 className="text-sm font-semibold text-brand-dark mb-1">No customers found</h3>
                     <p className="text-xs text-neutral-500 max-w-xs mx-auto">
@@ -444,6 +448,30 @@ export const AdminCustomers = () => {
 
                       <td className="py-2.5 px-3 text-xs text-neutral-600 whitespace-nowrap">
                         <div className="text-[11px] font-medium leading-tight">{memberDate}</div>
+                      </td>
+
+                      <td className="py-2.5 px-3 text-xs text-neutral-600 whitespace-nowrap">
+                        {user.policyAcceptedAt ? (
+                          <div>
+                            <div className="text-[11px] font-medium text-neutral-800 leading-tight">
+                              {new Date(user.policyAcceptedAt).toLocaleDateString('en-IN', {
+                                year: 'numeric',
+                                month: 'short',
+                                day: 'numeric',
+                              })}
+                            </div>
+                            <div className="text-[10px] text-neutral-500 mt-0.5">
+                              {new Date(user.policyAcceptedAt).toLocaleTimeString('en-IN', {
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                second: '2-digit',
+                                hour12: true,
+                              })}
+                            </div>
+                          </div>
+                        ) : (
+                          <span className="text-[11px] text-neutral-400 italic">Not recorded</span>
+                        )}
                       </td>
 
                       <td className="py-2.5 px-2 text-center text-xs font-semibold text-brand-dark whitespace-nowrap">
@@ -638,6 +666,22 @@ export const AdminCustomers = () => {
                     <div>
                       <span className="text-neutral-400 block text-[10px] uppercase">Total Spent</span>
                       <span className="font-bold text-brand-dark">₹{(selectedCustomer.totalSpent || 0).toLocaleString('en-IN')}</span>
+                    </div>
+                    <div className="col-span-2">
+                      <span className="text-neutral-400 block text-[10px] uppercase">Policy Consent (T&amp;C, Privacy &amp; Cookie)</span>
+                      <span className="font-medium text-neutral-800">
+                        {selectedCustomer.policyAcceptedAt
+                          ? new Date(selectedCustomer.policyAcceptedAt).toLocaleString('en-IN', {
+                              year: 'numeric',
+                              month: 'short',
+                              day: 'numeric',
+                              hour: '2-digit',
+                              minute: '2-digit',
+                              second: '2-digit',
+                              hour12: true,
+                            })
+                          : 'Not recorded'}
+                      </span>
                     </div>
                   </div>
                 </div>

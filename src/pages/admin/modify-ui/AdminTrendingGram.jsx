@@ -917,9 +917,6 @@ export const AdminTrendingGram = () => {
                         <span className="text-[10px] tracking-widest uppercase text-white/70 block">
                           @houseofurvaah
                         </span>
-                        <h4 className="text-xs font-bold uppercase font-admin leading-snug truncate">
-                          {post.title || '(No Title)'}
-                        </h4>
                       </div>
                     </div>
                   </div>
@@ -1151,29 +1148,6 @@ export const AdminTrendingGram = () => {
                     </label>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <span className="text-[9px] uppercase tracking-wider text-white/60 block mb-0.5">Style Tag</span>
-                      <input
-                        type="text"
-                        value={formData.title}
-                        onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                        placeholder="CORSET TOPS"
-                        className="w-full px-2.5 py-1 bg-white/10 border border-white/20 rounded-lg text-xs text-white placeholder-white/40 focus:outline-none focus:bg-white/20 font-admin uppercase"
-                      />
-                    </div>
-                    <div>
-                      <span className="text-[9px] uppercase tracking-wider text-white/60 block mb-0.5">Caption</span>
-                      <input
-                        type="text"
-                        value={formData.caption}
-                        onChange={(e) => setFormData({ ...formData, caption: e.target.value })}
-                        placeholder="STUDIO EDIT • ..."
-                        className="w-full px-2.5 py-1 bg-white/10 border border-white/20 rounded-lg text-xs text-white placeholder-white/40 focus:outline-none focus:bg-white/20"
-                      />
-                    </div>
-                  </div>
-
                   <div>
                     <span className="text-[9px] uppercase tracking-wider text-white/60 block mb-0.5">Instagram Link</span>
                     <input
@@ -1226,13 +1200,6 @@ export const AdminTrendingGram = () => {
                       </div>
                       <span className="text-[9px] text-neutral-300 font-normal">House of Urvaah</span>
                     </div>
-                  </div>
-
-                  {/* Badge showing current Style Tag */}
-                  <div className="hidden sm:block text-right">
-                    <span className="text-[10px] tracking-widest uppercase text-white/70 block">
-                      {formData.title || 'STYLE EDIT'}
-                    </span>
                   </div>
                 </div>
               )}

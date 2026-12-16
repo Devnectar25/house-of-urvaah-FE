@@ -284,6 +284,24 @@ export const AdminLeads = () => {
     }
   };
 
+  const formatConsentDateTime = (dateString) => {
+    if (!dateString) return null;
+    try {
+      const d = new Date(dateString);
+      if (Number.isNaN(d.getTime())) return null;
+      return d.toLocaleString('en-IN', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+    } catch {
+      return null;
+    }
+  };
+
   return (
     <div className="space-y-6 pb-12 font-sans text-brand-dark">
       {/* Toast Notification */}
@@ -454,7 +472,7 @@ export const AdminLeads = () => {
                 <th className="py-3 px-4">Contact Info</th>
                 <th className="py-3 px-4">Enquiry Subject</th>
                 <th className="py-3 px-4">Message Snippet</th>
-                <th className="py-3 px-4">Received Date</th>
+                <th className="py-3 px-4">Policy Consent / Received Date</th>
                 <th className="py-3 px-4 text-center">Status</th>
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
@@ -568,12 +586,21 @@ export const AdminLeads = () => {
                       </p>
                     </td>
 
-                    {/* Received Date */}
-                    <td className="py-3.5 px-4 text-xs text-neutral-600 whitespace-nowrap">
+                    {/* Received Date & Policy Consent */}
+                    <td className="py-3.5 px-4 text-xs text-neutral-600 whitespace-nowrap space-y-1">
                       <div className="flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
                         <span>{formatDate(lead.created_at)}</span>
                       </div>
+                      {formatConsentDateTime(lead.policy_accepted_at || lead.policyAcceptedAt) && (
+                        <div
+                          className="flex items-center gap-1.5 text-[11px] text-emerald-700"
+                          title="Policy Consent Accepted (T&C, Privacy & Cookie)"
+                        >
+                          <CheckCircle2 className="w-3 h-3 shrink-0" />
+                          <span>Consent: {formatConsentDateTime(lead.policy_accepted_at || lead.policyAcceptedAt)}</span>
+                        </div>
+                      )}
                     </td>
 
                     {/* Status Pill with Quick Switch */}
@@ -799,6 +826,21 @@ export const AdminLeads = () => {
                   <Clock className="w-3.5 h-3.5" />
                   <span>Received {formatDate(selectedLead.created_at)}</span>
                 </div>
+              </div>
+
+              {/* Policy Consent */}
+              <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-neutral-50 border border-neutral-200 rounded-xl text-xs">
+                <span className="text-neutral-500 font-medium">
+                  Policy Consent (T&amp;C, Privacy &amp; Cookie)
+                </span>
+                {formatConsentDateTime(selectedLead.policy_accepted_at || selectedLead.policyAcceptedAt) ? (
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    <span>Accepted on {formatConsentDateTime(selectedLead.policy_accepted_at || selectedLead.policyAcceptedAt)}</span>
+                  </span>
+                ) : (
+                  <span className="text-neutral-400 italic">Not recorded</span>
+                )}
               </div>
 
               {/* Inquiry Message Box */}

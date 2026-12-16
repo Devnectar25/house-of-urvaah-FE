@@ -145,7 +145,7 @@ const PlaceholderPage = ({ title }) => (
       description={`House of Urvaah ${title} page.`}
       noindex={true}
     />
-    <span className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 font-serif mb-2">
+    <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-2">
       HOUSE OF URVAAH
     </span>
     <h1 className="text-2xl font-serif tracking-[0.2em] uppercase mb-4 text-brand-dark">

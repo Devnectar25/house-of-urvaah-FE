@@ -1029,7 +1029,7 @@ export const ProductDetail = () => {
   if (!product) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center p-8 pt-32 text-center font-serif">
-        <span className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 mb-2">
+        <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-2">
           HOUSE OF URVAAH
         </span>
         <h1 className="text-2xl tracking-[0.2em] uppercase mb-4 text-brand-dark font-normal">
@@ -1649,7 +1649,7 @@ export const ProductDetail = () => {
           >
             {/* 1. PRODUCT TITLE & BRAND */}
             <div>
-              <span className="text-xs font-serif tracking-[0.25em] uppercase text-neutral-400 block mb-1 font-medium">
+              <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-1">
                 HOUSE OF URVAAH
               </span>
               <h1 className="text-xl sm:text-2xl lg:text-3xl font-normal tracking-[0.06em] uppercase text-brand-dark leading-tight">
@@ -2219,7 +2219,7 @@ export const ProductDetail = () => {
               <X className="w-5 h-5" />
             </button>
 
-            <span className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 block mb-1">
+            <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-1">
               HOUSE OF URVAAH
             </span>
             <h2 className="text-base font-bold tracking-[0.2em] uppercase text-brand-dark mb-2.5 border-b border-neutral-200 pb-2.5">

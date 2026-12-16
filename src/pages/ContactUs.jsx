@@ -5,6 +5,8 @@ import {
   Mail,
   Phone,
   Clock,
+  Building2,
+  MapPin,
   ArrowRight,
   CheckCircle2,
   Loader2,
@@ -30,6 +32,7 @@ export const ContactUs = () => {
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isConsentChecked, setIsConsentChecked] = useState(false);
+  const [consentAcceptedAt, setConsentAcceptedAt] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
 
@@ -175,6 +178,7 @@ export const ContactUs = () => {
           phone: formData.phone,
           subject: finalSubject,
           message: formData.message,
+          policyAcceptedAt: consentAcceptedAt || new Date().toISOString(),
         }),
       });
 
@@ -184,6 +188,7 @@ export const ContactUs = () => {
       setCustomSubject('');
       setCustomSubjectError('');
       setIsConsentChecked(false);
+      setConsentAcceptedAt(null);
       setFormData({
         name: '',
         email: '',
@@ -415,7 +420,9 @@ export const ContactUs = () => {
                       type="checkbox"
                       checked={isConsentChecked}
                       onChange={(e) => {
-                        setIsConsentChecked(e.target.checked);
+                        const checked = e.target.checked;
+                        setIsConsentChecked(checked);
+                        setConsentAcceptedAt(checked ? new Date().toISOString() : null);
                         if (submitError) setSubmitError(null);
                       }}
                       className="mt-0.5 w-4 h-4 accent-black border-neutral-300 rounded-none cursor-pointer shrink-0"
@@ -477,77 +484,63 @@ export const ContactUs = () => {
             )}
           </motion.div>
 
-          {/* Right Column: Store Flagships & Contacts */}
+          {/* Right Column: Contact Details */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex flex-col space-y-10"
+            className="lg:col-span-5 flex flex-col space-y-6"
           >
-            {/* Customer Care Channels */}
-            <div className="space-y-6">
-              <h3 className="text-xl font-serif tracking-[0.15em] uppercase text-[#111111]">
-                {contactInfo.concierge?.section_title || 'CUSTOMER CARE'}
-              </h3>
-
-              <div className="space-y-4 text-xs font-serif text-neutral-800 font-normal">
-                <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-neutral-800 mt-0.5 shrink-0 stroke-[1.75]" />
-                  <div>
-                    <span className="block font-semibold uppercase text-neutral-900 tracking-wider">EMAIL CUSTOMER CARE</span>
-                    <a href={`mailto:${contactInfo.concierge?.email || 'houseofurvaah@gmail.com'}`} className="hover:underline text-neutral-800 font-medium block mt-0.5">
-                      {contactInfo.concierge?.email || 'houseofurvaah@gmail.com'}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-neutral-800 mt-0.5 shrink-0 stroke-[1.75]" />
-                  <div>
-                    <span className="block font-semibold uppercase text-neutral-900 tracking-wider">DIRECT HOTLINE</span>
-                    <a href={`tel:${(contactInfo.concierge?.phone || '+91 98333 25657').replace(/\s+/g, '')}`} className="hover:underline text-neutral-800 font-medium block mt-0.5">
-                      {contactInfo.concierge?.phone || '+91 98333 25657'}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-neutral-800 mt-0.5 shrink-0 stroke-[1.75]" />
-                  <div>
-                    <span className="block font-semibold uppercase text-neutral-900 tracking-wider">CUSTOMER CARE HOURS</span>
-                    <span className="block text-neutral-800 font-medium mt-0.5">
-                      {contactInfo.concierge?.hours || 'Monday – Saturday: 10:00 AM – 7:00 PM IST'}
-                    </span>
-                  </div>
+            <div className="space-y-5 text-xs font-serif text-neutral-800 font-normal">
+              <div className="flex items-start gap-3">
+                <Building2 className="w-4 h-4 text-neutral-800 mt-0.5 shrink-0 stroke-[1.75]" />
+                <div>
+                  <span className="block font-semibold uppercase text-neutral-900 tracking-wider">NAME</span>
+                  <span className="block text-neutral-800 font-medium mt-0.5">
+                    House Of Urvaah
+                  </span>
                 </div>
               </div>
-            </div>
 
-            {/* Store Address */}
-            <div className="space-y-6">
-              <h3 className="text-xl font-serif tracking-[0.15em] uppercase text-[#111111]">
-                ADDRESS
-              </h3>
+              <div className="flex items-start gap-3">
+                <Mail className="w-4 h-4 text-neutral-800 mt-0.5 shrink-0 stroke-[1.75]" />
+                <div>
+                  <span className="block font-semibold uppercase text-neutral-900 tracking-wider">EMAIL</span>
+                  <a href={`mailto:${contactInfo.concierge?.email || 'houseofurvaah@yahoo.com'}`} className="hover:underline text-neutral-800 font-medium block mt-0.5">
+                    {contactInfo.concierge?.email || 'houseofurvaah@yahoo.com'}
+                  </a>
+                </div>
+              </div>
 
-              <div className="space-y-6 text-xs font-serif font-normal text-neutral-800 border-l-2 border-neutral-400 pl-4">
-                {(contactInfo.boutiques?.locations || [])
-                  .filter((loc) => loc.is_active !== false)
-                  .map((loc) => (
-                    <div key={loc.id || loc.name}>
-                      <h4 className="font-semibold uppercase text-neutral-900 tracking-wider text-sm mb-1">
-                        {loc.name}
-                      </h4>
-                      <p className="leading-relaxed text-neutral-800 whitespace-pre-line">
-                        {loc.address ? loc.address
-                          .replace(/Eastern winds[\s\S]*?(Mumbai\s*400070|Mumbai\s*-\s*400070)/i, 'Mumbai, Maharashtra, India 400070')
-                          .replace('Mumbai - 400070', 'Mumbai, Maharashtra, India 400070')
-                          .replace(/Maharashtra\s*,?\s*400070/i, 'Maharashtra, India 400070')
-                          .replace('Eastern winds, 1402, E wing, Kurla East', 'Eastern winds, 1402, E wing,\nKurla East')
-                          .replace('Kala Ghoda Arts District, Colaba Causeway', 'Kala Ghoda Arts District,\nColaba Causeway') : ''}
-                      </p>
-                    </div>
-                  ))}
+              <div className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-neutral-800 mt-0.5 shrink-0 stroke-[1.75]" />
+                <div>
+                  <span className="block font-semibold uppercase text-neutral-900 tracking-wider">ADDRESS</span>
+                  <span className="block text-neutral-800 font-medium mt-0.5 leading-relaxed">
+                    Eastern Winds, E-1402, Kurla East, Mumbai 400070
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Phone className="w-4 h-4 text-neutral-800 mt-0.5 shrink-0 stroke-[1.75]" />
+                <div>
+                  <span className="block font-semibold uppercase text-neutral-900 tracking-wider">CUSTOMER CARE</span>
+                  <a href={`tel:${(contactInfo.concierge?.phone || '+91 98333 25657').replace(/\s+/g, '')}`} className="hover:underline text-neutral-800 font-medium block mt-0.5">
+                    {contactInfo.concierge?.phone || '+91 98333 25657'}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Clock className="w-4 h-4 text-neutral-800 mt-0.5 shrink-0 stroke-[1.75]" />
+                <div>
+                  <span className="block font-semibold uppercase text-neutral-900 tracking-wider">CUSTOMER CARE HOURS</span>
+                  <span className="block text-neutral-800 font-medium mt-0.5">
+                    {contactInfo.concierge?.hours || 'Monday – Saturday: 10:00 AM – 7:00 PM IST'}
+                  </span>
+                </div>
               </div>
             </div>
           </motion.div>

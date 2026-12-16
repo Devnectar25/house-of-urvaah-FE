@@ -290,9 +290,7 @@ export const CartDrawer = () => {
                     return (
                   <div
                     key={`${item.product.id}-${item.selectedSize}-${idx}`}
-                    className={`py-4 first:pt-2 last:pb-0 flex gap-3 transition-opacity ${
-                      isItemSelected ? 'opacity-100' : 'opacity-60'
-                    }`}
+                    className="py-4 first:pt-2 last:pb-0 flex gap-3"
                   >
                     <input
                       type="checkbox"
@@ -332,13 +330,13 @@ export const CartDrawer = () => {
                               className={`p-1 rounded-full hover:bg-neutral-100 transition-colors cursor-pointer ${
                                 isInWishlist(item.product.id)
                                   ? 'text-red-600'
-                                  : 'text-neutral-400 hover:text-neutral-900'
+                                  : 'text-neutral-700 hover:text-black'
                               }`}
                               title="Move to Wishlist"
                               aria-label="Move to Wishlist"
                             >
                               <Heart
-                                className={`w-3.5 h-3.5 transition-colors ${
+                                className={`w-4 h-4 stroke-[1.9] transition-colors ${
                                   isInWishlist(item.product.id) ? 'fill-red-600 text-red-600' : ''
                                 }`}
                               />
@@ -348,11 +346,11 @@ export const CartDrawer = () => {
                             <button
                               type="button"
                               onClick={() => removeFromCart(item.product.id, item.selectedSize, item.pieceOption)}
-                              className="text-neutral-400 hover:text-red-700 transition-colors p-1 rounded-full hover:bg-neutral-100 cursor-pointer"
+                              className="text-neutral-700 hover:text-red-700 transition-colors p-1 rounded-full hover:bg-neutral-100 cursor-pointer"
                               title="Remove item"
                               aria-label="Remove item"
                             >
-                              <Trash2 className="w-3.5 h-3.5 stroke-[1.75]" />
+                              <Trash2 className="w-4 h-4 stroke-[1.9]" />
                             </button>
                           </div>
                         </div>

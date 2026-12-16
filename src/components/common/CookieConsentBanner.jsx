@@ -186,7 +186,7 @@ export const CookieConsentBanner = () => {
               {/* Header */}
               <div className="px-5 py-4 sm:px-6 border-b border-neutral-200 flex items-center justify-between bg-[#FAF8F3]">
                 <div>
-                  <span className="text-[10px] tracking-[0.25em] uppercase text-neutral-500 block">
+                  <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-1">
                     HOUSE OF URVAAH
                   </span>
                   <h3 className="text-sm sm:text-base font-normal tracking-[0.15em] uppercase text-[#111111]">

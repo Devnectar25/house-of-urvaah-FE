@@ -415,14 +415,8 @@ const VideoCard = ({ item, isActive, isMobile, isSectionInView, onOpenLook, onEn
       </div>
 
       {/* Bottom Editorial Content Scrim Overlay */}
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-4 sm:p-5 pt-16 flex flex-col justify-end text-left z-10">
-        <span className="text-[10px] tracking-[0.25em] text-white/75 uppercase font-sans mb-1">
-          {item.category}
-        </span>
-        <h3 className="text-base sm:text-lg font-serif tracking-[0.15em] text-white font-normal uppercase leading-tight">
-          {item.title}
-        </h3>
-        <div className="mt-2.5 pt-1">
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-4 sm:p-5 pt-12 flex flex-col justify-end text-left z-10">
+        <div>
           <button
             type="button"
             onClick={handleShopLookClick}
@@ -1320,9 +1314,8 @@ export const TrendingOnGram = () => {
         <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-1">
           AS SEEN ON INSTAGRAM
         </span>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl text-black flex items-baseline">
-          <span className="font-parfumerie capitalize inline-block mr-2">Trending</span>
-          <span className="font-le-jour">on the gram</span>
+        <h2 className="section-heading font-serif tracking-[0.1em] text-brand-dark uppercase">
+          TRENDING ON THE GRAM
         </h2>
       </div>
 

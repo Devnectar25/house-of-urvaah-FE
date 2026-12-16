@@ -118,7 +118,7 @@ export const Wishlist = () => {
           description="View your saved House of Urvaah items."
           noindex={true}
         />
-        <span className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 block mb-2">
+        <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-2">
           HOUSE OF URVAAH
         </span>
         <h1 className="text-2xl sm:text-3xl font-serif tracking-[0.15em] uppercase mb-4 text-brand-dark">

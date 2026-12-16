@@ -299,9 +299,8 @@ export const CategoryGrid = () => {
         <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-1">
           HOUSE OF URVAAH
         </span>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl text-black flex items-baseline flex-wrap">
-          <span className="font-parfumerie capitalize inline-block mr-3.5 sm:mr-4">Recommended</span>
-          <span className="font-le-jour lowercase">for you</span>
+        <h2 className="section-heading font-serif tracking-[0.1em] text-brand-dark uppercase">
+          RECOMMENDED FOR YOU
         </h2>
       </div>
 
