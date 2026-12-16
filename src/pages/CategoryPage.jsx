@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { SEOHead } from '../components/common/SEOHead';
 import { ProductCard } from '../components/common/ProductCard';
+import SectionBackButton from '../components/common/SectionBackButton';
 import { productApi } from '../services/productApi';
 import { apiClient } from '../lib/apiClient';
 import { isNewArrival, compareNewestFirst } from '../utils/newArrival';
@@ -109,6 +110,7 @@ export const CategoryPage = ({ defaultCategory }) => {
   const navigate = useNavigate();
 
   const currentSlug = (slug || defaultCategory || 'all').toLowerCase().trim();
+  const isCorsetCategory = currentSlug.includes('corset');
 
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
@@ -416,6 +418,11 @@ export const CategoryPage = ({ defaultCategory }) => {
       />
 
       <div className="max-w-[1800px] mx-auto px-4 sm:px-6 md:px-12">
+        {/* Back to Originating Home Section */}
+        <div className="mb-5 pb-3 border-b border-neutral-100 flex items-center justify-between">
+          <SectionBackButton />
+        </div>
+
         {/* Editorial Collection Header */}
         <div className="mb-6 sm:mb-8">
           <div className="flex items-center gap-2 mb-2">
@@ -479,19 +486,21 @@ export const CategoryPage = ({ defaultCategory }) => {
                 <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${isFilterPanelOpen ? 'rotate-180' : ''}`} />
               </button>
 
-              <button
-                type="button"
-                onClick={toggleWearItTwoWays}
-                aria-pressed={isWearItTwoWays}
-                className={`inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-[10px] font-semibold tracking-[0.14em] uppercase transition-colors border cursor-pointer select-none ${
-                  isWearItTwoWays
-                    ? 'bg-ui-selected-bg text-black border-ui-selected'
-                    : 'bg-white text-neutral-800 border-neutral-300 hover:border-black'
-                }`}
-              >
-                <span>Wear it 2 ways</span>
-                {isWearItTwoWays && <Check className="w-3 h-3 stroke-[2.5]" />}
-              </button>
+              {!isCorsetCategory && (
+                <button
+                  type="button"
+                  onClick={toggleWearItTwoWays}
+                  aria-pressed={isWearItTwoWays}
+                  className={`inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-[10px] font-semibold tracking-[0.14em] uppercase transition-colors border cursor-pointer select-none ${
+                    isWearItTwoWays
+                      ? 'bg-ui-selected-bg text-black border-ui-selected'
+                      : 'bg-white text-neutral-800 border-neutral-300 hover:border-black'
+                  }`}
+                >
+                  <span>Wear it 2 ways</span>
+                  {isWearItTwoWays && <Check className="w-3 h-3 stroke-[2.5]" />}
+                </button>
+              )}
             </div>
 
             {hasActiveFilters && (

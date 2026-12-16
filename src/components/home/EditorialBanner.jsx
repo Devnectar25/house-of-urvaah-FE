@@ -315,7 +315,14 @@ export const EditorialBanner = () => {
                     <Link
                       key={item.id || idx}
                       to={`/true-to-fabric/${targetSlug}`}
-                      state={{ videoName: item.name, tag: item.tag }}
+                      state={{ videoName: item.name, tag: item.tag, fromSection: 'editorial', fromScrollY: window.scrollY || 0 }}
+                      onClick={() => {
+                        try {
+                          sessionStorage.setItem('urvaah_home_last_section', 'editorial');
+                          sessionStorage.setItem('urvaah_home_scroll_y', String(window.scrollY || 0));
+                          sessionStorage.setItem('urvaah_home_should_restore', 'true');
+                        } catch {}
+                      }}
                       data-video-card="true"
                       aria-label={`Explore all outfits crafted in ${item.tag || item.name} fabric`}
                       className="relative block flex-shrink-0 w-full min-w-full sm:min-w-[calc(50%-5px)] sm:w-[calc(50%-5px)] md:min-w-[calc(33.333%-7px)] md:w-[calc(33.333%-7px)] snap-start aspect-[9/14] overflow-hidden bg-surface-fog group select-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-ui-focus focus:ring-offset-2 transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 text-left"
@@ -450,6 +457,14 @@ export const EditorialBanner = () => {
             <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full sm:w-auto">
               <Link
                 to={fabricConfig?.button_link || "/true-to-fabric"}
+                state={{ fromSection: 'editorial', fromScrollY: window.scrollY || 0 }}
+                onClick={() => {
+                  try {
+                    sessionStorage.setItem('urvaah_home_last_section', 'editorial');
+                    sessionStorage.setItem('urvaah_home_scroll_y', String(window.scrollY || 0));
+                    sessionStorage.setItem('urvaah_home_should_restore', 'true');
+                  } catch {}
+                }}
                 className="w-full sm:w-auto inline-flex items-center justify-center font-medium text-xs px-6 py-3 tracking-widest uppercase bg-neutral-900 text-white hover:bg-neutral-800 transition-colors cursor-pointer select-none"
               >
                 {fabricConfig?.button_text || 'EXPLORE FABRICS'}

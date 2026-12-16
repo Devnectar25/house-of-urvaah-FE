@@ -2082,28 +2082,45 @@ export const ProductDetail = () => {
                     <div className={`mt-3 overflow-hidden rounded-lg border border-neutral-200/80 bg-white shadow-2xs`}>
                       <table className="w-full text-xs sm:text-sm font-sans text-left border-collapse">
                         <tbody className="divide-y divide-neutral-200/70">
-                          {additionalInfoList.map((row, idx) => (
-                            <tr
-                              key={idx}
-                              className={`transition-colors hover:bg-neutral-50/80 ${idx % 2 === 0 ? 'bg-white' : 'bg-neutral-50/50'
-                                }`}
-                            >
-                              {row.title ? (
-                                <>
-                                  <td className="py-2 px-3 sm:px-3.5 font-semibold text-neutral-900 w-28 sm:w-36 align-top border-r border-neutral-200/60 shrink-0 whitespace-nowrap">
-                                    {row.title}
-                                  </td>
-                                  <td className="py-2 px-3 sm:px-3.5 text-neutral-600 align-top">
-                                    {row.value}
-                                  </td>
-                                </>
+                          {additionalInfoList.map((row, idx) => {
+                            const points = String(row.value || '')
+                              .split(/\r?\n/)
+                              .map((pt) => pt.replace(/^[-*•]\s+/, '').trim())
+                              .filter(Boolean);
+                            const renderedValue =
+                              points.length > 1 ? (
+                                <ul className="list-disc pl-4 space-y-1">
+                                  {points.map((pt, pIdx) => (
+                                    <li key={pIdx}>{pt}</li>
+                                  ))}
+                                </ul>
                               ) : (
-                                <td colSpan={2} className="py-2 px-3 sm:px-3.5 text-neutral-600 align-top">
-                                  {row.value}
-                                </td>
-                              )}
-                            </tr>
-                          ))}
+                                points[0] || row.value
+                              );
+
+                            return (
+                              <tr
+                                key={idx}
+                                className={`transition-colors hover:bg-neutral-50/80 ${idx % 2 === 0 ? 'bg-white' : 'bg-neutral-50/50'
+                                  }`}
+                              >
+                                {row.title ? (
+                                  <>
+                                    <td className="py-2 px-3 sm:px-3.5 font-semibold text-neutral-900 w-28 sm:w-36 align-top border-r border-neutral-200/60 shrink-0 whitespace-nowrap">
+                                      {row.title}
+                                    </td>
+                                    <td className="py-2 px-3 sm:px-3.5 text-neutral-600 align-top">
+                                      {renderedValue}
+                                    </td>
+                                  </>
+                                ) : (
+                                  <td colSpan={2} className="py-2 px-3 sm:px-3.5 text-neutral-600 align-top">
+                                    {renderedValue}
+                                  </td>
+                                )}
+                              </tr>
+                            );
+                          })}
                         </tbody>
                       </table>
                     </div>
