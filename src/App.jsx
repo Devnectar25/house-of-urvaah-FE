@@ -21,6 +21,7 @@ const QuickViewModal = lazyNamed(() => import('./components/common/QuickViewModa
 const ProductDetailModal = lazyNamed(() => import('./components/common/ProductDetailModal'), 'ProductDetailModal');
 const AuthModal = lazyNamed(() => import('./components/common/AuthModal'), 'AuthModal');
 const CookieConsentBanner = lazyNamed(() => import('./components/common/CookieConsentBanner'), 'CookieConsentBanner');
+const AddedToBagPopup = lazyNamed(() => import('./components/common/AddedToBagPopup'), 'AddedToBagPopup');
 
 // Lazy-loaded storefront routes
 const AboutUs = lazyNamed(() => import('./pages/AboutUs'), 'AboutUs');
@@ -249,6 +250,7 @@ export function StorefrontLayout() {
         <ProductDetailModal />
         <AuthModal />
         <CookieConsentBanner />
+        <AddedToBagPopup />
       </Suspense>
     </div>
   );
