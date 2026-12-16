@@ -15,7 +15,7 @@ export const Button = ({
 
   const variants = {
     primary: 'bg-brand-dark text-white border border-brand-dark hover:bg-white hover:text-black hover:border-black transition-colors duration-300',
-    secondary: 'bg-brand-sand text-brand-dark border border-brand-sand hover:bg-black hover:text-white hover:border-black transition-colors duration-300',
+    secondary: 'bg-brand-powder-blue-tint text-brand-dark border border-brand-powder-blue hover:bg-black hover:text-white hover:border-black transition-colors duration-300',
     // Shopping CTA (Add to Bag, Checkout, Pay): --hou-color-cta* tokens in brand-theme.css
     accent: 'bg-ui-cta text-ui-cta-text border border-ui-cta hover:bg-ui-cta-hover hover:text-ui-cta-hover-text hover:border-ui-cta-hover transition-colors duration-300',
     outline: 'bg-transparent text-brand-dark border border-brand-dark hover:bg-black hover:text-white hover:border-black transition-colors duration-300',

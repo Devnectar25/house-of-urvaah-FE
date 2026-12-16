@@ -122,7 +122,7 @@ export const AboutUs = () => {
       </section>
 
       {/* 3. DISTINCTIVE STANDARDS GRID */}
-      <section className="w-full bg-brand-sand py-8 md:py-12 border-t border-neutral-200/80 mb-0 overflow-hidden">
+      <section className="w-full bg-brand-powder-blue-soft py-8 md:py-12 border-t border-neutral-200/80 mb-0 overflow-hidden">
         <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16">
           <div className="text-center mb-10 md:mb-12">
             <h2 className="section-heading font-serif tracking-[0.1em] text-brand-dark">
@@ -142,7 +142,7 @@ export const AboutUs = () => {
                   transition={{ duration: 0.5, delay: index * 0.08 }}
                   className="flex flex-col items-center text-center p-6 sm:p-8 bg-white border border-neutral-200/80 rounded-xs shadow-sm hover:shadow-md transition-shadow"
                 >
-                  <div className="w-12 h-12 rounded-full bg-surface-bisque flex items-center justify-center mb-4 text-neutral-900 border border-neutral-300/60 shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-brand-powder-blue flex items-center justify-center mb-4 text-brand-powder-blue-ink border border-brand-powder-blue-steel/40 shrink-0">
                     <IconComponent className="w-5 h-5 stroke-[1.5]" />
                   </div>
                   <h3 className="text-sm sm:text-base font-serif tracking-[0.1em] uppercase font-medium text-brand-dark mb-2.5">

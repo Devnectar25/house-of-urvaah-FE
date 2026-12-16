@@ -184,7 +184,7 @@ export const CartDrawer = () => {
             </div>
 
             {/* Free Shipping Meter */}
-            <div className="bg-surface-ivory px-5 sm:px-6 py-3 border-b border-neutral-200/80">
+            <div className="bg-brand-powder-blue-soft px-5 sm:px-6 py-3 border-b border-neutral-200/80">
               <div className="flex justify-between items-center text-xs tracking-wide mb-1.5 font-medium">
                 <span>
                   {freeShippingNeeded === 0 ? (
@@ -276,7 +276,7 @@ export const CartDrawer = () => {
                         type="checkbox"
                         checked={allSelected}
                         onChange={() => (allSelected ? setSelectedCartItemKeys([]) : selectAllCartItems())}
-                        className="w-4 h-4 accent-black border-neutral-300 rounded-none cursor-pointer"
+                        className="w-4 h-4 accent-ui-selected-control border-neutral-300 rounded-none cursor-pointer"
                       />
                       <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.14em] text-neutral-800">
                         Select All ({selectedItems.length}/{cart.length})
@@ -299,7 +299,7 @@ export const CartDrawer = () => {
                       checked={isItemSelected}
                       onChange={() => toggleCartItemSelection(itemKey)}
                       aria-label={`Select ${item.product.name} for checkout`}
-                      className="mt-1 w-4 h-4 accent-black border-neutral-300 rounded-none cursor-pointer shrink-0"
+                      className="mt-1 w-4 h-4 accent-ui-selected-control border-neutral-300 rounded-none cursor-pointer shrink-0"
                     />
                     <img
                       src={getSupabaseMediaUrl(item.product.image)}

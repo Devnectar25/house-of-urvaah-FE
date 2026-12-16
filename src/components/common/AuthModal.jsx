@@ -383,7 +383,7 @@ export const AuthModal = () => {
           className="relative z-10 w-full max-w-md bg-white border border-neutral-200 shadow-2xl overflow-hidden my-auto transition-all duration-300"
         >
           {/* Header Bar */}
-          <div className="relative py-7 px-6 sm:py-8 border-b border-neutral-100 flex items-center justify-center bg-surface-ivory">
+          <div className="relative py-7 px-6 sm:py-8 border-b border-neutral-100 flex items-center justify-center bg-brand-powder-blue-soft">
             <Logo className="h-20 sm:h-24 w-auto" />
             <button
               onClick={() => setIsAuthModalOpen(false)}
@@ -399,7 +399,7 @@ export const AuthModal = () => {
             {user ? (
               /* LOGGED IN USER PROFILE SUMMARY */
               <div className="text-center space-y-6 py-4 font-serif">
-                <div className="w-16 h-16 rounded-full bg-surface-ivory border border-neutral-300 mx-auto flex items-center justify-center text-xl font-medium tracking-widest text-neutral-800">
+                <div className="w-16 h-16 rounded-full bg-brand-powder-blue-soft border border-neutral-300 mx-auto flex items-center justify-center text-xl font-medium tracking-widest text-neutral-800">
                   {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
                 </div>
 
@@ -596,7 +596,7 @@ export const AuthModal = () => {
                             onChange={(e) => handleOtpChange(idx, e.target.value)}
                             onKeyDown={(e) => handleOtpKeyDown(idx, e)}
                             onPaste={handleOtpPaste}
-                            className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-lg sm:text-xl font-bold bg-surface-ivory border ${
+                            className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-lg sm:text-xl font-bold bg-brand-powder-blue-soft border ${
                               digit ? 'border-black bg-white' : 'border-neutral-300'
                             } focus:border-ui-focus focus:bg-white focus:outline-none transition-all`}
                           />
@@ -752,7 +752,7 @@ export const AuthModal = () => {
           </div>
 
           {/* Footer Security Notice */}
-          <div className="bg-surface-ivory px-6 py-3 border-t border-neutral-200/80 flex items-center justify-center gap-2 text-[10px] text-neutral-500 tracking-widest uppercase">
+          <div className="bg-brand-powder-blue-soft px-6 py-3 border-t border-neutral-200/80 flex items-center justify-center gap-2 text-[10px] text-neutral-500 tracking-widest uppercase">
             <Shield className="w-3.5 h-3.5 text-neutral-400 stroke-[1.5]" />
             256-BIT ENCRYPTED
           </div>

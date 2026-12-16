@@ -61,7 +61,7 @@ export const BrandStory = () => {
                 className="bg-neutral-100 p-8 border border-neutral-200/80 shadow-xs flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-full bg-brand-sand flex items-center justify-center text-brand-dark mb-6">
+                  <div className="w-10 h-10 rounded-full bg-brand-powder-blue flex items-center justify-center text-brand-powder-blue-ink mb-6">
                     <Icon className="w-5 h-5 stroke-[1.5]" />
                   </div>
                   <h3 className="text-xs font-semibold tracking-[0.2em] uppercase mb-2">

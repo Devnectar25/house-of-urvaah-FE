@@ -120,7 +120,7 @@ export const Sitemap = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="bg-surface-ivory border border-neutral-200/80 p-6 sm:p-8 rounded-xs hover:border-black/30 transition-all"
+                className="bg-brand-powder-blue-soft border border-neutral-200/80 p-6 sm:p-8 rounded-xs hover:border-ui-selected transition-all"
               >
                 <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-neutral-300">
                   <SectionIcon className="w-4 h-4 text-brand-dark stroke-[1.5]" />

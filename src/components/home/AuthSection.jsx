@@ -30,7 +30,7 @@ export const AuthSection = () => {
   };
 
   return (
-    <section id="account-section" className="w-full bg-surface-ivory pt-6 md:pt-8 pb-8 md:pb-10 border-b border-neutral-200/80 font-serif select-none overflow-hidden">
+    <section id="account-section" className="w-full bg-brand-powder-blue-soft pt-6 md:pt-8 pb-8 md:pb-10 border-b border-neutral-200/80 font-serif select-none overflow-hidden">
       <div className="w-full max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-16">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 md:mb-12">
@@ -53,7 +53,7 @@ export const AuthSection = () => {
             animate={{ opacity: 1, y: 0 }}
             className="max-w-2xl mx-auto bg-white p-8 sm:p-12 border border-neutral-200 shadow-xs text-center space-y-6"
           >
-            <div className="w-20 h-20 rounded-full bg-surface-ivory border border-neutral-300 mx-auto flex items-center justify-center text-2xl font-serif font-normal tracking-widest text-neutral-800">
+            <div className="w-20 h-20 rounded-full bg-brand-powder-blue-soft border border-neutral-300 mx-auto flex items-center justify-center text-2xl font-serif font-normal tracking-widest text-neutral-800">
               {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
             </div>
             <div>

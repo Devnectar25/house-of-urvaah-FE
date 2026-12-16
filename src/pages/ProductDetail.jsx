@@ -1037,7 +1037,7 @@ export const ProductDetail = () => {
         </h1>
         <Link
           to="/"
-          className="inline-block bg-black text-white text-xs font-semibold tracking-widest px-8 py-3.5 uppercase hover:bg-neutral-800 transition-colors"
+          className="inline-block bg-ui-cta text-ui-cta-text text-xs font-semibold tracking-widest px-8 py-3.5 uppercase hover:bg-ui-cta-hover transition-colors"
         >
           RETURN TO HOMEPAGE
         </Link>
@@ -1487,7 +1487,7 @@ export const ProductDetail = () => {
                       setIsZoomed(false);
                     }}
                     className={`w-16 h-20 flex-shrink-0 overflow-hidden transition-all relative cursor-pointer ${selectedMediaType === 'image' && (selectedImage === imgUrl || (!selectedImage && idx === 0))
-                      ? 'ring-1.5 ring-black ring-offset-1 opacity-100 shadow-sm'
+                      ? 'ring-1.5 ring-ui-selected ring-offset-1 opacity-100 shadow-sm'
                       : 'opacity-60 hover:opacity-100'
                       }`}
                   >
@@ -1512,7 +1512,7 @@ export const ProductDetail = () => {
                       setIsZoomed(false);
                     }}
                     className={`w-16 h-20 flex-shrink-0 bg-white overflow-hidden transition-all relative group cursor-pointer ${selectedMediaType === 'video'
-                      ? 'ring-1.5 ring-black ring-offset-1 opacity-100 shadow-sm'
+                      ? 'ring-1.5 ring-ui-selected ring-offset-1 opacity-100 shadow-sm'
                       : 'opacity-70 hover:opacity-100'
                       }`}
                     title={isFabricVideo ? `Watch ${selectedColor} fabric video` : "Watch product video"}
@@ -1752,7 +1752,7 @@ export const ProductDetail = () => {
                             : 'bg-ui-selected-bg text-black border-ui-selected shadow-sm'
                           : isOptOut
                             ? 'bg-neutral-100 text-neutral-400 border-neutral-200 hover:border-neutral-400'
-                            : 'bg-white text-brand-dark border-neutral-300 hover:border-black'
+                            : 'bg-white text-brand-dark border-neutral-300 hover:border-ui-selected hover:bg-ui-selected-bg no-global-hover'
                           }`}
                       >
                         <span className={isOptOut ? 'line-through opacity-75' : ''}>{opt.label}</span>
@@ -1816,7 +1816,7 @@ export const ProductDetail = () => {
                           : 'bg-ui-selected-bg text-black border-ui-selected shadow-sm scale-105'
                         : isSizeOut
                           ? 'bg-neutral-100 text-neutral-400 border-neutral-200 hover:border-neutral-400'
-                          : 'bg-white text-brand-dark border-neutral-300 hover:border-black'
+                          : 'bg-white text-brand-dark border-neutral-300 hover:border-ui-selected hover:bg-ui-selected-bg no-global-hover'
                         }`}
                       title={isSizeOut ? `Size ${sz} (Out of Stock)` : `Size ${sz}`}
                     >
@@ -1874,7 +1874,7 @@ export const ProductDetail = () => {
                           type="button"
                           onClick={() => handleColorChange(name)}
                           className={`inline-flex items-center gap-2 h-8 pl-1.5 pr-3 border rounded-full text-xs transition-all cursor-pointer ${isSelected
-                            ? 'border-black ring-1 ring-black text-black font-semibold bg-neutral-50 shadow-xs'
+                            ? 'border-ui-selected ring-1 ring-ui-selected text-black font-semibold bg-ui-selected-bg shadow-xs'
                             : 'border-neutral-200 text-neutral-800 hover:border-neutral-400 bg-white'
                             }`}
                           title={isSelected ? `Click to unselect ${name} and view original product` : `View in ${name}`}
@@ -1922,8 +1922,8 @@ export const ProductDetail = () => {
                         type="button"
                         onClick={() => setIsStockModalOpen(true)}
                         className={`flex-1 h-11 sm:h-12.5 px-4 text-xs sm:text-sm font-bold tracking-[0.16em] uppercase transition-all shadow-sm flex items-center justify-center gap-2.5 font-sans cursor-pointer group ${hasSubscribedStock
-                          ? 'bg-neutral-900 text-white hover:bg-black border border-neutral-900'
-                          : 'bg-neutral-900 text-white hover:bg-black'
+                          ? 'bg-ui-cta text-ui-cta-text hover:bg-ui-cta-hover border border-ui-selected'
+                          : 'bg-ui-cta text-ui-cta-text hover:bg-ui-cta-hover'
                           }`}
                         title={
                           hasSubscribedStock
@@ -2325,7 +2325,7 @@ export const ProductDetail = () => {
 
             <button
               onClick={() => setIsSizeChartOpen(false)}
-              className="w-full mt-5 bg-black text-white py-2.5 text-xs font-semibold tracking-widest uppercase hover:bg-neutral-800 transition-colors cursor-pointer"
+              className="w-full mt-5 bg-ui-cta text-ui-cta-text py-2.5 text-xs font-semibold tracking-widest uppercase hover:bg-ui-cta-hover transition-colors cursor-pointer"
             >
               CLOSE SIZE GUIDE
             </button>
@@ -2392,7 +2392,7 @@ export const ProductDetail = () => {
                         setTimeout(() => setCopiedCoupon(''), 2000);
                       }
                     }}
-                    className="px-3 py-1.5 text-[10px] font-bold font-sans tracking-[0.16em] border border-black uppercase hover:bg-black hover:text-white transition-colors cursor-pointer shrink-0"
+                    className="px-3 py-1.5 text-[10px] font-bold font-sans tracking-[0.16em] border border-ui-selected text-ui-selected-control uppercase hover:bg-ui-selected-bg no-global-hover transition-colors cursor-pointer shrink-0"
                   >
                     {copiedCoupon === cp.code ? 'COPIED ✓' : 'COPY CODE'}
                   </button>
@@ -2402,7 +2402,7 @@ export const ProductDetail = () => {
 
             <button
               onClick={() => setIsCouponsModalOpen(false)}
-              className="w-full mt-6 bg-black text-white py-2.5 text-xs font-semibold tracking-widest uppercase hover:bg-neutral-800 transition-colors cursor-pointer font-sans"
+              className="w-full mt-6 bg-ui-cta text-ui-cta-text py-2.5 text-xs font-semibold tracking-widest uppercase hover:bg-ui-cta-hover transition-colors cursor-pointer font-sans"
             >
               CLOSE OFFERS
             </button>
@@ -2637,7 +2637,7 @@ export const ProductDetail = () => {
 
             {/* Header with Product Preview */}
             <div className="flex items-center gap-3.5 pb-5 border-b border-neutral-100">
-              <div className="w-14 h-18 bg-brand-sand overflow-hidden border border-neutral-200/80 shrink-0 flex items-center justify-center">
+              <div className="w-14 h-18 bg-brand-powder-blue-soft overflow-hidden border border-neutral-200/80 shrink-0 flex items-center justify-center">
                 <img
                   src={selectedImage || product?.image || gallery[0]}
                   alt={product?.name}
@@ -2686,7 +2686,7 @@ export const ProductDetail = () => {
               <span className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-neutral-400 block mb-2">
                 OR COPY LINK
               </span>
-              <div className="flex items-center gap-2 border border-neutral-300 p-1.5 bg-surface-pearl">
+              <div className="flex items-center gap-2 border border-neutral-300 p-1.5 bg-brand-powder-blue-soft">
                 <input
                   type="text"
                   readOnly
@@ -2696,7 +2696,7 @@ export const ProductDetail = () => {
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="px-3.5 py-1.5 bg-black text-white text-[11px] font-sans font-bold tracking-[0.16em] uppercase hover:bg-neutral-800 transition-colors shrink-0 cursor-pointer"
+                  className="px-3.5 py-1.5 bg-ui-cta text-ui-cta-text hover:bg-ui-cta-hover text-[11px] font-sans font-bold tracking-[0.16em] uppercase transition-colors shrink-0 cursor-pointer"
                 >
                   {shareCopied ? 'COPIED! ✓' : 'COPY'}
                 </button>
@@ -2708,7 +2708,7 @@ export const ProductDetail = () => {
               <button
                 type="button"
                 onClick={handleNativeShare}
-                className="w-full mt-4 py-2.5 border border-black text-black hover:bg-black hover:text-white transition-colors text-xs font-sans font-semibold tracking-[0.2em] uppercase flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full mt-4 py-2.5 border border-ui-selected text-black hover:bg-ui-selected-bg no-global-hover transition-colors text-xs font-sans font-semibold tracking-[0.2em] uppercase flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Share2 className="w-4 h-4 stroke-[1.75]" />
                 <span>DEVICE SHARE OPTIONS</span>

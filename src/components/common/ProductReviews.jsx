@@ -353,7 +353,7 @@ export const ProductReviews = ({ productId, productName, autoOpenReview = false,
                     {/* Top user row */}
                     <div className="flex items-center justify-between gap-2.5">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-8.5 h-8.5 rounded-full bg-surface-ivory border border-line flex items-center justify-center font-serif text-xs font-semibold text-black shrink-0">
+                        <div className="w-8.5 h-8.5 rounded-full bg-brand-powder-blue-tint border border-brand-powder-blue flex items-center justify-center font-serif text-xs font-semibold text-black shrink-0">
                           {userInitials}
                         </div>
                         <div className="min-w-0">

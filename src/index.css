@@ -601,7 +601,7 @@ body[data-modal-open="true"] .admin-panel-container {
 .hou-account-active { background-color: var(--hou-color-account-active-bg); }
 .hou-account-action { transition: background-color .2s, border-color .2s, color .2s; }
 .hou-account-action:hover { background-color: var(--hou-color-selected-bg); border-color: var(--hou-color-selected); color: var(--hou-color-link-hover); }
-.hou-account-action:hover svg { color: var(--hou-color-link-hover); }
+.hou-account-action:hover svg:not(.fill-ui-rating) { color: var(--hou-color-link-hover); }
 
 .hou-status--info    { background-color: var(--hou-status-info-bg);    color: var(--hou-status-info-text);    border-color: var(--hou-status-info-border); }
 .hou-status--pending { background-color: var(--hou-status-pending-bg); color: var(--hou-status-pending-text); border-color: var(--hou-status-pending-border); }
@@ -612,7 +612,10 @@ body[data-modal-open="true"] .admin-panel-container {
 
 .hou-step-line--done { background-color: var(--hou-step-done); }
 .hou-step--done { background-color: var(--hou-step-done); color: var(--hou-white); }
-.hou-step--current { background-color: var(--hou-step-current-bg); color: var(--hou-step-current); box-shadow: 0 0 0 2px var(--hou-color-account-surface), 0 0 0 4px var(--hou-step-current); }
+.hou-step--current { background-color: var(--hou-step-current-bg); color: var(--hou-step-current); box-shadow: 0 0 0 2px var(--hou-white), 0 0 0 4px var(--hou-step-current); }
+.hou-step--pending { background-color: var(--hou-white); color: var(--hou-neutral-400); border: 1.5px dashed var(--hou-neutral-300); }
+/* Order details hero status icon: soft halo in the icon's own status colour */
+.hou-hero-icon { box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 12%, transparent); }
 .hou-step-ping { box-shadow: 0 0 0 2px color-mix(in srgb, var(--hou-step-current) 25%, transparent); }
 .hou-step-label--done { color: var(--hou-step-done-text); }
 .hou-step-label--current { color: var(--hou-step-current); }

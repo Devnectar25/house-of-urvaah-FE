@@ -169,7 +169,7 @@ export const Wishlist = () => {
         </div>
 
         {!user && wishlist.length > 0 && (
-          <div className="mb-8 p-4 bg-surface-ivory border border-line rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-sans">
+          <div className="mb-8 p-4 bg-brand-powder-blue-soft border border-neutral-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-sans">
             <span className="text-neutral-700">
               You are viewing your saved pieces as a guest. Sign in to permanently sync your saved wishlist across all devices.
             </span>

@@ -200,12 +200,20 @@ These tokens live in `brand-theme.css` and are used through plain CSS classes in
 |---|---|---|---|
 | `--hou-color-account-surface` | powder-blue-soft `#F0F8FA` | `hou-account-surface` | Account profile header, tab container, Profile/Bank/Address sections, order tracking panel, empty states, sign-out modal, refund bank panel, order-detail info panel, product thumbnail well; Shipment tracking modal header, info panel and footer |
 | `--hou-color-account-active-bg` / `-active-text` | powder-blue `#BEE3EE` / brand-dark | `hou-account-active` + `text-brand-dark` | Selected account tab (View Orders / View Wishlist / Account Details) |
-| (reuses `selected-bg`, `selected`, `link-hover`) | `#E2F2F6` / `#6899AB` / `#365D69` | `hou-account-action no-global-hover` | Hover on order actions: View Details, Edit Address, Invoice, Reorder. Account "Edit" links use `hover:text-ui-link-hover` |
+| (reuses `selected-bg`, `selected`, `link-hover`) | `#E2F2F6` / `#6899AB` / `#365D69` | `hou-account-action no-global-hover` | Hover on outlined (secondary) order actions: Sign Out, Edit Address, Invoice / Download Invoice, Give Feedback, Reorder, Return / Replace, View Order History. Star icons keep `ui-rating` on hover. Account "Edit" links use `hover:text-ui-link-hover` |
 | `--hou-status-{info,pending,transit,success,neutral,danger}-{bg,text,border}` | see below | `hou-status--<tone>` (with `border`) | Order status badges, per-item badges, tracking summary icon, tracking-modal status badge. Dots use `bg-current` |
 | `--hou-step-done` / `-done-text` | emerald-600 / emerald-700 | `hou-step--done`, `hou-step-line--done`, `hou-step-label--done` | Completed stepper nodes, progress line, labels |
-| `--hou-step-current-bg` / `--hou-step-current` | powder-blue / powder-blue-ink `#365D69` | `hou-step--current`, `hou-step-label--current`, `hou-step-ping` | Current stepper node (Deep Blue icon and ring), label, pulse |
+| `--hou-step-current-bg` / `--hou-step-current` | powder-blue / powder-blue-ink `#365D69` | `hou-step--current`, `hou-step-label--current`, `hou-step-ping` | Current stepper node (Deep Blue icon, white gap and ring), label, pulse |
+| (reuses neutrals) | white / neutral-400 / dashed neutral-300 | `hou-step--pending` | Upcoming stepper and timeline nodes |
+| (reuses the status tone) | 12% of the icon's own colour | `hou-status--<tone> border hou-hero-icon` | Order-details hero status icon (soft halo) |
 
-Upcoming steps stay `bg-white text-neutral-300 border-neutral-200`.
+Order actions: each order card and the order-details view have one Powder Blue primary (`bg-ui-cta`: View Details on the Account order card, Continue Shopping on the order-details view). Every other action is a white outlined `hou-account-action` button. Cancel Order is outlined too, with a red (`red-50` / `red-300` / `red-700`) hover.
+
+Also consumed by: the Checkout order-details view (`/checkout?orderNumber=`), which uses status cards (metric icon chips default to `hou-status--info`), item badges, the current-status pill, payment badge (Paid = success, Pending = pending), timeline nodes (`hou-step--done` / `--current` / `--pending`; cancelled and QC-rejected nodes use `hou-status--danger`), CTA action buttons and `hou-account-action` outline buttons.
+
+Soft Powder Blue (`bg-brand-powder-blue-soft`) is also the surface for: Cart free-shipping meter, Contact enquiry form, About "Our Distinctive Standards" section, Sitemap cards, FAQ search, inactive filters and empty states, Cookie banner header/footer, Wishlist notice, Auth modal/section panels, Stock-unsubscribe card, PDP share preview and copy-link field. Selected FAQ filters, the FAQ accordion toggle, PDP colour swatches and PDP size hover use `ui-selected*`. Icon circles (About, BrandStory, order cards, cookie banner) use `bg-brand-powder-blue` with `text-brand-powder-blue-ink`.
+
+Warm surfaces intentionally kept: printable InvoiceModal, StealDeals promo gradient, ExploreFabricsBlog editorial paper, and image placeholders (EditorialBanner `surface-fog`, CompleteTheLook, Hero).
 
 Status tone mapping:
 

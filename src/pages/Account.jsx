@@ -20,6 +20,13 @@ import { ReorderSelectModal } from '../components/common/ReorderSelectModal';
 import { subscribeToOrderUpdates, broadcastOrderUpdate } from '../lib/orderSync';
 import Swal from 'sweetalert2';
 
+// Order history card actions: one Powder Blue primary and consistent outlined secondaries (colours from brand-theme.css)
+const ORDER_ACTION_BTN = 'inline-flex items-center justify-center gap-1.5 min-h-10 px-3 sm:px-4 py-2 rounded-lg text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.1em] sm:tracking-[0.12em] uppercase leading-tight text-center sm:whitespace-nowrap transition-colors cursor-pointer';
+const ORDER_ACTION_PRIMARY = 'no-global-hover border border-ui-cta bg-ui-cta text-ui-cta-text hover:bg-ui-cta-hover hover:border-ui-cta-hover';
+const ORDER_ACTION_SECONDARY = 'hou-account-action no-global-hover border border-neutral-300 bg-white text-neutral-800';
+const ORDER_ACTION_DANGER = 'no-global-hover border border-neutral-300 bg-white text-neutral-600 hover:border-red-300 hover:bg-red-50 hover:text-red-700';
+const ORDER_ACTION_HALF = 'flex-1 basis-[calc(50%-0.25rem)] sm:flex-none sm:basis-auto';
+
 const ALL_CATALOG_PRODUCTS = [...BEST_SELLERS_PRODUCTS, ...MOCK_PRODUCTS];
 
 const findLocalProduct = (id) => {
@@ -3438,32 +3445,32 @@ export const Account = () => {
       </AnimatePresence>
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12">
         {/* Profile Header Card: Soft Powder Blue account surface (brand-theme.css) */}
-        <div className="mb-8 p-6 sm:p-8 hou-account-surface border border-neutral-200/80 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
-          <div className="flex items-center gap-5">
+        <div className="mb-5 sm:mb-6 px-4 py-4 sm:px-6 sm:py-5 hou-account-surface border border-neutral-200 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
             {/* Avatar / Initial Circle */}
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white border border-neutral-300 flex items-center justify-center text-xl sm:text-2xl font-serif font-semibold tracking-widest text-brand-dark shadow-xs">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-brand-powder-blue flex items-center justify-center text-lg sm:text-xl font-serif font-semibold tracking-widest text-brand-powder-blue-ink shadow-sm shrink-0">
               {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
             </div>
 
-            <div className="space-y-1">
+            <div className="min-w-0 space-y-0.5">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] tracking-[0.25em] font-serif uppercase px-2.5 py-0.5 bg-black text-white font-semibold">
+                <span className="text-[9px] sm:text-[10px] tracking-[0.22em] font-sans uppercase px-2 py-0.5 rounded-full bg-brand-powder-blue text-brand-powder-blue-ink font-semibold">
                   PRIVILÈGE VIP MEMBER
                 </span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-serif tracking-[0.12em] uppercase text-black font-semibold">
+              <h1 className="text-lg sm:text-xl font-serif tracking-[0.1em] uppercase text-black font-semibold truncate">
                 {user?.name || 'STORE MEMBER'}
               </h1>
-              <p className="text-xs sm:text-sm text-neutral-600 font-sans font-light">
+              <p className="text-xs text-neutral-500 font-sans truncate">
                 {user?.email || 'member@houseofurvaah.com'}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 w-full md:w-auto border-t md:border-t-0 border-neutral-200/80 pt-4 md:pt-0">
+          <div className="flex items-center gap-3 w-full sm:w-auto">
             <button
               onClick={() => setShowSignOutModal(true)}
-              className="w-full md:w-auto bg-brand-dark text-white hover:bg-neutral-800 text-xs font-sans font-bold tracking-[0.2em] uppercase px-6 py-3 transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+              className="hou-account-action no-global-hover w-full sm:w-auto h-10 px-5 bg-white border border-neutral-300 rounded-lg text-neutral-800 text-[11px] font-sans font-semibold tracking-[0.16em] uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <LogOut className="w-4 h-4 stroke-[1.5]" />
               SIGN OUT
@@ -3472,7 +3479,7 @@ export const Account = () => {
         </div>
 
         {/* 1. Premium Luxury House Navigation Bar */}
-        <div className="mb-8 sm:mb-10 p-1.5 sm:p-2 hou-account-surface border border-neutral-200/80 rounded-2xl shadow-xs">
+        <div className="mb-6 sm:mb-8 p-1 sm:p-1.5 bg-white border border-neutral-200 rounded-xl shadow-sm">
           {/* Phones: equal 3-column bar with icon above a short label. sm+: one row with full labels */}
           <div className="grid grid-cols-3 sm:flex sm:items-center w-full sm:justify-between gap-1 sm:gap-2" role="tablist">
             {tabConfig.map((item) => {
@@ -3485,18 +3492,18 @@ export const Account = () => {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleTabClick(item.name)}
-                  className={`relative sm:flex-1 flex items-center justify-center px-2 sm:px-5 py-2.5 sm:py-3 rounded-xl text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.18em] font-sans uppercase transition-all duration-200 cursor-pointer whitespace-nowrap select-none min-w-0 ${
+                  className={`relative sm:flex-1 flex items-center justify-center px-2 sm:px-5 py-2.5 rounded-lg text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.16em] font-sans uppercase transition-all duration-200 cursor-pointer whitespace-nowrap select-none min-w-0 ${
                     isActive
                       ? 'text-brand-dark font-semibold'
                       : item.isDanger
                       ? 'text-neutral-500 hover:text-red-700 hover:bg-red-50/60 font-medium'
-                      : 'text-neutral-600 hover:text-black hover:bg-white/80 font-medium'
+                      : 'text-neutral-600 hover:text-black hover:bg-brand-powder-blue-soft font-medium'
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="activeTabPill"
-                      className="absolute inset-0 hou-account-active rounded-xl shadow-xs"
+                      className="absolute inset-0 hou-account-active rounded-lg shadow-sm"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     />
                   )}
@@ -4070,7 +4077,7 @@ export const Account = () => {
               </div>
             ) : (
               <>
-                <div className="space-y-6">
+                <div className="space-y-4 sm:space-y-5">
                 {paginatedOrders.map((ord, idx) => {
                   const orderNum = ord.order_number || ord.orderNumber || `ORD-2026-${ord.id || Math.floor(100000 + Math.random() * 900000)}`;
                   const orderStatus = ord.status || 'Pending';
@@ -4302,30 +4309,34 @@ export const Account = () => {
                   const totalItemsCount = itemsList.reduce((acc, item) => acc + (Number(item.quantity) || 1), 0);
 
                   return (
-                    <div key={ord.id || idx} className="bg-white border border-line rounded-2xl p-4 sm:p-7 shadow-[0_4px_25px_rgba(0,0,0,0.03)] font-sans text-left space-y-5 sm:space-y-6 hover:border-neutral-300 transition-all duration-300">
-                      {/* Header Row */}
+                    <div key={ord.id || idx} className="bg-white border border-neutral-200 rounded-xl shadow-sm hover:shadow-md hover:border-neutral-300 transition-shadow duration-300 font-sans text-left overflow-hidden">
+                      {/* Header Row: order reference, date and status on a Soft Powder Blue band */}
                       {/* Phones: status pill on its own line above the order info so long labels never squeeze it */}
-                      <div className="flex flex-col-reverse items-start gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4 pb-2 border-b border-neutral-100">
+                      <div className="hou-account-surface border-b border-neutral-200 px-4 sm:px-6 py-3 sm:py-3.5 flex flex-col-reverse items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                         <div className="min-w-0 w-full sm:w-auto">
-                          <span className="text-[10px] font-sans font-bold tracking-[0.25em] uppercase text-neutral-400 block mb-0.5">
-                            ORDER REFERENCE
-                          </span>
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="text-base sm:text-lg font-serif tracking-[0.06em] text-black font-semibold whitespace-nowrap">
+                          <div className="flex items-baseline gap-2 flex-wrap">
+                            <span className="text-[10px] font-sans font-semibold tracking-[0.2em] uppercase text-neutral-500">
+                              Order
+                            </span>
+                            <h3 className="text-sm sm:text-base font-serif tracking-[0.06em] text-black font-semibold whitespace-nowrap">
                               #{orderNum}
                             </h3>
                             {isReplacementForwardOrder && (
-                              <span className="px-2.5 py-0.5 text-[10px] font-sans font-bold tracking-wider uppercase rounded-full hou-status--info border shadow-2xs">
+                              <span className="self-center px-2 py-0.5 text-[9px] sm:text-[10px] font-sans font-bold tracking-wider uppercase rounded-full hou-status--info border">
                                 Replacement Piece {ord.original_order_number ? `(For #${ord.original_order_number})` : ''}
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-neutral-500 font-sans tracking-wide mt-0.5">{orderDateStr}</p>
+                          <p className="text-[11px] sm:text-xs text-neutral-500 font-sans tracking-wide mt-0.5 flex items-center gap-1.5 flex-wrap">
+                            <span>Placed on {orderDateStr}</span>
+                            <span className="text-neutral-300" aria-hidden="true">•</span>
+                            <span>{totalItemsCount} {totalItemsCount === 1 ? 'item' : 'items'}</span>
+                          </p>
                         </div>
 
                         <div className="flex items-center gap-2.5 flex-wrap">
                           {/* Status Badge */}
-                          <span className={`px-2.5 sm:px-3.5 py-1 text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.1em] sm:tracking-[0.16em] uppercase rounded-full border shadow-2xs flex items-center gap-1.5 whitespace-nowrap ${
+                          <span className={`px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.1em] sm:tracking-[0.14em] uppercase rounded-full border bg-white flex items-center gap-1.5 whitespace-nowrap ${
                             isCancellationRejected
                               ? 'hou-status--neutral font-bold'
                               : isCancellationRequested
@@ -4416,6 +4427,8 @@ export const Account = () => {
                         </div>
                       </div>
 
+                      {/* Card body: status, tracking and products */}
+                      <div className="px-4 sm:px-6 py-4 sm:py-5 space-y-4">
                       {/* Compact status summary (the full journey lives on View Details) */}
                       {(() => {
                         const refundAmt = Number(ord.refund_eligible_amount || 0) > 0 ? Number(ord.refund_eligible_amount) : Number(ord.total || 0);
@@ -4482,8 +4495,7 @@ export const Account = () => {
                         } else if (isShipped) {
                           tone = 'indigo'; title = 'Shipped'; detail = ord.tracking_number ? `Tracking number ${ord.tracking_number}` : 'Your order is on its way.';
                         }
-                        // One brand surface for every state; the icon badge carries the meaning
-                        const toneClasses = 'hou-account-surface border-neutral-200 text-neutral-900';
+                        // The icon badge carries the status colour
                         const badgeClasses = 'border ' + (tone === 'emerald' ? 'hou-status--success'   // finished
                           : tone === 'rose' ? 'hou-status--danger'                // cancelled / declined
                           : tone === 'amber' ? 'hou-status--pending'              // awaiting review
@@ -4513,56 +4525,62 @@ export const Account = () => {
                                                 const deliveredOn = isDelivered && ord.delivered_at
                           ? new Date(ord.delivered_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
                           : null;
+                        const placedOn = ord.created_at
+                          ? new Date(ord.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+                          : null;
                         return (
-                          <div className={`relative overflow-hidden rounded-xl border px-3 sm:px-4 py-2.5 ${toneClasses}`}>
-                            {/* Header: status icon, message, step / date (compact) */}
-                            <div className="flex items-center gap-2.5">
-                              <span className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${badgeClasses}`}>
-                                <StatusIcon className="w-3.5 h-3.5 stroke-[2]" />
+                          <div>
+                            {/* Status: icon, message and step / date */}
+                            <div className="flex items-start gap-3">
+                              <span className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${badgeClasses}`}>
+                                <StatusIcon className="w-4 h-4 stroke-[1.8]" />
                               </span>
-                              <div className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-2">
-                                <p className="text-[13px] font-semibold font-sans leading-tight shrink-0">{title}</p>
-                                {detail && <p className="text-[11px] sm:text-xs text-neutral-500 font-sans leading-snug sm:truncate">{detail}</p>}
+                              <div className="min-w-0 flex-1 pt-0.5">
+                                <p className="text-[13px] sm:text-sm font-semibold font-sans text-neutral-900 leading-tight">{title}</p>
+                                {detail && <p className="text-xs text-neutral-500 font-sans leading-snug mt-1">{detail}</p>}
                               </div>
                               {isForwardFlow && (
-                                <span className="hidden sm:inline-flex shrink-0 px-2.5 py-1 rounded-full bg-white/80 border border-black/5 text-[10px] font-sans font-semibold uppercase tracking-wider text-neutral-600">
-                                  {deliveredOn ? deliveredOn : `Step ${forwardStep} of 4`}
+                                <span className="hidden sm:inline-flex shrink-0 px-2.5 py-1 rounded-full hou-account-surface border border-neutral-200 text-[10px] font-sans font-semibold uppercase tracking-wider text-neutral-600">
+                                  {deliveredOn ? `Delivered ${deliveredOn}` : `Step ${forwardStep} of 4`}
                                 </span>
                               )}
                             </div>
 
-                            {/* Stepper: nodes joined by a progress line */}
+                            {/* Stepper: icon nodes joined by a progress line */}
                             {isForwardFlow && (
-                              <div className="relative mt-3 grid grid-cols-4" aria-label={`Step ${forwardStep} of 4`}>
-                                <div className="absolute top-3.5 left-[12.5%] right-[12.5%] h-[2px] rounded-full bg-neutral-200" />
+                              <div className="relative mt-4 sm:mt-5 grid grid-cols-4" aria-label={`Step ${forwardStep} of 4`}>
+                                <div className="absolute top-4 left-[12.5%] right-[12.5%] h-0.5 rounded-full bg-neutral-200" />
                                 <div
-                                  className="absolute top-3.5 left-[12.5%] h-[2px] rounded-full transition-all duration-500 hou-step-line--done"
+                                  className="absolute top-4 left-[12.5%] h-0.5 rounded-full transition-all duration-500 hou-step-line--done"
                                   style={{ width: `${((forwardStep - 1) / 3) * 75}%` }}
                                 />
                                 {steps.map(({ label, Icon }, i) => {
                                   const isDone = i < forwardStep - 1 || isComplete;
                                   const isCurrent = !isComplete && i === forwardStep - 1;
+                                  const stepDate = i === 0 ? placedOn : i === 3 ? deliveredOn : null;
                                   return (
-                                    <div key={label} className="relative flex flex-col items-center text-center">
+                                    <div key={label} className="relative flex flex-col items-center text-center px-1">
                                       <span
-                                        className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center transition-all ${
+                                        className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                                           isDone
-                                            ? 'hou-step--done shadow-xs'
+                                            ? 'hou-step--done'
                                             : isCurrent
-                                            ? 'hou-step--current shadow-xs'
-                                            : 'bg-white text-neutral-300 border border-neutral-200'
+                                            ? 'hou-step--current'
+                                            : 'hou-step--pending'
                                         }`}
                                       >
-                                        {isDone ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : <Icon className="w-3.5 h-3.5" />}
-                                        {isCurrent && <span className="absolute inset-0 rounded-full hou-step-ping animate-ping" />}
+                                        {isDone ? <Check className="w-4 h-4 stroke-[2.5]" /> : <Icon className="w-4 h-4 stroke-[1.8]" />}
                                       </span>
                                       <span
-                                        className={`mt-2 text-[10px] sm:text-[11px] font-sans uppercase tracking-wider leading-tight ${
-                                          isDone ? 'hou-step-label--done font-semibold' : isCurrent ? 'hou-step-label--current font-semibold' : 'text-neutral-400'
+                                        className={`mt-2 text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.08em] leading-tight ${
+                                          isDone ? 'hou-step-label--done font-semibold' : isCurrent ? 'hou-step-label--current font-semibold' : 'text-neutral-400 font-medium'
                                         }`}
                                       >
                                         {label}
                                       </span>
+                                      {stepDate && (isDone || isCurrent) && (
+                                        <span className="mt-0.5 text-[10px] text-neutral-400 font-sans">{stepDate}</span>
+                                      )}
                                     </div>
                                   );
                                 })}
@@ -4572,19 +4590,19 @@ export const Account = () => {
                         );
                       })()}
 
-                      {/* Sub-card Products List */}
-                      <div className="bg-white border border-neutral-200/80 rounded-2xl p-3.5 sm:p-5 divide-y divide-neutral-100 space-y-3.5 sm:space-y-4 shadow-2xs">
+                      {/* Products List */}
+                      <div className="border-t border-neutral-100 divide-y divide-neutral-100">
                         {itemsList.map((item, itemIdx) => {
                           const itemImg = getSupabaseMediaUrl(item.image || (item.product && item.product.image) || item.image_url);
                           const itemPrice = Number(item.price || item.unit_price || 0);
                           return (
-                            <div key={itemIdx} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 pt-3.5 sm:pt-4 first:pt-0">
+                            <div key={itemIdx} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 pt-3.5 sm:pt-4">
                               <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                                <div className="w-14 h-18 sm:w-16 sm:h-20 hou-account-surface rounded-xl overflow-hidden border border-neutral-200/80 p-0.5 shrink-0 shadow-2xs">
+                                <div className="w-16 h-20 sm:w-[72px] sm:h-[90px] bg-neutral-50 rounded-lg overflow-hidden border border-neutral-200 shrink-0">
                                   <img
                                     src={itemImg}
                                     alt={item.name || item.title || 'Product'}
-                                    className="w-full h-full object-cover object-top rounded-lg"
+                                    className="w-full h-full object-cover object-top"
                                     onError={(e) => {
                                       e.target.onerror = null;
                                       e.target.src = getSupabaseMediaUrl('Images/Blue02.png');
@@ -4613,7 +4631,7 @@ export const Account = () => {
                                 </div>
                               </div>
 
-                              <div className="flex items-center gap-2 shrink-0 flex-wrap sm:justify-end self-start sm:self-center pl-[68px] sm:pl-0">
+                              <div className="flex items-center gap-2 shrink-0 flex-wrap sm:justify-end self-start sm:self-center pl-[76px] sm:pl-0">
                                 <span className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] font-sans font-bold tracking-[0.14em] uppercase border shrink-0 ${
                                   isCancellationRejected
                                     ? 'hou-status--neutral'
@@ -4645,33 +4663,35 @@ export const Account = () => {
                           );
                         })}
                       </div>
+                      </div>
 
-                      {/* Footer Row */}
-                      <div className="pt-4 border-t border-neutral-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                          <span className="text-[10px] uppercase tracking-[0.2em] font-sans font-semibold text-neutral-400 block">
-                            {totalItemsCount} {totalItemsCount === 1 ? 'ITEM' : 'ITEMS'} TOTAL
+                      {/* Footer Row: order total and actions */}
+                      <div className="border-t border-neutral-200 px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-6">
+                        <div className="flex items-baseline gap-2.5 flex-wrap shrink-0">
+                          <span className="text-[10px] uppercase tracking-[0.2em] font-sans font-semibold text-neutral-500">
+                            Order Total
                           </span>
-                          <span className="text-xl sm:text-2xl font-serif tracking-[0.04em] text-black font-semibold mt-0.5 block">
+                          <span className="text-lg sm:text-xl font-serif tracking-[0.04em] text-black font-semibold">
                             ₹{Number(orderTotal).toLocaleString('en-IN')}
-                            {Number(orderTotal) === 0 && isReplacementForwardOrder && (
-                              <span className="ml-2 align-middle text-[10px] font-sans font-semibold tracking-[0.12em] uppercase hou-status--info border px-2 py-0.5 rounded-full">
-                                Exchange • No charge
-                              </span>
-                            )}
                           </span>
+                          {Number(orderTotal) === 0 && isReplacementForwardOrder && (
+                            <span className="self-center text-[10px] font-sans font-semibold tracking-[0.12em] uppercase hou-status--info border px-2 py-0.5 rounded-full">
+                              Exchange • No charge
+                            </span>
+                          )}
                         </div>
 
-                        <div className="grid grid-cols-2 gap-2 w-full sm:w-auto sm:flex sm:items-center sm:gap-2.5 sm:flex-wrap">
+                        <div className="flex flex-wrap gap-2 w-full lg:w-auto sm:justify-end">
                           <button
                             type="button"
                             onClick={() => {
                               const targetOrderNum = ord.order_number || ord.orderNumber || ord.id;
                               navigate(`/checkout?orderNumber=${encodeURIComponent(targetOrderNum)}`, { state: { viewOrder: ord } });
                             }}
-                            className="px-3 sm:px-5 py-2.5 rounded-xl justify-center text-center min-w-0 hou-account-action no-global-hover border border-neutral-300 bg-white text-[11px] sm:text-xs font-sans font-semibold tracking-[0.08em] sm:tracking-[0.16em] uppercase text-neutral-800 transition-all shadow-2xs cursor-pointer"
+                            className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_PRIMARY} flex-1 basis-full sm:flex-none sm:basis-auto order-first sm:order-last`}
                           >
-                            View Details
+                            <span>View Details</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
                           </button>
 
                           {/* Edit Address Quick Action (Available during 24-Hour Edit Window) */}
@@ -4682,10 +4702,10 @@ export const Account = () => {
                                 const targetOrderNum = ord.order_number || ord.orderNumber || ord.id;
                                 navigate(`/checkout?orderNumber=${encodeURIComponent(targetOrderNum)}`, { state: { viewOrder: ord, openAddressEdit: true } });
                               }}
-                              className="px-3 sm:px-5 py-2.5 rounded-xl justify-center text-center min-w-0 hou-account-action no-global-hover border border-neutral-300 bg-white text-[11px] sm:text-xs font-sans font-semibold tracking-[0.08em] sm:tracking-[0.16em] uppercase text-neutral-900 transition-all shadow-2xs cursor-pointer flex items-center gap-1.5"
+                              className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_SECONDARY} ${ORDER_ACTION_HALF}`}
                               title={`Edit shipping address within 24 hours (${hoursRemaining}h remaining)`}
                             >
-                              <Pencil className="w-3.5 h-3.5 text-neutral-900" />
+                              <Pencil className="w-3.5 h-3.5" />
                               <span>Edit Address ({hoursRemaining}h)</span>
                             </button>
                           )}
@@ -4695,10 +4715,10 @@ export const Account = () => {
                             <button
                               type="button"
                               onClick={() => setSelectedOrderForInvoice(ord)}
-                              className="px-3 sm:px-5 py-2.5 rounded-xl justify-center text-center min-w-0 hou-account-action no-global-hover border border-neutral-300 bg-white text-[11px] sm:text-xs font-sans font-semibold tracking-[0.08em] sm:tracking-[0.16em] uppercase text-neutral-900 transition-all shadow-2xs cursor-pointer flex items-center gap-1.5"
+                              className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_SECONDARY} ${ORDER_ACTION_HALF}`}
                               title="View or download official tax invoice"
                             >
-                              <FileText className="w-3.5 h-3.5 text-neutral-900" />
+                              <FileText className="w-3.5 h-3.5" />
                               <span>Invoice</span>
                             </button>
                           )}
@@ -4758,7 +4778,7 @@ export const Account = () => {
                                   }
                                 });
                               }}
-                              className="px-3 sm:px-5 py-2.5 rounded-xl justify-center text-center min-w-0 border border-neutral-900 bg-neutral-900 hover:bg-black text-white text-[11px] sm:text-xs font-sans font-semibold tracking-[0.08em] sm:tracking-[0.16em] uppercase transition-all shadow-2xs cursor-pointer flex items-center gap-1.5"
+                              className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_SECONDARY} ${ORDER_ACTION_HALF}`}
                               title="Give feedback for your delivered pieces"
                             >
                               <Star className="w-3.5 h-3.5 fill-ui-rating text-ui-rating" />
@@ -4769,7 +4789,7 @@ export const Account = () => {
                           <button
                             type="button"
                             onClick={() => handleReorderOrder(ord)}
-                            className="px-3 sm:px-5 py-2.5 rounded-xl justify-center text-center min-w-0 hou-account-action no-global-hover border border-neutral-300 bg-white text-[11px] sm:text-xs font-sans font-semibold tracking-[0.08em] sm:tracking-[0.16em] uppercase text-neutral-800 transition-all shadow-2xs cursor-pointer flex items-center gap-1.5"
+                            className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_SECONDARY} ${ORDER_ACTION_HALF}`}
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
                             <span>Reorder</span>
@@ -4780,7 +4800,7 @@ export const Account = () => {
                             <button
                               type="button"
                               onClick={() => handleCancelOrderInAccount(ord)}
-                              className="col-span-2 sm:col-span-1 px-3 sm:px-5 py-2.5 rounded-xl justify-center text-center min-w-0 border border-line hover:border-black bg-white hover:bg-neutral-50 text-neutral-500 hover:text-black text-[11px] sm:text-xs font-sans font-semibold tracking-[0.08em] sm:tracking-[0.16em] uppercase transition-all shadow-2xs cursor-pointer flex items-center gap-1.5"
+                              className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_DANGER} ${ORDER_ACTION_HALF} sm:order-first`}
                             >
                               <XCircle className="w-3.5 h-3.5" />
                               <span>Cancel Order</span>
@@ -4792,10 +4812,10 @@ export const Account = () => {
                             <button
                               type="button"
                               onClick={() => handleOpenReturnReplaceModal(ord)}
-                              className="col-span-2 sm:col-span-1 px-3 sm:px-5 py-2.5 rounded-xl justify-center text-center min-w-0 border border-neutral-900 bg-white hover:bg-neutral-900 text-neutral-900 hover:text-white text-[11px] sm:text-xs font-sans font-semibold tracking-[0.08em] sm:tracking-[0.16em] uppercase transition-all shadow-2xs cursor-pointer flex items-center gap-1.5 group"
+                              className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_SECONDARY} ${ORDER_ACTION_HALF}`}
                               title="Request Return (Refund) or Replacement Piece"
                             >
-                              <RotateCcw className="w-3.5 h-3.5 text-neutral-600 group-hover:text-white transition-colors" />
+                              <RotateCcw className="w-3.5 h-3.5" />
                               <span>Return / Replace</span>
                             </button>
                           )}

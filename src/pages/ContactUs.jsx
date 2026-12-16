@@ -233,7 +233,7 @@ export const ContactUs = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 bg-surface-ivory p-8 sm:p-10 md:p-12 border border-neutral-200/80 rounded-xs shadow-sm"
+            className="lg:col-span-7 bg-brand-powder-blue-soft p-8 sm:p-10 md:p-12 border border-neutral-200/80 rounded-xs shadow-sm"
           >
             <span className="text-[10px] sm:text-xs font-serif tracking-[0.3em] uppercase text-neutral-800 font-semibold mb-2 block">
               DIRECT ENQUIRY
@@ -418,7 +418,7 @@ export const ContactUs = () => {
                         setIsConsentChecked(e.target.checked);
                         if (submitError) setSubmitError(null);
                       }}
-                      className="mt-0.5 w-4 h-4 accent-black border-neutral-300 rounded-none cursor-pointer shrink-0"
+                      className="mt-0.5 w-4 h-4 accent-ui-selected-control border-neutral-300 rounded-none cursor-pointer shrink-0"
                       required
                     />
                     <span className="text-[11px] sm:text-xs font-sans text-neutral-700 leading-relaxed">
@@ -459,7 +459,7 @@ export const ContactUs = () => {
                 <button
                   type="submit"
                   disabled={submitting || !isConsentChecked}
-                  className="w-full sm:w-auto bg-brand-dark text-white text-xs font-semibold tracking-[0.25em] uppercase px-8 py-4 hover:bg-neutral-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-3 cursor-pointer"
+                  className="w-full sm:w-auto bg-ui-cta text-ui-cta-text text-xs font-semibold tracking-[0.25em] uppercase px-8 py-4 hover:bg-ui-cta-hover hover:text-ui-cta-hover-text disabled:bg-brand-dark disabled:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-3 cursor-pointer"
                 >
                   {submitting ? (
                     <>
