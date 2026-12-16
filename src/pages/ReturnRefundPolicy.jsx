@@ -346,7 +346,7 @@ export const ReturnRefundPolicy = () => {
                 </a>
               </p>
               <p>
-                <span className="font-semibold text-neutral-900">Support Hours:</span> Monday – Saturday: 10:00 AM – 8:00 PM IST
+                <span className="font-semibold text-neutral-900">Support Hours:</span> Monday – Saturday: 10:00 AM – 7:00 PM IST
               </p>
             </div>
             <p className="text-xs sm:text-sm text-neutral-600 pt-1 text-left sm:text-justify [text-justify:inter-word]">

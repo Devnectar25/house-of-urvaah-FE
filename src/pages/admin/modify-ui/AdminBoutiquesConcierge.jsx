@@ -38,7 +38,7 @@ export const AdminBoutiquesConcierge = () => {
     section_title: 'CUSTOMER CARE',
     email: 'houseofurvaah@gmail.com',
     phone: '+91 98333 25657',
-    hours: 'Monday – Saturday: 10:00 AM – 8:00 PM IST'
+    hours: 'Monday – Saturday: 10:00 AM – 7:00 PM IST'
   });
 
   // Boutiques Header State
@@ -481,7 +481,7 @@ export const AdminBoutiquesConcierge = () => {
                   required
                   value={conciergeData.hours}
                   onChange={(e) => setConciergeData({ ...conciergeData, hours: e.target.value })}
-                  placeholder="e.g. Monday – Saturday: 10:00 AM – 8:00 PM IST"
+                  placeholder="e.g. Monday – Saturday: 10:00 AM – 7:00 PM IST"
                   className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
                 />
               </div>
@@ -553,7 +553,7 @@ export const AdminBoutiquesConcierge = () => {
                   <div>
                     <span className="block font-semibold uppercase text-neutral-900 tracking-wider">CUSTOMER CARE HOURS</span>
                     <span className="block text-neutral-800 font-medium mt-0.5">
-                      {conciergeData.hours || 'Monday – Saturday: 10:00 AM – 8:00 PM IST'}
+                      {conciergeData.hours || 'Monday – Saturday: 10:00 AM – 7:00 PM IST'}
                     </span>
                   </div>
                 </div>

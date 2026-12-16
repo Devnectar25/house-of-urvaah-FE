@@ -1,63 +1,72 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
-import { FloatingChat } from './components/layout/FloatingChat';
-import { CartDrawer } from './components/common/CartDrawer';
-import { SearchOverlay } from './components/layout/SearchOverlay';
 import { MobileMenu } from './components/layout/MobileMenu';
-import { QuickViewModal } from './components/common/QuickViewModal';
-import { ProductDetailModal } from './components/common/ProductDetailModal';
-import { AuthModal } from './components/common/AuthModal';
 import { ScrollToTop } from './components/common/ScrollToTop';
 import { Home } from './pages/Home';
-import { AboutUs } from './pages/AboutUs';
-import { ContactUs } from './pages/ContactUs';
-import { ProductDetail } from './pages/ProductDetail';
-import { Account } from './pages/Account';
-import { Wishlist } from './pages/Wishlist';
-import { Checkout } from './pages/Checkout';
-import { AuthCallback } from './components/auth/AuthCallback';
-import { PrivacyPolicy } from './pages/PrivacyPolicy';
-import { ShippingPolicy } from './pages/ShippingPolicy';
-import { ReturnRefundPolicy } from './pages/ReturnRefundPolicy';
-import { CookiePolicy } from './pages/CookiePolicy';
-import { TermsAndConditions } from './pages/TermsAndConditions';
-import { Sitemap } from './pages/Sitemap';
-import { CategoryPage } from './pages/CategoryPage';
-import { ExploreFabricsBlog } from './pages/ExploreFabricsBlog';
-import { TrueToFabricPage } from './pages/TrueToFabricPage';
-
-import { AdminLogin } from './pages/admin/AdminLogin';
-import { AdminLayout } from './components/admin/AdminLayout';
-import { AdminRouteGuard } from './components/admin/AdminRouteGuard';
-import { AdminDashboard } from './pages/admin/AdminDashboard';
-import { AdminProducts } from './pages/admin/AdminProducts';
-import { AdminCategories } from './pages/admin/AdminCategories';
-import { AdminOrders } from './pages/admin/AdminOrders';
-import { AdminCancellationFlowDemo } from './pages/admin/AdminCancellationFlowDemo';
-import { AdminCoupons } from './pages/admin/AdminCoupons';
-import { AdminRefundDesk } from './pages/admin/AdminRefundDesk';
-import { AdminCustomers } from './pages/admin/AdminCustomers';
-import { AdminLeads } from './pages/admin/AdminLeads';
-import { AdminReviews } from './pages/admin/AdminReviews';
-import { AdminFaqs } from './pages/admin/AdminFaqs';
-import { AdminAnalytics } from './pages/admin/AdminAnalytics';
-import { AdminSettings } from './pages/admin/AdminSettings';
-import { AdminSubAdmins } from './pages/admin/AdminSubAdmins';
-import { AdminHeroSection } from './pages/admin/modify-ui/AdminHeroSection';
-import { AdminDualCampaign } from './pages/admin/modify-ui/AdminDualCampaign';
-import { AdminTrendingGram } from './pages/admin/modify-ui/AdminTrendingGram';
-import { AdminFabricVideo } from './pages/admin/modify-ui/AdminFabricVideo';
-import { AdminBoutiquesConcierge } from './pages/admin/modify-ui/AdminBoutiquesConcierge';
-import { AdminStockNotifications } from './pages/admin/AdminStockNotifications';
-import { AdminErrorMonitoring } from './pages/admin/AdminErrorMonitoring';
-import { AdminEmailNotifications } from './pages/admin/AdminEmailNotifications';
-import { StockUnsubscribe } from './pages/StockUnsubscribe';
 import { getAdminStoredUser, getStoredUser } from './lib/apiClient';
 import { SEO_PRODUCT_MAPPINGS, getProductUrl } from './utils/productUrl';
 import { productApi } from './services/productApi';
+
+const lazyNamed = (loader, exportName) =>
+  lazy(() => loader().then((m) => ({ default: m[exportName] || m.default })));
+
+// Lazy-loaded global overlays (not needed on initial above-the-fold paint)
+const FloatingChat = lazyNamed(() => import('./components/layout/FloatingChat'), 'FloatingChat');
+const CartDrawer = lazyNamed(() => import('./components/common/CartDrawer'), 'CartDrawer');
+const SearchOverlay = lazyNamed(() => import('./components/layout/SearchOverlay'), 'SearchOverlay');
+const QuickViewModal = lazyNamed(() => import('./components/common/QuickViewModal'), 'QuickViewModal');
+const ProductDetailModal = lazyNamed(() => import('./components/common/ProductDetailModal'), 'ProductDetailModal');
+const AuthModal = lazyNamed(() => import('./components/common/AuthModal'), 'AuthModal');
+const CookieConsentBanner = lazyNamed(() => import('./components/common/CookieConsentBanner'), 'CookieConsentBanner');
+
+// Lazy-loaded storefront routes
+const AboutUs = lazyNamed(() => import('./pages/AboutUs'), 'AboutUs');
+const ContactUs = lazyNamed(() => import('./pages/ContactUs'), 'ContactUs');
+const Faqs = lazyNamed(() => import('./pages/Faqs'), 'Faqs');
+const ProductDetail = lazyNamed(() => import('./pages/ProductDetail'), 'ProductDetail');
+const Account = lazyNamed(() => import('./pages/Account'), 'Account');
+const Wishlist = lazyNamed(() => import('./pages/Wishlist'), 'Wishlist');
+const Checkout = lazyNamed(() => import('./pages/Checkout'), 'Checkout');
+const AuthCallback = lazyNamed(() => import('./components/auth/AuthCallback'), 'AuthCallback');
+const PrivacyPolicy = lazyNamed(() => import('./pages/PrivacyPolicy'), 'PrivacyPolicy');
+const ShippingPolicy = lazyNamed(() => import('./pages/ShippingPolicy'), 'ShippingPolicy');
+const ReturnRefundPolicy = lazyNamed(() => import('./pages/ReturnRefundPolicy'), 'ReturnRefundPolicy');
+const CookiePolicy = lazyNamed(() => import('./pages/CookiePolicy'), 'CookiePolicy');
+const TermsAndConditions = lazyNamed(() => import('./pages/TermsAndConditions'), 'TermsAndConditions');
+const Sitemap = lazyNamed(() => import('./pages/Sitemap'), 'Sitemap');
+const CategoryPage = lazyNamed(() => import('./pages/CategoryPage'), 'CategoryPage');
+const ExploreFabricsBlog = lazyNamed(() => import('./pages/ExploreFabricsBlog'), 'ExploreFabricsBlog');
+const TrueToFabricPage = lazyNamed(() => import('./pages/TrueToFabricPage'), 'TrueToFabricPage');
+const StockUnsubscribe = lazyNamed(() => import('./pages/StockUnsubscribe'), 'StockUnsubscribe');
+
+// Lazy-loaded Admin routes (keeps admin portal + xlsx out of main storefront bundle)
+const AdminLogin = lazyNamed(() => import('./pages/admin/AdminLogin'), 'AdminLogin');
+const AdminLayout = lazyNamed(() => import('./components/admin/AdminLayout'), 'AdminLayout');
+const AdminRouteGuard = lazyNamed(() => import('./components/admin/AdminRouteGuard'), 'AdminRouteGuard');
+const AdminDashboard = lazyNamed(() => import('./pages/admin/AdminDashboard'), 'AdminDashboard');
+const AdminProducts = lazyNamed(() => import('./pages/admin/AdminProducts'), 'AdminProducts');
+const AdminCategories = lazyNamed(() => import('./pages/admin/AdminCategories'), 'AdminCategories');
+const AdminOrders = lazyNamed(() => import('./pages/admin/AdminOrders'), 'AdminOrders');
+const AdminCancellationFlowDemo = lazyNamed(() => import('./pages/admin/AdminCancellationFlowDemo'), 'AdminCancellationFlowDemo');
+const AdminRefundDesk = lazyNamed(() => import('./pages/admin/AdminRefundDesk'), 'AdminRefundDesk');
+const AdminCustomers = lazyNamed(() => import('./pages/admin/AdminCustomers'), 'AdminCustomers');
+const AdminLeads = lazyNamed(() => import('./pages/admin/AdminLeads'), 'AdminLeads');
+const AdminReviews = lazyNamed(() => import('./pages/admin/AdminReviews'), 'AdminReviews');
+const AdminFaqs = lazyNamed(() => import('./pages/admin/AdminFaqs'), 'AdminFaqs');
+const AdminAnalytics = lazyNamed(() => import('./pages/admin/AdminAnalytics'), 'AdminAnalytics');
+const AdminSettings = lazyNamed(() => import('./pages/admin/AdminSettings'), 'AdminSettings');
+const AdminSubAdmins = lazyNamed(() => import('./pages/admin/AdminSubAdmins'), 'AdminSubAdmins');
+const AdminHeroSection = lazyNamed(() => import('./pages/admin/modify-ui/AdminHeroSection'), 'AdminHeroSection');
+const AdminDualCampaign = lazyNamed(() => import('./pages/admin/modify-ui/AdminDualCampaign'), 'AdminDualCampaign');
+const AdminTrendingGram = lazyNamed(() => import('./pages/admin/modify-ui/AdminTrendingGram'), 'AdminTrendingGram');
+const AdminFabricVideo = lazyNamed(() => import('./pages/admin/modify-ui/AdminFabricVideo'), 'AdminFabricVideo');
+const AdminBoutiquesConcierge = lazyNamed(() => import('./pages/admin/modify-ui/AdminBoutiquesConcierge'), 'AdminBoutiquesConcierge');
+const AdminStockNotifications = lazyNamed(() => import('./pages/admin/AdminStockNotifications'), 'AdminStockNotifications');
+const AdminErrorMonitoring = lazyNamed(() => import('./pages/admin/AdminErrorMonitoring'), 'AdminErrorMonitoring');
+const AdminEmailNotifications = lazyNamed(() => import('./pages/admin/AdminEmailNotifications'), 'AdminEmailNotifications');
 
 // Resolves root-level product SEO slugs (e.g. /firoza-aqua-gold-embroidered-crop-top-sharara-set)
 // to their canonical /product/:id/:slug route, falling back to Home for unknown routes.
@@ -162,6 +171,7 @@ export function StorefrontLayout() {
 
       {/* Dynamic Route View */}
       <div className="flex-1 w-full max-w-full">
+        <Suspense fallback={<div className="w-full min-h-screen bg-white" />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/true-to-fabric" element={<TrueToFabricPage />} />
@@ -176,8 +186,8 @@ export function StorefrontLayout() {
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/sitemap" element={<Sitemap />} />
           <Route path="/sidemap" element={<Sitemap />} />
-          <Route path="/faqs" element={<ContactUs />} />
-          <Route path="/faq" element={<ContactUs />} />
+          <Route path="/faqs" element={<Faqs />} />
+          <Route path="/faq" element={<Faqs />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/shipping-policy" element={<ShippingPolicy />} />
           <Route path="/cookie-policy" element={<CookiePolicy />} />
@@ -223,19 +233,23 @@ export function StorefrontLayout() {
           <Route path="/login" element={<Home />} />
           <Route path="*" element={<SlugOrHomeFallback />} />
         </Routes>
+        </Suspense>
       </div>
 
       {/* 4.10 Footer */}
       <Footer />
 
       {/* Global Overlays, Floating Chat & Modals */}
-      <FloatingChat />
-      <CartDrawer />
-      <SearchOverlay />
       <MobileMenu />
-      <QuickViewModal />
-      <ProductDetailModal />
-      <AuthModal />
+      <Suspense fallback={null}>
+        <FloatingChat />
+        <CartDrawer />
+        <SearchOverlay />
+        <QuickViewModal />
+        <ProductDetailModal />
+        <AuthModal />
+        <CookieConsentBanner />
+      </Suspense>
     </div>
   );
 }
@@ -287,6 +301,7 @@ export function AppContent() {
   }, []);
 
   return (
+    <Suspense fallback={<div className="w-full min-h-screen bg-white" />}>
     <Routes>
       {/* Admin Portal Authentication Route */}
       <Route path="/admin/login" element={<AdminLogin />} />
@@ -338,6 +353,7 @@ export function AppContent() {
       {/* Customer Storefront Routes */}
       <Route path="/*" element={<StorefrontLayout />} />
     </Routes>
+    </Suspense>
   );
 }
 

@@ -361,6 +361,7 @@ const VideoCard = ({ item, isActive, isMobile, isSectionInView, onOpenLook, onEn
           muted
           loop={!isMobile}
           playsInline
+          preload={isSectionInView ? 'metadata' : 'none'}
           onError={() => setVideoError(true)}
           onTimeUpdate={(e) => {
             if (isMobile && isActive) {
@@ -751,18 +752,7 @@ const ShopTheLookModal = ({ look, currentIndex, totalLooks, onClose, onPrev, onN
         >
           {isVideo ? (
             <>
-              {/* Ambient blurred backdrop video to seamlessly fill letterbox margins */}
-              <video
-                key={`blur-${look.src}`}
-                src={look.src}
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-110 pointer-events-none"
-              />
-
-              {/* Main Full Uncropped Video (object-contain ensures 100% of video is visible from top to bottom) */}
+              {/* Main Video (fills container cleanly without letterbox borders) */}
               <video
                 ref={(el) => {
                   modalVideoRef.current = el;
@@ -779,7 +769,7 @@ const ShopTheLookModal = ({ look, currentIndex, totalLooks, onClose, onPrev, onN
                 onClick={handleTogglePlay}
                 onTimeUpdate={handleTimeUpdate}
                 onError={() => console.warn('Modal video playback error:', look.src)}
-                className="relative z-10 w-full h-full object-contain cursor-pointer"
+                className="relative z-10 w-full h-full object-cover object-center cursor-pointer"
                 title="Click to play / pause video"
               />
 
@@ -871,7 +861,7 @@ const ShopTheLookModal = ({ look, currentIndex, totalLooks, onClose, onPrev, onN
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
               {/* Main Product Image Viewer with Carousel Controls */}
-              <div className="relative mx-auto h-[360px] sm:h-[400px] md:h-[420px] aspect-[3/4] max-w-full rounded-xl overflow-hidden bg-neutral-100 group shadow-xs flex items-center justify-center">
+              <div className="relative mx-auto h-[340px] sm:h-[380px] md:h-[400px] aspect-square max-w-full rounded-xl overflow-hidden bg-neutral-100 group shadow-xs flex items-center justify-center">
                 <img
                   src={getOptimizedImageUrl(selectedImage, 900)}
                   alt={look.product.name}
@@ -880,7 +870,7 @@ const ShopTheLookModal = ({ look, currentIndex, totalLooks, onClose, onPrev, onN
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = getSupabaseMediaUrl(selectedImage);
                   }}
-                  className="w-full h-full object-contain object-center transition-all duration-300"
+                  className="w-full h-full object-cover object-center transition-all duration-300"
                 />
 
                 {look.product.gallery.length > 1 && (
@@ -1146,6 +1136,7 @@ export const TrendingOnGram = () => {
   const [isDesktopHovered, setIsDesktopHovered] = useState(false);
   const carouselRef = useRef(null);
   const sectionRef = useRef(null);
+  const snapTimerRef = useRef(null);
   const [isSectionInView, setIsSectionInView] = useState(false);
   const [isMobile, setIsMobile] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -1227,6 +1218,7 @@ export const TrendingOnGram = () => {
     if (!el) return;
     const firstCard = el.children?.[0];
     const step = firstCard ? firstCard.offsetWidth + 32 : el.clientWidth / 5;
+    el.style.scrollSnapType = 'none';
     if (direction === 'right') {
       if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) {
         el.scrollTo({ left: 0, behavior: 'smooth' });
@@ -1234,8 +1226,18 @@ export const TrendingOnGram = () => {
         el.scrollBy({ left: step, behavior: 'smooth' });
       }
     } else {
-      el.scrollBy({ left: -step, behavior: 'smooth' });
+      if (el.scrollLeft <= 8) {
+        el.scrollTo({ left: el.scrollWidth - el.clientWidth, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: -step, behavior: 'smooth' });
+      }
     }
+    clearTimeout(snapTimerRef.current);
+    snapTimerRef.current = setTimeout(() => {
+      if (carouselRef.current) {
+        carouselRef.current.style.scrollSnapType = '';
+      }
+    }, 450);
   };
 
   useEffect(() => {
@@ -1315,7 +1317,7 @@ export const TrendingOnGram = () => {
     <section ref={sectionRef} className="pt-16 md:pt-20 pb-0 px-4 md:px-8 max-w-[1800px] mx-auto bg-white font-serif">
       {/* Section Heading matching BestSellers typography and left alignment */}
       <div className="mb-10 md:mb-14 border-b border-neutral-200 pb-6 md:pb-7 text-left">
-        <span className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 font-serif block mb-1">
+        <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-1">
           AS SEEN ON INSTAGRAM
         </span>
         <h2 className="text-2xl sm:text-3xl md:text-4xl text-black flex items-baseline">

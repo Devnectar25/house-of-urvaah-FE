@@ -82,8 +82,10 @@ export const EditorialBanner = () => {
   const containerRef = useRef(null);
   const carouselRef = useRef(null);
   const videoRefs = useRef([]);
+  const snapTimerRef = useRef(null);
   const [videoLoaded, setVideoLoaded] = useState({});
   const [videoErrors, setVideoErrors] = useState({});
+  const [isInView, setIsInView] = useState(false);
 
   const scrollPrev = () => {
     const el = carouselRef.current;
@@ -91,11 +93,18 @@ export const EditorialBanner = () => {
     const card = el.querySelector('[data-video-card]');
     const cardWidth = card ? card.offsetWidth : 280;
     const scrollAmount = cardWidth + 10;
+    el.style.scrollSnapType = 'none';
     if (el.scrollLeft <= 15) {
-      el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
+      el.scrollTo({ left: el.scrollWidth - el.clientWidth, behavior: 'smooth' });
     } else {
       el.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
     }
+    clearTimeout(snapTimerRef.current);
+    snapTimerRef.current = setTimeout(() => {
+      if (carouselRef.current) {
+        carouselRef.current.style.scrollSnapType = '';
+      }
+    }, 450);
   };
 
   const scrollNext = () => {
@@ -104,11 +113,18 @@ export const EditorialBanner = () => {
     const card = el.querySelector('[data-video-card]');
     const cardWidth = card ? card.offsetWidth : 280;
     const scrollAmount = cardWidth + 10;
+    el.style.scrollSnapType = 'none';
     if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 25) {
       el.scrollTo({ left: 0, behavior: 'smooth' });
     } else {
       el.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
+    clearTimeout(snapTimerRef.current);
+    snapTimerRef.current = setTimeout(() => {
+      if (carouselRef.current) {
+        carouselRef.current.style.scrollSnapType = '';
+      }
+    }, 450);
   };
 
   const hasAdminConfiguredRef = useRef(false);
@@ -206,6 +222,7 @@ export const EditorialBanner = () => {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            setIsInView(true);
             videoRefs.current.forEach((video) => {
               if (video && video.paused) {
                 video.muted = true;
@@ -343,11 +360,11 @@ export const EditorialBanner = () => {
                           }
                         }}
                         src={item.url}
-                        autoPlay
+                        autoPlay={isInView}
                         muted
                         playsInline
                         loop
-                        preload="metadata"
+                        preload={isInView ? 'metadata' : 'none'}
                         onLoadedData={() =>
                           setVideoLoaded((prev) => ({ ...prev, [item.id]: true }))
                         }
@@ -424,7 +441,7 @@ export const EditorialBanner = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="lg:col-span-4 xl:col-span-4 min-w-0 flex flex-col justify-center px-2 md:px-0 py-4"
           >
-            <span className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 font-serif block mb-1">
+            <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-1">
               {fabricConfig?.subheading || 'EDITORIAL VISION'}
             </span>
             <h2 className="section-heading font-serif tracking-[0.1em] text-brand-dark mb-5 md:mb-6 uppercase text-[29px] sm:text-[35px] md:text-[41px] lg:text-[clamp(2.0625rem,calc(3vw+5px),53px)] break-words">

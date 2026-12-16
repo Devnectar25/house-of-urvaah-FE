@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Mail, Shield, AlertCircle, RefreshCw, ArrowRight, CheckCircle2, User as UserIcon, Phone, Pencil } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
@@ -37,6 +37,7 @@ export const AuthModal = () => {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [phone, setPhone] = useState('');
+  const [isConsentChecked, setIsConsentChecked] = useState(false);
 
   // UI status state
   const [fieldErrors, setFieldErrors] = useState({});
@@ -70,6 +71,7 @@ export const AuthModal = () => {
       setFirstName('');
       setLastName('');
       setPhone('');
+      setIsConsentChecked(false);
       setOtpDigits(['', '', '', '', '', '']);
       setResendCountdown(60);
       setCanResend(false);
@@ -122,6 +124,13 @@ export const AuthModal = () => {
     const validation = validateEmailClient(cleanEmail);
     if (!validation.isValid) {
       setFieldErrors({ email: validation.message });
+      return;
+    }
+
+    if (!emailOverride && !isConsentChecked) {
+      setFieldErrors({
+        consent: 'Please agree to the Terms & Conditions, Privacy Policy and Cookie Policy.',
+      });
       return;
     }
 
@@ -483,9 +492,55 @@ export const AuthModal = () => {
                         )}
                       </div>
 
+                      <div className="pt-1">
+                        <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                          <input
+                            type="checkbox"
+                            checked={isConsentChecked}
+                            onChange={(e) => {
+                              setIsConsentChecked(e.target.checked);
+                              if (fieldErrors.consent) {
+                                setFieldErrors((prev) => ({ ...prev, consent: '' }));
+                              }
+                            }}
+                            className="mt-0.5 w-4 h-4 accent-black border-neutral-300 rounded-none cursor-pointer shrink-0"
+                            required
+                          />
+                          <span className="text-[11px] sm:text-xs font-sans text-neutral-700 leading-relaxed">
+                            I agree to the{' '}
+                            <Link
+                              to="/terms-and-conditions"
+                              onClick={() => setIsAuthModalOpen(false)}
+                              className="underline text-neutral-900 hover:text-black font-medium"
+                            >
+                              Terms &amp; Conditions
+                            </Link>
+                            ,{' '}
+                            <Link
+                              to="/privacy-policy"
+                              onClick={() => setIsAuthModalOpen(false)}
+                              className="underline text-neutral-900 hover:text-black font-medium"
+                            >
+                              Privacy Policy
+                            </Link>{' '}
+                            and{' '}
+                            <Link
+                              to="/cookie-policy"
+                              onClick={() => setIsAuthModalOpen(false)}
+                              className="underline text-neutral-900 hover:text-black font-medium"
+                            >
+                              Cookie Policy
+                            </Link>
+                          </span>
+                        </label>
+                        {fieldErrors.consent && (
+                          <p className="text-[11px] text-red-600 mt-1">{fieldErrors.consent}</p>
+                        )}
+                      </div>
+
                       <button
                         type="submit"
-                        disabled={isSubmitting}
+                        disabled={isSubmitting || !isConsentChecked}
                         className="w-full bg-[#111111] text-white text-xs font-semibold tracking-[0.25em] uppercase py-3.5 hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 cursor-pointer mt-6 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {isSubmitting ? (

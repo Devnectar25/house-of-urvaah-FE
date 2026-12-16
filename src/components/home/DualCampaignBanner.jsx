@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { getSupabaseMediaUrl, CDN_BASE_URL } from '../../lib/supabase';
+import { getSupabaseMediaUrl, getOptimizedImageUrl, CDN_BASE_URL } from '../../lib/supabase';
 import { apiClient } from '../../lib/apiClient';
 import { getProductUrl } from '../../utils/productUrl';
 import { startVisiblePolling } from '../../lib/livePolling';
@@ -171,12 +171,22 @@ export const DualCampaignBanner = () => {
             {blueImages.map((src, i) => (
               <img
                 key={`${src}-${i}`}
-                src={src}
+                src={getOptimizedImageUrl(src, 1000, 75)}
                 alt={`Editorial Campaign Top Left ${i}`}
+                width={1000}
+                height={1333}
                 className={`absolute inset-0 w-full h-full object-cover object-top filter brightness-[0.98] contrast-[1.02] transition-opacity duration-1000 ease-in-out ${
                   i === blueIndex ? 'opacity-100' : 'opacity-0'
                 }`}
                 loading="lazy"
+                decoding="async"
+                onError={(e) => {
+                  const fallback = getSupabaseMediaUrl(src);
+                  if (e.currentTarget.src !== fallback) {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = fallback;
+                  }
+                }}
               />
             ))}
           </motion.div>
@@ -193,12 +203,22 @@ export const DualCampaignBanner = () => {
             {peachImages.map((src, i) => (
               <img
                 key={`${src}-${i}`}
-                src={src}
+                src={getOptimizedImageUrl(src, 1000, 75)}
                 alt={`Editorial Campaign Bottom Left ${i}`}
+                width={1000}
+                height={1333}
                 className={`absolute inset-0 w-full h-full object-cover object-top filter brightness-[0.98] contrast-[1.02] transition-opacity duration-1000 ease-in-out ${
                   i === peachIndex ? 'opacity-100' : 'opacity-0'
                 }`}
                 loading="lazy"
+                decoding="async"
+                onError={(e) => {
+                  const fallback = getSupabaseMediaUrl(src);
+                  if (e.currentTarget.src !== fallback) {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = fallback;
+                  }
+                }}
               />
             ))}
           </motion.div>
@@ -222,12 +242,22 @@ export const DualCampaignBanner = () => {
             {brownImages.map((src, i) => (
               <img
                 key={`${src}-${i}`}
-                src={src}
+                src={getOptimizedImageUrl(src, 1000, 75)}
                 alt={`Editorial Campaign Top Right ${i}`}
+                width={1000}
+                height={1333}
                 className={`absolute inset-0 w-full h-full object-cover object-top filter brightness-[0.98] contrast-[1.02] transition-opacity duration-1000 ease-in-out ${
                   i === brownIndex ? 'opacity-100' : 'opacity-0'
                 }`}
                 loading="lazy"
+                decoding="async"
+                onError={(e) => {
+                  const fallback = getSupabaseMediaUrl(src);
+                  if (e.currentTarget.src !== fallback) {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = fallback;
+                  }
+                }}
               />
             ))}
           </motion.div>
@@ -244,12 +274,22 @@ export const DualCampaignBanner = () => {
             {corsetImages.map((src, i) => (
               <img
                 key={`${src}-${i}`}
-                src={src}
+                src={getOptimizedImageUrl(src, 1000, 75)}
                 alt={`Editorial Campaign Bottom Right ${i}`}
+                width={1000}
+                height={1333}
                 className={`absolute inset-0 w-full h-full object-cover object-top filter brightness-[0.98] contrast-[1.02] transition-opacity duration-1000 ease-in-out ${
                   i === corsetIndex ? 'opacity-100' : 'opacity-0'
                 }`}
                 loading="lazy"
+                decoding="async"
+                onError={(e) => {
+                  const fallback = getSupabaseMediaUrl(src);
+                  if (e.currentTarget.src !== fallback) {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = fallback;
+                  }
+                }}
               />
             ))}
           </motion.div>

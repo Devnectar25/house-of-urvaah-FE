@@ -15,10 +15,17 @@ import {
   ArrowRight,
   RotateCcw,
   Sparkles,
-  Check
+  Check,
+  Cookie
 } from 'lucide-react';
 import { AdminPageHeader } from '../../components/admin/AdminPageHeader';
 import apiClient from '../../lib/apiClient';
+import {
+  DEFAULT_PREFERENCES,
+  getSavedCookieConsent,
+  saveCookieConsent,
+  clearCookieConsent
+} from '../../utils/cookieConsent';
 
 const DEFAULT_SETTINGS = {
   gst_enabled: true,
@@ -48,6 +55,10 @@ export const AdminSettings = () => {
   // Live calculation preview simulator
   const [simSubtotal, setSimSubtotal] = useState(3200);
   const [simPaymentMethod, setSimPaymentMethod] = useState('card');
+
+  // Cookie Settings state
+  const [cookiePrefs, setCookiePrefs] = useState(() => getSavedCookieConsent() || DEFAULT_PREFERENCES);
+  const [hasSavedCookieChoice, setHasSavedCookieChoice] = useState(() => Boolean(getSavedCookieConsent()));
 
   const showToast = (type, message) => {
     setToast({ type, message });
@@ -908,6 +919,111 @@ export const AdminSettings = () => {
                     className="p-3.5 border border-neutral-200 hover:bg-neutral-100 rounded-xl text-neutral-700 transition-colors cursor-pointer disabled:opacity-50"
                   >
                     <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Cookie Settings Card */}
+              <div className="bg-white border border-neutral-200/90 rounded-2xl p-6 shadow-2xs space-y-4">
+                <div className="border-b border-neutral-100 pb-3.5 flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-neutral-900 text-white flex items-center justify-center shrink-0">
+                      <Cookie className="w-4 h-4 stroke-[2.2]" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-admin font-bold text-brand-dark uppercase tracking-wider">
+                        Cookie Settings
+                      </h3>
+                      <p className="text-[11px] text-neutral-500">
+                        Manage browser cookie consent &amp; privacy preferences
+                      </p>
+                    </div>
+                  </div>
+                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${
+                    hasSavedCookieChoice ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'
+                  }`}>
+                    {hasSavedCookieChoice ? 'Saved' : 'Not Set'}
+                  </span>
+                </div>
+
+                <div className="divide-y divide-neutral-100 border border-neutral-200/80 rounded-xl overflow-hidden">
+                  <div className="p-3 flex items-center justify-between bg-neutral-50/70">
+                    <div>
+                      <p className="text-xs font-semibold text-neutral-900">Strictly Necessary</p>
+                      <p className="text-[11px] text-neutral-500">Always active for core checkout &amp; security</p>
+                    </div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-600">Active</span>
+                  </div>
+
+                  {[
+                    { key: 'preferences', label: 'Preferences & Functional', desc: 'Storefront UI & browsing preferences' },
+                    { key: 'analytics', label: 'Analytics & Performance', desc: 'Google Analytics traffic insights' },
+                    { key: 'marketing', label: 'Marketing & Personalization', desc: 'Relevant offers & campaign tracking' },
+                  ].map((item) => {
+                    const enabled = Boolean(cookiePrefs[item.key]);
+                    return (
+                      <div key={item.key} className="p-3 flex items-center justify-between gap-3 bg-white">
+                        <div>
+                          <p className="text-xs font-semibold text-neutral-900">{item.label}</p>
+                          <p className="text-[11px] text-neutral-500">{item.desc}</p>
+                        </div>
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={enabled}
+                          onClick={() => setCookiePrefs((prev) => ({ ...prev, [item.key]: !prev[item.key] }))}
+                          className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
+                            enabled ? 'bg-emerald-600' : 'bg-neutral-300'
+                          }`}
+                        >
+                          <span
+                            className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition ${
+                              enabled ? 'translate-x-4' : 'translate-x-0'
+                            }`}
+                          />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const saved = saveCookieConsent(cookiePrefs);
+                      setCookiePrefs(saved);
+                      setHasSavedCookieChoice(true);
+                      showToast('success', 'Cookie settings saved.');
+                    }}
+                    className="flex-1 bg-brand-dark hover:bg-black text-white text-[11px] font-bold uppercase tracking-wider py-2.5 px-3 rounded-xl transition-colors cursor-pointer"
+                  >
+                    Save Cookie Settings
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = { essential: true, preferences: true, analytics: true, marketing: true };
+                      const saved = saveCookieConsent(next);
+                      setCookiePrefs(saved);
+                      setHasSavedCookieChoice(true);
+                      showToast('success', 'All cookies accepted.');
+                    }}
+                    className="px-3 py-2.5 border border-neutral-200 hover:bg-neutral-100 text-neutral-800 text-[11px] font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer"
+                  >
+                    Accept All
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clearCookieConsent();
+                      setCookiePrefs(DEFAULT_PREFERENCES);
+                      setHasSavedCookieChoice(false);
+                      showToast('success', 'Cookie consent reset. Storefront popup will appear on next visit.');
+                    }}
+                    className="px-3 py-2.5 border border-neutral-200 hover:bg-neutral-100 text-neutral-700 text-[11px] font-semibold uppercase tracking-wider rounded-xl transition-colors cursor-pointer"
+                  >
+                    Reset Prompt
                   </button>
                 </div>
               </div>

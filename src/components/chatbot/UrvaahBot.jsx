@@ -33,7 +33,7 @@ const QUICK_SUGGESTIONS = [
 const INITIAL_MESSAGE = {
   id: 'welcome',
   sender: 'bot',
-  text: "Hello! I am **House of Urvaah Bot**, your personal luxury customer care. 🌿\n\nHow may I curate your style journey today? You can ask me about our corsets, bespoke fabrics, sizing guidance, or order tracking.",
+  text: "Hi! Welcome to **House of Urvaah**.\nAsk me about our co-ord sets, sizing, fabrics, or your order.",
   products: [],
   timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
 };

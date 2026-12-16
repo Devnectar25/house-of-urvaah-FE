@@ -8,6 +8,7 @@ import { productApi } from '../../services/productApi';
 import { getProductUrl, getProductImageAlt } from '../../utils/productUrl';
 import { startVisiblePolling } from '../../lib/livePolling';
 import { MIN_RECOMMENDED_PRODUCTS } from '../../constants/recommendations';
+import { getOptimizedImageUrl, getSupabaseMediaUrl } from '../../lib/supabase';
 
 const getFormattedPrice = (p) => {
   if (!p) return '';
@@ -295,7 +296,7 @@ export const CategoryGrid = () => {
     <section id="recommended-for-you" className="pt-16 md:pt-20 pb-0 px-4 md:px-8 max-w-[1800px] mx-auto bg-white font-serif">
       {/* Section Heading matching Trending on the gram typography */}
       <div className="mb-10 md:mb-14 border-b border-neutral-200 pb-6 md:pb-7 text-left">
-        <span className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 font-serif block mb-1">
+        <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-1">
           HOUSE OF URVAAH
         </span>
         <h2 className="text-2xl sm:text-3xl md:text-4xl text-black flex items-baseline flex-wrap">
@@ -355,10 +356,20 @@ export const CategoryGrid = () => {
                 className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-100/90 cursor-pointer"
               >
                 <img
-                  src={getRecommendedCover(product)}
+                  src={getOptimizedImageUrl(getRecommendedCover(product), 600, 75)}
                   alt={getProductImageAlt(product)}
+                  width={600}
+                  height={800}
                   className="w-full h-full object-cover object-top filter brightness-[0.98] transition-transform duration-500 group-hover/card:scale-105"
                   loading="lazy"
+                  decoding="async"
+                  onError={(e) => {
+                    const fallback = getSupabaseMediaUrl(getRecommendedCover(product));
+                    if (e.currentTarget.src !== fallback) {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = fallback;
+                    }
+                  }}
                 />
 
                 {/* Top-Right: Wishlist Heart Icon */}

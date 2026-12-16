@@ -13,7 +13,7 @@ const DISTINCTIVE_STANDARDS = [
   {
     icon: RefreshCw,
     title: 'Made to be worn more than once',
-    desc: 'Our pieces do more: a kurti that works as a dress, a gharara set with a hook-on peplum, a corset that goes with a saree, skirt or jeans.',
+    desc: 'One co-ord set, many outfits. Wear it together for the full look, or break it up: the top with jeans or a saree, the bottom with a plain tee or a shirt. Pack less, wear more.',
   },
   {
     icon: Scissors,
@@ -23,7 +23,7 @@ const DISTINCTIVE_STANDARDS = [
   {
     icon: Feather,
     title: 'Fabrics chosen for how they wear',
-    desc: 'Breathable cora cotton for Indian weather, raw tissue silk with gold embroidery for occasions, and sequin and embroidered fabrics for evenings.',
+    desc: 'Floral embroidered crepe with sequin details, double-lined and fused for structure and a rich finish. It drapes well, holds its shape and never looks cheap.',
   },
   {
     icon: Video,
@@ -90,35 +90,50 @@ export const AboutUs = () => {
               <span className="text-[10px] sm:text-xs font-serif tracking-[0.3em] uppercase text-neutral-500 mb-2 block">
                 ABOUT US
               </span>
-              <h2 className="section-heading font-serif tracking-[0.1em] text-brand-dark mb-5">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-serif font-normal leading-[1.2] tracking-[0.1em] text-brand-dark mb-4">
                 OUR STORY
               </h2>
               <p className="text-sm sm:text-base font-serif text-neutral-700 leading-relaxed font-light mb-4">
-                House of Urvaah is a women&apos;s clothing brand with an Indian soul and a trendy, bold cut. We&apos;re not festive-only and we&apos;re not traditional-only. We make the clothes in between: a gharara paired with a crop top, a kurti that&apos;s also a dress, a corset top you can wear with a saree or jeans.
+                House of Urvaah is a women&apos;s clothing brand with an Indian soul and a trendy, bold cut. Our heart is the co-ord set: two pieces, one effortless outfit, made for holidays, weekends away and every plan that deserves a little more effort.
               </p>
               <p className="text-sm sm:text-base font-serif text-neutral-700 leading-relaxed font-light mb-4">
-                House of Urvaah is made for girls who love to dress up, whether that&apos;s for college, the office, a vacation, a night out or an occasion.
+                We make the clothes in between: a co-ord set that goes from beach brunch to dinner, a top you can pair with jeans or a saree, a bottom that works with three different tops.
+              </p>
+              <p className="text-sm sm:text-base font-serif text-neutral-700 leading-relaxed font-light mb-4">
+                House of Urvaah is made for girls who love to dress up, whether that&apos;s for a vacation, a night out, the office, college or an occasion.
               </p>
               <p className="text-sm sm:text-base font-serif text-neutral-700 leading-relaxed font-light">
-                Every piece starts with a thoughtful detail: a lace-up back, a potli hem, heart butti embroidery, a hook-on peplum. Because trendy and Indian were never meant to be a choice.
+                Every piece starts with a thoughtful detail: floral embroidery, sequin accents, a clean fit. Every co-ord set is double-lined with fusing, so it holds its shape and feels as premium as it looks. Because trendy and Indian were never meant to be a choice.
               </p>
             </div>
 
             <div className="w-full h-[1px] bg-neutral-200" />
 
-            {/* OUR MISSION */}
+            {/* MADE TO BE WORN / MORE THAN ONCE */}
             <div>
               <span className="text-[10px] sm:text-xs font-serif tracking-[0.3em] uppercase text-neutral-500 mb-2 block">
-                PURPOSE & VISION
+                MADE TO BE WORN
               </span>
-              <h2 className="section-heading font-serif tracking-[0.1em] text-brand-dark mb-5">
-                OUR MISSION
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-serif font-normal leading-[1.2] tracking-[0.1em] text-brand-dark mb-4">
+                MORE THAN ONCE
               </h2>
-              <p className="text-sm sm:text-base font-serif text-neutral-700 leading-relaxed font-light mb-4">
-                To make Indian-rooted fashion feel as current as the girls who wear it.
-              </p>
               <p className="text-sm sm:text-base font-serif text-neutral-700 leading-relaxed font-light">
-                We design clothes that are thoughtfully made, honestly shown and easy to love, so every girl who loves to dress up can find something that feels like her.
+                One co-ord set, many outfits. Wear it together for the full look, or break it up: the top with jeans or a saree, the bottom with a plain tee or a shirt. Pack less, wear more.
+              </p>
+            </div>
+
+            <div className="w-full h-[1px] bg-neutral-200" />
+
+            {/* FABRICS CHOSEN / FOR HOW THEY WEAR */}
+            <div>
+              <span className="text-[10px] sm:text-xs font-serif tracking-[0.3em] uppercase text-neutral-500 mb-2 block">
+                FABRICS CHOSEN
+              </span>
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-serif font-normal leading-[1.2] tracking-[0.1em] text-brand-dark mb-4">
+                FOR HOW THEY WEAR
+              </h2>
+              <p className="text-sm sm:text-base font-serif text-neutral-700 leading-relaxed font-light">
+                Floral embroidered crepe with sequin details, double-lined and fused for structure and a rich finish. It drapes well, holds its shape and never looks cheap.
               </p>
             </div>
           </motion.div>
@@ -129,19 +144,13 @@ export const AboutUs = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 relative aspect-[3/4] sm:aspect-[4/5] max-h-[480px] sm:max-h-[520px] lg:max-h-[560px] w-full mx-auto overflow-hidden bg-neutral-200 border border-neutral-200/80 rounded-xs group shadow-lg order-1 lg:order-2"
+            className="lg:col-span-5 relative w-fit max-w-full mx-auto overflow-hidden border border-neutral-200/80 rounded-xs group shadow-lg order-1 lg:order-2"
           >
-            {/* Primary Image: Corset01 */}
+            {/* Founder Portrait */}
             <img
-              src={getSupabaseMediaUrl('Images/Corset01.png')}
-              alt="House of Urvaah Editorial Portrait"
-              className="w-full h-full object-contain filter brightness-[0.97] transition-all duration-700 ease-out group-hover:opacity-0 group-hover:scale-105"
-            />
-            {/* Hover Image: corset back view (lace-up) */}
-            <img
-              src={getSupabaseMediaUrl('products/1793011853371-Corset03.png')}
-              alt="House of Urvaah Editorial Portrait Hover"
-              className="absolute inset-0 w-full h-full object-contain filter brightness-[0.97] opacity-0 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-105"
+              src="/assets/Founder%20Image.png"
+              alt="House of Urvaah Founder Portrait"
+              className="block w-auto max-w-full max-h-[480px] sm:max-h-[520px] lg:max-h-[560px] h-auto filter brightness-[0.97] transition-all duration-700 ease-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-black/5 pointer-events-none" />
           </motion.div>

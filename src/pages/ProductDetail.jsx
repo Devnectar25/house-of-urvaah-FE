@@ -1423,21 +1423,16 @@ export const ProductDetail = () => {
                   <div
                     key={`mobile-img-${idx}`}
                     onClick={() => openLightbox(imgUrl)}
-                    className="w-full flex-shrink-0 snap-center relative bg-[#F5F5F0] border border-neutral-200/60 overflow-hidden p-2 flex items-center justify-center aspect-[3/4] cursor-pointer"
+                    className="w-full flex-shrink-0 snap-center relative overflow-hidden flex items-center justify-center aspect-[3/4] cursor-pointer"
                   >
                     <img
                       src={imgUrl}
                       alt={idx === 0 ? productImageAlt : `${productImageAlt} — view ${idx + 1}`}
-                      className="w-full h-full object-contain object-center"
+                      className="w-full h-full object-cover object-top"
                       onError={(e) => {
                         e.currentTarget.parentElement.style.display = 'none';
                       }}
                     />
-                    {idx === 0 && product.tag && (
-                      <div className="absolute top-3 left-3 z-10 bg-white/90 backdrop-blur-sm text-brand-dark px-2.5 py-1 text-[9px] font-semibold tracking-widest uppercase border border-black/5">
-                        {product.tag}
-                      </div>
-                    )}
                   </div>
                 ))}
 
@@ -1445,7 +1440,7 @@ export const ProductDetail = () => {
                 {productVideo && (
                   <div
                     key="mobile-product-video"
-                    className="w-full flex-shrink-0 snap-center relative bg-white border border-neutral-200/60 overflow-hidden p-2 flex items-center justify-center aspect-[3/4]"
+                    className="w-full flex-shrink-0 snap-center relative bg-white overflow-hidden flex items-center justify-center aspect-[3/4]"
                   >
                     <video
                       src={productVideo}
@@ -1518,9 +1513,9 @@ export const ProductDetail = () => {
                       setSelectedImage(imgUrl);
                       setIsZoomed(false);
                     }}
-                    className={`w-16 h-20 flex-shrink-0 bg-neutral-100 overflow-hidden transition-all relative cursor-pointer ${selectedMediaType === 'image' && (selectedImage === imgUrl || (!selectedImage && idx === 0))
+                    className={`w-16 h-20 flex-shrink-0 overflow-hidden transition-all relative cursor-pointer ${selectedMediaType === 'image' && (selectedImage === imgUrl || (!selectedImage && idx === 0))
                       ? 'ring-1.5 ring-black ring-offset-1 opacity-100 shadow-sm'
-                      : 'border border-neutral-200 opacity-60 hover:opacity-100 hover:border-neutral-400'
+                      : 'opacity-60 hover:opacity-100'
                       }`}
                   >
                     <img
@@ -1545,7 +1540,7 @@ export const ProductDetail = () => {
                     }}
                     className={`w-16 h-20 flex-shrink-0 bg-white overflow-hidden transition-all relative group cursor-pointer ${selectedMediaType === 'video'
                       ? 'ring-1.5 ring-black ring-offset-1 opacity-100 shadow-sm'
-                      : 'border border-neutral-200 opacity-70 hover:opacity-100 hover:border-neutral-400'
+                      : 'opacity-70 hover:opacity-100'
                       }`}
                     title={isFabricVideo ? `Watch ${selectedColor} fabric video` : "Watch product video"}
                   >
@@ -1565,7 +1560,7 @@ export const ProductDetail = () => {
               {selectedMediaType === 'video' && productVideo ? (
                 <div
                   ref={desktopImageContainerRef}
-                  className="flex-1 w-full relative aspect-[3/4] max-w-[620px] bg-white overflow-hidden shadow-xs border border-neutral-200/60 flex items-center justify-center p-2 group"
+                  className="flex-1 w-full relative aspect-[3/4] max-w-[620px] bg-white overflow-hidden flex items-center justify-center group"
                 >
                   <video
                     src={productVideo}
@@ -1585,7 +1580,7 @@ export const ProductDetail = () => {
               ) : (
                 <div
                   ref={desktopImageContainerRef}
-                  className={`flex-1 w-full relative aspect-[3/4] max-w-[620px] bg-[#F5F5F0] overflow-hidden shadow-xs border border-neutral-200/60 flex items-center justify-center p-2 group transition-all duration-200 ${isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
+                  className={`flex-1 w-full relative aspect-[3/4] max-w-[620px] overflow-hidden flex items-center justify-center group transition-all duration-200 ${isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
                     } ${isFading ? 'opacity-70' : 'opacity-100'}`}
                   onMouseMove={handleMainMouseMove}
                   onMouseLeave={handleMainMouseLeave}
@@ -1595,7 +1590,7 @@ export const ProductDetail = () => {
                   <img
                     src={selectedImage || gallery[0]}
                     alt={productImageAlt}
-                    className="w-full h-full object-contain object-center select-none pointer-events-none will-change-transform"
+                    className="w-full h-full object-cover object-top select-none pointer-events-none will-change-transform"
                     style={{
                       transformOrigin: `${zoomCoords.x}% ${zoomCoords.y}%`,
                       transform: isZoomed ? 'scale(2.4)' : 'scale(1)',
@@ -1604,13 +1599,6 @@ export const ProductDetail = () => {
                         : 'transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)'
                     }}
                   />
-
-                  {/* Tag Badge */}
-                  {product.tag && (
-                    <div className="absolute top-3 left-3 z-10 bg-white/90 backdrop-blur-sm text-brand-dark px-2.5 py-1 text-[9px] font-semibold tracking-widest uppercase border border-black/5 pointer-events-none">
-                      {product.tag}
-                    </div>
-                  )}
 
                   {/* Fullscreen Expand Action Button */}
                   <button
@@ -2099,48 +2087,6 @@ export const ProductDetail = () => {
 
               </div>
 
-              {/* Size Details */}
-              <div className="border-b border-neutral-200/80 pb-2.5 pt-1">
-                <button
-                  type="button"
-                  onClick={() => toggleAccordion('sizedetails')}
-                  className="w-full flex justify-between items-center text-xs sm:text-sm font-bold tracking-widest uppercase text-brand-dark hover:opacity-75 transition-opacity text-left cursor-pointer"
-                  aria-expanded={Boolean(openAccordions['sizedetails'])}
-                >
-                  <span>SIZE DETAILS</span>
-                  {openAccordions['sizedetails'] ? <Minus className="w-4 h-4 stroke-[2]" /> : <Plus className="w-4 h-4 stroke-[2]" />}
-                </button>
-                {openAccordions['sizedetails'] && (
-                  <div className="mt-2 text-xs sm:text-sm text-neutral-600 font-sans leading-relaxed pr-2 space-y-1.5">
-                    {isTopSizeView ? (
-                      <>
-                        <div>XS: Bust: 32&quot;, Waist: 26&quot;</div>
-                        <div>S: Bust: 34&quot;, Waist: 28&quot;</div>
-                        <div>M: Bust: 36&quot;, Waist: 30&quot;</div>
-                        <div>L: Bust: 38&quot;, Waist: 32&quot;</div>
-                      </>
-                    ) : isBottomSizeView ? (
-                      <>
-                        <div>XS: Waist: 26&quot;, Hips: 34&quot;</div>
-                        <div>S: Waist: 28&quot;, Hips: 36&quot;</div>
-                        <div>M: Waist: 30&quot;, Hips: 38&quot;</div>
-                        <div>L: Waist: 32&quot;, Hips: 40&quot;</div>
-                      </>
-                    ) : product.sizeDetailsText ? (
-                      <div className="whitespace-pre-line">{product.sizeDetailsText}</div>
-                    ) : (
-                      <>
-                        <div>26: Waist: 66.04 cm, Length: 74.30 cm</div>
-                        <div>28: Waist: 71.12 cm, Length: 74.30 cm</div>
-                        <div>30: Waist: 76.20 cm, Length: 74.30 cm</div>
-                        <div>32: Waist: 81.28 cm, Length: 74.30 cm</div>
-                        <div>34: Waist: 86.36 cm, Length: 74.30 cm</div>
-                      </>
-                    )}
-                  </div>
-                )}
-              </div>
-
               {/* Product Details: rich text and/or the specification table - only shown when admin has added content */}
               {(hasProductDetails || hasSpecRows) && (
                 <div className="border-b border-neutral-200 pb-2.5 pt-1">
@@ -2259,9 +2205,12 @@ export const ProductDetail = () => {
             <span className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 block mb-1">
               HOUSE OF URVAAH
             </span>
-            <h2 className="text-base font-bold tracking-[0.2em] uppercase text-brand-dark mb-4 border-b border-neutral-200 pb-2.5">
+            <h2 className="text-base font-bold tracking-[0.2em] uppercase text-brand-dark mb-2.5 border-b border-neutral-200 pb-2.5">
               SIZE GUIDE (INCHES)
             </h2>
+            <p className="text-xs text-neutral-600 font-sans mb-3.5">
+              Fit may vary from person to person. Please refer to the measurements.
+            </p>
 
             <div className="overflow-x-auto">
               {isTopSizeView ? (
