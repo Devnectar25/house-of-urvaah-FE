@@ -96,6 +96,9 @@ export const HeroParallaxBlock = () => {
               <img
                 src="/assets/logo2.png"
                 alt="House of Urvaah"
+                width={1445}
+                height={734}
+                fetchPriority="high"
                 onError={(e) => {
                   e.target.onerror = null;
                   e.target.src = getSupabaseMediaUrl('logo2.png');

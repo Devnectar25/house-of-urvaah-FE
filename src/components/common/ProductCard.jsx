@@ -5,6 +5,7 @@ import { useCart } from '../../context/CartContext';
 import { StockNotificationModal } from '../product/StockNotificationModal';
 import { getSwatchCss } from '../../utils/colorValidator';
 import { getProductUrl, getProductImageAlt } from '../../utils/productUrl';
+import { getOptimizedImageUrl, getSupabaseMediaUrl } from '../../lib/supabase';
 
 export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOriginalPrice = false, pieceOptionParam = '' }) => {
   const [isHovered, setIsHovered] = useState(false);
@@ -225,42 +226,65 @@ export const ProductCard = ({ product, onQuickView, hideColorDots = true, hideOr
           activeCarouselImages.map((src, i) => (
             <img
               key={src}
-              src={src}
+              src={getOptimizedImageUrl(src, 600, 75)}
               alt={i === 0 ? getProductImageAlt(product) : `${getProductImageAlt(product)} — view ${i + 1}`}
+              width={600}
+              height={800}
               className={`absolute inset-0 w-full h-full object-cover object-top filter brightness-[0.98] contrast-[1.02] transition-opacity duration-1000 ease-in-out ${
                 i === carouselIndex ? 'opacity-100' : 'opacity-0'
               } transform ${!isModalOpen ? 'group-hover:scale-105' : ''} transition-transform duration-700 ease-out`}
               loading="lazy"
+              decoding="async"
+              onError={(e) => {
+                const fallback = getSupabaseMediaUrl(src);
+                if (e.currentTarget.src !== fallback) {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = fallback;
+                }
+              }}
             />
           ))
         ) : (
           <div className="relative w-full h-full">
             <img
-              src={product.image}
+              src={getOptimizedImageUrl(product.image, 600, 75)}
               alt={getProductImageAlt(product)}
+              width={600}
+              height={800}
               className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-500 ease-out transform ${
                 !isModalOpen ? 'group-hover:scale-105' : ''
               } ${product.hoverImage && activeHover ? 'opacity-0' : 'opacity-100'}`}
               loading="lazy"
+              decoding="async"
+              onError={(e) => {
+                const fallback = getSupabaseMediaUrl(product.image);
+                if (e.currentTarget.src !== fallback) {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = fallback;
+                }
+              }}
             />
             {product.hoverImage && (
               <img
-                src={product.hoverImage}
+                src={getOptimizedImageUrl(product.hoverImage, 600, 75)}
                 alt={`${getProductImageAlt(product)} alternate view`}
+                width={600}
+                height={800}
                 className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-500 ease-out transform ${
                   !isModalOpen ? 'group-hover:scale-105' : ''
                 } ${activeHover ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
                 loading="lazy"
+                decoding="async"
+                onError={(e) => {
+                  const fallback = getSupabaseMediaUrl(product.hoverImage);
+                  if (e.currentTarget.src !== fallback) {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = fallback;
+                  }
+                }}
               />
             )}
           </div>
-        )}
-
-        {/* Top-Left Badge: Editorial Tag */}
-        {product.tag && !String(product.tag).toLowerCase().includes('two ways') && (
-          <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 px-2 py-0.5 bg-neutral-900/90 text-white text-[9px] font-sans font-medium uppercase tracking-[0.18em] shadow-2xs">
-            {product.tag}
-          </span>
         )}
 
         {/* Wishlist Icon Button */}

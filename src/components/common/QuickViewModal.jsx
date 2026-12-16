@@ -132,11 +132,6 @@ export const QuickViewModal = () => {
               alt={getProductImageAlt(quickViewProduct)}
               className="w-full h-full object-cover object-top"
             />
-            {quickViewProduct.tag && (
-              <span className="absolute top-4 left-4 bg-black text-white text-[9px] tracking-widest px-2.5 py-1 uppercase font-semibold">
-                {quickViewProduct.tag}
-              </span>
-            )}
           </div>
 
           {/* Right: Details & Size Selector */}

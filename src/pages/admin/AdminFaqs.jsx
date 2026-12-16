@@ -336,7 +336,7 @@ export const AdminFaqs = () => {
       {/* Admin Header */}
       <AdminPageHeader
         title="FAQ Management"
-        subtitle="Manage frequently asked questions displayed on the storefront Contact Us customer care page and referenced by the Urvaah Bot."
+        subtitle="Manage frequently asked questions displayed on the storefront FAQs page and referenced by the Urvaah Bot."
         icon={HelpCircle}
         badge={
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-neutral-900 text-white uppercase tracking-wider">
@@ -382,7 +382,7 @@ export const AdminFaqs = () => {
             <Eye className="w-4 h-4 text-emerald-600" />
           </div>
           <div className="text-2xl sm:text-3xl font-serif font-bold text-emerald-700">{activeCount}</div>
-          <p className="text-[11px] text-neutral-500 mt-1">Visible on Contact Us page</p>
+          <p className="text-[11px] text-neutral-500 mt-1">Visible on FAQs page</p>
         </div>
 
         <div className="bg-[#FAF8F3] border border-[#E5E0D5] rounded-2xl p-4 sm:p-5 shadow-2xs">

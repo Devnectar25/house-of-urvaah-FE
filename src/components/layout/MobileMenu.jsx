@@ -290,12 +290,6 @@ export const MobileMenu = () => {
             >
               {/* ACCORDION: DATABASE CATEGORIES & WEBSITE SECTIONS */}
               <div className="divide-y divide-neutral-100">
-                <div className="pb-3">
-                  <span className="text-[10px] tracking-[0.25em] text-neutral-400 uppercase font-serif block">
-                    COLLECTIONS
-                  </span>
-                </div>
-
                 {/* DYNAMIC CATEGORIES LIST - DIRECT NAVIGATION TO CATEGORY PAGE */}
                 {categories.map((cat, idx) => {
                   const catSlug = (cat.slug || cat.name || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');

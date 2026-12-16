@@ -7,6 +7,9 @@ export const Logo = ({ className = "h-14 md:h-18", variant = "dark" }) => {
       <img
         src="/assets/logo2.png"
         alt="House of Urvaah"
+        width={1445}
+        height={734}
+        decoding="async"
         onError={(e) => {
           e.target.onerror = null;
           e.target.src = getSupabaseMediaUrl('logo2.png');

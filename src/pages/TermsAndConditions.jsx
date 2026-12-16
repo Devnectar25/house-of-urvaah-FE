@@ -505,7 +505,7 @@ export const TermsAndConditions = () => {
                 </a>
               </p>
               <p>
-                <strong className="font-semibold text-neutral-900">Support Hours:</strong> Monday – Saturday: 10:00 AM – 8:00 PM IST
+                <strong className="font-semibold text-neutral-900">Support Hours:</strong> Monday – Saturday: 10:00 AM – 7:00 PM IST
               </p>
               <p>
                 <strong className="font-semibold text-neutral-900">Address:</strong> Mumbai, Maharashtra, India 400070

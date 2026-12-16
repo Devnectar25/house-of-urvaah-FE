@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { apiClient } from '../../lib/apiClient';
-import { getSupabaseMediaUrl } from '../../lib/supabase';
+import { getSupabaseMediaUrl, getOptimizedImageUrl } from '../../lib/supabase';
 import { startVisiblePolling } from '../../lib/livePolling';
 
 const DEFAULT_CATEGORIES = [
@@ -83,7 +83,8 @@ export const WhatsHot = () => {
               anchorId: anchorId || `cat-${idx}`,
               title: title,
               imageAlt: cat.imageAlt || cat.image_alt || title,
-              image: rawImg ? getSupabaseMediaUrl(rawImg) : '/assets/Images/Blue02.png',
+              image: rawImg ? getOptimizedImageUrl(rawImg, 700, 75) : '/assets/Images/Blue02.png',
+              rawImage: rawImg ? getSupabaseMediaUrl(rawImg) : '/assets/Images/Blue02.png',
               link: getCanonicalCategoryUrl(anchorId)
             };
           });
@@ -240,7 +241,7 @@ export const WhatsHot = () => {
     <section className="pt-16 md:pt-20 pb-0 px-4 md:px-8 max-w-[1800px] mx-auto bg-white font-serif">
       {/* Section Heading matching Trending on the gram / BestSellers typography */}
       <div className="mb-10 md:mb-14 border-b border-neutral-200 pb-6 md:pb-7 text-left">
-        <span className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 font-serif block mb-1">
+        <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-1">
           HOUSE OF URVAAH
         </span>
         <h2 className="section-heading font-serif tracking-[0.1em] text-brand-dark">
@@ -318,9 +319,18 @@ export const WhatsHot = () => {
                 <img
                   src={category.image}
                   alt={category.imageAlt || category.title}
+                  width={700}
+                  height={933}
+                  loading="lazy"
+                  decoding="async"
                   onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = '/assets/Images/Blue02.png';
+                    const fallback = category.rawImage || '/assets/Images/Blue02.png';
+                    if (e.currentTarget.src !== fallback) {
+                      e.currentTarget.src = fallback;
+                    } else {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = '/assets/Images/Blue02.png';
+                    }
                   }}
                   className="w-full h-full object-contain sm:object-cover object-center transition-transform duration-700 ease-out group-hover/card:scale-[1.03]"
                 />

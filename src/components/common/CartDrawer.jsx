@@ -27,6 +27,10 @@ export const CartDrawer = () => {
     setPendingAction,
     toggleWishlist,
     isInWishlist,
+    selectedCartItemKeys,
+    setSelectedCartItemKeys,
+    toggleCartItemSelection,
+    selectAllCartItems,
     selectOnlyCartItem,
     getCartItemKey,
   } = useCart();
@@ -59,7 +63,18 @@ export const CartDrawer = () => {
 
   const outOfStockItems = cart.filter(item => checkItemStockStatus(item).isOutOfStock);
   const hasOutOfStockItems = outOfStockItems.length > 0;
-  const allItemsOutOfStock = cart.length > 0 && outOfStockItems.length === cart.length;
+
+  const allCartKeys = cart.map((item) => getCartItemKey(item));
+  const validSelectedKeys = (selectedCartItemKeys || []).filter((k) => allCartKeys.includes(k));
+  const selectedItems = cart.filter((item) => validSelectedKeys.includes(getCartItemKey(item)));
+  const selectedSubtotal = selectedItems.reduce(
+    (sum, item) => sum + Number(item.product?.price || 0) * (item.quantity || 1),
+    0
+  );
+  const allSelected = cart.length > 0 && selectedItems.length === cart.length;
+  const hasNoSelection = cart.length > 0 && selectedItems.length === 0;
+  const selectedOutOfStockItems = selectedItems.filter((item) => checkItemStockStatus(item).isOutOfStock);
+  const hasSelectedOutOfStock = selectedOutOfStockItems.length > 0;
 
   const handleRemoveOutOfStockItems = () => {
     outOfStockItems.forEach(item => {
@@ -72,10 +87,18 @@ export const CartDrawer = () => {
     }, 3000);
   };
 
-  const handleProceedToCheckout = () => {
+  const handleProceedToCheckout = (skipSelectionCheck = false) => {
     if (isProceeding) return;
-    if (hasOutOfStockItems) {
-      setFeedbackMsg('Your bag contains out-of-stock items. Please remove them to proceed.');
+    if (!skipSelectionCheck && selectedItems.length === 0) {
+      setFeedbackMsg('Please select at least one item to proceed to checkout.');
+      if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+      feedbackTimerRef.current = setTimeout(() => {
+        setFeedbackMsg('');
+      }, 4000);
+      return;
+    }
+    if (!skipSelectionCheck && hasSelectedOutOfStock) {
+      setFeedbackMsg('Your selected items contain out-of-stock products. Please deselect or remove them.');
       if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
       feedbackTimerRef.current = setTimeout(() => {
         setFeedbackMsg('');
@@ -107,7 +130,9 @@ export const CartDrawer = () => {
     }).format(val);
   };
 
-  const freeShippingNeeded = Math.max(0, 2999 - cartSubtotal);
+  const activeSubtotal = selectedItems.length > 0 ? selectedSubtotal : 0;
+  const freeShippingNeeded = Math.max(0, 2999 - activeSubtotal);
+  const activeFreeShippingProgress = Math.min(100, Math.round((activeSubtotal / 2999) * 100));
 
   return (
     <AnimatePresence>
@@ -172,12 +197,12 @@ export const CartDrawer = () => {
                     </span>
                   )}
                 </span>
-                <span className="text-[11px] text-neutral-600 font-mono font-bold">{freeShippingProgress}%</span>
+                <span className="text-[11px] text-neutral-600 font-mono font-bold">{activeFreeShippingProgress}%</span>
               </div>
               <div className="w-full bg-neutral-200/90 h-1.5 rounded-full overflow-hidden">
                 <div
                   className="bg-[#111111] h-full transition-all duration-500"
-                  style={{ width: `${freeShippingProgress}%` }}
+                  style={{ width: `${activeFreeShippingProgress}%` }}
                 />
               </div>
             </div>
@@ -244,8 +269,38 @@ export const CartDrawer = () => {
                   </Button>
                 </div>
               ) : (
-                cart.map((item, idx) => (
-                  <div key={`${item.product.id}-${item.selectedSize}-${idx}`} className="py-4 first:pt-0 last:pb-0 flex gap-4">
+                <>
+                  <div className="pb-3 mb-1 flex items-center justify-between">
+                    <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={allSelected}
+                        onChange={() => (allSelected ? setSelectedCartItemKeys([]) : selectAllCartItems())}
+                        className="w-4 h-4 accent-black border-neutral-300 rounded-none cursor-pointer"
+                      />
+                      <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.14em] text-neutral-800">
+                        Select All ({selectedItems.length}/{cart.length})
+                      </span>
+                    </label>
+                  </div>
+
+                  {cart.map((item, idx) => {
+                    const itemKey = getCartItemKey(item);
+                    const isItemSelected = validSelectedKeys.includes(itemKey);
+                    return (
+                  <div
+                    key={`${item.product.id}-${item.selectedSize}-${idx}`}
+                    className={`py-4 first:pt-2 last:pb-0 flex gap-3 transition-opacity ${
+                      isItemSelected ? 'opacity-100' : 'opacity-60'
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={isItemSelected}
+                      onChange={() => toggleCartItemSelection(itemKey)}
+                      aria-label={`Select ${item.product.name} for checkout`}
+                      className="mt-1 w-4 h-4 accent-black border-neutral-300 rounded-none cursor-pointer shrink-0"
+                    />
                     <img
                       src={getSupabaseMediaUrl(item.product.image)}
                       alt={item.product.name}
@@ -395,7 +450,7 @@ export const CartDrawer = () => {
                             onClick={() => {
                               const key = getCartItemKey(item);
                               selectOnlyCartItem(key);
-                              handleProceedToCheckout();
+                              handleProceedToCheckout(true);
                             }}
                             className="text-[10px] font-sans font-bold tracking-[0.14em] text-neutral-600 hover:text-black uppercase flex items-center gap-1 transition-colors cursor-pointer group"
                           >
@@ -406,7 +461,9 @@ export const CartDrawer = () => {
                       )}
                     </div>
                   </div>
-                ))
+                    );
+                  })}
+                </>
               )}
             </div>
 
@@ -414,8 +471,10 @@ export const CartDrawer = () => {
             {cart.length > 0 && (
               <div className="p-5 sm:p-6 border-t border-neutral-200 bg-white">
                 <div className="flex justify-between items-center mb-1 text-xs tracking-wider">
-                  <span className="text-neutral-600 uppercase font-semibold">SUBTOTAL</span>
-                  <span className="font-bold text-base text-neutral-900">{formatPrice(cartSubtotal)}</span>
+                  <span className="text-neutral-600 uppercase font-semibold">
+                    SUBTOTAL ({selectedItems.length} {selectedItems.length === 1 ? 'ITEM' : 'ITEMS'})
+                  </span>
+                  <span className="font-bold text-base text-neutral-900">{formatPrice(activeSubtotal)}</span>
                 </div>
                 <p className="text-[10px] text-neutral-500 tracking-wide mb-4 font-light">
                   Taxes and shipping calculated at checkout.
@@ -424,16 +483,18 @@ export const CartDrawer = () => {
                 <Button
                   fullWidth
                   variant="primary"
-                  disabled={isProceeding || hasOutOfStockItems}
+                  disabled={isProceeding || hasNoSelection || hasSelectedOutOfStock}
                   className="group flex items-center justify-center gap-2.5 py-4 bg-[#111111] hover:bg-neutral-800 disabled:bg-neutral-700 text-white text-xs font-semibold tracking-[0.25em] uppercase transition-all cursor-pointer disabled:cursor-not-allowed shadow-md"
-                  onClick={handleProceedToCheckout}
+                  onClick={() => handleProceedToCheckout(false)}
                 >
                   {isProceeding ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin text-white flex-shrink-0" />
                       <span>REDIRECTING TO CHECKOUT...</span>
                     </>
-                  ) : hasOutOfStockItems ? (
+                  ) : hasNoSelection ? (
+                    <span>SELECT AN ITEM TO CHECKOUT</span>
+                  ) : hasSelectedOutOfStock ? (
                     <span>REMOVE OUT OF STOCK ITEMS TO CHECKOUT</span>
                   ) : (
                     <>

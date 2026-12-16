@@ -349,6 +349,31 @@ export const AdminTrendingGram = () => {
     }
   };
 
+  const validateSquareImage = (file) =>
+    new Promise((resolve) => {
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        URL.revokeObjectURL(objectUrl);
+        const diffRatio = Math.abs(w - h) / Math.max(w, h, 1);
+        if (diffRatio > 0.05) {
+          resolve({
+            valid: false,
+            message: `Please upload a 1:1 square image (e.g. 1080×1080). Selected image is ${w}×${h}.`
+          });
+        } else {
+          resolve({ valid: true });
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        resolve({ valid: false, message: 'Unable to read image dimensions. Please try another file.' });
+      };
+      img.src = objectUrl;
+    });
+
   const handleProductImageUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -357,11 +382,21 @@ export const AdminTrendingGram = () => {
     const isImage = file.type.startsWith('image/') || Boolean(file.name.match(/\.(jpeg|jpg|png|webp|gif|avif)$/i));
     if (!isImage) {
       setProductUploadError('Please select a valid image format (JPEG, PNG, WebP).');
+      e.target.value = '';
       return;
     }
 
     if (file.size > 15 * 1024 * 1024) {
       setProductUploadError(`File too large (${(file.size / (1024 * 1024)).toFixed(1)}MB). Max allowed: 15MB.`);
+      e.target.value = '';
+      return;
+    }
+
+    const dimCheck = await validateSquareImage(file);
+    if (!dimCheck.valid) {
+      setProductUploadError(dimCheck.message);
+      showToast('error', dimCheck.message);
+      e.target.value = '';
       return;
     }
 
@@ -480,9 +515,19 @@ export const AdminTrendingGram = () => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    setProductUploadError(null);
     const isImage = file.type.startsWith('image/') || Boolean(file.name.match(/\.(jpeg|jpg|png|webp|gif|avif)$/i));
     if (!isImage) {
       showToast('error', 'Please select an image file (JPEG, PNG, WebP)');
+      e.target.value = '';
+      return;
+    }
+
+    const dimCheck = await validateSquareImage(file);
+    if (!dimCheck.valid) {
+      setProductUploadError(dimCheck.message);
+      showToast('error', dimCheck.message);
+      e.target.value = '';
       return;
     }
 
@@ -1207,8 +1252,8 @@ export const AdminTrendingGram = () => {
                   </div>
                 )}
 
-                {/* Main Product Image Viewer with Carousel Controls (Exact match to screenshot 2) */}
-                <div className="relative w-full h-[220px] sm:h-[250px] md:h-[270px] rounded-xl overflow-hidden bg-neutral-100 group shadow-xs flex items-center justify-center">
+                {/* Main Product Image Viewer with Carousel Controls (1:1 Square) */}
+                <div className="relative mx-auto w-[220px] sm:w-[250px] md:w-[270px] aspect-square rounded-xl overflow-hidden bg-neutral-100 group shadow-xs flex items-center justify-center">
                   <img
                     src={getSupabaseMediaUrl(selectedPreviewImg || formData.product_image || '/assets/Images/Blue01.png')}
                     alt={formData.product_name || 'Product'}
@@ -1221,7 +1266,7 @@ export const AdminTrendingGram = () => {
                         e.currentTarget.src = '/assets/Images/Blue01.png';
                       }
                     }}
-                    className="w-full h-full object-contain object-center transition-all duration-300 p-1"
+                    className="w-full h-full object-cover object-center transition-all duration-300"
                   />
 
                   {/* Floating Upload Product Image Button */}
@@ -1291,6 +1336,9 @@ export const AdminTrendingGram = () => {
                     placeholder="Or enter image URL (e.g. /assets/Images/Blue01.png)"
                     className="w-full px-3 py-1.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-mono text-neutral-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-black transition-all"
                   />
+                  <p className="text-[10px] text-neutral-500 mt-1">
+                    Only 1:1 square images (e.g., 1080×1080) are allowed for upload.
+                  </p>
                 </div>
 
                 {/* Product Title & Formatted Price (Editable directly in place) */}
