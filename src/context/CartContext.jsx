@@ -55,6 +55,8 @@ export const CartProvider = ({ children }) => {
   });
   const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [pdpProduct, setPdpProduct] = useState(null);
+  const [addedToBagPopup, setAddedToBagPopup] = useState(null);
+  const addedPopupTimerRef = React.useRef(null);
 
   // Selected cart items for checkout (Allows buying only chosen product while keeping other bag items separate)
   const [selectedCartItemKeys, setSelectedCartItemKeys] = useState(() => {
@@ -804,8 +806,25 @@ export const CartProvider = ({ children }) => {
       return updated;
     });
 
-    if (options.openDrawer !== false) {
+    if (options.openDrawer === true) {
       setIsCartOpen(true);
+    }
+
+    if (options.showAddedPopup !== false && !options.setQuantity) {
+      if (addedPopupTimerRef.current) {
+        clearTimeout(addedPopupTimerRef.current);
+      }
+      setAddedToBagPopup({
+        id: String(product.id),
+        name: product.name || product.title || 'Garment',
+        price: Number(product.price || 0),
+        image: product.image || (product.gallery && product.gallery[0]) || '/assets/Images/Brown01.png',
+        selectedSize: sizeToUse,
+        pieceOption: pieceOpt,
+      });
+      addedPopupTimerRef.current = setTimeout(() => {
+        setAddedToBagPopup(null);
+      }, 4000);
     }
 
     if (!isGuest) {
@@ -1077,6 +1096,8 @@ export const CartProvider = ({ children }) => {
         selectOnlyCartItem,
         getCartItemKey,
         syncCartStock: syncLiveStock,
+        addedToBagPopup,
+        dismissAddedToBagPopup: () => setAddedToBagPopup(null),
       }}
     >
       {children}
