@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { SEOHead } from '../components/common/SEOHead';
 import { ProductCard } from '../components/common/ProductCard';
+import SectionBackButton from '../components/common/SectionBackButton';
 import { productApi } from '../services/productApi';
 import { apiClient } from '../lib/apiClient';
 import { MOCK_PRODUCTS } from '../data/mockProducts';
@@ -413,6 +414,11 @@ export const TrueToFabricPage = () => {
           </div>
         ) : (
           <>
+            {/* Back to Originating Home Section */}
+            <div className="mb-5 pb-3 border-b border-neutral-100 flex items-center justify-between">
+              <SectionBackButton defaultSection="editorial" />
+            </div>
+
             {/* ── PAGE TITLE & COUNT ── */}
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b border-neutral-200 pb-3 mb-8 gap-2">
               <div>

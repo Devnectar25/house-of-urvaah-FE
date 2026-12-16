@@ -19,6 +19,7 @@ import {
   Sparkle
 } from 'lucide-react';
 import { SEOHead } from '../components/common/SEOHead';
+import SectionBackButton from '../components/common/SectionBackButton';
 
 export const ExploreFabricsBlog = () => {
   const [copied, setCopied] = useState(false);
@@ -205,6 +206,9 @@ export const ExploreFabricsBlog = () => {
 
       {/* ── BREADCRUMBS & EDITORIAL METADATA ── */}
       <div className="max-w-[1300px] mx-auto px-6 sm:px-10 mb-8">
+        <div className="mb-3">
+          <SectionBackButton defaultSection="editorial" />
+        </div>
         <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-b border-neutral-200/70 text-[11px] uppercase tracking-[0.2em] text-neutral-500 font-sans">
           <nav aria-label="Breadcrumb" className="flex items-center space-x-2">
             <Link to="/" className="hover:text-black transition-colors">
