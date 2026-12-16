@@ -417,7 +417,7 @@ export const AdminLeads = () => {
                 placeholder="Search by name, email, phone, topic..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-9 py-2 bg-white border border-neutral-200 rounded-xl text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black transition-all"
+                className="w-full pl-9 pr-9 py-2 bg-white border border-neutral-200 rounded-xl text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all"
               />
               {searchQuery && (
                 <button
@@ -435,7 +435,7 @@ export const AdminLeads = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="bg-white border border-neutral-200 rounded-xl px-3 py-2 text-xs font-medium text-neutral-800 outline-none focus:border-black transition-colors cursor-pointer"
+              className="bg-white border border-neutral-200 rounded-xl px-3 py-2 text-xs font-medium text-neutral-800 outline-none focus:border-ui-focus transition-colors cursor-pointer"
             >
               <option value="all">All Statuses</option>
               <option value="new">New / Unread</option>
@@ -631,7 +631,7 @@ export const AdminLeads = () => {
                     setLimit(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className="bg-white border border-neutral-200 rounded px-1.5 py-0.5 text-xs text-neutral-700 outline-none focus:border-black cursor-pointer"
+                  className="bg-white border border-neutral-200 rounded px-1.5 py-0.5 text-xs text-neutral-700 outline-none focus:border-ui-focus cursor-pointer"
                 >
                   <option value={5}>5</option>
                   <option value={10}>10</option>
@@ -850,7 +850,7 @@ export const AdminLeads = () => {
                   value={modalNotes}
                   onChange={(e) => setModalNotes(e.target.value)}
                   placeholder="Record customer preferences, contact attempts, or action items (visible only to admin team)..."
-                  className="w-full bg-white border border-neutral-200 rounded-xl p-3 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black transition-all resize-none"
+                  className="w-full bg-white border border-neutral-200 rounded-xl p-3 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all resize-none"
                 />
               </div>
             </div>

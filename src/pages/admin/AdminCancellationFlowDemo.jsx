@@ -290,8 +290,8 @@ export const AdminCancellationFlowDemo = () => {
           </div>
 
           {/* Simulated Customer Order Card */}
-          <div className="border border-neutral-200 rounded-xl p-4 bg-[#FAF8F3] space-y-3 font-sans">
-            <div className="flex items-center justify-between text-xs border-b border-[#E7E2D8] pb-2">
+          <div className="border border-neutral-200 rounded-xl p-4 bg-surface-ivory space-y-3 font-sans">
+            <div className="flex items-center justify-between text-xs border-b border-line pb-2">
               <div>
                 <span className="text-[10px] uppercase font-serif text-neutral-400 block tracking-wider">ORDER REFERENCE</span>
                 <span className="font-bold text-neutral-900 font-mono">#{demoOrder.orderNumber}</span>
@@ -313,7 +313,7 @@ export const AdminCancellationFlowDemo = () => {
             </div>
 
             {/* Stepper Inside Customer Card */}
-            <div className="pt-2 border-t border-[#E7E2D8]">
+            <div className="pt-2 border-t border-line">
               <span className="text-[10px] font-serif text-neutral-400 uppercase tracking-wider block mb-2">ORDER JOURNEY STATUS</span>
               <div className="flex items-center justify-between text-[10px] font-semibold text-center">
                 <div className="space-y-1">

@@ -602,7 +602,7 @@ export const ReturnOrderDetailModal = ({
                     <select
                       value={selectedStatus}
                       onChange={(e) => setSelectedStatus(e.target.value)}
-                      className="w-full bg-neutral-50 border border-neutral-300 text-neutral-900 text-xs rounded-xl px-3 py-2.5 focus:outline-hidden focus:border-black font-medium cursor-pointer"
+                      className="w-full bg-neutral-50 border border-neutral-300 text-neutral-900 text-xs rounded-xl px-3 py-2.5 focus:outline-hidden focus:border-ui-focus font-medium cursor-pointer"
                     >
                       {RETURN_STATUS_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -620,7 +620,7 @@ export const ReturnOrderDetailModal = ({
                     <select
                       value={selectedRefundStatus}
                       onChange={(e) => setSelectedRefundStatus(e.target.value)}
-                      className="w-full bg-neutral-50 border border-neutral-300 text-neutral-900 text-xs rounded-xl px-3 py-2.5 focus:outline-hidden focus:border-black font-medium cursor-pointer"
+                      className="w-full bg-neutral-50 border border-neutral-300 text-neutral-900 text-xs rounded-xl px-3 py-2.5 focus:outline-hidden focus:border-ui-focus font-medium cursor-pointer"
                     >
                       {REFUND_STATUS_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -1250,7 +1250,7 @@ export const ReturnOrderDetailModal = ({
                   value={utrInput}
                   onChange={(e) => setUtrInput(e.target.value)}
                   placeholder="e.g. UTR9284719283"
-                  className="w-full bg-white border border-neutral-300 rounded-lg px-3 py-2 text-xs font-mono font-medium focus:outline-hidden focus:border-black"
+                  className="w-full bg-white border border-neutral-300 rounded-lg px-3 py-2 text-xs font-mono font-medium focus:outline-hidden focus:border-ui-focus"
                 />
                 <span className="text-[10px] text-neutral-400 block">
                   Leave blank to auto-generate a verified banking reference ID.

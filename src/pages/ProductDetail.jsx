@@ -1337,33 +1337,6 @@ export const ProductDetail = () => {
   );
   const hasProductDetails = hasVisibleRichText(productDetailsHtml);
 
-  const accordionItems = [
-    {
-      title: 'SIZE DETAILS',
-      content:
-        product.sizeDetails ||
-        "Model is 5'9\" (175 cm) wearing size 28. Tailored for a relaxed yet structured silhouette. Fits true to size."
-    },
-    {
-      title: 'FULL DESCRIPTION',
-      content:
-        product.description ||
-        'Structured high-fashion garment crafted from premium virgin fabrics with meticulous architectural tailoring details, horn-effect buttons, and hand-finished seams.'
-    },
-    {
-      title: 'ADDITIONAL INFORMATION',
-      content:
-        product.additionalInfo ||
-        'Care: Dry clean only. Material: 70% Premium Wool, 30% Silk Twill. Country of Origin: India. Style Code: HOU-2026-AW.'
-    },
-    {
-      title: 'CHECK AVAILABILITY',
-      content:
-        product.availability ||
-        'Available in select House of Urvaah flagships across Mumbai, New Delhi, and Bengaluru. Contact customer care for private styling appointments.'
-    }
-  ];
-
   const productImageAlt = getProductImageAlt(product);
 
   return (
@@ -1468,7 +1441,7 @@ export const ProductDetail = () => {
                   className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 px-2.5 py-1.5 bg-black/80 hover:bg-black text-white text-[10px] font-sans font-medium tracking-wider uppercase rounded shadow-md backdrop-blur-sm transition-all active:scale-95 cursor-pointer"
                   aria-label="Zoom image"
                 >
-                  <ZoomIn className="w-3.5 h-3.5 text-[#E6C687]" />
+                  <ZoomIn className="w-3.5 h-3.5 text-gilt-light" />
                   <span>Zoom</span>
                 </button>
               )}
@@ -1619,12 +1592,12 @@ export const ProductDetail = () => {
                   <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1.5 px-2.5 py-1.5 bg-black/85 text-white text-[10px] font-sans font-medium tracking-wider uppercase rounded shadow-md backdrop-blur-sm transition-all pointer-events-none">
                     {isZoomed ? (
                       <>
-                        <ZoomOut className="w-3.5 h-3.5 text-[#E6C687]" />
+                        <ZoomOut className="w-3.5 h-3.5 text-gilt-light" />
                         <span>Click to Zoom Out</span>
                       </>
                     ) : (
                       <>
-                        <ZoomIn className="w-3.5 h-3.5 text-[#E6C687]" />
+                        <ZoomIn className="w-3.5 h-3.5 text-gilt-light" />
                         <span>Click to Zoom</span>
                       </>
                     )}
@@ -1632,7 +1605,7 @@ export const ProductDetail = () => {
 
                   {/* Magnification Level Indicator */}
                   {isZoomed && (
-                    <div className="absolute top-3 right-3 z-10 bg-black/80 text-[#E6C687] text-[10px] font-mono px-2 py-0.5 rounded backdrop-blur-sm pointer-events-none tracking-widest border border-white/10">
+                    <div className="absolute top-3 right-3 z-10 bg-black/80 text-gilt-light text-[10px] font-mono px-2 py-0.5 rounded backdrop-blur-sm pointer-events-none tracking-widest border border-white/10">
                       2.4X ZOOM
                     </div>
                   )}
@@ -1700,7 +1673,7 @@ export const ProductDetail = () => {
                         <span className="text-sm sm:text-base text-neutral-400 line-through font-sans">
                           {formatPrice(activeDisplayOriginalPrice)}
                         </span>
-                        <span className="text-xs font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded font-sans tracking-wide">
+                        <span className="text-xs font-semibold text-ui-promo bg-ui-promo/5 px-2 py-0.5 rounded font-sans tracking-wide">
                           {Math.round(((opNum - pNum) / opNum) * 100)}% OFF
                         </span>
                       </>
@@ -1776,7 +1749,7 @@ export const ProductDetail = () => {
                         className={`relative px-4 py-2 border text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer overflow-hidden ${isSelected
                           ? isOptOut
                             ? 'bg-neutral-800 text-neutral-300 border-neutral-900 shadow-sm'
-                            : 'bg-black text-white border-black shadow-sm'
+                            : 'bg-ui-selected-bg text-black border-ui-selected shadow-sm'
                           : isOptOut
                             ? 'bg-neutral-100 text-neutral-400 border-neutral-200 hover:border-neutral-400'
                             : 'bg-white text-brand-dark border-neutral-300 hover:border-black'
@@ -1840,7 +1813,7 @@ export const ProductDetail = () => {
                       className={`relative w-11 h-11 sm:w-12 sm:h-12 border flex items-center justify-center text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all cursor-pointer overflow-hidden ${isSelected
                         ? isSizeOut
                           ? 'bg-neutral-800 text-neutral-300 border-neutral-900 shadow-sm scale-105'
-                          : 'bg-black text-white border-black shadow-sm scale-105'
+                          : 'bg-ui-selected-bg text-black border-ui-selected shadow-sm scale-105'
                         : isSizeOut
                           ? 'bg-neutral-100 text-neutral-400 border-neutral-200 hover:border-neutral-400'
                           : 'bg-white text-brand-dark border-neutral-300 hover:border-black'
@@ -1866,7 +1839,7 @@ export const ProductDetail = () => {
               <div className="pt-1.5">
                 <button
                   onClick={() => setIsSizeChartOpen(true)}
-                  className="inline-flex items-center gap-1.5 text-xs text-brand-dark font-medium underline underline-offset-4 hover:opacity-70 transition-opacity cursor-pointer font-sans"
+                  className="inline-flex items-center gap-1.5 text-xs text-brand-dark font-medium underline underline-offset-4 hover:text-ui-link-hover transition-colors cursor-pointer font-sans"
                 >
                   <Ruler className="w-3.5 h-3.5" />
                   <span>Size Chart</span>
@@ -1975,13 +1948,13 @@ export const ProductDetail = () => {
                       <button
                         onClick={() => toggleWishlist(product.id)}
                         className={`w-11 h-11 sm:w-12.5 sm:h-12.5 border flex items-center justify-center transition-all cursor-pointer shrink-0 ${isWishlisted
-                          ? 'border-red-600 bg-red-50 text-red-600'
+                          ? 'border-ui-wishlist-active bg-ui-wishlist-active/5 text-ui-wishlist-active'
                           : 'border-neutral-300 text-brand-dark hover:border-black'
                           }`}
                         aria-label="Wishlist toggle"
                         title="Save to Wishlist"
                       >
-                        <Heart className={`w-4.5 h-4.5 ${isWishlisted ? 'fill-red-600 text-red-600' : 'stroke-[1.5]'}`} />
+                        <Heart className={`w-4.5 h-4.5 ${isWishlisted ? 'fill-ui-wishlist-active text-ui-wishlist-active' : 'stroke-[1.5]'}`} />
                       </button>
 
                       {/* Share Icon Button */}
@@ -2020,7 +1993,7 @@ export const ProductDetail = () => {
                       disabled={isMaxStockInCart}
                       className={`flex-1 h-11 sm:h-12.5 px-4 sm:px-6 text-xs sm:text-sm font-bold tracking-[0.14em] uppercase transition-all shadow-sm flex items-center justify-center gap-2 font-sans ${isMaxStockInCart
                         ? 'bg-neutral-200 text-neutral-500 cursor-not-allowed border border-neutral-300'
-                        : 'cursor-pointer bg-neutral-950 text-white hover:bg-neutral-800'
+                        : 'cursor-pointer bg-ui-cta text-ui-cta-text hover:bg-ui-cta-hover hover:text-ui-cta-hover-text'
                         }`}
                       title={isMaxStockInCart ? `All available stock (${availableStock} units) in size ${selectedSize} is already in your bag` : undefined}
                     >
@@ -2034,13 +2007,13 @@ export const ProductDetail = () => {
                     <button
                       onClick={() => toggleWishlist(product.id)}
                       className={`w-11 h-11 sm:w-12.5 sm:h-12.5 border flex items-center justify-center transition-all cursor-pointer shrink-0 ${isWishlisted
-                        ? 'border-red-600 bg-red-50 text-red-600'
+                        ? 'border-ui-wishlist-active bg-ui-wishlist-active/5 text-ui-wishlist-active'
                         : 'border-neutral-300 text-brand-dark hover:border-black'
                         }`}
                       aria-label="Wishlist toggle"
                       title="Save to Wishlist"
                     >
-                      <Heart className={`w-4.5 h-4.5 ${isWishlisted ? 'fill-red-600 text-red-600' : 'stroke-[1.5]'}`} />
+                      <Heart className={`w-4.5 h-4.5 ${isWishlisted ? 'fill-ui-wishlist-active text-ui-wishlist-active' : 'stroke-[1.5]'}`} />
                     </button>
 
                     {/* Share Icon Button */}
@@ -2382,7 +2355,7 @@ export const ProductDetail = () => {
                       <span className="bg-black text-white text-[10px] font-sans font-semibold tracking-[0.16em] px-2 py-0.5 uppercase">
                         {cp.code}
                       </span>
-                      <span className="text-[10px] font-semibold text-rose-700 tracking-wide uppercase">
+                      <span className="text-[10px] font-semibold text-ui-promo tracking-wide uppercase">
                         {cp.badge}
                       </span>
                     </div>
@@ -2435,7 +2408,7 @@ export const ProductDetail = () => {
               <span className="text-white/90 font-serif text-xs sm:text-sm tracking-widest uppercase truncate max-w-[180px] sm:max-w-xs">
                 {product.name}
               </span>
-              <span className="text-[11px] font-mono text-[#E6C687] bg-white/10 px-2 py-0.5 rounded tracking-wider">
+              <span className="text-[11px] font-mono text-gilt-light bg-white/10 px-2 py-0.5 rounded tracking-wider">
                 {currentLightboxIndex + 1} / {gallery.length}
               </span>
             </div>
@@ -2562,7 +2535,7 @@ export const ProductDetail = () => {
 
             {/* Drag Hint Pill when Zoomed In */}
             {lightboxZoom > 1 && lightboxSelectedMedia !== 'video' && (
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-black/75 border border-white/20 text-[#E6C687] text-[11px] font-sans px-3 py-1 rounded-full backdrop-blur-sm pointer-events-none tracking-wide animate-pulse">
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-black/75 border border-white/20 text-gilt-light text-[11px] font-sans px-3 py-1 rounded-full backdrop-blur-sm pointer-events-none tracking-wide animate-pulse">
                 Click & drag to explore fabric details
               </div>
             )}
@@ -2581,7 +2554,7 @@ export const ProductDetail = () => {
                   setLightboxPan({ x: 0, y: 0 });
                 }}
                 className={`w-12 h-14 sm:w-14 sm:h-16 overflow-hidden rounded border transition-all cursor-pointer ${lightboxSelectedMedia === 'image' && (selectedImage || gallery[0]) === imgUrl
-                  ? 'border-[#E6C687] ring-2 ring-[#E6C687]/40 scale-105 opacity-100'
+                  ? 'border-gilt-light ring-2 ring-gilt-light/40 scale-105 opacity-100'
                   : 'border-white/20 opacity-50 hover:opacity-100 hover:border-white/50'
                   }`}
               >
@@ -2603,7 +2576,7 @@ export const ProductDetail = () => {
                   setLightboxPan({ x: 0, y: 0 });
                 }}
                 className={`w-12 h-14 sm:w-14 sm:h-16 overflow-hidden rounded border transition-all cursor-pointer relative bg-neutral-900 ${lightboxSelectedMedia === 'video'
-                  ? 'border-[#E6C687] ring-2 ring-[#E6C687]/40 scale-105 opacity-100'
+                  ? 'border-gilt-light ring-2 ring-gilt-light/40 scale-105 opacity-100'
                   : 'border-white/20 opacity-60 hover:opacity-100 hover:border-white/50'
                   }`}
                 title="Watch video"
@@ -2647,7 +2620,7 @@ export const ProductDetail = () => {
 
             {/* Header with Product Preview */}
             <div className="flex items-center gap-3.5 pb-5 border-b border-neutral-100">
-              <div className="w-14 h-18 bg-[#F5F5F0] overflow-hidden border border-neutral-200/80 shrink-0 flex items-center justify-center">
+              <div className="w-14 h-18 bg-brand-sand overflow-hidden border border-neutral-200/80 shrink-0 flex items-center justify-center">
                 <img
                   src={selectedImage || product?.image || gallery[0]}
                   alt={product?.name}
@@ -2696,7 +2669,7 @@ export const ProductDetail = () => {
               <span className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-neutral-400 block mb-2">
                 OR COPY LINK
               </span>
-              <div className="flex items-center gap-2 border border-neutral-300 p-1.5 bg-[#FAF8F5]">
+              <div className="flex items-center gap-2 border border-neutral-300 p-1.5 bg-surface-pearl">
                 <input
                   type="text"
                   readOnly

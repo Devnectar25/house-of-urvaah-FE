@@ -277,7 +277,7 @@ export default function RichDescriptionEditor({
               <line x1="7" y1="16" x2="13" y2="16" />
             </svg>
           </div>
-          <span className="text-xs sm:text-sm font-extrabold text-[#002b66] tracking-wide uppercase">
+          <span className="text-xs sm:text-sm font-extrabold text-brand-navy tracking-wide uppercase">
             {title}
           </span>
         </div>
@@ -290,7 +290,7 @@ export default function RichDescriptionEditor({
       </div>
 
       {/* 2. Editor Container with Toolbar and Viewport */}
-      <div className="rounded-xl border border-neutral-200/90 bg-white overflow-hidden shadow-2xs transition-all focus-within:border-brand-dark focus-within:ring-1 focus-within:ring-brand-dark/20">
+      <div className="rounded-xl border border-neutral-200/90 bg-white overflow-hidden shadow-2xs transition-all focus-within:border-ui-focus focus-within:ring-1 focus-within:ring-ui-focus/20">
         {/* Toolbar */}
         <div className="bg-neutral-50/90 border-b border-neutral-200/80 px-2.5 sm:px-3 py-2 flex flex-wrap items-center justify-between gap-2">
           {/* Left formatting buttons */}

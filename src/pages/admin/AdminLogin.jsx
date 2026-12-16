@@ -260,7 +260,7 @@ export const AdminLogin = () => {
                 className={`w-full bg-brand-sand/40 border ${
                   errors.username
                     ? 'border-red-500 focus:border-red-500 ring-1 ring-red-500/20'
-                    : 'border-neutral-300 focus:border-brand-dark'
+                    : 'border-neutral-300 focus:border-ui-focus'
                 } rounded-lg pl-10 pr-4 py-3 text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none focus:bg-white transition-colors`}
               />
             </div>
@@ -302,7 +302,7 @@ export const AdminLogin = () => {
                 className={`w-full bg-brand-sand/40 border ${
                   errors.password
                     ? 'border-red-500 focus:border-red-500 ring-1 ring-red-500/20'
-                    : 'border-neutral-300 focus:border-brand-dark'
+                    : 'border-neutral-300 focus:border-ui-focus'
                 } rounded-lg pl-10 pr-10 py-3 text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none focus:bg-white transition-colors`}
               />
               <button

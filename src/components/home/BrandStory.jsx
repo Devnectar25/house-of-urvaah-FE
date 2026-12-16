@@ -58,7 +58,7 @@ export const BrandStory = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="bg-[#F5F5F5] p-8 border border-neutral-200/80 shadow-xs flex flex-col justify-between"
+                className="bg-neutral-100 p-8 border border-neutral-200/80 shadow-xs flex flex-col justify-between"
               >
                 <div>
                   <div className="w-10 h-10 rounded-full bg-brand-sand flex items-center justify-center text-brand-dark mb-6">

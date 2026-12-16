@@ -990,7 +990,7 @@ export const AdminOrders = () => {
             onClick={handleClearFilters}
             disabled={ordersLoading}
             aria-label="Clear filters"
-            className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border bg-white border-neutral-200 text-neutral-700 hover:bg-neutral-50 hover:border-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark focus-visible:ring-offset-1 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs"
+            className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border bg-white border-neutral-200 text-neutral-700 hover:bg-neutral-50 hover:border-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus focus-visible:ring-offset-1 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs"
             title={isFilterActive ? 'Reset all search and status filters to default' : 'Clear filters'}
           >
             <X className={`w-3.5 h-3.5 transition-colors duration-200 ${isFilterActive ? 'text-brand-dark' : 'text-neutral-500'}`} />
@@ -1020,7 +1020,7 @@ export const AdminOrders = () => {
                 const searchStr = params.toString();
                 navigate(searchStr ? `/admin/orders?${searchStr}` : '/admin/orders', { replace: true });
               }}
-              className="w-full bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-brand-dark focus:bg-white transition-all font-medium"
+              className="w-full bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all font-medium"
             >
               {ORDER_STATUS_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -1050,7 +1050,7 @@ export const AdminOrders = () => {
                 const searchStr = params.toString();
                 navigate(searchStr ? `/admin/orders?${searchStr}` : '/admin/orders', { replace: true });
               }}
-              className="w-full bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-brand-dark focus:bg-white transition-all font-medium"
+              className="w-full bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all font-medium"
             >
               {PAYMENT_STATUS_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -1071,7 +1071,7 @@ export const AdminOrders = () => {
                 setSelectedPaymentType(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-brand-dark focus:bg-white transition-all font-medium"
+              className="w-full bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all font-medium"
             >
               {PAYMENT_TYPE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -1096,7 +1096,7 @@ export const AdminOrders = () => {
                 className={`w-full pl-8 pr-7 py-2 bg-neutral-50 border rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:bg-white transition-all ${
                   orderIdError
                     ? 'border-rose-400 focus:border-rose-500 focus:ring-1 focus:ring-rose-500 bg-rose-50/20'
-                    : 'border-neutral-200 focus:ring-1 focus:ring-brand-dark'
+                    : 'border-neutral-200 focus:ring-1 focus:ring-ui-focus'
                 }`}
               />
               {orderIdInput && (
@@ -1133,7 +1133,7 @@ export const AdminOrders = () => {
                 value={customerInput}
                 onChange={(e) => setCustomerInput(e.target.value)}
                 placeholder="Search by name or email..."
-                className="w-full pl-8 pr-3 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-brand-dark focus:bg-white transition-all"
+                className="w-full pl-8 pr-3 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all"
               />
             </div>
           </div>
@@ -1147,7 +1147,7 @@ export const AdminOrders = () => {
               type="date"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
-              className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+              className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
             />
           </div>
 
@@ -1160,7 +1160,7 @@ export const AdminOrders = () => {
               type="date"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
-              className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+              className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
             />
           </div>
         </div>
@@ -1208,7 +1208,7 @@ export const AdminOrders = () => {
                 className={`pl-8 pr-6 py-1.5 bg-white border rounded-lg text-xs text-brand-dark placeholder-neutral-400 focus:outline-none w-36 sm:w-48 shadow-2xs transition-all ${
                   orderIdError
                     ? 'border-rose-400 focus:border-rose-500 focus:ring-1 focus:ring-rose-500 bg-rose-50/20'
-                    : 'border-neutral-200 focus:ring-1 focus:ring-brand-dark'
+                    : 'border-neutral-200 focus:ring-1 focus:ring-ui-focus'
                 }`}
               />
               {orderIdInput && (

@@ -2448,19 +2448,19 @@ export const Checkout = () => {
               <option value="Other">Other</option>
             </select>
             <textarea id="swal-return-comment" placeholder="Optional comments / notes..." class="w-full px-3 py-2 border border-neutral-300 rounded-lg text-xs font-sans text-neutral-800 resize-none h-20 focus:outline-none"></textarea>
-            <div class="p-3 bg-indigo-50 border border-indigo-100 rounded-lg text-[11px] text-indigo-900 leading-relaxed">
+            <div class="p-3 bg-ui-info-bg/40 border border-ui-info-bg rounded-lg text-[11px] text-ui-info leading-relaxed">
               Once submitted, your return request will be reviewed by admin. Upon approval, reverse pickup will be scheduled back to House of Urvaah, followed by full refund processing at our Refund Desk.
             </div>
           </div>
         `,
         focusConfirm: false,
         showCancelButton: true,
-        confirmButtonColor: '#171717',
-        cancelButtonColor: '#737373',
+        confirmButtonColor: 'var(--hou-color-btn-confirm)',
+        cancelButtonColor: 'var(--hou-color-btn-cancel)',
         confirmButtonText: 'Submit Return Request',
         cancelButtonText: 'Keep Piece',
         reverseButtons: true,
-        background: '#ffffff',
+        background: 'var(--hou-color-modal-bg)',
         customClass: {
           popup: 'rounded-2xl shadow-2xl border border-neutral-200 font-sans',
           title: 'font-serif font-bold text-xl uppercase tracking-wider text-neutral-900',
@@ -2511,9 +2511,9 @@ export const Checkout = () => {
               title: 'Return Request Submitted',
               text: 'Your return request has been submitted to House of Urvaah admin for review.',
               icon: 'success',
-              confirmButtonColor: '#171717',
+              confirmButtonColor: 'var(--hou-color-btn-confirm)',
               confirmButtonText: 'OK',
-              background: '#ffffff',
+              background: 'var(--hou-color-modal-bg)',
               customClass: {
                 popup: 'rounded-2xl shadow-2xl border border-neutral-200 font-sans',
                 title: 'font-serif font-bold text-xl uppercase tracking-wider text-neutral-900',
@@ -2527,7 +2527,7 @@ export const Checkout = () => {
               title: 'Submission Failed',
               text: e.message || 'Could not submit return request. Please try again.',
               icon: 'error',
-              confirmButtonColor: '#171717',
+              confirmButtonColor: 'var(--hou-color-btn-confirm)',
               confirmButtonText: 'OK'
             });
           } finally {
@@ -2587,12 +2587,12 @@ export const Checkout = () => {
         `,
         focusConfirm: false,
         showCancelButton: true,
-        confirmButtonColor: '#171717',
-        cancelButtonColor: '#737373',
+        confirmButtonColor: 'var(--hou-color-btn-confirm)',
+        cancelButtonColor: 'var(--hou-color-btn-cancel)',
         confirmButtonText: 'Submit Replacement Request',
         cancelButtonText: 'Keep Piece',
         reverseButtons: true,
-        background: '#ffffff',
+        background: 'var(--hou-color-modal-bg)',
         customClass: {
           popup: 'rounded-2xl shadow-2xl border border-neutral-200 font-sans',
           title: 'font-serif font-bold text-xl uppercase tracking-wider text-neutral-900',
@@ -2642,9 +2642,9 @@ export const Checkout = () => {
               title: 'Replacement Request Submitted',
               text: 'Your exchange request has been submitted to House of Urvaah team for verification.',
               icon: 'success',
-              confirmButtonColor: '#171717',
+              confirmButtonColor: 'var(--hou-color-btn-confirm)',
               confirmButtonText: 'OK',
-              background: '#ffffff'
+              background: 'var(--hou-color-modal-bg)'
             });
           } catch (e) {
             console.warn('Replacement order error:', e.message);
@@ -2652,7 +2652,7 @@ export const Checkout = () => {
               title: 'Submission Failed',
               text: e.message || 'Could not submit replacement request. Please try again.',
               icon: 'error',
-              confirmButtonColor: '#171717',
+              confirmButtonColor: 'var(--hou-color-btn-confirm)',
               confirmButtonText: 'OK'
             });
           } finally {
@@ -2943,9 +2943,9 @@ export const Checkout = () => {
           title: 'Request Submitted Successfully',
           text: summaryText,
           icon: 'success',
-          confirmButtonColor: '#171717',
+          confirmButtonColor: 'var(--hou-color-btn-confirm)',
           confirmButtonText: 'OK',
-          background: '#ffffff',
+          background: 'var(--hou-color-modal-bg)',
           customClass: {
             popup: 'rounded-2xl shadow-2xl border border-neutral-200 font-sans',
             title: 'font-serif font-bold text-xl uppercase tracking-wider text-neutral-900',
@@ -3243,7 +3243,7 @@ export const Checkout = () => {
             text: 'Your delivery address has been successfully updated for this order.',
             timer: 2500,
             showConfirmButton: false,
-            confirmButtonColor: '#171717'
+            confirmButtonColor: 'var(--hou-color-btn-confirm)'
           });
         } else {
           setAddressEditError(res.message || 'Failed to update address. Please try again.');
@@ -3455,7 +3455,7 @@ export const Checkout = () => {
           {/* Top 3 Metric Status Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
             {/* Card 1: Order Number */}
-            <div className="bg-[#FAF8F3] border border-neutral-200/80 p-5 sm:p-6 flex items-center gap-4 text-left">
+            <div className="bg-surface-ivory border border-neutral-200/80 p-5 sm:p-6 flex items-center gap-4 text-left">
               <div className="w-11 h-11 bg-brand-dark text-white rounded-full flex items-center justify-center flex-shrink-0">
                 <Package className="w-5 h-5 stroke-[1.8]" />
               </div>
@@ -3480,12 +3480,12 @@ export const Checkout = () => {
                     {details.orderNumber}
                   </span>
                   {isReplacementForwardOrder && (
-                    <span className="px-2 py-0.5 text-[9px] font-sans font-bold tracking-wider uppercase rounded-full bg-[#FAF8F3] text-neutral-900 border border-[#E7E2D8] shadow-2xs">
+                    <span className="px-2 py-0.5 text-[9px] font-sans font-bold tracking-wider uppercase rounded-full bg-surface-ivory text-neutral-900 border border-line shadow-2xs">
                       Replacement {details.original_order_number ? `(#${details.original_order_number})` : ''}
                     </span>
                   )}
                   {isReplaced && details.replacement_order_number && (
-                    <span className="px-2 py-0.5 text-[9px] font-sans font-bold tracking-wider uppercase rounded-full bg-[#FAF8F3] text-neutral-900 border border-[#E7E2D8] shadow-2xs">
+                    <span className="px-2 py-0.5 text-[9px] font-sans font-bold tracking-wider uppercase rounded-full bg-surface-ivory text-neutral-900 border border-line shadow-2xs">
                       Exchanged for #{details.replacement_order_number}
                     </span>
                   )}
@@ -3494,7 +3494,7 @@ export const Checkout = () => {
             </div>
 
             {/* Card 2: Tracking Number / Shiprocket Status */}
-            <div className="bg-[#FAF8F3] border border-neutral-200/80 p-5 sm:p-6 flex items-center gap-4 text-left">
+            <div className="bg-surface-ivory border border-neutral-200/80 p-5 sm:p-6 flex items-center gap-4 text-left">
               <div className={`w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 text-white ${
                 isOrderCancelled || isReturnQcRejected
                   ? 'bg-neutral-900'
@@ -3545,7 +3545,7 @@ export const Checkout = () => {
             </div>
 
             {/* Card 3: Estimated Delivery / Settlement */}
-            <div className="bg-[#FAF8F3] border border-neutral-200/80 p-5 sm:p-6 flex items-center gap-4 text-left">
+            <div className="bg-surface-ivory border border-neutral-200/80 p-5 sm:p-6 flex items-center gap-4 text-left">
               <div className={`w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 text-white ${
                 isReturnQcRejected
                   ? 'bg-neutral-900'
@@ -3647,7 +3647,7 @@ export const Checkout = () => {
                               if (declinedNote !== null && !['return', 'replace'].includes(itemAct)) {
                                 return (
                                   <>
-                                    <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase bg-[#FAF8F3] text-neutral-900 border border-[#E7E2D8]">
+                                    <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase bg-surface-ivory text-neutral-900 border border-line">
                                       Request declined • Kept
                                     </span>
                                     {declinedNote && (
@@ -3665,21 +3665,21 @@ export const Checkout = () => {
                               }
                               if (isReturnQcRejected || itemStat.includes('qc reject') || (isReturnRejected && (details.return_qc_status || '').toLowerCase() === 'rejected')) {
                                 return (
-                                  <span className="px-2 py-0.5 text-[9px] font-sans font-bold tracking-[0.16em] uppercase bg-[#FAF8F3] text-neutral-900 border border-[#E7E2D8]">
+                                  <span className="px-2 py-0.5 text-[9px] font-sans font-bold tracking-[0.16em] uppercase bg-surface-ivory text-neutral-900 border border-line">
                                     QC REJECTED
                                   </span>
                                 );
                               }
                               if (isReturnRejected || itemStat.includes('return reject')) {
                                 return (
-                                  <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase bg-[#FAF8F3] text-neutral-900 border border-[#E7E2D8]">
+                                  <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase bg-surface-ivory text-neutral-900 border border-line">
                                     Return Rejected
                                   </span>
                                 );
                               }
                               if (itemAct === 'replace' || itemStat.includes('replace') || itemStat.includes('exchange')) {
                                 return (
-                                  <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase bg-[#FAF8F3] text-neutral-900 border border-[#E7E2D8]">
+                                  <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase bg-surface-ivory text-neutral-900 border border-line">
                                     Replace (Size: {item.replacement_size || details.replacement_size || 'M'})
                                   </span>
                                 );
@@ -3696,7 +3696,7 @@ export const Checkout = () => {
                                 const isDone = isRefundDone || itemStat === 'returned';
                                 return (
                                   <span className={`px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase ${
-                                    isDone ? 'bg-neutral-900 text-white' : 'bg-[#FAF8F3] text-neutral-900 border border-[#E7E2D8]'
+                                    isDone ? 'bg-neutral-900 text-white' : 'bg-surface-ivory text-neutral-900 border border-line'
                                   }`}>
                                     {label}
                                   </span>
@@ -3704,7 +3704,7 @@ export const Checkout = () => {
                               }
                               if (itemAct === 'keep') {
                                 return (
-                                  <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase bg-[#FAF8F3] text-neutral-900 border border-[#E7E2D8]">
+                                  <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase bg-surface-ivory text-neutral-900 border border-line">
                                     Kept
                                   </span>
                                 );
@@ -3739,7 +3739,7 @@ export const Checkout = () => {
                                 className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded border border-neutral-900 bg-neutral-900 hover:bg-black text-white text-[9px] font-sans font-bold tracking-[0.14em] uppercase transition-all shadow-2xs cursor-pointer ml-1"
                                 title="Rate and give feedback for this piece"
                               >
-                                <Star className="w-2.5 h-2.5 text-amber-400 fill-amber-400" />
+                                <Star className="w-2.5 h-2.5 fill-ui-rating text-ui-rating" />
                                 <span>Feedback</span>
                               </button>
                             )}
@@ -3834,7 +3834,7 @@ export const Checkout = () => {
 
                   {canEditAddress && (
                     <div className="flex items-center gap-2.5">
-                      <span className="text-[10px] font-sans font-bold tracking-wider uppercase text-neutral-900 bg-[#FAF8F3] border border-[#E7E2D8] px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow-2xs">
+                      <span className="text-[10px] font-sans font-bold tracking-wider uppercase text-neutral-900 bg-surface-ivory border border-line px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow-2xs">
                         <Clock className="w-3 h-3 text-neutral-500" />
                         <span>Editable for {hoursRemaining}h</span>
                       </span>
@@ -3857,7 +3857,7 @@ export const Checkout = () => {
                   )}
                 </div>
 
-                <div className="bg-[#FAF8F3] border border-neutral-200/80 p-6 text-xs font-sans text-neutral-800 leading-relaxed space-y-2.5">
+                <div className="bg-surface-ivory border border-neutral-200/80 p-6 text-xs font-sans text-neutral-800 leading-relaxed space-y-2.5">
                   <p className="font-bold text-sm text-black uppercase tracking-wider">{details.shippingAddress.name || details.customerName}</p>
                   <p className="text-neutral-600 font-medium leading-relaxed">
                     {[
@@ -3893,25 +3893,25 @@ export const Checkout = () => {
             <div className="lg:col-span-5 space-y-8 text-left">
               {/* Card 1: ORDER JOURNEY Timeline, CANCELLATION LIFECYCLE, RETURN QC LIFECYCLE, or REPLACEMENT JOURNEY */}
               {isReturnQcRejected ? (
-                <div className="bg-white border border-[#E7E2D8] p-6 sm:p-8 rounded-xl shadow-xs">
-                  <div className="flex items-center justify-between pb-3 mb-6 border-b border-[#E7E2D8]">
+                <div className="bg-white border border-line p-6 sm:p-8 rounded-xl shadow-xs">
+                  <div className="flex items-center justify-between pb-3 mb-6 border-b border-line">
                     <h3 className="text-xs font-serif tracking-[0.25em] uppercase text-neutral-900 font-semibold flex items-center gap-2">
                       <XCircle className="w-3.5 h-3.5 text-neutral-500" />
                       <span>RETURN QC & REFUND LIFECYCLE</span>
                     </h3>
-                    <span className="text-[10px] font-sans font-bold tracking-[0.16em] uppercase text-neutral-900 bg-[#FAF8F3] px-2.5 py-1 rounded-full border border-[#E7E2D8]">
+                    <span className="text-[10px] font-sans font-bold tracking-[0.16em] uppercase text-neutral-900 bg-surface-ivory px-2.5 py-1 rounded-full border border-line">
                       REFUND CANCELLED
                     </span>
                   </div>
 
                   {/* QC Rejection Notice Card */}
-                  <div className="mb-6 p-4 bg-[#FAF8F3] border border-[#E7E2D8] rounded-xl space-y-2 text-xs font-sans">
+                  <div className="mb-6 p-4 bg-surface-ivory border border-line rounded-xl space-y-2 text-xs font-sans">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="text-[11px] font-bold text-neutral-900 uppercase tracking-wider flex items-center gap-1.5">
                         <AlertCircle className="w-3.5 h-3.5 text-neutral-500" />
                         <span>QC Verification Failed</span>
                       </span>
-                      <span className="text-[10px] font-mono font-bold bg-white px-2 py-0.5 rounded border border-[#E7E2D8] text-neutral-900">
+                      <span className="text-[10px] font-mono font-bold bg-white px-2 py-0.5 rounded border border-line text-neutral-900">
                         PRODUCT REJECTED
                       </span>
                     </div>
@@ -3984,7 +3984,7 @@ export const Checkout = () => {
                   </div>
 
                   {/* Financial Settlement Breakdown Card */}
-                  <div className="mt-8 pt-6 border-t border-[#E7E2D8] space-y-2.5">
+                  <div className="mt-8 pt-6 border-t border-line space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">Original Total:</span>
                       <span className="font-semibold text-neutral-400 line-through">{formatPrice(details.totalPaid)}</span>
@@ -3999,8 +3999,8 @@ export const Checkout = () => {
                   </div>
                 </div>
               ) : isInReplacementFlow ? (
-                <div className="bg-white border border-[#E7E2D8] p-6 sm:p-8">
-                  <div className="flex items-center justify-between pb-3 mb-6 border-b border-[#E7E2D8]">
+                <div className="bg-white border border-line p-6 sm:p-8">
+                  <div className="flex items-center justify-between pb-3 mb-6 border-b border-line">
                     <h3 className="text-xs font-serif tracking-[0.25em] uppercase text-neutral-900 font-semibold flex items-center gap-2">
                       <RefreshCw className="w-3.5 h-3.5 text-neutral-900" />
                       <span>{isMixedReturnReplace ? 'SIMULTANEOUS RETURN & REPLACEMENT JOURNEY' : 'EXCHANGE & REPLACEMENT JOURNEY'}</span>
@@ -4090,7 +4090,7 @@ export const Checkout = () => {
 
                   {/* Prominent Link to Track the Replacement Order */}
                   {(isReplaced || Boolean(details.replacement_order_number)) && (
-                    <div className="mt-8 pt-6 border-t border-[#E7E2D8] flex flex-col gap-3">
+                    <div className="mt-8 pt-6 border-t border-line flex flex-col gap-3">
                       <div className="text-xs text-neutral-900 font-serif font-bold uppercase tracking-wider">
                         Forward Replacement Order Active
                       </div>
@@ -4108,26 +4108,26 @@ export const Checkout = () => {
                   )}
                 </div>
               ) : isInReturnFlow ? (
-                <div className="bg-white border border-[#E7E2D8] p-6 sm:p-8 rounded-xl shadow-xs">
-                  <div className="flex items-center justify-between pb-3 mb-6 border-b border-[#E7E2D8]">
+                <div className="bg-white border border-line p-6 sm:p-8 rounded-xl shadow-xs">
+                  <div className="flex items-center justify-between pb-3 mb-6 border-b border-line">
                     <h3 className="text-xs font-serif tracking-[0.25em] uppercase text-neutral-900 font-semibold flex items-center gap-2">
                       <RotateCcw className="w-3.5 h-3.5 text-neutral-900" />
                       <span>RETURN & REVERSE PICKUP JOURNEY</span>
                     </h3>
-                    <span className="text-[10px] font-sans font-bold tracking-[0.16em] uppercase text-neutral-900 bg-[#FAF8F3] px-2.5 py-1 rounded-full border border-[#E7E2D8]">
+                    <span className="text-[10px] font-sans font-bold tracking-[0.16em] uppercase text-neutral-900 bg-surface-ivory px-2.5 py-1 rounded-full border border-line">
                       STEP {isReturned ? '5 OF 5' : isReceivedAtUrvaah ? '4 OF 5' : isReturnCollected ? '4 OF 5' : isReturnApproved ? '3 OF 5' : '1 OF 5'}
                     </span>
                   </div>
 
                   {/* Reverse Pickup Courier Card */}
-                  <div className="mb-6 p-4 bg-[#FAF8F3] border border-[#E7E2D8] rounded-xl space-y-2.5 text-xs font-sans">
+                  <div className="mb-6 p-4 bg-surface-ivory border border-line rounded-xl space-y-2.5 text-xs font-sans">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="text-[11px] font-bold text-neutral-900 uppercase tracking-wider flex items-center gap-1.5">
                         <Truck className="w-3.5 h-3.5 text-neutral-900" />
                         <span>Doorstep Courier Pickup</span>
                       </span>
                       {returnAwb && (
-                        <span className="text-[10px] font-mono font-bold bg-white px-2 py-0.5 rounded border border-[#E7E2D8] text-neutral-900">
+                        <span className="text-[10px] font-mono font-bold bg-white px-2 py-0.5 rounded border border-line text-neutral-900">
                           REVERSE AWB: {returnAwb}
                         </span>
                       )}
@@ -4145,7 +4145,7 @@ export const Checkout = () => {
                     </p>
 
                     {/* Pickup Details Grid */}
-                    <div className="pt-2 border-t border-[#E7E2D8] grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] text-neutral-900">
+                    <div className="pt-2 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] text-neutral-900">
                       <div>
                         <span className="text-neutral-500 font-medium block">Reverse Courier Partner:</span>
                         <span className="font-bold">{returnCourier}</span>
@@ -4319,18 +4319,18 @@ export const Checkout = () => {
                   </div>
                 </div>
               ) : isCancellationRequested ? (
-                <div className="bg-white border border-[#E7E2D8] p-6 sm:p-8 rounded-xl shadow-xs">
-                  <div className="flex items-center justify-between pb-3 mb-6 border-b border-[#E7E2D8]">
+                <div className="bg-white border border-line p-6 sm:p-8 rounded-xl shadow-xs">
+                  <div className="flex items-center justify-between pb-3 mb-6 border-b border-line">
                     <h3 className="text-xs font-serif tracking-[0.25em] uppercase text-neutral-900 font-semibold flex items-center gap-2">
                       <Clock className="w-3.5 h-3.5 text-neutral-900" />
                       <span>CANCELLATION REVIEW JOURNEY</span>
                     </h3>
-                    <span className="text-[10px] font-sans font-bold tracking-[0.16em] uppercase text-neutral-900 bg-[#FAF8F3] px-2.5 py-1 rounded-full border border-[#E7E2D8]">
+                    <span className="text-[10px] font-sans font-bold tracking-[0.16em] uppercase text-neutral-900 bg-surface-ivory px-2.5 py-1 rounded-full border border-line">
                       STEP 2 OF 4
                     </span>
                   </div>
 
-                  <div className="mb-6 p-4 bg-[#FAF8F3] border border-[#E7E2D8] rounded-xl space-y-2 text-xs font-sans">
+                  <div className="mb-6 p-4 bg-surface-ivory border border-line rounded-xl space-y-2 text-xs font-sans">
                     <span className="text-[11px] font-bold text-neutral-900 uppercase tracking-wider flex items-center gap-1.5">
                       <AlertCircle className="w-3.5 h-3.5 text-neutral-900" />
                       <span>Cancellation Under Store Review</span>
@@ -4604,7 +4604,7 @@ export const Checkout = () => {
                 </div>
 
                 {/* Payment Method Container */}
-                <div className="bg-[#FAF8F3] border border-neutral-200/80 p-4 mb-6 flex items-center justify-between gap-3">
+                <div className="bg-surface-ivory border border-neutral-200/80 p-4 mb-6 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-brand-dark text-white flex items-center justify-center flex-shrink-0">
                       <CreditCard className="w-5 h-5" />
@@ -4620,7 +4620,7 @@ export const Checkout = () => {
                   {(() => {
                     if (isReturnQcRejected || (isReturnRejected && (details.refund_status || '').toLowerCase() === 'cancelled')) {
                       return (
-                        <span className="px-2.5 py-1 text-[10px] font-sans font-bold tracking-[0.16em] uppercase rounded-full border bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]">
+                        <span className="px-2.5 py-1 text-[10px] font-sans font-bold tracking-[0.16em] uppercase rounded-full border bg-surface-ivory text-neutral-900 border-line">
                           REFUND CANCELLED
                         </span>
                       );
@@ -4663,7 +4663,7 @@ export const Checkout = () => {
                     <button
                       type="button"
                       onClick={handleCancelOrder}
-                      className="w-full py-3.5 px-4 border border-neutral-900 bg-[#dcdcdc] hover:bg-[#d0d0d0] text-xs font-sans font-bold tracking-[0.25em] uppercase text-neutral-900 transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                      className="w-full py-3.5 px-4 border border-neutral-900 bg-line-silver hover:bg-line-gray text-xs font-sans font-bold tracking-[0.25em] uppercase text-neutral-900 transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                     >
                       <RotateCcw className="w-4 h-4" />
                       <span>CANCEL ORDER</span>
@@ -4740,7 +4740,7 @@ export const Checkout = () => {
                       }}
                       className="w-full py-3.5 px-4 border border-black text-white bg-black hover:bg-neutral-800 text-xs font-sans font-bold tracking-[0.25em] uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                     >
-                      <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
+                      <Star className="w-4 h-4 fill-ui-rating text-ui-rating" />
                       <span>GIVE FEEDBACK</span>
                     </button>
                   )}
@@ -4829,7 +4829,7 @@ export const Checkout = () => {
                         value={cancelOrderReason}
                         onChange={(e) => setCancelOrderReason(e.target.value)}
                         required
-                        className="w-full appearance-none px-3.5 py-2.5 bg-white border border-neutral-300 text-xs sm:text-sm text-neutral-800 focus:outline-none focus:border-black cursor-pointer pr-10 font-sans"
+                        className="w-full appearance-none px-3.5 py-2.5 bg-white border border-neutral-300 text-xs sm:text-sm text-neutral-800 focus:outline-none focus:border-ui-focus cursor-pointer pr-10 font-sans"
                       >
                         {isDelivered ? (
                           <>
@@ -4867,7 +4867,7 @@ export const Checkout = () => {
                       value={cancelOrderComments}
                       onChange={(e) => setCancelOrderComments(e.target.value)}
                       placeholder="Please share any additional details to help us improve..."
-                      className="w-full px-3.5 py-2.5 bg-white border border-neutral-300 text-xs sm:text-sm text-neutral-800 focus:outline-none focus:border-black font-sans resize-none"
+                      className="w-full px-3.5 py-2.5 bg-white border border-neutral-300 text-xs sm:text-sm text-neutral-800 focus:outline-none focus:border-ui-focus font-sans resize-none"
                     />
                   </div>
 
@@ -4898,7 +4898,7 @@ export const Checkout = () => {
                           <div className="flex items-start justify-between gap-3">
                             <div className="space-y-1 font-sans">
                               <div className="flex items-center gap-1.5">
-                                <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">✓</span>
+                                <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-100 text-ui-success text-[10px] font-bold">✓</span>
                                 <span className="text-[11px] font-bold tracking-wider uppercase text-emerald-800">
                                   Saved Bank Account
                                 </span>
@@ -5002,7 +5002,7 @@ export const Checkout = () => {
                               />
                               <span className={`text-[10px] mt-1 block font-sans ${
                                 cancelBankDetails.ifscCode?.length === 11 && /^[A-Z]{4}0[A-Z0-9]{6}$/.test(cancelBankDetails.ifscCode)
-                                  ? 'text-emerald-700 font-medium'
+                                  ? 'text-ui-success font-medium'
                                   : cancelBankDetails.ifscCode?.length >= 5 && cancelBankDetails.ifscCode[4] !== '0'
                                   ? 'text-red-600 font-medium'
                                   : 'text-neutral-400'
@@ -5043,7 +5043,7 @@ export const Checkout = () => {
                               />
                               <span className={`text-[10px] mt-1 block font-sans ${
                                 cancelBankDetails.accountNumber?.length >= 9 && cancelBankDetails.accountNumber?.length <= 18
-                                  ? 'text-emerald-700 font-medium'
+                                  ? 'text-ui-success font-medium'
                                   : 'text-neutral-400'
                               }`}>
                                 {cancelBankDetails.accountNumber?.length >= 9 && cancelBankDetails.accountNumber?.length <= 18
@@ -5080,7 +5080,7 @@ export const Checkout = () => {
                               />
                               <span className={`text-[10px] mt-1 block font-sans ${
                                 cancelBankDetails.confirmAccountNumber && cancelBankDetails.confirmAccountNumber === cancelBankDetails.accountNumber
-                                  ? 'text-emerald-700 font-medium'
+                                  ? 'text-ui-success font-medium'
                                   : cancelBankDetails.confirmAccountNumber
                                   ? 'text-red-600 font-medium'
                                   : 'text-neutral-400'
@@ -5099,7 +5099,7 @@ export const Checkout = () => {
                   )}
 
                   {/* Policy Info Note */}
-                  <div className="p-3 bg-[#FAF8F3] border border-neutral-200 text-[11px] text-neutral-600 leading-relaxed font-sans">
+                  <div className="p-3 bg-surface-ivory border border-neutral-200 text-[11px] text-neutral-600 leading-relaxed font-sans">
                     {isDelivered
                       ? 'Once submitted, your post-delivery cancellation request will be reviewed by our team. Upon approval, reverse pickup will be scheduled and your refund processed via the Refund Desk.'
                       : requiresBankDetails
@@ -5407,7 +5407,7 @@ export const Checkout = () => {
                                               Preferred Replacement Size
                                             </label>
                                             {currentStock !== null && currentStock > 0 && (
-                                              <span className="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
+                                              <span className="text-[10px] text-ui-success font-semibold flex items-center gap-1">
                                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                                 In Stock ({currentStock})
                                               </span>
@@ -5663,7 +5663,7 @@ export const Checkout = () => {
                           <div className="flex items-start justify-between gap-3">
                             <div className="space-y-1 font-sans">
                               <div className="flex items-center gap-1.5">
-                                <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">✓</span>
+                                <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-100 text-ui-success text-[10px] font-bold">✓</span>
                                 <span className="text-[11px] font-bold tracking-wider uppercase text-emerald-800">
                                   Saved Bank Account
                                 </span>
@@ -5761,7 +5761,7 @@ export const Checkout = () => {
                               />
                               <span className={`text-[10px] mt-1 block ${
                                 returnBankDetails.ifscCode?.length === 11 && /^[A-Z]{4}0[A-Z0-9]{6}$/.test(returnBankDetails.ifscCode)
-                                  ? 'text-emerald-700 font-medium'
+                                  ? 'text-ui-success font-medium'
                                   : returnBankDetails.ifscCode?.length >= 5 && returnBankDetails.ifscCode[4] !== '0'
                                   ? 'text-red-600 font-medium'
                                   : 'text-neutral-400'
@@ -5802,7 +5802,7 @@ export const Checkout = () => {
                               />
                               <span className={`text-[10px] mt-1 block ${
                                 returnBankDetails.accountNumber?.length >= 9 && returnBankDetails.accountNumber?.length <= 18
-                                  ? 'text-emerald-700 font-medium'
+                                  ? 'text-ui-success font-medium'
                                   : 'text-neutral-400'
                               }`}>
                                 {returnBankDetails.accountNumber?.length >= 9 && returnBankDetails.accountNumber?.length <= 18
@@ -5839,7 +5839,7 @@ export const Checkout = () => {
                               />
                               <span className={`text-[10px] mt-1 block ${
                                 returnBankDetails.confirmAccountNumber && returnBankDetails.confirmAccountNumber === returnBankDetails.accountNumber
-                                  ? 'text-emerald-700 font-medium'
+                                  ? 'text-ui-success font-medium'
                                   : returnBankDetails.confirmAccountNumber
                                   ? 'text-red-600 font-medium'
                                   : 'text-neutral-400'
@@ -6020,7 +6020,7 @@ export const Checkout = () => {
                       onChange={(e) => setAddressEditForm({ ...addressEditForm, name: e.target.value })}
                       placeholder=""
                       required
-                      className="w-full px-3.5 py-2.5 border border-neutral-300 rounded text-xs focus:outline-none focus:border-black font-sans"
+                      className="w-full px-3.5 py-2.5 border border-neutral-300 rounded text-xs focus:outline-none focus:border-ui-focus font-sans"
                     />
                   </div>
 
@@ -6040,7 +6040,7 @@ export const Checkout = () => {
                         onChange={(e) => setAddressEditForm({ ...addressEditForm, phone: e.target.value.replace(/\D/g, '') })}
                         placeholder="10-digit mobile number"
                         required
-                        className="w-full pl-12 pr-3.5 py-2.5 border border-neutral-300 rounded text-xs focus:outline-none focus:border-black font-sans"
+                        className="w-full pl-12 pr-3.5 py-2.5 border border-neutral-300 rounded text-xs focus:outline-none focus:border-ui-focus font-sans"
                       />
                     </div>
                   </div>
@@ -6056,7 +6056,7 @@ export const Checkout = () => {
                       onChange={(e) => setAddressEditForm({ ...addressEditForm, street: e.target.value })}
                       placeholder="Flat 402, Lotus Residency, MG Road"
                       required
-                      className="w-full px-3.5 py-2.5 border border-neutral-300 rounded text-xs focus:outline-none focus:border-black font-sans resize-none"
+                      className="w-full px-3.5 py-2.5 border border-neutral-300 rounded text-xs focus:outline-none focus:border-ui-focus font-sans resize-none"
                     />
                   </div>
 
@@ -6072,7 +6072,7 @@ export const Checkout = () => {
                         onChange={(e) => setAddressEditForm({ ...addressEditForm, city: e.target.value })}
                         placeholder="e.g. Mumbai"
                         required
-                        className="w-full px-3.5 py-2.5 border border-neutral-300 rounded text-xs focus:outline-none focus:border-black font-sans"
+                        className="w-full px-3.5 py-2.5 border border-neutral-300 rounded text-xs focus:outline-none focus:border-ui-focus font-sans"
                       />
                     </div>
                     <div>
@@ -6083,7 +6083,7 @@ export const Checkout = () => {
                         value={addressEditForm.state}
                         onChange={(e) => setAddressEditForm({ ...addressEditForm, state: e.target.value })}
                         required
-                        className="w-full px-3.5 py-2.5 border border-neutral-300 rounded text-xs focus:outline-none focus:border-black font-sans bg-white"
+                        className="w-full px-3.5 py-2.5 border border-neutral-300 rounded text-xs focus:outline-none focus:border-ui-focus font-sans bg-white"
                       >
                         <option value="">Select State</option>
                         {INDIAN_STATES.map((s) => (
@@ -6105,12 +6105,12 @@ export const Checkout = () => {
                       onChange={(e) => setAddressEditForm({ ...addressEditForm, pincode: e.target.value.replace(/\D/g, '') })}
                       placeholder="6-digit PIN code"
                       required
-                      className="w-full px-3.5 py-2.5 border border-neutral-300 rounded text-xs focus:outline-none focus:border-black font-sans"
+                      className="w-full px-3.5 py-2.5 border border-neutral-300 rounded text-xs focus:outline-none focus:border-ui-focus font-sans"
                     />
                   </div>
 
                   {/* Policy Info Note */}
-                  <div className="p-3 bg-[#FAF8F3] border border-neutral-200 text-[11px] text-neutral-600 leading-relaxed font-sans">
+                  <div className="p-3 bg-surface-ivory border border-neutral-200 text-[11px] text-neutral-600 leading-relaxed font-sans">
                     Address updates are permitted for up to 24 hours from when the order was placed. Once dispatched by our store logistics team, routing changes cannot be applied.
                   </div>
 
@@ -6345,7 +6345,7 @@ export const Checkout = () => {
                           onClick={() => setSelectedAddressIndex(idx)}
                           className={`p-4 bg-white border cursor-pointer transition-all relative ${
                             isSelected
-                              ? 'border-brand-dark ring-2 ring-brand-dark/20 shadow-xs'
+                              ? '!bg-ui-selected-bg border-ui-selected ring-2 ring-ui-selected/20 shadow-xs'
                               : 'border-neutral-200 hover:border-neutral-400'
                           }`}
                         >
@@ -6367,7 +6367,7 @@ export const Checkout = () => {
                                   e.stopPropagation();
                                   openEditAddressOnCheckout(idx);
                                 }}
-                                className="text-neutral-400 hover:text-black p-1 cursor-pointer transition-colors"
+                                className="text-neutral-400 hover:text-ui-link-hover p-1 cursor-pointer transition-colors"
                                 title="Edit Address"
                               >
                                 <Pencil className="w-3.5 h-3.5" />
@@ -6419,7 +6419,7 @@ export const Checkout = () => {
                         }
                         className={`w-full px-3.5 py-2.5 bg-white border ${
                           newAddressErrors.fullName ? 'border-red-500' : 'border-neutral-300'
-                        } focus:border-brand-dark focus:ring-1 focus:ring-brand-dark outline-none text-sm`}
+                        } focus:border-ui-focus focus:ring-1 focus:ring-ui-focus outline-none text-sm`}
                         placeholder="e.g. Ananya Sharma"
                       />
                       {newAddressErrors.fullName && (
@@ -6446,7 +6446,7 @@ export const Checkout = () => {
                         }}
                         className={`w-full px-3.5 py-2.5 bg-white border ${
                           newAddressErrors.phone ? 'border-red-500' : 'border-neutral-300'
-                        } focus:border-brand-dark focus:ring-1 focus:ring-brand-dark outline-none text-sm`}
+                        } focus:border-ui-focus focus:ring-1 focus:ring-ui-focus outline-none text-sm`}
                         placeholder="+91 XXXXX XXXXX"
                       />
                       {newAddressErrors.phone && (
@@ -6468,7 +6468,7 @@ export const Checkout = () => {
                       }
                       className={`w-full px-3.5 py-2.5 bg-white border ${
                         newAddressErrors.street ? 'border-red-500' : 'border-neutral-300'
-                      } focus:border-brand-dark focus:ring-1 focus:ring-brand-dark outline-none text-sm`}
+                      } focus:border-ui-focus focus:ring-1 focus:ring-ui-focus outline-none text-sm`}
                       placeholder="House/Flat No., Street Name, Area"
                     />
                     {newAddressErrors.street && (
@@ -6490,7 +6490,7 @@ export const Checkout = () => {
                         }
                         className={`w-full px-3.5 py-2.5 bg-white border ${
                           newAddressErrors.city ? 'border-red-500' : 'border-neutral-300'
-                        } focus:border-brand-dark focus:ring-1 focus:ring-brand-dark outline-none text-sm`}
+                        } focus:border-ui-focus focus:ring-1 focus:ring-ui-focus outline-none text-sm`}
                         placeholder="City"
                       />
                       {newAddressErrors.city && (
@@ -6517,7 +6517,7 @@ export const Checkout = () => {
                         }}
                         className={`w-full px-3.5 py-2.5 bg-white border ${
                           newAddressErrors.pincode ? 'border-red-500' : 'border-neutral-300'
-                        } focus:border-brand-dark focus:ring-1 focus:ring-brand-dark outline-none text-sm`}
+                        } focus:border-ui-focus focus:ring-1 focus:ring-ui-focus outline-none text-sm`}
                         placeholder="6-digit PIN"
                       />
                       {newAddressErrors.pincode && (
@@ -6533,7 +6533,7 @@ export const Checkout = () => {
                       id="saveAddressToAccount"
                       checked={saveAddressToAccount}
                       onChange={(e) => setSaveAddressToAccount(e.target.checked)}
-                      className="w-4 h-4 accent-black cursor-pointer"
+                      className="w-4 h-4 accent-ui-selected-control cursor-pointer"
                     />
                     <label
                       htmlFor="saveAddressToAccount"
@@ -6604,7 +6604,7 @@ export const Checkout = () => {
                   onClick={() => setPaymentMethod('upi')}
                   className={`block p-4 bg-white border cursor-pointer transition-all ${
                     paymentMethod === 'upi'
-                      ? 'border-brand-dark ring-2 ring-brand-dark/20 shadow-xs'
+                      ? '!bg-ui-selected-bg border-ui-selected ring-2 ring-ui-selected/20 shadow-xs'
                       : 'border-neutral-200 hover:border-neutral-300'
                   }`}
                 >
@@ -6615,7 +6615,7 @@ export const Checkout = () => {
                         name="paymentMethod"
                         checked={paymentMethod === 'upi'}
                         onChange={() => setPaymentMethod('upi')}
-                        className="mt-0.5 accent-black cursor-pointer"
+                        className="mt-0.5 accent-ui-selected-control cursor-pointer"
                       />
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
@@ -6643,7 +6643,7 @@ export const Checkout = () => {
                   onClick={() => setPaymentMethod('card')}
                   className={`block p-4 bg-white border cursor-pointer transition-all ${
                     paymentMethod === 'card'
-                      ? 'border-brand-dark ring-2 ring-brand-dark/20 shadow-xs'
+                      ? '!bg-ui-selected-bg border-ui-selected ring-2 ring-ui-selected/20 shadow-xs'
                       : 'border-neutral-200 hover:border-neutral-300'
                   }`}
                 >
@@ -6654,7 +6654,7 @@ export const Checkout = () => {
                         name="paymentMethod"
                         checked={paymentMethod === 'card'}
                         onChange={() => setPaymentMethod('card')}
-                        className="mt-0.5 accent-black cursor-pointer"
+                        className="mt-0.5 accent-ui-selected-control cursor-pointer"
                       />
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
@@ -6703,7 +6703,7 @@ export const Checkout = () => {
                     shippingServiceability.checked && !shippingServiceability.codAvailable
                       ? 'opacity-60 bg-neutral-100 cursor-not-allowed border-neutral-200'
                       : paymentMethod === 'cod'
-                      ? 'border-brand-dark ring-2 ring-brand-dark/20 shadow-xs cursor-pointer'
+                      ? '!bg-ui-selected-bg border-ui-selected ring-2 ring-ui-selected/20 shadow-xs cursor-pointer'
                       : 'border-neutral-200 hover:border-neutral-300 cursor-pointer'
                   }`}
                 >
@@ -6718,7 +6718,7 @@ export const Checkout = () => {
                           if (shippingServiceability.checked && !shippingServiceability.codAvailable) return;
                           setPaymentMethod('cod');
                         }}
-                        className="mt-0.5 accent-black cursor-pointer"
+                        className="mt-0.5 accent-ui-selected-control cursor-pointer"
                       />
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
@@ -6753,7 +6753,7 @@ export const Checkout = () => {
               <button
                 type="submit"
                 disabled={isPlacingOrder || selectedItems.length === 0 || hasOutOfStockSelected || (shippingServiceability.checked && !shippingServiceability.available)}
-                className="w-full py-4 bg-[#111111] hover:bg-neutral-800 text-white text-xs font-sans font-bold tracking-[0.25em] uppercase transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-4 bg-ui-cta hover:bg-ui-cta-hover hover:text-ui-cta-hover-text disabled:bg-brand-dark text-ui-cta-text disabled:text-white text-xs font-sans font-bold tracking-[0.25em] uppercase transition-colors flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isPlacingOrder ? (
                   <>
@@ -6809,7 +6809,7 @@ export const Checkout = () => {
 
           {/* RIGHT COLUMN: Order Summary (Sticky on scroll) */}
           <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28 bg-[#FAF8F3] border border-neutral-200/80 p-6 sm:p-8 space-y-6 font-sans">
+            <div className="lg:sticky lg:top-28 bg-ui-summary-bg border border-neutral-200/80 p-6 sm:p-8 space-y-6 font-sans">
               <div className="flex items-center justify-between pb-4 border-b border-neutral-200">
                 <h3 className="font-serif text-base sm:text-lg tracking-[0.15em] uppercase text-black font-semibold">
                   ORDER SUMMARY ({selectedItems.reduce((a, b) => a + b.quantity, 0)})
@@ -6826,7 +6826,7 @@ export const Checkout = () => {
               <div>
                 <div className="flex items-center justify-between mb-3.5">
                   <span className="text-[10px] font-sans font-bold uppercase tracking-[0.18em] text-neutral-800 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-ui-success" />
                     <span>{selectedItems.length === 1 ? 'Item selected' : 'Items selected'}</span>
                   </span>
                   {selectedItems.length > 0 && unselectedItems.length > 0 && (
@@ -6958,12 +6958,12 @@ export const Checkout = () => {
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value)}
                       placeholder="e.g. WELCOME10"
-                      className="flex-1 px-3 py-2 text-xs bg-white border border-neutral-300 focus:border-brand-dark outline-none font-sans font-medium tracking-[0.15em] uppercase placeholder:font-normal placeholder:tracking-normal"
+                      className="flex-1 px-3 py-2 text-xs bg-white border border-neutral-300 focus:border-ui-focus outline-none font-sans font-medium tracking-[0.15em] uppercase placeholder:font-normal placeholder:tracking-normal"
                     />
                     <button
                       type="button"
                       onClick={handleApplyCoupon}
-                      className="px-4 py-2 bg-brand-dark hover:bg-neutral-800 text-white text-xs font-bold tracking-widest uppercase transition-colors cursor-pointer"
+                      className="px-4 py-2 bg-ui-cta hover:bg-ui-cta-hover text-ui-cta-text hover:text-ui-cta-hover-text text-xs font-bold tracking-widest uppercase transition-colors cursor-pointer"
                     >
                       APPLY
                     </button>
@@ -6974,7 +6974,7 @@ export const Checkout = () => {
                       <span className="font-sans font-bold text-emerald-900 uppercase tracking-[0.16em] block">
                         {appliedCoupon.code}
                       </span>
-                      <span className="text-[10px] text-emerald-700">{appliedCoupon.label}</span>
+                      <span className="text-[10px] text-ui-success">{appliedCoupon.label}</span>
                     </div>
                     <button
                       type="button"
@@ -7118,7 +7118,7 @@ export const Checkout = () => {
                     type="text"
                     value={editingAddressForm.name}
                     onChange={(e) => setEditingAddressForm({ ...editingAddressForm, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-neutral-300 focus:border-black outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 border border-neutral-300 focus:border-ui-focus outline-none text-sm"
                   />
                   {editingAddressErrors.name && (
                     <p className="text-[10px] text-red-600 mt-0.5">{editingAddressErrors.name}</p>
@@ -7143,7 +7143,7 @@ export const Checkout = () => {
                       }
                     }}
                     placeholder="+91 XXXXX XXXXX"
-                    className="w-full px-3.5 py-2.5 border border-neutral-300 focus:border-black outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 border border-neutral-300 focus:border-ui-focus outline-none text-sm"
                   />
                   {editingAddressErrors.phone && (
                     <p className="text-[10px] text-red-600 mt-0.5">{editingAddressErrors.phone}</p>
@@ -7158,7 +7158,7 @@ export const Checkout = () => {
                     type="text"
                     value={editingAddressForm.street}
                     onChange={(e) => setEditingAddressForm({ ...editingAddressForm, street: e.target.value })}
-                    className="w-full px-3.5 py-2.5 border border-neutral-300 focus:border-black outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 border border-neutral-300 focus:border-ui-focus outline-none text-sm"
                   />
                   {editingAddressErrors.street && (
                     <p className="text-[10px] text-red-600 mt-0.5">{editingAddressErrors.street}</p>
@@ -7174,7 +7174,7 @@ export const Checkout = () => {
                       type="text"
                       value={editingAddressForm.city}
                       onChange={(e) => setEditingAddressForm({ ...editingAddressForm, city: e.target.value })}
-                      className="w-full px-3.5 py-2.5 border border-neutral-300 focus:border-black outline-none text-sm"
+                      className="w-full px-3.5 py-2.5 border border-neutral-300 focus:border-ui-focus outline-none text-sm"
                     />
                     {editingAddressErrors.city && (
                       <p className="text-[10px] text-red-600 mt-0.5">{editingAddressErrors.city}</p>
@@ -7198,7 +7198,7 @@ export const Checkout = () => {
                           setEditingAddressErrors((prev) => ({ ...prev, pincode: null }));
                         }
                       }}
-                      className="w-full px-3.5 py-2.5 border border-neutral-300 focus:border-black outline-none text-sm"
+                      className="w-full px-3.5 py-2.5 border border-neutral-300 focus:border-ui-focus outline-none text-sm"
                     />
                     {editingAddressErrors.pincode && (
                       <p className="text-[10px] text-red-600 mt-0.5">{editingAddressErrors.pincode}</p>
@@ -7212,7 +7212,7 @@ export const Checkout = () => {
                     id="checkoutEditingDefault"
                     checked={editingAddressForm.isDefault}
                     onChange={(e) => setEditingAddressForm({ ...editingAddressForm, isDefault: e.target.checked })}
-                    className="w-4 h-4 accent-black cursor-pointer"
+                    className="w-4 h-4 accent-ui-selected-control cursor-pointer"
                   />
                   <label htmlFor="checkoutEditingDefault" className="font-semibold tracking-wider uppercase text-neutral-800 cursor-pointer">
                     Set as default shipping address
@@ -7357,7 +7357,7 @@ export const Checkout = () => {
                       type="button"
                       disabled={isPlacingOrder}
                       onClick={() => setIsConfirmOrderModalOpen(false)}
-                      className="text-[11px] font-bold tracking-wider uppercase text-neutral-600 hover:text-black cursor-pointer disabled:opacity-40"
+                      className="text-[11px] font-bold tracking-wider uppercase text-neutral-600 hover:text-ui-link-hover cursor-pointer disabled:opacity-40"
                     >
                       Change
                     </button>
@@ -7418,7 +7418,7 @@ export const Checkout = () => {
                       type="button"
                       disabled={isPlacingOrder}
                       onClick={() => setIsConfirmOrderModalOpen(false)}
-                      className="text-[11px] font-bold tracking-wider uppercase text-neutral-600 hover:text-black shrink-0 ml-3 cursor-pointer disabled:opacity-40"
+                      className="text-[11px] font-bold tracking-wider uppercase text-neutral-600 hover:text-ui-link-hover shrink-0 ml-3 cursor-pointer disabled:opacity-40"
                     >
                       Change
                     </button>
@@ -7438,7 +7438,7 @@ export const Checkout = () => {
                       <span className="font-medium tabular-nums">{formatPrice(shippingFee)}</span>
                     </div>
                   ) : (
-                    <div className="flex justify-between text-emerald-700">
+                    <div className="flex justify-between text-ui-success">
                       <span>Delivery / Freight</span>
                       <span className="font-bold uppercase tracking-wider text-[11px]">FREE</span>
                     </div>
@@ -7452,7 +7452,7 @@ export const Checkout = () => {
                   )}
 
                   {appliedCoupon && discountAmount > 0 && (
-                    <div className="flex justify-between text-emerald-700 font-medium">
+                    <div className="flex justify-between text-ui-success font-medium">
                       <span>Coupon Discount ({appliedCoupon.code})</span>
                       <span className="tabular-nums">-{formatPrice(discountAmount)}</span>
                     </div>
@@ -7502,7 +7502,7 @@ export const Checkout = () => {
                   type="button"
                   disabled={isPlacingOrder}
                   onClick={executeOrderPlacement}
-                  className="w-full sm:w-auto px-7 py-3.5 bg-brand-dark hover:bg-neutral-800 text-white text-xs font-sans font-bold tracking-[0.25em] uppercase transition-colors flex items-center justify-center gap-2 shadow-lg cursor-pointer rounded-xl disabled:opacity-50"
+                  className="w-full sm:w-auto px-7 py-3.5 bg-ui-cta hover:bg-ui-cta-hover hover:text-ui-cta-hover-text disabled:bg-brand-dark text-ui-cta-text disabled:text-white text-xs font-sans font-bold tracking-[0.25em] uppercase transition-colors flex items-center justify-center gap-2 shadow-lg cursor-pointer rounded-xl disabled:opacity-50"
                 >
                   {isPlacingOrder ? (
                     <>

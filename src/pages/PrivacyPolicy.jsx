@@ -5,7 +5,7 @@ import { SEOHead } from '../components/common/SEOHead';
 
 export const PrivacyPolicy = () => {
   return (
-    <div className="w-full max-w-full min-h-screen bg-white text-[#111111] font-serif pt-20 pb-16 md:pt-28 md:pb-24 overflow-x-hidden">
+    <div className="w-full max-w-full min-h-screen bg-white text-brand-dark font-serif pt-20 pb-16 md:pt-28 md:pb-24 overflow-x-hidden">
       <SEOHead
         title="Privacy Policy | House of Urvaah"
         description="Read the official House of Urvaah Privacy Policy to learn how we collect, handle, and safeguard your personal information and shopping security."
@@ -22,7 +22,7 @@ export const PrivacyPolicy = () => {
           <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.3em] text-neutral-400 block mb-2">
             LEGAL &amp; COMPLIANCE
           </span>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-normal tracking-[0.15em] uppercase text-[#111111] mb-2">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-normal tracking-[0.15em] uppercase text-brand-dark mb-2">
             PRIVACY POLICY
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 font-serif italic mb-4">
@@ -48,7 +48,7 @@ export const PrivacyPolicy = () => {
                 href="https://www.houseofurvaah.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal"
+                className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal"
               >
                 www.houseofurvaah.com
               </a>{' '}
@@ -56,19 +56,19 @@ export const PrivacyPolicy = () => {
             </p>
             <p>
               Protecting your privacy is a priority. Any personal information you voluntarily provide will be treated with a high standard of security and confidentiality and used strictly for the purposes described in this Privacy Policy. By accessing the Platform or placing an order, you consent to the data practices described here. This Privacy Policy should be read together with the{' '}
-              <Link to="/terms-and-conditions" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+              <Link to="/terms-and-conditions" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                 Terms &amp; Conditions
               </Link>
               , the{' '}
-              <Link to="/shipping-delivery-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+              <Link to="/shipping-delivery-policy" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                 Shipping &amp; Delivery Policy
               </Link>
               , the{' '}
-              <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+              <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                 Cancellation, Return, Exchange &amp; Refund Policy
               </Link>
               , and the{' '}
-              <Link to="/cookie-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+              <Link to="/cookie-policy" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                 Cookie Policy
               </Link>
               .
@@ -153,7 +153,7 @@ export const PrivacyPolicy = () => {
             </h2>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
               Each time you visit the Platform, our servers log basic technical information (e.g. browser type, device, domain name, referral data, and site activity). We use cookies, pixels, and similar technologies to maintain your bag/cart session, remember preferences, and analyze site performance. You can manage cookies in your browser settings; disabling them may affect Platform functionality. Further detail is provided in our{' '}
-              <Link to="/cookie-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+              <Link to="/cookie-policy" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                 Cookie Policy
               </Link>
               .
@@ -263,7 +263,7 @@ export const PrivacyPolicy = () => {
               To exercise any of these rights, email us at{' '}
               <a
                 href="mailto:houseofurvaah@yahoo.com"
-                className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors break-all sm:break-normal"
+                className="font-normal underline underline-offset-4 hover:text-ui-link-hover transition-colors break-all sm:break-normal"
               >
                 houseofurvaah@yahoo.com
               </a>
@@ -314,7 +314,7 @@ export const PrivacyPolicy = () => {
                 <span className="font-semibold text-neutral-900">Customer Support:</span>{' '}
                 <a
                   href="mailto:houseofurvaah@yahoo.com"
-                  className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors break-all sm:break-normal"
+                  className="font-normal underline underline-offset-4 hover:text-ui-link-hover transition-colors break-all sm:break-normal"
                 >
                   houseofurvaah@yahoo.com
                 </a>

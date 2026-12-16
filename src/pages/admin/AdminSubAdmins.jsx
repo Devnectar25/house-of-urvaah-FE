@@ -322,7 +322,7 @@ export const AdminSubAdmins = () => {
               type="button"
               onClick={loadSubAdmins}
               disabled={loading}
-              className="p-2.5 rounded-xl border border-[#E5E0D5] bg-white hover:bg-neutral-50 text-neutral-700 transition-colors cursor-pointer disabled:opacity-50 shadow-2xs"
+              className="p-2.5 rounded-xl border border-line-strong bg-white hover:bg-neutral-50 text-neutral-700 transition-colors cursor-pointer disabled:opacity-50 shadow-2xs"
               title="Refresh Sub-Admin Accounts"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -333,7 +333,7 @@ export const AdminSubAdmins = () => {
               onClick={() => openModal()}
               disabled={loading || isAtSubAdminLimit}
               title={isAtSubAdminLimit ? subAdminLimitMessage : `Add a sub-admin (${subAdmins.length}/${MAX_SUB_ADMINS} used)`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#111111] hover:bg-neutral-800 active:bg-black text-white rounded-xl text-sm font-bold tracking-tight shadow-sm transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[#111111]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-dark hover:bg-neutral-800 active:bg-black text-white rounded-xl text-sm font-bold tracking-tight shadow-sm transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-brand-dark"
             >
               <UserPlus className="w-4.5 h-4.5 stroke-[2.2]" />
               <span>Add Sub-Admin</span>
@@ -378,7 +378,7 @@ export const AdminSubAdmins = () => {
               placeholder="Search by username..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black transition-all font-sans"
+              className="w-full pl-9 pr-4 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all font-sans"
             />
           </div>
         </div>
@@ -464,7 +464,7 @@ export const AdminSubAdmins = () => {
                           type="button"
                           onClick={() => handleToggleActive(subAdmin)}
                           disabled={togglingId === subAdmin.id}
-                          className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-black/10 ${
+                          className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-ui-focus/10 ${
                             subAdmin.active ? 'bg-black' : 'bg-neutral-200'
                           }`}
                           title={`Click to ${subAdmin.active ? 'deactivate' : 'activate'}`}
@@ -541,7 +541,7 @@ export const AdminSubAdmins = () => {
                     setLimit(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className="bg-white border border-neutral-200 rounded px-1.5 py-0.5 text-xs text-neutral-700 outline-none focus:border-black cursor-pointer"
+                  className="bg-white border border-neutral-200 rounded px-1.5 py-0.5 text-xs text-neutral-700 outline-none focus:border-ui-focus cursor-pointer"
                 >
                   <option value={5}>5</option>
                   <option value={10}>10</option>
@@ -662,8 +662,8 @@ export const AdminSubAdmins = () => {
                       setFieldErrors((prev) => ({ ...prev, username: validateUsername(formData.username, others) }));
                     }}
                     aria-invalid={Boolean(fieldErrors.username)}
-                    className={`w-full px-4 py-2.5 bg-white border rounded-xl text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-black/10 transition-all font-admin font-semibold ${
-                      fieldErrors.username ? 'border-red-400 focus:border-red-500' : 'border-neutral-300 focus:border-black'
+                    className={`w-full px-4 py-2.5 bg-white border rounded-xl text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-ui-focus/10 transition-all font-admin font-semibold ${
+                      fieldErrors.username ? 'border-red-400 focus:border-red-500' : 'border-neutral-300 focus:border-ui-focus'
                     }`}
                   />
                   {fieldErrors.username ? (
@@ -687,8 +687,8 @@ export const AdminSubAdmins = () => {
                       value={formData.password}
                       onChange={(e) => updateField('password', e.target.value)}
                       aria-invalid={Boolean(fieldErrors.password)}
-                      className={`w-full pl-4 pr-10 py-2.5 bg-neutral-50/80 border rounded-xl text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/10 transition-all ${
-                        fieldErrors.password ? 'border-red-400 focus:border-red-500' : 'border-neutral-200 focus:border-black'
+                      className={`w-full pl-4 pr-10 py-2.5 bg-neutral-50/80 border rounded-xl text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-ui-focus/10 transition-all ${
+                        fieldErrors.password ? 'border-red-400 focus:border-red-500' : 'border-neutral-200 focus:border-ui-focus'
                       }`}
                     />
                     <button
@@ -736,8 +736,8 @@ export const AdminSubAdmins = () => {
                         value={formData.confirmPassword}
                         onChange={(e) => updateField('confirmPassword', e.target.value)}
                         aria-invalid={Boolean(fieldErrors.confirmPassword)}
-                        className={`w-full pl-4 pr-10 py-2.5 bg-neutral-50/80 border rounded-xl text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-black/10 transition-all ${
-                          fieldErrors.confirmPassword ? 'border-red-400 focus:border-red-500' : 'border-neutral-200 focus:border-black'
+                        className={`w-full pl-4 pr-10 py-2.5 bg-neutral-50/80 border rounded-xl text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-ui-focus/10 transition-all ${
+                          fieldErrors.confirmPassword ? 'border-red-400 focus:border-red-500' : 'border-neutral-200 focus:border-ui-focus'
                         }`}
                       />
                       <Lock className="w-4 h-4 text-neutral-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
@@ -831,7 +831,7 @@ export const AdminSubAdmins = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 h-10 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#111111] hover:bg-neutral-800 active:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all cursor-pointer shadow-sm disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 h-10 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-brand-dark hover:bg-neutral-800 active:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus transition-all cursor-pointer shadow-sm disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <>

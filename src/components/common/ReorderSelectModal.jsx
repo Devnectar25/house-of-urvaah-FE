@@ -152,7 +152,7 @@ export const ReorderSelectModal = ({ order, onClose, onConfirm }) => {
                         />
                         <span
                           aria-hidden="true"
-                          className={`w-5 h-5 shrink-0 rounded-md border flex items-center justify-center transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-black/30 ${
+                          className={`w-5 h-5 shrink-0 rounded-md border flex items-center justify-center transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-ui-focus/30 ${
                             checked ? 'bg-black border-black text-white' : 'bg-white border-neutral-300'
                           }`}
                         >

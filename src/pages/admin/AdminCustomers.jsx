@@ -290,7 +290,7 @@ export const AdminCustomers = () => {
                   setCurrentPage(1);
                 }}
                 placeholder="Search by name, email, phone..."
-                className="w-full pl-8 pr-3 py-1.5 bg-white border border-neutral-200 rounded-lg text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:border-brand-dark transition-all font-sans"
+                className="w-full pl-8 pr-3 py-1.5 bg-white border border-neutral-200 rounded-lg text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:border-ui-focus transition-all font-sans"
               />
             </div>
 
@@ -300,7 +300,7 @@ export const AdminCustomers = () => {
                 setStatusFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="bg-white border border-neutral-200 text-brand-dark text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-brand-dark font-medium cursor-pointer"
+              className="bg-white border border-neutral-200 text-brand-dark text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-ui-focus font-medium cursor-pointer"
             >
               <option value="all">All Statuses</option>
               <option value="active">Active Only</option>
@@ -517,7 +517,7 @@ export const AdminCustomers = () => {
                     setLimit(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className="bg-white border border-neutral-200 rounded px-1.5 py-0.5 text-xs text-neutral-700 outline-none focus:border-black cursor-pointer"
+                  className="bg-white border border-neutral-200 rounded px-1.5 py-0.5 text-xs text-neutral-700 outline-none focus:border-ui-focus cursor-pointer"
                 >
                   <option value={5}>5</option>
                   <option value={10}>10</option>

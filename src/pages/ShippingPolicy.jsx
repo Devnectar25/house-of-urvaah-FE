@@ -5,7 +5,7 @@ import { SEOHead } from '../components/common/SEOHead';
 
 export const ShippingPolicy = () => {
   return (
-    <div className="w-full max-w-full min-h-screen bg-white text-[#111111] font-serif pt-20 pb-16 md:pt-28 md:pb-24 overflow-x-hidden">
+    <div className="w-full max-w-full min-h-screen bg-white text-brand-dark font-serif pt-20 pb-16 md:pt-28 md:pb-24 overflow-x-hidden">
       <SEOHead
         title="Shipping & Delivery Policy | House of Urvaah"
         description="Review House of Urvaah shipping and delivery details, including domestic express shipping, delivery timelines, tracking, and policies."
@@ -22,7 +22,7 @@ export const ShippingPolicy = () => {
           <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.3em] text-neutral-400 block mb-2">
             ORDERS &amp; FULFILMENT
           </span>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-normal tracking-[0.15em] uppercase text-[#111111] mb-2">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-normal tracking-[0.15em] uppercase text-brand-dark mb-2">
             SHIPPING &amp; DELIVERY POLICY
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 font-serif italic mb-4">
@@ -50,15 +50,15 @@ export const ShippingPolicy = () => {
             </p>
             <p>
               This Policy forms part of our{' '}
-              <Link to="/terms-and-conditions" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+              <Link to="/terms-and-conditions" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                 Terms &amp; Conditions
               </Link>{' '}
               and should be read together with our{' '}
-              <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+              <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                 Cancellation, Return, Exchange &amp; Refund Policy
               </Link>{' '}
               and{' '}
-              <Link to="/privacy-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+              <Link to="/privacy-policy" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                 Privacy Policy
               </Link>
               . By placing an order on the Platform, you agree to the terms of this Policy.
@@ -188,7 +188,7 @@ export const ShippingPolicy = () => {
               <li>Applicable shipping charges shall be disclosed separately at checkout. Shipping charges and related taxes shall be appropriately reflected in the invoice.</li>
               <li>
                 Shipping charges (where applicable) are non-refundable except in cases where the return or non-delivery is due to an error on our part, as detailed in our{' '}
-                <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+                <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                   Cancellation, Return, Exchange &amp; Refund Policy
                 </Link>
                 .
@@ -242,7 +242,7 @@ export const ShippingPolicy = () => {
                 If you need to update your delivery address after placing an order, please contact our support team as soon as possible at{' '}
                 <a
                   href="mailto:houseofurvaah@yahoo.com"
-                  className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors break-all sm:break-normal"
+                  className="font-normal underline underline-offset-4 hover:text-ui-link-hover transition-colors break-all sm:break-normal"
                 >
                   houseofurvaah@yahoo.com
                 </a>{' '}
@@ -263,7 +263,7 @@ export const ShippingPolicy = () => {
               <li>We will notify you if this happens and either arrange re-shipping at your cost, or cancel the order and refund the amount after deducting shipping and handling charges.</li>
               <li>
                 Refunds (where applicable) for orders returned due to failed delivery are handled in accordance with our{' '}
-                <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+                <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                   Cancellation, Return, Exchange &amp; Refund Policy
                 </Link>
                 . Please note that original shipping charges may not be refundable where the failed delivery was not due to an error on our part.
@@ -305,7 +305,7 @@ export const ShippingPolicy = () => {
                 If you&apos;ve already accepted the package and later notice damage, please record an unboxing video and take clear photographs of the packaging and the product, and reach out to us within 48 hours of delivery at{' '}
                 <a
                   href="mailto:houseofurvaah@yahoo.com"
-                  className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors break-all sm:break-normal"
+                  className="font-normal underline underline-offset-4 hover:text-ui-link-hover transition-colors break-all sm:break-normal"
                 >
                   houseofurvaah@yahoo.com
                 </a>{' '}
@@ -313,7 +313,7 @@ export const ShippingPolicy = () => {
               </li>
               <li>
                 Eligible damaged, defective or incorrect-item claims will be addressed through our{' '}
-                <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+                <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                   Cancellation, Return, Exchange &amp; Refund Policy
                 </Link>
                 , which outlines the process for replacement, exchange or refund.
@@ -330,12 +330,12 @@ export const ShippingPolicy = () => {
               If you wish to cancel your order before it has been dispatched, please contact us at{' '}
               <a
                 href="mailto:houseofurvaah@yahoo.com"
-                className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors break-all sm:break-normal"
+                className="font-normal underline underline-offset-4 hover:text-ui-link-hover transition-colors break-all sm:break-normal"
               >
                 houseofurvaah@yahoo.com
               </a>{' '}
               or refer to our{' '}
-              <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+              <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                 Cancellation, Return, Exchange &amp; Refund Policy
               </Link>{' '}
               for the applicable process and timelines. Once an order has been dispatched, it cannot be cancelled, but you may be eligible for a return in accordance with that policy.
@@ -359,7 +359,7 @@ export const ShippingPolicy = () => {
             </h2>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
               We reserve the right to decline or cancel an order if the delivery location is not serviceable, if the order appears fraudulent, or if shipping the order would violate applicable law or our Delivery Partners&apos; policies. In such cases, you will be notified and any amount paid will be refunded in accordance with our{' '}
-              <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+              <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                 Cancellation, Return, Exchange &amp; Refund Policy
               </Link>
               .
@@ -378,7 +378,7 @@ export const ShippingPolicy = () => {
             </h2>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
               To fulfill and deliver your order, we share the minimum necessary information (such as your name, delivery address, phone number and order details) with our Delivery Partners, strictly for the purpose of delivery, verification, and coordination. This is handled in accordance with our{' '}
-              <Link to="/privacy-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+              <Link to="/privacy-policy" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                 Privacy Policy
               </Link>
               .
@@ -411,7 +411,7 @@ export const ShippingPolicy = () => {
                 <span className="font-semibold text-neutral-900">Customer Support:</span>{' '}
                 <a
                   href="mailto:houseofurvaah@yahoo.com"
-                  className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors break-all sm:break-normal"
+                  className="font-normal underline underline-offset-4 hover:text-ui-link-hover transition-colors break-all sm:break-normal"
                 >
                   houseofurvaah@yahoo.com
                 </a>
@@ -422,7 +422,7 @@ export const ShippingPolicy = () => {
                   href="https://wa.me/919833325657"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors break-all sm:break-normal"
+                  className="font-normal underline underline-offset-4 hover:text-ui-link-hover transition-colors break-all sm:break-normal"
                 >
                   +91 9833325657
                 </a>

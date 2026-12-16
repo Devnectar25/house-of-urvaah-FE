@@ -114,7 +114,7 @@ export const Hero = () => {
   return (
     <section className="relative w-full max-md:h-screen max-md:supports-[height:100dvh]:h-[100dvh] md:aspect-video md:min-h-screen md:supports-[height:100dvh]:min-h-[100dvh] overflow-hidden bg-white text-brand-dark font-serif select-none">
       {/* Full-bleed Looping Cinematic Media Background */}
-      <div className="absolute inset-0 z-0 bg-[#ede1e0]">
+      <div className="absolute inset-0 z-0 bg-surface-blush">
         {!isLoaded ? null : isVideo ? (
           <video
             ref={videoRef}

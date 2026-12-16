@@ -224,7 +224,7 @@ export const ProductReviews = ({ productId, productName, autoOpenReview = false,
           {/* Overview Cards (Rating Metric Card & Distribution) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
             {/* Card 1: Score & Star Rating */}
-            <div className="lg:col-span-5 bg-[#FAF8F3] border border-[#E7E2D8] rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xs">
+            <div className="lg:col-span-5 bg-ui-rating-card-bg border border-neutral-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xs">
           <div>
             <span className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-neutral-500 block mb-3">
               OVERALL RATING
@@ -246,7 +246,7 @@ export const ProductReviews = ({ productId, productName, autoOpenReview = false,
                   key={star}
                   className={`w-5 h-5 ${
                     star <= Math.round(avgNum || 5)
-                      ? 'fill-black text-black'
+                      ? 'fill-ui-rating text-ui-rating'
                       : 'text-neutral-300'
                   }`}
                 />
@@ -267,7 +267,7 @@ export const ProductReviews = ({ productId, productName, autoOpenReview = false,
         </div>
 
         {/* Card 2: Star Breakdown Progress Bars */}
-        <div className="lg:col-span-7 bg-[#FAF8F3] border border-[#E7E2D8] rounded-2xl p-6 sm:p-8 flex flex-col justify-center space-y-3 shadow-2xs">
+        <div className="lg:col-span-7 bg-ui-rating-card-bg border border-neutral-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-center space-y-3 shadow-2xs">
           <span className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-neutral-500 block mb-1">
             RATING DISTRIBUTION
           </span>
@@ -286,13 +286,13 @@ export const ProductReviews = ({ productId, productName, autoOpenReview = false,
                   }`}
                 >
                   <span>{ratingVal}</span>
-                  <Star className="w-3.5 h-3.5 fill-black text-black" />
+                  <Star className="w-3.5 h-3.5 fill-ui-rating text-ui-rating" />
                 </button>
 
                 {/* Progress bar line */}
                 <div className="flex-1 h-2 bg-neutral-200/90 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-brand-dark transition-all duration-500 rounded-full"
+                    className="h-full bg-ui-rating-bar transition-all duration-500 rounded-full"
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
@@ -309,7 +309,7 @@ export const ProductReviews = ({ productId, productName, autoOpenReview = false,
 
       {/* Reviews List / Filter Notice */}
       {filteredReviews.length === 0 ? (
-        <div className="py-10 text-center bg-[#FAF8F3] border border-neutral-200/80 rounded-xl p-6 font-sans">
+        <div className="py-10 text-center bg-ui-rating-card-bg border border-neutral-200/80 rounded-xl p-6 font-sans">
           <p className="text-xs sm:text-sm text-neutral-600 font-sans">
             No reviews match the selected {filterRating}-star filter.
           </p>
@@ -353,7 +353,7 @@ export const ProductReviews = ({ productId, productName, autoOpenReview = false,
                     {/* Top user row */}
                     <div className="flex items-center justify-between gap-2.5">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-8.5 h-8.5 rounded-full bg-[#FAF8F3] border border-[#E7E2D8] flex items-center justify-center font-serif text-xs font-semibold text-black shrink-0">
+                        <div className="w-8.5 h-8.5 rounded-full bg-surface-ivory border border-line flex items-center justify-center font-serif text-xs font-semibold text-black shrink-0">
                           {userInitials}
                         </div>
                         <div className="min-w-0">
@@ -378,7 +378,7 @@ export const ProductReviews = ({ productId, productName, autoOpenReview = false,
                           key={s}
                           className={`w-3.5 h-3.5 ${
                             s <= Number(rev.rating)
-                              ? 'fill-black text-black'
+                              ? 'fill-ui-rating text-ui-rating'
                               : 'text-neutral-200'
                           }`}
                         />
@@ -543,7 +543,7 @@ export const ProductReviews = ({ productId, productName, autoOpenReview = false,
                         >
                           <Star
                             className={`w-6 h-6 transition-colors ${
-                              isFilled ? 'fill-black text-black' : 'text-neutral-300'
+                              isFilled ? 'fill-ui-rating text-ui-rating' : 'text-neutral-300'
                             }`}
                           />
                         </button>
@@ -567,7 +567,7 @@ export const ProductReviews = ({ productId, productName, autoOpenReview = false,
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
                     placeholder="e.g. Eleanor Vance"
-                    className="w-full px-4 py-2.5 bg-white border border-neutral-300 rounded-xl text-xs text-neutral-900 focus:outline-none focus:border-black font-sans"
+                    className="w-full px-4 py-2.5 bg-white border border-neutral-300 rounded-xl text-xs text-neutral-900 focus:outline-none focus:border-ui-focus font-sans"
                   />
                 </div>
 
@@ -584,7 +584,7 @@ export const ProductReviews = ({ productId, productName, autoOpenReview = false,
                     onChange={(e) => setFormComment(e.target.value)}
                     required
                     placeholder="Describe how the fabric drapes, tailoring accuracy, quality of seams, and how you styled this piece..."
-                    className="w-full px-4 py-2.5 bg-white border border-neutral-300 rounded-xl text-xs text-neutral-900 focus:outline-none focus:border-black font-sans resize-none"
+                    className="w-full px-4 py-2.5 bg-white border border-neutral-300 rounded-xl text-xs text-neutral-900 focus:outline-none focus:border-ui-focus font-sans resize-none"
                   />
                 </div>
 
@@ -649,7 +649,7 @@ export const ProductReviews = ({ productId, productName, autoOpenReview = false,
                         key={s}
                         className={`w-3 h-3 ${
                           s <= Number(lightboxData.rating)
-                            ? 'fill-amber-400 text-amber-400'
+                            ? 'fill-ui-rating text-ui-rating'
                             : 'text-neutral-600'
                         }`}
                       />

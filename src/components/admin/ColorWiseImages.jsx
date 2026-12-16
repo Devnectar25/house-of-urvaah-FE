@@ -625,7 +625,7 @@ export default function ColorWiseImages({
                                 handleSizeStockChange(rawColor, sz, e.target.value)
                               }
                               placeholder="0"
-                              className="w-12 text-center px-1 py-0.5 text-xs font-mono font-medium border border-neutral-200 rounded focus:border-brand-dark focus:outline-none"
+                              className="w-12 text-center px-1 py-0.5 text-xs font-mono font-medium border border-neutral-200 rounded focus:border-ui-focus focus:outline-none"
                             />
                           </div>
                         );

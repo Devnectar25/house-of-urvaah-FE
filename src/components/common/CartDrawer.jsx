@@ -167,7 +167,7 @@ export const CartDrawer = () => {
             className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md h-full bg-white border-l border-neutral-200 shadow-2xl overflow-hidden flex flex-col text-brand-dark overscroll-contain"
           >
             {/* Header */}
-            <div className="p-5 sm:p-6 border-b border-neutral-100 flex items-center justify-between bg-[#FAF8F3]">
+            <div className="p-5 sm:p-6 border-b border-neutral-100 flex items-center justify-between bg-ui-bag-header-bg">
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="w-5 h-5 text-neutral-800 stroke-[1.75]" />
                 <h2 className="text-sm sm:text-base font-semibold tracking-widest uppercase text-neutral-900">
@@ -184,11 +184,11 @@ export const CartDrawer = () => {
             </div>
 
             {/* Free Shipping Meter */}
-            <div className="bg-[#FAF8F3] px-5 sm:px-6 py-3 border-b border-neutral-200/80">
+            <div className="bg-surface-ivory px-5 sm:px-6 py-3 border-b border-neutral-200/80">
               <div className="flex justify-between items-center text-xs tracking-wide mb-1.5 font-medium">
                 <span>
                   {freeShippingNeeded === 0 ? (
-                    <span className="text-emerald-800 font-semibold">
+                    <span className="text-ui-success font-semibold">
                       🎉 YOU QUALIFY FOR FREE EXPRESS SHIPPING!
                     </span>
                   ) : (
@@ -201,7 +201,7 @@ export const CartDrawer = () => {
               </div>
               <div className="w-full bg-neutral-200/90 h-1.5 rounded-full overflow-hidden">
                 <div
-                  className="bg-[#111111] h-full transition-all duration-500"
+                  className="bg-ui-success h-full transition-all duration-500"
                   style={{ width: `${activeFreeShippingProgress}%` }}
                 />
               </div>
@@ -218,7 +218,7 @@ export const CartDrawer = () => {
                   className="bg-neutral-900 text-white text-[11px] px-5 py-2 flex items-center justify-between tracking-wide font-medium overflow-hidden border-b border-neutral-800"
                 >
                   <div className="flex items-center gap-1.5 truncate">
-                    <Heart className="w-3 h-3 fill-red-500 text-red-500 shrink-0" />
+                    <Heart className="w-3 h-3 fill-ui-wishlist-active text-ui-wishlist-active shrink-0" />
                     <span className="truncate">{feedbackMsg}</span>
                   </div>
                   <button
@@ -339,7 +339,7 @@ export const CartDrawer = () => {
                             >
                               <Heart
                                 className={`w-3.5 h-3.5 transition-colors ${
-                                  isInWishlist(item.product.id) ? 'fill-red-600 text-red-600' : ''
+                                  isInWishlist(item.product.id) ? 'fill-ui-wishlist-active text-ui-wishlist-active' : ''
                                 }`}
                               />
                             </button>
@@ -482,9 +482,9 @@ export const CartDrawer = () => {
 
                 <Button
                   fullWidth
-                  variant="primary"
+                  variant="accent"
                   disabled={isProceeding || hasNoSelection || hasSelectedOutOfStock}
-                  className="group flex items-center justify-center gap-2.5 py-4 bg-[#111111] hover:bg-neutral-800 disabled:bg-neutral-700 text-white text-xs font-semibold tracking-[0.25em] uppercase transition-all cursor-pointer disabled:cursor-not-allowed shadow-md"
+                  className="group flex items-center justify-center gap-2.5 py-4 disabled:bg-neutral-700 disabled:text-white text-xs font-semibold tracking-[0.25em] uppercase transition-all cursor-pointer disabled:cursor-not-allowed shadow-md"
                   onClick={() => handleProceedToCheckout(false)}
                 >
                   {isProceeding ? (

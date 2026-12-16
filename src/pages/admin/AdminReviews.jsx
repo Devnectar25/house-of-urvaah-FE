@@ -121,8 +121,8 @@ export const AdminReviews = () => {
       text: `Are you sure you want to permanently delete the review from ${reviewerName}? This action cannot be undone.`,
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#e11d48',
-      cancelButtonColor: '#737373',
+      confirmButtonColor: 'var(--hou-color-btn-danger)',
+      cancelButtonColor: 'var(--hou-color-btn-cancel)',
       confirmButtonText: 'Yes, Delete',
       cancelButtonText: 'Cancel',
       reverseButtons: true,
@@ -149,7 +149,7 @@ export const AdminReviews = () => {
         title: 'Review Deleted',
         text: 'The customer review has been removed successfully.',
         icon: 'success',
-        confirmButtonColor: '#171717',
+        confirmButtonColor: 'var(--hou-color-btn-confirm)',
         confirmButtonText: 'OK',
         timer: 2000,
         timerProgressBar: true,
@@ -166,7 +166,7 @@ export const AdminReviews = () => {
         title: 'Delete Failed',
         text: err.message || 'Could not delete review. Please try again.',
         icon: 'error',
-        confirmButtonColor: '#171717',
+        confirmButtonColor: 'var(--hou-color-btn-confirm)',
         confirmButtonText: 'OK',
         customClass: {
           popup: 'rounded-2xl shadow-2xl font-admin border border-neutral-200',
@@ -241,7 +241,7 @@ export const AdminReviews = () => {
               type="button"
               onClick={() => fetchReviews(false)}
               disabled={loading || isRevalidating}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#E5E0D5] text-neutral-700 rounded-xl text-xs font-semibold hover:bg-neutral-50 hover:border-neutral-300 transition-colors shadow-2xs cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-line-strong text-neutral-700 rounded-xl text-xs font-semibold hover:bg-neutral-50 hover:border-neutral-300 transition-colors shadow-2xs cursor-pointer disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRevalidating ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -258,7 +258,7 @@ export const AdminReviews = () => {
               Total Reviews
             </span>
             <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center">
-              <Star className="w-4 h-4 fill-amber-400 stroke-amber-600" />
+              <Star className="w-4 h-4 fill-ui-rating text-ui-rating" />
             </div>
           </div>
           <div className="text-2xl font-admin font-bold text-brand-dark mt-2">
@@ -322,7 +322,7 @@ export const AdminReviews = () => {
               setCurrentPage(1);
             }}
             placeholder="Search by product name, reviewer, or text..."
-            className="w-full pl-9 pr-4 py-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-brand-dark focus:bg-white transition-all font-sans"
+            className="w-full pl-9 pr-4 py-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all font-sans"
           />
         </div>
 
@@ -333,7 +333,7 @@ export const AdminReviews = () => {
               setRatingFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-brand-dark focus:bg-white font-medium cursor-pointer"
+            className="bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white font-medium cursor-pointer"
           >
             <option value="all">All Star Ratings</option>
             <option value="5">5 Stars Only</option>
@@ -442,7 +442,7 @@ export const AdminReviews = () => {
                             <Star
                               key={i}
                               className={`w-3.5 h-3.5 ${
-                                i < ratingNum ? 'fill-amber-400 stroke-amber-500' : 'text-neutral-200 fill-neutral-100'
+                                i < ratingNum ? 'fill-ui-rating text-ui-rating' : 'text-neutral-200 fill-neutral-100'
                               }`}
                             />
                           ))}

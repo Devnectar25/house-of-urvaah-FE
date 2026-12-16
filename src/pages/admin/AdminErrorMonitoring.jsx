@@ -197,8 +197,8 @@ export const AdminErrorMonitoring = () => {
       text: confirmPrompt,
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#e11d48',
-      cancelButtonColor: '#737373',
+      confirmButtonColor: 'var(--hou-color-btn-danger)',
+      cancelButtonColor: 'var(--hou-color-btn-cancel)',
       confirmButtonText: 'Yes, Delete',
       cancelButtonText: 'Cancel',
       reverseButtons: true,
@@ -560,7 +560,7 @@ export const AdminErrorMonitoring = () => {
                 setPage(1);
               }}
               placeholder="Search error message, URL, name, or user..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-neutral-200 bg-neutral-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-900 transition-all"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-neutral-200 bg-neutral-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all"
             />
           </div>
 
@@ -572,7 +572,7 @@ export const AdminErrorMonitoring = () => {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-neutral-200 bg-neutral-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-900 transition-all cursor-pointer"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-neutral-200 bg-neutral-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all cursor-pointer"
             >
               <option value="all">All Statuses</option>
               <option value="unresolved">Unresolved Only</option>
@@ -589,7 +589,7 @@ export const AdminErrorMonitoring = () => {
                 setErrorTypeFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-neutral-200 bg-neutral-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-900 transition-all cursor-pointer"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-neutral-200 bg-neutral-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all cursor-pointer"
             >
               <option value="all">All Types</option>
               <option value="ui">UI Crash (React)</option>
@@ -608,7 +608,7 @@ export const AdminErrorMonitoring = () => {
                 setTimeRange(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-neutral-200 bg-neutral-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-900 transition-all cursor-pointer"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-neutral-200 bg-neutral-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all cursor-pointer"
             >
               <option value="all">All Time</option>
               <option value="24h">Past 24 Hours</option>
@@ -992,7 +992,7 @@ export const AdminErrorMonitoring = () => {
                                 setNotesState({ ...notesState, [item.id]: e.target.value })
                               }
                               placeholder="e.g. Fixed in release commit, or external API timeout"
-                              className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-neutral-300 bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-900 font-sans"
+                              className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-neutral-300 bg-white focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus font-sans"
                             />
                             <button
                               type="button"
@@ -1047,7 +1047,7 @@ export const AdminErrorMonitoring = () => {
                     setPageSize(Number(e.target.value));
                     setPage(1);
                   }}
-                  className="px-2 py-1 text-xs rounded-lg border border-neutral-200 bg-white font-medium text-neutral-800 focus:outline-none focus:ring-1 focus:ring-neutral-900 cursor-pointer"
+                  className="px-2 py-1 text-xs rounded-lg border border-neutral-200 bg-white font-medium text-neutral-800 focus:outline-none focus:ring-1 focus:ring-ui-focus cursor-pointer"
                 >
                   <option value={10}>10 / page</option>
                   <option value={15}>15 / page</option>
@@ -1145,7 +1145,7 @@ export const AdminErrorMonitoring = () => {
                   value="resolved"
                   checked={clearMode === 'resolved'}
                   onChange={() => setClearMode('resolved')}
-                  className="accent-neutral-900"
+                  className="accent-ui-selected-control"
                 />
                 <div>
                   <div className="font-semibold text-neutral-900">Only Resolved Errors</div>
@@ -1160,7 +1160,7 @@ export const AdminErrorMonitoring = () => {
                   value="older_30d"
                   checked={clearMode === 'older_30d'}
                   onChange={() => setClearMode('older_30d')}
-                  className="accent-neutral-900"
+                  className="accent-ui-selected-control"
                 />
                 <div>
                   <div className="font-semibold text-neutral-900">Older than 30 Days</div>

@@ -203,7 +203,7 @@ export const ReferenceProductsPicker = ({
               if (!isDropdownOpen) setIsDropdownOpen(true);
             }}
             placeholder="Search existing products by product name or SKU..."
-            className="w-full pl-9 pr-9 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-sans text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-brand-dark transition-all disabled:opacity-60"
+            className="w-full pl-9 pr-9 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-sans text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-ui-focus transition-all disabled:opacity-60"
           />
           {searchTerm && (
             <button

@@ -359,7 +359,7 @@ export const CategoryModal = ({ category, existingCategories = [], isOpen, onClo
               className={`w-full px-3.5 py-2.5 bg-neutral-50 border rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 transition-all ${
                 errors.name
                   ? 'border-rose-400 focus:ring-rose-500 focus:bg-rose-50/30'
-                  : 'border-neutral-200 focus:ring-brand-dark focus:bg-white'
+                  : 'border-neutral-200 focus:ring-ui-focus focus:bg-white'
               }`}
             />
             {errors.name && (
@@ -380,7 +380,7 @@ export const CategoryModal = ({ category, existingCategories = [], isOpen, onClo
               value={formData.description}
               onChange={(e) => handleChange('description', e.target.value)}
               placeholder="Brief overview of products included in this category..."
-              className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-brand-dark focus:bg-white transition-all resize-none"
+              className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all resize-none"
             />
           </div>
 
@@ -492,7 +492,7 @@ export const CategoryModal = ({ category, existingCategories = [], isOpen, onClo
                   value={urlInputValue}
                   onChange={(e) => setUrlInputValue(e.target.value)}
                   placeholder="https://example.com/image.jpg"
-                  className="flex-1 px-3 py-1.5 bg-white border border-neutral-200 rounded-lg text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                  className="flex-1 px-3 py-1.5 bg-white border border-neutral-200 rounded-lg text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus"
                 />
                 <button
                   type="button"
@@ -527,7 +527,7 @@ export const CategoryModal = ({ category, existingCategories = [], isOpen, onClo
                 type="checkbox"
                 checked={formData.active}
                 onChange={(e) => handleChange('active', e.target.checked)}
-                className="w-4 h-4 rounded border-neutral-300 text-brand-dark focus:ring-brand-dark cursor-pointer accent-brand-dark"
+                className="w-4 h-4 rounded border-neutral-300 text-brand-dark focus:ring-ui-focus cursor-pointer accent-ui-selected-control"
               />
               <span className="text-xs font-semibold text-brand-dark">
                 Active Category

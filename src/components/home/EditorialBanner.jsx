@@ -259,7 +259,7 @@ export const EditorialBanner = () => {
   }, []);
 
   return (
-    <section id="editorial" className="mt-16 md:mt-20 mb-6 md:mb-8 py-10 md:py-12 bg-brand-sand text-brand-dark overflow-hidden font-serif scroll-mt-20">
+    <section id="editorial" className="mt-16 md:mt-20 mb-6 md:mb-8 py-10 md:py-12 hou-fabric-section text-brand-dark overflow-hidden font-serif scroll-mt-20">
       <div className="max-w-[1800px] mx-auto px-4 sm:px-6 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
           {/* Left Editorial 3-Video Frame */}
@@ -271,11 +271,7 @@ export const EditorialBanner = () => {
             transition={{ duration: 0.8 }}
             className="lg:col-span-8 xl:col-span-8 min-w-0 relative w-full"
           >
-            {/* Unified Frame Container blending seamlessly into section background (bg-brand-sand) */}
-            <div
-              style={{ '--frame-color': 'var(--brand-sand, #F5F5F0)' }}
-              className="relative w-full bg-brand-sand rounded-sm overflow-hidden p-1.5 sm:p-2 border border-brand-sand shadow-none group/carousel"
-            >
+            <div className="relative w-full overflow-hidden group/carousel">
               {/* Carousel Navigation Arrows */}
               {videos.length > 1 && (
                 <>
@@ -322,7 +318,7 @@ export const EditorialBanner = () => {
                       state={{ videoName: item.name, tag: item.tag }}
                       data-video-card="true"
                       aria-label={`Explore all outfits crafted in ${item.tag || item.name} fabric`}
-                      className="relative block flex-shrink-0 w-full min-w-full sm:min-w-[calc(50%-5px)] sm:w-[calc(50%-5px)] md:min-w-[calc(33.333%-7px)] md:w-[calc(33.333%-7px)] snap-start aspect-[9/14] overflow-hidden bg-[#EBEBE6] group select-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-black focus:ring-offset-2 transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 text-left"
+                      className="relative block flex-shrink-0 w-full min-w-full sm:min-w-[calc(50%-5px)] sm:w-[calc(50%-5px)] md:min-w-[calc(33.333%-7px)] md:w-[calc(33.333%-7px)] snap-start aspect-[9/14] overflow-hidden bg-surface-fog group select-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-ui-focus focus:ring-offset-2 transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 text-left"
                     >
                       {/* Individual Video Tag with subtle hover state (only shown when tag/title is set) */}
                       {item.tag && item.tag.trim() && (
@@ -333,14 +329,14 @@ export const EditorialBanner = () => {
 
                     {/* Warm sand neutral loading skeleton/background (4% darker than section bg) */}
                     {!videoLoaded[item.id] && !videoErrors[item.id] && (
-                      <div className="absolute inset-0 bg-[#EBEBE6] animate-pulse flex items-center justify-center pointer-events-none">
+                      <div className="absolute inset-0 bg-surface-fog animate-pulse flex items-center justify-center pointer-events-none">
                         <div className="w-6 h-6 rounded-full border border-neutral-300 border-t-neutral-600 animate-spin" />
                       </div>
                     )}
 
                     {/* Fallback placeholder if video fails to load */}
                     {videoErrors[item.id] ? (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-4 bg-[#EBEBE6] text-neutral-600 text-center font-serif pointer-events-none">
+                      <div className="w-full h-full flex flex-col items-center justify-center p-4 bg-surface-fog text-neutral-600 text-center font-serif pointer-events-none">
                         <div className="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center mb-2">
                           <span className="text-xs text-neutral-700">✕</span>
                         </div>
@@ -441,20 +437,20 @@ export const EditorialBanner = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="lg:col-span-4 xl:col-span-4 min-w-0 flex flex-col justify-center px-2 md:px-0 py-4"
           >
-            <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-1">
+            <span className="text-[10px] tracking-[0.15em] uppercase text-gilt-umber font-medium block mb-3">
               {fabricConfig?.subheading || 'EDITORIAL VISION'}
             </span>
-            <h2 className="section-heading font-serif tracking-[0.1em] text-brand-dark mb-5 md:mb-6 uppercase text-[29px] sm:text-[35px] md:text-[41px] lg:text-[clamp(2.0625rem,calc(3vw+5px),53px)] break-words">
+            <h2 className="section-heading font-serif tracking-[0.1em] text-neutral-900 mb-5 md:mb-6 uppercase text-[29px] sm:text-[35px] md:text-[41px] lg:text-[clamp(2.0625rem,calc(3vw+5px),53px)] break-words">
               {fabricConfig?.heading || 'LUXURY TEXTILE ARTISTRY'}
             </h2>
-            <p className="text-xs md:text-sm text-neutral-600 tracking-wider leading-relaxed mb-6 font-light max-w-md">
+            <p className="text-xs md:text-sm text-neutral-600 tracking-normal leading-relaxed mb-6 font-normal max-w-md">
               {fabricConfig?.description || 'Discover the sensory elegance of our mastercrafted fabrics: mulberry silk, structured linens, and couture jacquards.'}
             </p>
 
             <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full sm:w-auto">
               <Link
                 to={fabricConfig?.button_link || "/true-to-fabric"}
-                className="w-full sm:w-auto inline-flex items-center justify-center font-medium text-xs px-6 py-3 tracking-widest uppercase bg-brand-dark text-white border border-brand-dark hover:bg-neutral-800 transition-colors cursor-pointer select-none"
+                className="w-full sm:w-auto inline-flex items-center justify-center font-medium text-xs px-6 py-3 tracking-widest uppercase bg-neutral-900 text-white hover:bg-neutral-800 transition-colors cursor-pointer select-none"
               >
                 {fabricConfig?.button_text || 'EXPLORE FABRICS'}
               </Link>

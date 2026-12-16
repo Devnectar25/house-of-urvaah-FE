@@ -1,3 +1,6 @@
+/* All colours come from the centralized brand theme. Edit HEX values there, not here. */
+@import './styles/brand-theme.css';
+
 @font-face {
   font-family: 'Le Jour Serif';
   src: url('/fonts/LeJourSerif.otf') format('opentype'),
@@ -28,7 +31,7 @@
 
 .font-parfumerie {
   font-family: "Parfumerie Script Text", cursive !important;
-  color: rgb(0, 0, 0);
+  color: var(--hou-black);
   text-shadow: none;
   font-size: 1.95em;
   font-weight: normal;
@@ -42,7 +45,7 @@
   letter-spacing: 0.08em;
   font-weight: 400;
   display: inline-block;
-  color: #000000;
+  color: var(--hou-black);
 }
 
 @tailwind base;
@@ -53,8 +56,8 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-    color: #111111;
-    background-color: #ffffff;
+    color: var(--hou-color-text);
+    background-color: var(--hou-color-page-bg);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
@@ -67,8 +70,8 @@
 
   body {
     font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-    color: #111111;
-    background-color: #ffffff;
+    color: var(--hou-color-text);
+    background-color: var(--hou-color-page-bg);
     overflow-x: clip;
     min-height: 100%;
     width: 100%;
@@ -94,13 +97,13 @@
 
   /* Global Luxury Selection */
   ::selection {
-    background-color: #111111;
-    color: #ffffff;
+    background-color: var(--hou-color-selection-bg);
+    color: var(--hou-color-selection-text);
   }
 
   ::-moz-selection {
-    background-color: #111111;
-    color: #ffffff;
+    background-color: var(--hou-color-selection-bg);
+    color: var(--hou-color-selection-text);
   }
 
   /* Global Heading Typography Balance & Kerning */
@@ -137,7 +140,7 @@
   /* Refined Luxury Form Placeholder Styling */
   input::placeholder,
   textarea::placeholder {
-    color: #9ca3af;
+    color: var(--hou-color-placeholder);
     letter-spacing: 0.04em;
     font-weight: 300;
   }
@@ -149,15 +152,15 @@
   }
   
   ::-webkit-scrollbar-track {
-    background: #f5f5f0;
+    background: var(--hou-color-scrollbar-track);
   }
   
   ::-webkit-scrollbar-thumb {
-    background: #111111;
+    background: var(--hou-color-scrollbar-thumb);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #444444;
+    background: var(--hou-color-scrollbar-thumb-hover);
   }
 
   /* Hide Edge & Browser native password reveal icons */
@@ -218,19 +221,19 @@
     display: block !important;
   }
   .custom-modal-scrollbar::-webkit-scrollbar-track {
-    background: #f4f4f5;
+    background: var(--hou-color-modal-scroll-track);
     border-radius: 9999px;
   }
   .custom-modal-scrollbar::-webkit-scrollbar-thumb {
-    background: #71717a;
+    background: var(--hou-color-modal-scroll-thumb);
     border-radius: 9999px;
   }
   .custom-modal-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #3f3f46;
+    background: var(--hou-color-modal-scroll-thumb-hover);
   }
   .custom-modal-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: #71717a #f4f4f5;
+    scrollbar-color: var(--hou-color-modal-scroll-thumb) var(--hou-color-modal-scroll-track);
   }
 
   /* Product Detail Scrollbar: Hide visible bar while maintaining smooth scrolling */
@@ -294,16 +297,16 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
 
 @media (hover: hover) and (pointer: fine) {
   /* SVG Icon Color Sync for hover inversion */
-  button[class*="hover:text-white"]:hover svg:not(.fill-red-600):not(.fill-red-700),
-  button[class*="hover:bg-black"]:hover svg:not(.fill-red-600):not(.fill-red-700) {
-    color: #ffffff !important;
-    stroke: #ffffff !important;
+  button[class*="hover:text-white"]:hover svg:not(.fill-red-600):not(.fill-red-700):not(.fill-ui-wishlist-active),
+  button[class*="hover:bg-black"]:hover svg:not(.fill-red-600):not(.fill-red-700):not(.fill-ui-wishlist-active) {
+    color: var(--hou-color-btn-secondary-hover-text) !important;
+    stroke: var(--hou-color-btn-secondary-hover-text) !important;
   }
 
-  button[class*="hover:text-black"]:hover svg:not(.fill-red-600):not(.fill-red-700),
-  button[class*="hover:bg-white"]:hover svg:not(.fill-red-600):not(.fill-red-700) {
-    color: #000000 !important;
-    stroke: #000000 !important;
+  button[class*="hover:text-black"]:hover svg:not(.fill-red-600):not(.fill-red-700):not(.fill-ui-wishlist-active),
+  button[class*="hover:bg-white"]:hover svg:not(.fill-red-600):not(.fill-red-700):not(.fill-ui-wishlist-active) {
+    color: var(--hou-color-btn-primary-hover-text) !important;
+    stroke: var(--hou-color-btn-primary-hover-text) !important;
   }
 
   /* 1. Black / Dark background buttons: invert to white background + black text + 1px solid black border */
@@ -312,10 +315,10 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
   button.bg-neutral-950:not(.no-global-hover):not([data-no-hover="true"]):not(:disabled):hover,
   button.bg-neutral-900:not(.no-global-hover):not([data-no-hover="true"]):not(:disabled):hover,
   button.bg-neutral-800:not(.no-global-hover):not([data-no-hover="true"]):not(:disabled):hover {
-    background-color: #ffffff !important;
-    color: #000000 !important;
-    border-color: #000000 !important;
-    box-shadow: inset 0 0 0 1px #000000 !important;
+    background-color: var(--hou-color-btn-primary-hover-bg) !important;
+    color: var(--hou-color-btn-primary-hover-text) !important;
+    border-color: var(--hou-color-btn-primary-hover-border) !important;
+    box-shadow: inset 0 0 0 1px var(--hou-color-btn-primary-hover-border) !important;
   }
 
   /* Ensure SVG icons inside dark buttons switch to black on hover */
@@ -324,8 +327,8 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
   button.bg-neutral-950:not(.no-global-hover):not([data-no-hover="true"]):not(:disabled):hover svg,
   button.bg-neutral-900:not(.no-global-hover):not([data-no-hover="true"]):not(:disabled):hover svg,
   button.bg-neutral-800:not(.no-global-hover):not([data-no-hover="true"]):not(:disabled):hover svg {
-    color: #000000 !important;
-    stroke: #000000 !important;
+    color: var(--hou-color-btn-primary-hover-text) !important;
+    stroke: var(--hou-color-btn-primary-hover-text) !important;
   }
 
   /* 2. White / Outline / Sand / Light background buttons with borders: invert to black background + white text */
@@ -336,9 +339,9 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
   button.border-black:not(.bg-brand-dark):not(.bg-black):not(.no-global-hover):not([data-no-hover="true"]):not(:disabled):hover,
   button.border-neutral-300:not(.bg-brand-dark):not(.bg-black):not(.no-global-hover):not([data-no-hover="true"]):not(:disabled):hover,
   button.border-neutral-200:not(.bg-brand-dark):not(.bg-black):not(.no-global-hover):not([data-no-hover="true"]):not(:disabled):hover {
-    background-color: #000000 !important;
-    color: #ffffff !important;
-    border-color: #000000 !important;
+    background-color: var(--hou-color-btn-secondary-hover-bg) !important;
+    color: var(--hou-color-btn-secondary-hover-text) !important;
+    border-color: var(--hou-color-btn-secondary-hover-bg) !important;
   }
 
   /* Ensure SVG icons inside outline/light buttons switch to white on hover */
@@ -348,8 +351,8 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
   button.border-brand-dark:not(.bg-brand-dark):not(.bg-black):not(.no-global-hover):not([data-no-hover="true"]):not(:disabled):hover svg,
   button.border-black:not(.bg-brand-dark):not(.bg-black):not(.no-global-hover):not([data-no-hover="true"]):not(:disabled):hover svg,
   button.border-neutral-300:not(.bg-brand-dark):not(.bg-black):not(.no-global-hover):not([data-no-hover="true"]):not(:disabled):hover svg {
-    color: #ffffff !important;
-    stroke: #ffffff !important;
+    color: var(--hou-color-btn-secondary-hover-text) !important;
+    stroke: var(--hou-color-btn-secondary-hover-text) !important;
   }
 
   button:not(.no-global-hover):not([data-no-hover="true"]):not(:disabled):active {
@@ -376,7 +379,7 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
    Rich Description & Product Story Typography (Store Luxe System)
    ========================================================================== */
 .rich-description-content {
-  color: #4b5563;
+  color: var(--hou-color-prose-text);
   font-family: 'Roboto', system-ui, -apple-system, sans-serif;
   line-height: 1.75;
 }
@@ -387,7 +390,7 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #111827;
+  color: var(--hou-color-prose-heading);
   margin-top: 1.15rem;
   margin-bottom: 0.45rem;
   line-height: 1.4;
@@ -403,7 +406,7 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #1f2937;
+  color: var(--hou-color-prose-subheading);
   margin-top: 0.9rem;
   margin-bottom: 0.35rem;
   line-height: 1.4;
@@ -415,7 +418,7 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
 
 .rich-description-content p {
   font-size: 0.84rem;
-  color: #4b5563;
+  color: var(--hou-color-prose-text);
   line-height: 1.75;
   margin-bottom: 0.75rem;
 }
@@ -428,13 +431,13 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
 .rich-description-content b,
 .rich-description-content .font-bold {
   font-weight: 700;
-  color: #111827;
+  color: var(--hou-color-prose-heading);
 }
 
 .rich-description-content .font-semibold,
 .rich-description-content .semibold {
   font-weight: 600;
-  color: #1f2937;
+  color: var(--hou-color-prose-subheading);
 }
 
 .rich-description-content em,
@@ -453,24 +456,24 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
 }
 
 .rich-description-content blockquote {
-  border-left: 3px solid #111827;
+  border-left: 3px solid var(--hou-color-prose-heading);
   padding-left: 0.85rem;
   margin: 0.75rem 0;
   font-style: italic;
-  color: #374151;
-  background-color: #f9fafb;
+  color: var(--hou-color-prose-quote);
+  background-color: var(--hou-color-prose-quote-bg);
   padding-top: 0.35rem;
   padding-bottom: 0.35rem;
   border-radius: 0 0.375rem 0.375rem 0;
 }
 
 .rich-description-content .highlight-box {
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background-color: var(--hou-color-prose-box-bg);
+  border: 1px solid var(--hou-color-prose-box-border);
   border-radius: 0.5rem;
   padding: 0.75rem 1rem;
   margin: 0.75rem 0;
-  color: #334155;
+  color: var(--hou-color-prose-box-text);
   font-size: 0.82rem;
 }
 
@@ -479,7 +482,7 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
   padding-left: 1.25rem;
   margin-top: 0.4rem;
   margin-bottom: 0.75rem;
-  color: #4b5563;
+  color: var(--hou-color-prose-text);
   font-size: 0.84rem;
 }
 
@@ -488,7 +491,7 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
   padding-left: 1.25rem;
   margin-top: 0.4rem;
   margin-bottom: 0.75rem;
-  color: #4b5563;
+  color: var(--hou-color-prose-text);
   font-size: 0.84rem;
 }
 
@@ -499,7 +502,7 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
 }
 
 .rich-description-content li::marker {
-  color: #111827;
+  color: var(--hou-color-prose-heading);
 }
 
 /* Visual WYSIWYG ContentEditable Editor Styles */
@@ -512,7 +515,7 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
 
 .visual-editor:empty:before {
   content: attr(data-placeholder);
-  color: #9ca3af;
+  color: var(--hou-color-placeholder);
   pointer-events: none;
   display: block;
   font-style: italic;
@@ -524,7 +527,7 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
 
 /* Global High-End Frosted Glass Backdrop Blur for Modals & Overlays */
 .swal2-container.swal2-backdrop-show {
-  background: rgba(0, 0, 0, 0.6) !important;
+  background: var(--hou-color-overlay) !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   overscroll-behavior: none !important;
@@ -575,5 +578,41 @@ body[data-modal-open="true"] .admin-panel-container {
   overflow: hidden !important;
 }
 
+/* ==========================================================================
+   Footer social icons: official platform colours (tokens in brand-theme.css)
+   ========================================================================== */
+.hou-social--instagram { color: var(--hou-social-instagram-pink); }
+.hou-social--facebook { color: var(--hou-social-facebook); }
+.hou-social--pinterest { color: var(--hou-social-pinterest); }
+.hou-social--x { color: var(--hou-social-x); }
 
+.hou-social--instagram:hover { background-color: color-mix(in srgb, var(--hou-social-instagram-pink) var(--hou-social-hover-tint), var(--hou-social-icon-bg)); }
+.hou-social--facebook:hover { background-color: color-mix(in srgb, var(--hou-social-facebook) var(--hou-social-hover-tint), var(--hou-social-icon-bg)); }
+.hou-social--pinterest:hover { background-color: color-mix(in srgb, var(--hou-social-pinterest) var(--hou-social-hover-tint), var(--hou-social-icon-bg)); }
+.hou-social--x:hover { background-color: color-mix(in srgb, var(--hou-social-x) var(--hou-social-hover-tint), var(--hou-social-icon-bg)); }
 
+/* Homepage "Fabric, Unfiltered" section background (token in brand-theme.css) */
+.hou-fabric-section { background-color: var(--hou-color-fabric-section-bg); }
+
+/* ==========================================================================
+   Account / order tracking (tokens in brand-theme.css)
+   ========================================================================== */
+.hou-account-surface { background-color: var(--hou-color-account-surface); }
+.hou-account-active { background-color: var(--hou-color-account-active-bg); }
+.hou-account-action { transition: background-color .2s, border-color .2s, color .2s; }
+.hou-account-action:hover { background-color: var(--hou-color-selected-bg); border-color: var(--hou-color-selected); color: var(--hou-color-link-hover); }
+.hou-account-action:hover svg { color: var(--hou-color-link-hover); }
+
+.hou-status--info    { background-color: var(--hou-status-info-bg);    color: var(--hou-status-info-text);    border-color: var(--hou-status-info-border); }
+.hou-status--pending { background-color: var(--hou-status-pending-bg); color: var(--hou-status-pending-text); border-color: var(--hou-status-pending-border); }
+.hou-status--transit { background-color: var(--hou-status-transit-bg); color: var(--hou-status-transit-text); border-color: var(--hou-status-transit-border); }
+.hou-status--success { background-color: var(--hou-status-success-bg); color: var(--hou-status-success-text); border-color: var(--hou-status-success-border); }
+.hou-status--neutral { background-color: var(--hou-status-neutral-bg); color: var(--hou-status-neutral-text); border-color: var(--hou-status-neutral-border); }
+.hou-status--danger  { background-color: var(--hou-status-danger-bg);  color: var(--hou-status-danger-text);  border-color: var(--hou-status-danger-border); }
+
+.hou-step-line--done { background-color: var(--hou-step-done); }
+.hou-step--done { background-color: var(--hou-step-done); color: var(--hou-white); }
+.hou-step--current { background-color: var(--hou-step-current-bg); color: var(--hou-step-current); box-shadow: 0 0 0 2px var(--hou-color-account-surface), 0 0 0 4px var(--hou-step-current); }
+.hou-step-ping { box-shadow: 0 0 0 2px color-mix(in srgb, var(--hou-step-current) 25%, transparent); }
+.hou-step-label--done { color: var(--hou-step-done-text); }
+.hou-step-label--current { color: var(--hou-step-current); }

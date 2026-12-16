@@ -424,7 +424,7 @@ export const SearchOverlay = () => {
                         }}
                         className={`px-3.5 py-1.5 rounded-full text-xs tracking-wider uppercase font-medium transition-all cursor-pointer border ${
                           isSelected
-                            ? 'bg-black text-white border-black shadow-xs font-semibold'
+                            ? 'bg-ui-selected-bg text-black border-ui-selected shadow-xs font-semibold'
                             : 'bg-neutral-50 hover:bg-neutral-100 text-neutral-700 border-neutral-200/80 hover:border-black'
                         }`}
                       >
