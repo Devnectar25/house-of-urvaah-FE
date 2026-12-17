@@ -366,7 +366,7 @@ export const AdminHeroSection = () => {
       <AdminPageHeader
         badge={
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wider uppercase bg-white/90 border border-[#E5E0D5] text-neutral-800 shadow-2xs">
+            <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wider uppercase bg-white/90 border border-line-strong text-neutral-800 shadow-2xs">
               Edit Home page
             </span>
             <span className="text-xs text-neutral-400">•</span>
@@ -381,7 +381,7 @@ export const AdminHeroSection = () => {
               type="button"
               onClick={() => fetchSlides()}
               disabled={loading}
-              className="p-2.5 bg-white border border-[#E5E0D5] hover:bg-neutral-50 text-neutral-700 rounded-xl transition-all cursor-pointer shadow-2xs"
+              className="p-2.5 bg-white border border-line-strong hover:bg-neutral-50 text-neutral-700 rounded-xl transition-all cursor-pointer shadow-2xs"
               title="Refresh Slides"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-neutral-900' : ''}`} />
@@ -712,7 +712,7 @@ export const AdminHeroSection = () => {
                       setFormData((prev) => ({ ...prev, media_url: val, media_type: typeFromUrl(val) || prev.media_type }));
                     }}
                     placeholder={modalDevice === 'mobile' ? 'https://... or hero/mobile/my-video.mp4' : 'https://... or /assets/video/Hero-section-video-two.mp4'}
-                    className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs sm:text-sm text-neutral-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-900 transition-all font-mono"
+                    className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs sm:text-sm text-neutral-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all font-mono"
                   />
                   {formData.media_url && !typeFromUrl(formData.media_url) && (
                     <div className="flex items-center gap-3 mt-2 text-[11px] text-neutral-500">

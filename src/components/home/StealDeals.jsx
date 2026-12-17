@@ -31,10 +31,10 @@ export const StealDeals = () => {
     <section id="steal-deals" className="relative pt-8 pb-16 md:pt-10 md:pb-20 bg-white font-serif scroll-mt-24 overflow-hidden">
       
       {/* Top-Left Soft Organic Background Accent Blob */}
-      <div className="absolute -top-16 -left-16 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#F0E6D8]/35 blur-3xl pointer-events-none z-0" />
+      <div className="absolute -top-16 -left-16 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-surface-almond/35 blur-3xl pointer-events-none z-0" />
 
       {/* Bottom-Right Soft Organic Background Accent Blob */}
-      <div className="absolute -bottom-16 -right-16 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#F0E6D8]/35 blur-3xl pointer-events-none z-0" />
+      <div className="absolute -bottom-16 -right-16 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-surface-almond/35 blur-3xl pointer-events-none z-0" />
 
       <div className="max-w-[1800px] mx-auto px-4 md:px-8 relative z-10">
         
@@ -83,10 +83,10 @@ export const StealDeals = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.12 }}
                 whileHover={{ y: -8, scale: 1.015 }}
-                className="group relative block aspect-[3/3.2] sm:aspect-[3/4] w-full max-w-[340px] sm:max-w-none mx-auto rounded-[20px] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-[#FAF6EE] via-[#F3ECE0] to-[#E9DFCF] border-2 border-[#E2D5C4] hover:border-neutral-700"
+                className="group relative block aspect-[3/3.2] sm:aspect-[3/4] w-full max-w-[340px] sm:max-w-none mx-auto rounded-[20px] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-surface-parchment via-surface-wheat to-surface-biscuit border-2 border-line-tan hover:border-neutral-700"
               >
                 {/* Subtle Inner Organic Blob / Layered Texture */}
-                <div className="absolute inset-0 bg-radial from-[#FFFFFF]/90 via-transparent to-[#E2D4C3]/40 opacity-80 pointer-events-none" />
+                <div className="absolute inset-0 bg-radial from-white/90 via-transparent to-surface-latte/40 opacity-80 pointer-events-none" />
                 <div className="absolute inset-3.5 rounded-[12px] border border-white/80 pointer-events-none" />
 
                 {/* Card Content - Vertically Centered */}

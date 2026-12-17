@@ -413,7 +413,7 @@ export const AssignCustomersModal = ({ isOpen, onClose, coupon, onAssignmentUpda
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by name, email or phone..."
-              className="w-full pl-9 pr-4 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:bg-white focus:ring-1 focus:ring-brand-dark transition-all"
+              className="w-full pl-9 pr-4 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:bg-white focus:ring-1 focus:ring-ui-focus transition-all"
             />
           </div>
 
@@ -432,7 +432,7 @@ export const AssignCustomersModal = ({ isOpen, onClose, coupon, onAssignmentUpda
                         }}
                         disabled={unassignedFilteredUsers.length === 0}
                         onChange={handleSelectAllToggle}
-                        className="rounded border-neutral-300 text-brand-dark focus:ring-brand-dark cursor-pointer disabled:opacity-40"
+                        className="rounded border-neutral-300 text-brand-dark focus:ring-ui-focus cursor-pointer disabled:opacity-40"
                       />
                     </th>
                     <th className="py-3 px-3 w-[28%]">User</th>
@@ -501,7 +501,7 @@ export const AssignCustomersModal = ({ isOpen, onClose, coupon, onAssignmentUpda
                               disabled={isAssigned}
                               checked={isAssigned || isSelected}
                               onChange={() => handleToggleSelectUser(uIdStr)}
-                              className="rounded border-neutral-300 text-brand-dark focus:ring-brand-dark cursor-pointer disabled:cursor-not-allowed"
+                              className="rounded border-neutral-300 text-brand-dark focus:ring-ui-focus cursor-pointer disabled:cursor-not-allowed"
                             />
                           </td>
 

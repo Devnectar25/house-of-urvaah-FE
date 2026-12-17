@@ -202,7 +202,7 @@ export default function ProductDetailsTableEditor({
                   value={spec.label}
                   onChange={(e) => onChangeRow(idx, 'label', e.target.value)}
                   placeholder="e.g. Fabric, Closure, Lining, Care"
-                  className="w-full sm:w-1/3 px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:border-brand-dark"
+                  className="w-full sm:w-1/3 px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:border-ui-focus"
                 />
 
                 <div className="w-full sm:flex-1 space-y-1.5">
@@ -228,7 +228,7 @@ export default function ProductDetailsTableEditor({
                             ? `Point ${pIdx + 1} (e.g. Crop top)`
                             : 'e.g. Embroidered fabric with sequin detailing'
                         }
-                        className="w-full flex-1 px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans text-brand-dark focus:outline-none focus:border-brand-dark"
+                        className="w-full flex-1 px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans text-brand-dark focus:outline-none focus:border-ui-focus"
                       />
                       {isMultiPoint && (
                         <button

@@ -118,11 +118,11 @@ export const CookieConsentBanner = () => {
             className="fixed bottom-4 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-auto sm:w-full sm:max-w-[540px] z-[60] bg-white/95 backdrop-blur-md border border-neutral-200/90 shadow-[0_12px_40px_rgba(0,0,0,0.14)] rounded-[20px] p-5 sm:p-6 font-serif text-brand-dark"
           >
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#FAF8F3] border border-neutral-200 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-full bg-brand-powder-blue border border-brand-powder-blue flex items-center justify-center shrink-0 mt-0.5">
                 <Cookie className="w-4 h-4 text-neutral-800 stroke-[1.75]" />
               </div>
               <div className="space-y-1.5 min-w-0">
-                <h2 className="text-xs font-semibold tracking-[0.2em] uppercase text-[#111111]">
+                <h2 className="text-xs font-semibold tracking-[0.2em] uppercase text-brand-dark">
                   Cookie Preferences
                 </h2>
                 <p className="text-[11px] sm:text-xs font-sans text-neutral-600 leading-relaxed">
@@ -141,7 +141,7 @@ export const CookieConsentBanner = () => {
               <button
                 type="button"
                 onClick={handleAcceptAll}
-                className="flex-1 whitespace-nowrap rounded-lg bg-[#111111] hover:bg-black text-white text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.16em] uppercase py-2.5 px-4 transition-colors cursor-pointer"
+                className="flex-1 whitespace-nowrap rounded-lg bg-ui-cta hover:bg-ui-cta-hover text-ui-cta-text text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.16em] uppercase py-2.5 px-4 transition-colors cursor-pointer"
               >
                 Accept All
               </button>
@@ -155,7 +155,7 @@ export const CookieConsentBanner = () => {
               <button
                 type="button"
                 onClick={() => setShowPreferences(true)}
-                className="inline-flex whitespace-nowrap rounded-lg items-center justify-center gap-1.5 bg-[#FAF8F3] hover:bg-neutral-100 text-neutral-800 border border-neutral-200 text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.12em] uppercase py-2.5 px-4 transition-colors cursor-pointer"
+                className="inline-flex whitespace-nowrap rounded-lg items-center justify-center gap-1.5 bg-brand-powder-blue-soft hover:bg-ui-selected-bg text-neutral-800 border border-neutral-200 text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.12em] uppercase py-2.5 px-4 transition-colors cursor-pointer"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 <span>Customize</span>
@@ -181,15 +181,15 @@ export const CookieConsentBanner = () => {
               role="dialog"
               aria-modal="true"
               aria-label="Customize cookie preferences"
-              className="relative w-full max-w-xl bg-white border border-neutral-200 shadow-2xl rounded-[20px] font-serif text-[#111111] max-h-[90vh] flex flex-col overflow-hidden"
+              className="relative w-full max-w-xl bg-white border border-neutral-200 shadow-2xl rounded-[20px] font-serif text-brand-dark max-h-[90vh] flex flex-col overflow-hidden"
             >
               {/* Header */}
-              <div className="px-5 py-4 sm:px-6 border-b border-neutral-200 flex items-center justify-between bg-[#FAF8F3]">
+              <div className="px-5 py-4 sm:px-6 border-b border-neutral-200 flex items-center justify-between bg-brand-powder-blue-soft">
                 <div>
                   <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-1">
                     HOUSE OF URVAAH
                   </span>
-                  <h3 className="text-sm sm:text-base font-normal tracking-[0.15em] uppercase text-[#111111]">
+                  <h3 className="text-sm sm:text-base font-normal tracking-[0.15em] uppercase text-brand-dark">
                     Manage Cookie Preferences
                   </h3>
                 </div>
@@ -252,7 +252,7 @@ export const CookieConsentBanner = () => {
                             cat.locked
                               ? 'bg-neutral-400 cursor-not-allowed opacity-70'
                               : enabled
-                              ? 'bg-[#111111] cursor-pointer'
+                              ? 'bg-ui-selected-control cursor-pointer'
                               : 'bg-neutral-300 cursor-pointer'
                           }`}
                         >
@@ -269,7 +269,7 @@ export const CookieConsentBanner = () => {
               </div>
 
               {/* Footer Actions */}
-              <div className="px-5 py-4 sm:px-6 border-t border-neutral-200 bg-[#FAF8F3] flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <div className="px-5 py-4 sm:px-6 border-t border-neutral-200 bg-brand-powder-blue-soft flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <button
                   type="button"
                   onClick={handleRejectNonEssential}
@@ -287,7 +287,7 @@ export const CookieConsentBanner = () => {
                 <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="flex-1 rounded-lg bg-[#111111] hover:bg-black text-white text-[11px] font-sans font-semibold tracking-[0.18em] uppercase py-2.5 px-3 transition-colors cursor-pointer"
+                  className="flex-1 rounded-lg bg-ui-cta hover:bg-ui-cta-hover text-ui-cta-text text-[11px] font-sans font-semibold tracking-[0.18em] uppercase py-2.5 px-3 transition-colors cursor-pointer"
                 >
                   Accept All
                 </button>

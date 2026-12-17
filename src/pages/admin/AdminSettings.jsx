@@ -318,7 +318,7 @@ export const AdminSettings = () => {
                       max="100"
                       value={settings.gst_percentage}
                       onChange={(e) => handleChange('gst_percentage', parseFloat(e.target.value) || 0)}
-                      className="w-full pl-3 pr-10 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-sm font-semibold text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-dark/20 focus:border-brand-dark transition-all"
+                      className="w-full pl-3 pr-10 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-sm font-semibold text-brand-dark focus:outline-none focus:ring-2 focus:ring-ui-focus/20 focus:border-ui-focus transition-all"
                     />
                     <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 font-bold text-xs">
                       %
@@ -516,7 +516,7 @@ export const AdminSettings = () => {
                         max="20"
                         value={settings.card_charge_percentage}
                         onChange={(e) => handleChange('card_charge_percentage', parseFloat(e.target.value) || 0)}
-                        className="w-full pl-3 pr-10 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-sm font-semibold text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-dark/20 focus:border-brand-dark transition-all"
+                        className="w-full pl-3 pr-10 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-sm font-semibold text-brand-dark focus:outline-none focus:ring-2 focus:ring-ui-focus/20 focus:border-ui-focus transition-all"
                       />
                       <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 font-bold text-xs">
                         %
@@ -619,7 +619,7 @@ export const AdminSettings = () => {
                           const digits = e.target.value.replace(/\D/g, '').replace(/^0+/, '');
                           handleChange('cod_charge_amount', Math.min(5000, Number(digits) || 0));
                         }}
-                        className="w-full pl-8 pr-3 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-sm font-semibold text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-dark/20 focus:border-brand-dark transition-all"
+                        className="w-full pl-8 pr-3 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-sm font-semibold text-brand-dark focus:outline-none focus:ring-2 focus:ring-ui-focus/20 focus:border-ui-focus transition-all"
                       />
                     </div>
                     <div className="flex items-center gap-2 mt-2">
@@ -660,7 +660,7 @@ export const AdminSettings = () => {
                     type="text"
                     value={settings.store_name}
                     onChange={(e) => handleChange('store_name', e.target.value)}
-                    className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                    className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                   />
                 </div>
 
@@ -672,7 +672,7 @@ export const AdminSettings = () => {
                     type="email"
                     value={settings.support_email}
                     onChange={(e) => handleChange('support_email', e.target.value)}
-                    className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                    className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                   />
                 </div>
 
@@ -685,7 +685,7 @@ export const AdminSettings = () => {
                       type="number"
                       value={settings.free_shipping_threshold}
                       onChange={(e) => handleChange('free_shipping_threshold', parseFloat(e.target.value) || 0)}
-                      className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                      className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                     />
                   </div>
                   <div>
@@ -696,7 +696,7 @@ export const AdminSettings = () => {
                       type="text"
                       value={settings.currency_symbol}
                       onChange={(e) => handleChange('currency_symbol', e.target.value)}
-                      className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                      className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                     />
                   </div>
                 </div>
@@ -727,7 +727,7 @@ export const AdminSettings = () => {
             <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
               
               {/* Simulator Card */}
-              <div className="bg-[#FAF8F3] border border-amber-900/10 rounded-2xl p-6 shadow-sm space-y-5">
+              <div className="bg-surface-ivory border border-amber-900/10 rounded-2xl p-6 shadow-sm space-y-5">
                 <div className="border-b border-amber-900/10 pb-3 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Calculator className="w-4 h-4 text-amber-800" />
@@ -757,7 +757,7 @@ export const AdminSettings = () => {
                         min="0"
                         value={simSubtotal}
                         onChange={(e) => setSimSubtotal(parseFloat(e.target.value) || 0)}
-                        className="w-full px-3 py-1.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-bold text-neutral-900 focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                        className="w-full px-3 py-1.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-bold text-neutral-900 focus:outline-none focus:ring-1 focus:ring-ui-focus"
                       />
                       <div className="flex gap-1">
                         <button

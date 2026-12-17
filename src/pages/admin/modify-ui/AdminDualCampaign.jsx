@@ -411,7 +411,7 @@ export const AdminDualCampaign = () => {
       <AdminPageHeader
         badge={
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wider uppercase bg-white/90 border border-[#E5E0D5] text-neutral-800 shadow-2xs">
+            <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wider uppercase bg-white/90 border border-line-strong text-neutral-800 shadow-2xs">
               Edit Home page
             </span>
             <span className="text-xs text-neutral-400">•</span>
@@ -426,7 +426,7 @@ export const AdminDualCampaign = () => {
               type="button"
               onClick={fetchBanners}
               disabled={loading || savingAll}
-              className="p-2.5 bg-white border border-[#E5E0D5] hover:bg-neutral-50 text-neutral-700 rounded-xl transition-all cursor-pointer shadow-2xs flex items-center gap-2 text-xs font-semibold"
+              className="p-2.5 bg-white border border-line-strong hover:bg-neutral-50 text-neutral-700 rounded-xl transition-all cursor-pointer shadow-2xs flex items-center gap-2 text-xs font-semibold"
               title="Refresh Data"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-neutral-900' : ''}`} />
@@ -714,7 +714,7 @@ export const AdminDualCampaign = () => {
                         }))
                       }
                       placeholder="e.g. /product/bs-102/teal-embroidered-floral-co-ord-set or full product URL"
-                      className="w-full px-3 py-2 text-xs bg-white border border-neutral-200 rounded-xl text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900/15 focus:border-neutral-900 transition-all"
+                      className="w-full px-3 py-2 text-xs bg-white border border-neutral-200 rounded-xl text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-ui-focus/15 focus:border-ui-focus transition-all"
                     />
                     <p className="text-[11px] text-neutral-500">
                       Clicking this banner card on the homepage will redirect shoppers to this product URL.
@@ -736,7 +736,7 @@ export const AdminDualCampaign = () => {
                           }
                         }))
                       }
-                      className="w-4 h-4 rounded text-neutral-950 focus:ring-neutral-900 border-neutral-300 cursor-pointer"
+                      className="w-4 h-4 rounded text-neutral-950 focus:ring-ui-focus border-neutral-300 cursor-pointer"
                     />
                     <label htmlFor={`active_${cfg.key}`} className="text-xs font-bold text-neutral-900 cursor-pointer">
                       Display {cfg.posLabel} on Storefront

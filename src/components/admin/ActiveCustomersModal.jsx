@@ -169,7 +169,7 @@ export const ActiveCustomersModal = ({ isOpen, onClose, period = '30d' }) => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search active customers by name, email, phone..."
-              className="w-full pl-9 pr-8 py-2 bg-white border border-neutral-200 rounded-xl text-xs font-sans text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-neutral-900 transition-all"
+              className="w-full pl-9 pr-8 py-2 bg-white border border-neutral-200 rounded-xl text-xs font-sans text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus transition-all"
             />
             {searchQuery && (
               <button

@@ -5,7 +5,7 @@ import { SEOHead } from '../components/common/SEOHead';
 
 export const CookiePolicy = () => {
   return (
-    <div className="w-full max-w-full min-h-screen bg-white text-[#111111] font-serif pt-20 pb-16 md:pt-28 md:pb-24 overflow-x-hidden">
+    <div className="w-full max-w-full min-h-screen bg-white text-brand-dark font-serif pt-20 pb-16 md:pt-28 md:pb-24 overflow-x-hidden">
       <SEOHead
         title="Cookie Policy | House of Urvaah"
         description="Learn how House of Urvaah uses cookies and similar tracking technologies to personalize your shopping experience and optimize store performance."
@@ -22,7 +22,7 @@ export const CookiePolicy = () => {
           <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.3em] text-neutral-400 block mb-2">
             LEGAL &amp; COMPLIANCE
           </span>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-normal tracking-wider uppercase text-[#111111] mb-2">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-normal tracking-wider uppercase text-brand-dark mb-2">
             COOKIE POLICY
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 font-serif italic mb-4">
@@ -49,14 +49,14 @@ export const CookiePolicy = () => {
               This policy should be read alongside our{' '}
               <Link
                 to="/privacy-policy"
-                className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors"
+                className="font-normal underline underline-offset-4 hover:text-ui-link-hover transition-colors"
               >
                 Privacy Policy
               </Link>{' '}
               and{' '}
               <Link
                 to="/terms-and-conditions"
-                className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors"
+                className="font-normal underline underline-offset-4 hover:text-ui-link-hover transition-colors"
               >
                 Terms &amp; Conditions
               </Link>
@@ -273,7 +273,7 @@ export const CookiePolicy = () => {
                 <strong className="font-semibold text-neutral-900">Customer Support:</strong>{' '}
                 <a
                   href="mailto:houseofurvaah@yahoo.com"
-                  className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors break-all sm:break-normal"
+                  className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors break-all sm:break-normal"
                 >
                   houseofurvaah@yahoo.com
                 </a>
@@ -283,14 +283,14 @@ export const CookiePolicy = () => {
               For more details on how House of Urvaah protects your personal information, please refer to our{' '}
               <Link
                 to="/privacy-policy"
-                className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors"
+                className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors"
               >
                 Privacy Policy
               </Link>{' '}
               and{' '}
               <Link
                 to="/terms-and-conditions"
-                className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors"
+                className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors"
               >
                 Terms &amp; Conditions
               </Link>

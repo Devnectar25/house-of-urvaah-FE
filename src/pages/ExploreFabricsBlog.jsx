@@ -180,7 +180,7 @@ export const ExploreFabricsBlog = () => {
   };
 
   return (
-    <article className="min-h-screen bg-[#FCFBF8] text-[#111111] font-serif pt-28 sm:pt-32 md:pt-36 pb-24 selection:bg-[#111111] selection:text-white">
+    <article className="min-h-screen bg-surface-shell text-brand-dark font-serif pt-28 sm:pt-32 md:pt-36 pb-24 selection:bg-brand-dark selection:text-white">
       <SEOHead
         title="Choosing the Right Fabric for Ethnic Wear: Comfort Meets Elegance | House of Urvaah"
         description="Discover the complete fabric guide for ethnic wear by House of Urvaah. Compare embroidered sequin fabric, breathable Cora cotton with lining, and royal raw tissue silk with gold zari."
@@ -200,7 +200,7 @@ export const ExploreFabricsBlog = () => {
 
       {/* Top Animated Reading Progress Bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#D4AF37] via-[#111111] to-[#D4AF37] z-50 origin-left"
+        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-gilt via-brand-dark to-gilt z-50 origin-left"
         style={{ scaleX }}
       />
 
@@ -217,12 +217,12 @@ export const ExploreFabricsBlog = () => {
             <span>/</span>
             <span className="text-neutral-400">Store Journal</span>
             <span>/</span>
-            <span className="text-[#111111] font-semibold">Fabric Information</span>
+            <span className="text-brand-dark font-semibold">Fabric Information</span>
           </nav>
 
           <div className="flex items-center space-x-6">
             <span className="flex items-center gap-1.5 text-neutral-600">
-              <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <Clock className="w-3.5 h-3.5 text-gilt" />
               4 Min Read
             </span>
             <button
@@ -246,15 +246,15 @@ export const ExploreFabricsBlog = () => {
           transition={{ duration: 0.8 }}
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-neutral-300 bg-white/80 text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-neutral-700 font-sans">
-            <Compass className="w-3 h-3 text-[#D4AF37]" />
+            <Compass className="w-3 h-3 text-gilt" />
             House of Urvaah Fabric Journal
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-normal tracking-[0.03em] uppercase text-[#111111] leading-[1.15] mb-5">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-normal tracking-[0.03em] uppercase text-brand-dark leading-[1.15] mb-5">
             Choosing the Right Fabric for Ethnic Wear: <span className="italic block mt-1 font-light normal-case">Comfort Meets Elegance</span>
           </h1>
 
-          <div className="w-16 h-[1.5px] bg-[#D4AF37] mx-auto mb-5" />
+          <div className="w-16 h-[1.5px] bg-gilt mx-auto mb-5" />
 
           <p className="text-base sm:text-lg md:text-xl font-serif text-neutral-700 tracking-wide font-light max-w-2xl mx-auto leading-relaxed">
             Types of Fabrics for Ethnic Wear: Cotton, Sequins & Zari Silk
@@ -278,7 +278,7 @@ export const ExploreFabricsBlog = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
           <div className="absolute bottom-6 sm:bottom-10 left-6 sm:left-12 right-6 sm:right-12 text-white">
-            <span className="text-[10px] sm:text-xs tracking-[0.3em] uppercase text-[#E5D3A3] font-sans font-medium block mb-2">
+            <span className="text-[10px] sm:text-xs tracking-[0.3em] uppercase text-gilt-pale font-sans font-medium block mb-2">
               Store Textile Artistry
             </span>
             <p className="text-xs sm:text-base md:text-lg font-serif italic max-w-xl text-neutral-100">
@@ -291,7 +291,7 @@ export const ExploreFabricsBlog = () => {
       {/* ── INTRODUCTORY NARRATIVE & QUICK JUMP MATRIX ── */}
       <section className="max-w-[960px] mx-auto px-6 sm:px-10 mb-16 sm:mb-20">
         <div className="bg-white p-8 sm:p-12 md:p-14 border border-neutral-200/90 shadow-sm rounded-sm">
-          <p className="text-base sm:text-lg md:text-xl leading-relaxed text-neutral-800 font-light font-serif mb-6 first-letter:text-5xl first-letter:font-normal first-letter:mr-3 first-letter:float-left first-letter:text-[#111111]">
+          <p className="text-base sm:text-lg md:text-xl leading-relaxed text-neutral-800 font-light font-serif mb-6 first-letter:text-5xl first-letter:font-normal first-letter:mr-3 first-letter:float-left first-letter:text-brand-dark">
             Choosing the right fabric is what makes an outfit truly special. From breathable cotton for everyday elegance to shimmering sequins and luxurious silk for festive occasions, each fabric brings its own charm. At House of Urvaah, thoughtful fabric choices and refined detailing come together to create styles that celebrate modern femininity.
           </p>
           <p className="text-sm sm:text-base text-neutral-600 font-sans tracking-wide leading-relaxed border-t border-neutral-100 pt-6">
@@ -308,11 +308,11 @@ export const ExploreFabricsBlog = () => {
                 <button
                   key={fabric.id}
                   onClick={() => scrollToSection(fabric.id)}
-                  className="flex items-center justify-between p-3.5 text-left border border-neutral-200 hover:border-[#111111] bg-[#FAF9F6] hover:bg-white transition-all group cursor-pointer"
+                  className="flex items-center justify-between p-3.5 text-left border border-neutral-200 hover:border-brand-dark bg-surface-linen hover:bg-white transition-all group cursor-pointer"
                   type="button"
                 >
                   <div>
-                    <span className="text-[10px] text-[#D4AF37] font-sans font-semibold tracking-wider block">
+                    <span className="text-[10px] text-gilt font-sans font-semibold tracking-wider block">
                       PART {fabric.number}
                     </span>
                     <span className="text-xs font-serif font-medium text-neutral-800 group-hover:text-black line-clamp-1">
@@ -355,8 +355,8 @@ export const ExploreFabricsBlog = () => {
 
                     {/* Badge Overlay */}
                     <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-3.5 py-1.5 border border-neutral-200 shadow-sm">
-                      <span className="text-[10px] font-sans uppercase tracking-[0.25em] text-[#111111] font-semibold flex items-center gap-1.5">
-                        <IconComponent className="w-3.5 h-3.5 text-[#D4AF37]" />
+                      <span className="text-[10px] font-sans uppercase tracking-[0.25em] text-brand-dark font-semibold flex items-center gap-1.5">
+                        <IconComponent className="w-3.5 h-3.5 text-gilt" />
                         {fabric.badge}
                       </span>
                     </div>
@@ -370,7 +370,7 @@ export const ExploreFabricsBlog = () => {
                 {/* Narrative Column */}
                 <div className={`lg:col-span-6 flex flex-col justify-center ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="text-2xl font-serif text-[#D4AF37] font-light">
+                    <span className="text-2xl font-serif text-gilt font-light">
                       {fabric.number}
                     </span>
                     <span className="text-[11px] font-sans uppercase tracking-[0.25em] text-neutral-500">
@@ -378,7 +378,7 @@ export const ExploreFabricsBlog = () => {
                     </span>
                   </div>
 
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal uppercase text-[#111111] tracking-wide mb-5 leading-tight">
+                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal uppercase text-brand-dark tracking-wide mb-5 leading-tight">
                     {fabric.title}
                   </h2>
 
@@ -395,11 +395,11 @@ export const ExploreFabricsBlog = () => {
                   </p>
 
                   {/* Best For Highlight Box */}
-                  <div className="bg-[#F8F6F0] border-l-2 border-[#D4AF37] p-4 sm:p-5 mb-6">
+                  <div className="bg-surface-bone border-l-2 border-gilt p-4 sm:p-5 mb-6">
                     <div className="text-[11px] font-sans uppercase tracking-[0.2em] text-neutral-500 font-semibold mb-1">
                       Best For
                     </div>
-                    <div className="text-sm sm:text-base font-serif text-[#111111] font-medium">
+                    <div className="text-sm sm:text-base font-serif text-brand-dark font-medium">
                       {fabric.bestFor}
                     </div>
                   </div>
@@ -422,7 +422,7 @@ export const ExploreFabricsBlog = () => {
                   <div>
                     <Link
                       to={fabric.collectionLink}
-                      className="inline-flex items-center gap-2 bg-[#111111] text-white text-xs font-sans font-medium uppercase tracking-[0.25em] px-6 py-3.5 hover:bg-neutral-800 transition-colors shadow-sm group"
+                      className="inline-flex items-center gap-2 bg-brand-dark text-white text-xs font-sans font-medium uppercase tracking-[0.25em] px-6 py-3.5 hover:bg-neutral-800 transition-colors shadow-sm group"
                     >
                       <span>{fabric.ctaText}</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -447,10 +447,10 @@ export const ExploreFabricsBlog = () => {
           <span className="text-[11px] font-sans uppercase tracking-[0.3em] text-neutral-500 block mb-2">
             STORE DECISION GUIDE
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif uppercase tracking-wide text-[#111111] mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif uppercase tracking-wide text-brand-dark mb-4">
             How to Choose the Right Fabric for Your Outfit
           </h2>
-          <div className="w-14 h-[1.5px] bg-[#D4AF37] mx-auto mb-6" />
+          <div className="w-14 h-[1.5px] bg-gilt mx-auto mb-6" />
 
           <p className="max-w-xl mx-auto text-sm sm:text-base font-serif text-neutral-600 mb-10 leading-relaxed font-light">
             The best fabric depends on the occasion and the comfort you prefer.
@@ -461,13 +461,13 @@ export const ExploreFabricsBlog = () => {
             {quickGuidePills.map((guide, idx) => (
               <div
                 key={idx}
-                className="p-6 border border-neutral-200 hover:border-black bg-[#FAF9F6] transition-all flex flex-col justify-between group"
+                className="p-6 border border-neutral-200 hover:border-black bg-surface-linen transition-all flex flex-col justify-between group"
               >
                 <div>
                   <span className={`inline-block px-2.5 py-0.5 text-[10px] font-sans uppercase tracking-widest font-semibold border rounded-sm mb-3 ${guide.badgeBg}`}>
                     {guide.title}
                   </span>
-                  <h3 className="text-base sm:text-lg font-serif font-medium text-[#111111] mb-2">
+                  <h3 className="text-base sm:text-lg font-serif font-medium text-brand-dark mb-2">
                     {guide.fabric}
                   </h3>
                   <p className="text-xs sm:text-sm font-sans text-neutral-600 leading-relaxed font-light mb-4">
@@ -478,7 +478,7 @@ export const ExploreFabricsBlog = () => {
                 <button
                   type="button"
                   onClick={() => scrollToSection(guide.targetId)}
-                  className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold tracking-wider text-[#111111] uppercase hover:text-[#D4AF37] transition-colors pt-3 border-t border-neutral-200 group-hover:border-neutral-300"
+                  className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold tracking-wider text-brand-dark uppercase hover:text-gilt transition-colors pt-3 border-t border-neutral-200 group-hover:border-neutral-300"
                 >
                   <span>Explore Fabric Details</span>
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
@@ -496,14 +496,14 @@ export const ExploreFabricsBlog = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative overflow-hidden bg-[#111111] text-white p-10 sm:p-14 md:p-20 text-center rounded-sm"
+          className="relative overflow-hidden bg-brand-dark text-white p-10 sm:p-14 md:p-20 text-center rounded-sm"
         >
           {/* Subtle Golden Ambient Glow */}
-          <div className="absolute -top-32 -left-32 w-80 h-80 bg-[#D4AF37]/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-32 -right-32 w-80 h-80 bg-[#D4AF37]/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-32 -left-32 w-80 h-80 bg-gilt/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-32 -right-32 w-80 h-80 bg-gilt/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-2xl mx-auto">
-            <span className="text-[10px] sm:text-xs font-sans tracking-[0.3em] uppercase text-[#D4AF37] block mb-3 font-semibold">
+            <span className="text-[10px] sm:text-xs font-sans tracking-[0.3em] uppercase text-gilt block mb-3 font-semibold">
               HOUSE OF URVAAH
             </span>
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-serif uppercase tracking-wide text-white mb-6 leading-tight">
@@ -519,7 +519,7 @@ export const ExploreFabricsBlog = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 to="/clothing"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#FAF9F6] text-[#111111] text-xs font-sans font-bold tracking-[0.25em] uppercase px-8 py-4 hover:bg-white transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surface-linen text-brand-dark text-xs font-sans font-bold tracking-[0.25em] uppercase px-8 py-4 hover:bg-white transition-colors"
               >
                 <span>EXPLORE ALL COLLECTIONS</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -20,6 +20,13 @@ import { ReorderSelectModal } from '../components/common/ReorderSelectModal';
 import { subscribeToOrderUpdates, broadcastOrderUpdate } from '../lib/orderSync';
 import Swal from 'sweetalert2';
 
+// Order history card actions: one Powder Blue primary and consistent outlined secondaries (colours from brand-theme.css)
+const ORDER_ACTION_BTN = 'inline-flex items-center justify-center gap-1.5 min-h-10 px-3 sm:px-4 py-2 rounded-lg text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.1em] sm:tracking-[0.12em] uppercase leading-tight text-center sm:whitespace-nowrap transition-colors cursor-pointer';
+const ORDER_ACTION_PRIMARY = 'no-global-hover border border-ui-cta bg-ui-cta text-ui-cta-text hover:bg-ui-cta-hover hover:border-ui-cta-hover';
+const ORDER_ACTION_SECONDARY = 'hou-account-action no-global-hover border border-neutral-300 bg-white text-neutral-800';
+const ORDER_ACTION_DANGER = 'no-global-hover border border-neutral-300 bg-white text-neutral-600 hover:border-red-300 hover:bg-red-50 hover:text-red-700';
+const ORDER_ACTION_HALF = 'flex-1 basis-[calc(50%-0.25rem)] sm:flex-none sm:basis-auto';
+
 const ALL_CATALOG_PRODUCTS = [...BEST_SELLERS_PRODUCTS, ...MOCK_PRODUCTS];
 
 const findLocalProduct = (id) => {
@@ -2064,7 +2071,7 @@ export const Account = () => {
 
                 {/* Bank Details for Refund Disbursement */}
                 {isRefundSituation && (
-                  <div className="p-4 sm:p-5 bg-[#FAF9F5] border border-neutral-200/90 rounded-2xl space-y-3.5">
+                  <div className="p-4 sm:p-5 hou-account-surface border border-neutral-200/90 rounded-2xl space-y-3.5">
                     <div className="flex items-center justify-between border-b border-neutral-200/70 pb-2.5">
                       <div className="flex items-center gap-2">
                         <Building2 className="w-4 h-4 text-neutral-800" />
@@ -3437,33 +3444,33 @@ export const Account = () => {
         )}
       </AnimatePresence>
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12">
-        {/* Profile Header Card with Cream/Off-White Palette (#FAF8F3) matching modal */}
-        <div className="mb-8 p-6 sm:p-8 bg-[#FAF8F3] border border-neutral-200/80 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
-          <div className="flex items-center gap-5">
+        {/* Profile Header Card: Soft Powder Blue account surface (brand-theme.css) */}
+        <div className="mb-5 sm:mb-6 px-4 py-4 sm:px-6 sm:py-5 hou-account-surface border border-neutral-200 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
             {/* Avatar / Initial Circle */}
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white border border-neutral-300 flex items-center justify-center text-xl sm:text-2xl font-serif font-semibold tracking-widest text-brand-dark shadow-xs">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-brand-powder-blue flex items-center justify-center text-lg sm:text-xl font-serif font-semibold tracking-widest text-brand-powder-blue-ink shadow-sm shrink-0">
               {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
             </div>
 
-            <div className="space-y-1">
+            <div className="min-w-0 space-y-0.5">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] tracking-[0.25em] font-serif uppercase text-[#B8860B] font-semibold">
+                <span className="text-[10px] tracking-[0.25em] font-serif uppercase text-gilt-bronze font-semibold">
                   PRIVILEGE VIP MEMBER
                 </span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-serif tracking-[0.12em] uppercase text-black font-semibold">
+              <h1 className="text-lg sm:text-xl font-serif tracking-[0.1em] uppercase text-black font-semibold truncate">
                 {user?.name || 'STORE MEMBER'}
               </h1>
-              <p className="text-xs sm:text-sm text-neutral-600 font-sans font-light">
+              <p className="text-xs text-neutral-500 font-sans truncate">
                 {user?.email || 'member@houseofurvaah.com'}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 w-full md:w-auto border-t md:border-t-0 border-neutral-200/80 pt-4 md:pt-0">
+          <div className="flex items-center gap-3 w-full sm:w-auto">
             <button
               onClick={() => setShowSignOutModal(true)}
-              className="w-full md:w-auto bg-brand-dark text-white hover:bg-neutral-800 text-xs font-sans font-bold tracking-[0.2em] uppercase px-6 py-3 transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+              className="hou-account-action no-global-hover w-full sm:w-auto h-10 px-5 bg-white border border-neutral-300 rounded-lg text-neutral-800 text-[11px] font-sans font-semibold tracking-[0.16em] uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <LogOut className="w-4 h-4 stroke-[1.5]" />
               SIGN OUT
@@ -3472,7 +3479,7 @@ export const Account = () => {
         </div>
 
         {/* 1. Premium Luxury House Navigation Bar */}
-        <div className="mb-8 sm:mb-10 p-1.5 sm:p-2 bg-[#FAF8F3] border border-neutral-200/80 rounded-2xl shadow-xs">
+        <div className="mb-6 sm:mb-8 p-1 sm:p-1.5 bg-white border border-neutral-200 rounded-xl shadow-sm">
           {/* Phones: equal 3-column bar with icon above a short label. sm+: one row with full labels */}
           <div className="grid grid-cols-3 sm:flex sm:items-center w-full sm:justify-between gap-1 sm:gap-2" role="tablist">
             {tabConfig.map((item) => {
@@ -3485,25 +3492,25 @@ export const Account = () => {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleTabClick(item.name)}
-                  className={`relative sm:flex-1 flex items-center justify-center px-2 sm:px-5 py-2.5 sm:py-3 rounded-xl text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.18em] font-sans uppercase transition-all duration-200 cursor-pointer whitespace-nowrap select-none min-w-0 ${
+                  className={`relative sm:flex-1 flex items-center justify-center px-2 sm:px-5 py-2.5 rounded-lg text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.16em] font-sans uppercase transition-all duration-200 cursor-pointer whitespace-nowrap select-none min-w-0 ${
                     isActive
-                      ? 'text-white font-semibold'
+                      ? 'text-brand-dark font-semibold'
                       : item.isDanger
                       ? 'text-neutral-500 hover:text-red-700 hover:bg-red-50/60 font-medium'
-                      : 'text-neutral-600 hover:text-black hover:bg-white/80 font-medium'
+                      : 'text-neutral-600 hover:text-black hover:bg-brand-powder-blue-soft font-medium'
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="activeTabPill"
-                      className="absolute inset-0 bg-brand-dark rounded-xl shadow-xs"
+                      className="absolute inset-0 hou-account-active rounded-lg shadow-sm"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     />
                   )}
                   <span className="relative z-10 flex flex-col sm:flex-row items-center gap-1 sm:gap-2 min-w-0">
                     <span className="relative">
                       <Icon className={`w-4 h-4 sm:w-3.5 sm:h-3.5 stroke-[1.6] shrink-0 transition-colors ${
-                        isActive ? 'text-white' : item.isDanger ? 'text-neutral-400 group-hover:text-red-600' : 'text-neutral-500'
+                        isActive ? 'text-brand-dark' : item.isDanger ? 'text-neutral-400 group-hover:text-red-600' : 'text-neutral-500'
                       }`} />
                       {/* Phone: count badge sits on the icon corner */}
                       {typeof item.badge === 'number' && item.badge > 0 && (
@@ -3518,7 +3525,7 @@ export const Account = () => {
                     <span className="hidden sm:inline">{item.name}</span>
                     {typeof item.badge === 'number' && item.badge > 0 && (
                       <span className={`hidden sm:inline px-1.5 py-0.5 rounded-full text-[10px] font-sans font-semibold leading-none tabular-nums ${
-                        isActive ? 'bg-white/20 text-white' : 'bg-neutral-200/80 text-neutral-800'
+                        isActive ? 'bg-white/70 text-brand-dark' : 'bg-neutral-200/80 text-neutral-800'
                       }`}>
                         {item.badge}
                       </span>
@@ -3551,7 +3558,7 @@ export const Account = () => {
         {activeTab === 'ACCOUNT DETAILS' && (
           <div className="space-y-8 w-full">
             {/* ACCOUNT DETAILS SECTION */}
-            <section className="bg-[#FAF8F3] p-6 sm:p-8 md:p-10 border border-[#E7E2D8] rounded-2xl shadow-xs">
+            <section className="hou-account-surface p-6 sm:p-8 md:p-10 border border-neutral-200 rounded-2xl shadow-xs">
               <div className="flex items-center justify-between mb-6 pb-4 border-b border-neutral-200">
                 <div>
                   <h2 className="text-lg sm:text-xl font-serif tracking-[0.15em] uppercase text-black font-normal">
@@ -3564,7 +3571,7 @@ export const Account = () => {
                 {!isEditingProfile ? (
                   <button
                     onClick={handleStartEditProfile}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase font-sans text-brand-dark hover:opacity-75 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase font-sans text-brand-dark hover:text-ui-link-hover transition-colors cursor-pointer"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                     <span>EDIT</span>
@@ -3620,7 +3627,7 @@ export const Account = () => {
                         className={`w-full px-4 py-3 text-sm bg-white border ${
                           profileErrors.fullName
                             ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-                            : 'border-neutral-300 focus:border-brand-dark focus:ring-1 focus:ring-brand-dark'
+                            : 'border-neutral-300 focus:border-ui-focus focus:ring-1 focus:ring-ui-focus'
                         } outline-none font-sans transition-colors`}
                         placeholder="Enter full name"
                       />
@@ -3644,7 +3651,7 @@ export const Account = () => {
                           className={`w-full px-4 py-3 text-sm bg-white border ${
                             profileErrors.phone
                               ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-                              : 'border-neutral-300 focus:border-brand-dark focus:ring-1 focus:ring-brand-dark'
+                              : 'border-neutral-300 focus:border-ui-focus focus:ring-1 focus:ring-ui-focus'
                           } outline-none font-sans transition-colors`}
                           placeholder="10-digit mobile number"
                         />
@@ -3699,7 +3706,7 @@ export const Account = () => {
             </section>
 
             {/* SAVED BANK DETAILS FOR REFUNDS SECTION */}
-            <section className="bg-[#FAF8F3] p-6 sm:p-8 md:p-10 border border-[#E7E2D8] rounded-2xl shadow-xs">
+            <section className="hou-account-surface p-6 sm:p-8 md:p-10 border border-neutral-200 rounded-2xl shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-neutral-200">
                 <div>
                   <div className="flex items-center gap-2">
@@ -3715,7 +3722,7 @@ export const Account = () => {
                 {!isEditingProfileBank ? (
                   <button
                     onClick={handleStartEditProfileBank}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase font-sans text-brand-dark hover:opacity-75 cursor-pointer self-start sm:self-auto"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase font-sans text-brand-dark hover:text-ui-link-hover transition-colors cursor-pointer self-start sm:self-auto"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                     <span>{user?.bankDetails?.accountNumber ? 'EDIT / CHANGE' : 'ADD BANK DETAILS'}</span>
@@ -3803,7 +3810,7 @@ export const Account = () => {
                           setProfileBankForm(prev => ({ ...prev, holderName: val }));
                         }}
                         placeholder=""
-                        className="w-full px-4 py-3 text-sm bg-white border border-neutral-300 focus:border-brand-dark focus:ring-1 focus:ring-brand-dark outline-none font-sans"
+                        className="w-full px-4 py-3 text-sm bg-white border border-neutral-300 focus:border-ui-focus focus:ring-1 focus:ring-ui-focus outline-none font-sans"
                         required
                       />
                       <span className="text-[10px] text-neutral-400 mt-1 block font-sans">
@@ -3824,7 +3831,7 @@ export const Account = () => {
                           setProfileBankForm(prev => ({ ...prev, ifscCode: val }));
                         }}
                         placeholder="e.g. HDFC0008718"
-                        className="w-full px-4 py-3 text-sm bg-white border border-neutral-300 focus:border-brand-dark focus:ring-1 focus:ring-brand-dark outline-none font-mono uppercase"
+                        className="w-full px-4 py-3 text-sm bg-white border border-neutral-300 focus:border-ui-focus focus:ring-1 focus:ring-ui-focus outline-none font-mono uppercase"
                         required
                       />
                       <span className="text-[10px] text-neutral-400 mt-1 block font-sans">
@@ -3845,7 +3852,7 @@ export const Account = () => {
                           setProfileBankForm(prev => ({ ...prev, accountNumber: val }));
                         }}
                         placeholder="e.g. 47854908579056756"
-                        className="w-full px-4 py-3 text-sm bg-white border border-neutral-300 focus:border-brand-dark focus:ring-1 focus:ring-brand-dark outline-none font-mono"
+                        className="w-full px-4 py-3 text-sm bg-white border border-neutral-300 focus:border-ui-focus focus:ring-1 focus:ring-ui-focus outline-none font-mono"
                         required
                       />
                       <span className="text-[10px] text-neutral-400 mt-1 block font-sans">
@@ -3871,7 +3878,7 @@ export const Account = () => {
                             ? 'border-emerald-500 focus:border-emerald-500'
                             : profileBankForm.confirmAccountNumber
                             ? 'border-red-400 focus:border-red-400'
-                            : 'border-neutral-300 focus:border-brand-dark'
+                            : 'border-neutral-300 focus:border-ui-focus'
                         } focus:ring-1 outline-none font-mono`}
                         required
                       />
@@ -3912,7 +3919,7 @@ export const Account = () => {
             </section>
 
             {/* ADDRESSES SECTION */}
-            <section className="bg-[#FAF8F3] p-6 sm:p-8 md:p-10 border border-[#E7E2D8] rounded-2xl shadow-xs">
+            <section className="hou-account-surface p-6 sm:p-8 md:p-10 border border-neutral-200 rounded-2xl shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-neutral-200">
                 <div>
                   <h2 className="text-lg sm:text-xl font-serif tracking-[0.15em] uppercase text-black font-normal">
@@ -4070,7 +4077,7 @@ export const Account = () => {
               </div>
             ) : (
               <>
-                <div className="space-y-6">
+                <div className="space-y-4 sm:space-y-5">
                 {paginatedOrders.map((ord, idx) => {
                   const orderNum = ord.order_number || ord.orderNumber || `ORD-2026-${ord.id || Math.floor(100000 + Math.random() * 900000)}`;
                   const orderStatus = ord.status || 'Pending';
@@ -4302,90 +4309,94 @@ export const Account = () => {
                   const totalItemsCount = itemsList.reduce((acc, item) => acc + (Number(item.quantity) || 1), 0);
 
                   return (
-                    <div key={ord.id || idx} className="bg-white border border-[#E7E2D8] rounded-2xl p-4 sm:p-7 shadow-[0_4px_25px_rgba(0,0,0,0.03)] font-sans text-left space-y-5 sm:space-y-6 hover:border-neutral-300 transition-all duration-300">
-                      {/* Header Row */}
+                    <div key={ord.id || idx} className="bg-white border border-neutral-200 rounded-xl shadow-sm hover:shadow-md hover:border-neutral-300 transition-shadow duration-300 font-sans text-left overflow-hidden">
+                      {/* Header Row: order reference, date and status on a Soft Powder Blue band */}
                       {/* Phones: status pill on its own line above the order info so long labels never squeeze it */}
-                      <div className="flex flex-col-reverse items-start gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4 pb-2 border-b border-neutral-100">
+                      <div className="hou-account-surface border-b border-neutral-200 px-4 sm:px-6 py-3 sm:py-3.5 flex flex-col-reverse items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                         <div className="min-w-0 w-full sm:w-auto">
-                          <span className="text-[10px] font-sans font-bold tracking-[0.25em] uppercase text-neutral-400 block mb-0.5">
-                            ORDER REFERENCE
-                          </span>
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="text-base sm:text-lg font-serif tracking-[0.06em] text-black font-semibold whitespace-nowrap">
+                          <div className="flex items-baseline gap-2 flex-wrap">
+                            <span className="text-[10px] font-sans font-semibold tracking-[0.2em] uppercase text-neutral-500">
+                              Order
+                            </span>
+                            <h3 className="text-sm sm:text-base font-serif tracking-[0.06em] text-black font-semibold whitespace-nowrap">
                               #{orderNum}
                             </h3>
                             {isReplacementForwardOrder && (
-                              <span className="px-2.5 py-0.5 text-[10px] font-sans font-bold tracking-wider uppercase rounded-full bg-[#FAF8F3] text-neutral-900 border border-[#E7E2D8] shadow-2xs">
+                              <span className="self-center px-2 py-0.5 text-[9px] sm:text-[10px] font-sans font-bold tracking-wider uppercase rounded-full hou-status--info border">
                                 Replacement Piece {ord.original_order_number ? `(For #${ord.original_order_number})` : ''}
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-neutral-500 font-sans tracking-wide mt-0.5">{orderDateStr}</p>
+                          <p className="text-[11px] sm:text-xs text-neutral-500 font-sans tracking-wide mt-0.5 flex items-center gap-1.5 flex-wrap">
+                            <span>Placed on {orderDateStr}</span>
+                            <span className="text-neutral-300" aria-hidden="true">•</span>
+                            <span>{totalItemsCount} {totalItemsCount === 1 ? 'item' : 'items'}</span>
+                          </p>
                         </div>
 
                         <div className="flex items-center gap-2.5 flex-wrap">
                           {/* Status Badge */}
-                          <span className={`px-2.5 sm:px-3.5 py-1 text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.1em] sm:tracking-[0.16em] uppercase rounded-full border shadow-2xs flex items-center gap-1.5 whitespace-nowrap ${
+                          <span className={`px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.1em] sm:tracking-[0.14em] uppercase rounded-full border bg-white flex items-center gap-1.5 whitespace-nowrap ${
                             isCancellationRejected
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold'
+                              ? 'hou-status--neutral font-bold'
                               : isCancellationRequested
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold'
+                              ? 'hou-status--pending font-bold'
                               : isCancelled
-                              ? (isRefundCompleted ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold' : 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold')
+                              ? (isRefundCompleted ? 'hou-status--success font-bold' : 'hou-status--danger font-bold')
                               : isReplacementForwardOrder
-                              ? (isDelivered ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold' : isShipped ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold' : 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold')
+                              ? (isDelivered ? 'hou-status--success font-bold' : isShipped ? 'hou-status--transit font-bold' : 'hou-status--pending font-bold')
                               : isReplacementRequested
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold'
+                              ? 'hou-status--pending font-bold'
                               : isReplacementApproved
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold'
+                              ? 'hou-status--pending font-bold'
                               : isReplacementCollected
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold'
+                              ? 'hou-status--transit font-bold'
                               : isReplacementQCReceived
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold'
+                              ? 'hou-status--pending font-bold'
                               : isReplaced
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold'
+                              ? 'hou-status--success font-bold'
                               : isReplacementRejected
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]'
+                              ? 'hou-status--danger'
                               : isReturnRejected
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold'
+                              ? 'hou-status--danger font-bold'
                               : isReturnRequested
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold'
+                              ? 'hou-status--pending font-bold'
                               : isReturnApproved
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold'
+                              ? 'hou-status--pending font-bold'
                               : isReceivedAtUrvaah
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold'
+                              ? 'hou-status--pending font-bold'
                               : isReturned
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8] font-bold'
+                              ? (isRefundCompleted ? 'hou-status--success font-bold' : 'hou-status--neutral font-bold')
                               : isDelivered
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]'
+                              ? 'hou-status--success'
                               : isOutForDelivery
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]'
+                              ? 'hou-status--transit'
                               : isShipped
-                              ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]'
-                              : 'bg-[#FAF8F3] text-neutral-800 border-[#E5E0D8]'
+                              ? 'hou-status--transit'
+                              : (/fail/i.test(orderStatus) ? 'hou-status--danger' : /process|pending/i.test(orderStatus) ? 'hou-status--pending' : 'hou-status--info')
                           }`}>
                             <span className={`w-1.5 h-1.5 rounded-full ${
                               isCancellationRejected
-                                ? 'bg-neutral-900'
+                                ? 'bg-current'
                                 : isCancellationRequested || isReturnRequested || isReplacementRequested
-                                ? 'bg-neutral-900 animate-pulse'
+                                ? 'bg-current animate-pulse'
                                 : isCancelled
-                                ? (isRefundCompleted ? 'bg-neutral-900' : 'bg-neutral-900')
+                                ? (isRefundCompleted ? 'bg-current' : 'bg-current')
                                 : isReturnRejected || isReplacementRejected
-                                ? 'bg-neutral-900'
+                                ? 'bg-current'
                                 : isReturnApproved || isReplacementApproved
-                                ? 'bg-neutral-900 animate-pulse'
+                                ? 'bg-current animate-pulse'
                                 : isReceivedAtUrvaah || isReplacementCollected
-                                ? 'bg-neutral-900 animate-pulse'
+                                ? 'bg-current animate-pulse'
                                 : isReplacementQCReceived
-                                ? 'bg-neutral-900 animate-pulse'
+                                ? 'bg-current animate-pulse'
                                 : isReturned || isDelivered || isReplaced
-                                ? 'bg-neutral-900'
+                                ? 'bg-current'
                                 : isOutForDelivery
-                                ? 'bg-neutral-900'
+                                ? 'bg-current'
                                 : isShipped
-                                ? 'bg-neutral-900'
-                                : 'bg-neutral-900 animate-pulse'
+                                ? 'bg-current'
+                                : 'bg-current animate-pulse'
                             }`} />
                             <span>{
                               isCancellationRejected ? 'CANCELLATION REJECTED' :
@@ -4416,6 +4427,8 @@ export const Account = () => {
                         </div>
                       </div>
 
+                      {/* Card body: status, tracking and products */}
+                      <div className="px-4 sm:px-6 py-4 sm:py-5 space-y-4">
                       {/* Compact status summary (the full journey lives on View Details) */}
                       {(() => {
                         const refundAmt = Number(ord.refund_eligible_amount || 0) > 0 ? Number(ord.refund_eligible_amount) : Number(ord.total || 0);
@@ -4482,13 +4495,12 @@ export const Account = () => {
                         } else if (isShipped) {
                           tone = 'indigo'; title = 'Shipped'; detail = ord.tracking_number ? `Tracking number ${ord.tracking_number}` : 'Your order is on its way.';
                         }
-                        // One brand surface for every state; the icon badge carries the meaning
-                        const toneClasses = 'bg-[#FAF8F3] border-[#E7E2D8] text-neutral-900';
-                        const badgeClasses = tone === 'emerald'
-                          ? 'bg-neutral-900 text-white'                               // finished
-                          : tone === 'rose'
-                          ? 'bg-white text-neutral-400 border border-[#E7E2D8]'        // cancelled / declined
-                          : 'bg-white text-neutral-900 border border-neutral-900';    // in progress / awaiting
+                        // The icon badge carries the status colour
+                        const badgeClasses = 'border ' + (tone === 'emerald' ? 'hou-status--success'   // finished
+                          : tone === 'rose' ? 'hou-status--danger'                // cancelled / declined
+                          : tone === 'amber' ? 'hou-status--pending'              // awaiting review
+                          : tone === 'indigo' || tone === 'purple' ? 'hou-status--transit' // moving
+                          : 'hou-status--info');                                  // placed / confirmed
                         const StatusIcon = isCancelled || isReturnQcRejected ? XCircle
                           : isReturnRejected || isReplacementRejected || isCancellationRejected ? AlertCircle
                           : isCancellationRequested || isReturnRequested || isReplacementRequested || mixedPhase === 'requested' ? Clock
@@ -4510,60 +4522,65 @@ export const Account = () => {
                           { label: 'Out for delivery', Icon: Truck },
                           { label: 'Delivered', Icon: PackageCheck }
                         ];
-                        const fillClass = 'bg-neutral-900';
-                        const deliveredOn = isDelivered && ord.delivered_at
+                                                const deliveredOn = isDelivered && ord.delivered_at
                           ? new Date(ord.delivered_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
                           : null;
+                        const placedOn = ord.created_at
+                          ? new Date(ord.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+                          : null;
                         return (
-                          <div className={`relative overflow-hidden rounded-xl border px-3 sm:px-4 py-2.5 ${toneClasses}`}>
-                            {/* Header: status icon, message, step / date (compact) */}
-                            <div className="flex items-center gap-2.5">
-                              <span className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${badgeClasses}`}>
-                                <StatusIcon className="w-3.5 h-3.5 stroke-[2]" />
+                          <div>
+                            {/* Status: icon, message and step / date */}
+                            <div className="flex items-start gap-3">
+                              <span className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${badgeClasses}`}>
+                                <StatusIcon className="w-4 h-4 stroke-[1.8]" />
                               </span>
-                              <div className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-2">
-                                <p className="text-[13px] font-semibold font-sans leading-tight shrink-0">{title}</p>
-                                {detail && <p className="text-[11px] sm:text-xs text-neutral-500 font-sans leading-snug sm:truncate">{detail}</p>}
+                              <div className="min-w-0 flex-1 pt-0.5">
+                                <p className="text-[13px] sm:text-sm font-semibold font-sans text-neutral-900 leading-tight">{title}</p>
+                                {detail && <p className="text-xs text-neutral-500 font-sans leading-snug mt-1">{detail}</p>}
                               </div>
                               {isForwardFlow && (
-                                <span className="hidden sm:inline-flex shrink-0 px-2.5 py-1 rounded-full bg-white/80 border border-black/5 text-[10px] font-sans font-semibold uppercase tracking-wider text-neutral-600">
-                                  {deliveredOn ? deliveredOn : `Step ${forwardStep} of 4`}
+                                <span className="hidden sm:inline-flex shrink-0 px-2.5 py-1 rounded-full hou-account-surface border border-neutral-200 text-[10px] font-sans font-semibold uppercase tracking-wider text-neutral-600">
+                                  {deliveredOn ? `Delivered ${deliveredOn}` : `Step ${forwardStep} of 4`}
                                 </span>
                               )}
                             </div>
 
-                            {/* Stepper: nodes joined by a progress line */}
+                            {/* Stepper: icon nodes joined by a progress line */}
                             {isForwardFlow && (
-                              <div className="relative mt-3 grid grid-cols-4" aria-label={`Step ${forwardStep} of 4`}>
-                                <div className="absolute top-3.5 left-[12.5%] right-[12.5%] h-[2px] rounded-full bg-neutral-200" />
+                              <div className="relative mt-4 sm:mt-5 grid grid-cols-4" aria-label={`Step ${forwardStep} of 4`}>
+                                <div className="absolute top-4 left-[12.5%] right-[12.5%] h-0.5 rounded-full bg-neutral-200" />
                                 <div
-                                  className={`absolute top-3.5 left-[12.5%] h-[2px] rounded-full transition-all duration-500 ${fillClass}`}
+                                  className="absolute top-4 left-[12.5%] h-0.5 rounded-full transition-all duration-500 hou-step-line--done"
                                   style={{ width: `${((forwardStep - 1) / 3) * 75}%` }}
                                 />
                                 {steps.map(({ label, Icon }, i) => {
                                   const isDone = i < forwardStep - 1 || isComplete;
                                   const isCurrent = !isComplete && i === forwardStep - 1;
+                                  const stepDate = i === 0 ? placedOn : i === 3 ? deliveredOn : null;
                                   return (
-                                    <div key={label} className="relative flex flex-col items-center text-center">
+                                    <div key={label} className="relative flex flex-col items-center text-center px-1">
                                       <span
-                                        className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center transition-all ${
+                                        className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                                           isDone
-                                            ? `${fillClass} text-white shadow-xs`
+                                            ? 'hou-step--done'
                                             : isCurrent
-                                            ? 'bg-white text-neutral-900 ring-2 ring-neutral-900 ring-offset-2 ring-offset-transparent shadow-xs'
-                                            : 'bg-white text-neutral-300 border border-neutral-200'
+                                            ? 'hou-step--current'
+                                            : 'hou-step--pending'
                                         }`}
                                       >
-                                        {isDone ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : <Icon className="w-3.5 h-3.5" />}
-                                        {isCurrent && <span className="absolute inset-0 rounded-full ring-2 ring-neutral-900/20 animate-ping" />}
+                                        {isDone ? <Check className="w-4 h-4 stroke-[2.5]" /> : <Icon className="w-4 h-4 stroke-[1.8]" />}
                                       </span>
                                       <span
-                                        className={`mt-2 text-[10px] sm:text-[11px] font-sans uppercase tracking-wider leading-tight ${
-                                          isDone || isCurrent ? 'text-neutral-900 font-semibold' : 'text-neutral-400'
+                                        className={`mt-2 text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.08em] leading-tight ${
+                                          isDone ? 'hou-step-label--done font-semibold' : isCurrent ? 'hou-step-label--current font-semibold' : 'text-neutral-400 font-medium'
                                         }`}
                                       >
                                         {label}
                                       </span>
+                                      {stepDate && (isDone || isCurrent) && (
+                                        <span className="mt-0.5 text-[10px] text-neutral-400 font-sans">{stepDate}</span>
+                                      )}
                                     </div>
                                   );
                                 })}
@@ -4573,19 +4590,19 @@ export const Account = () => {
                         );
                       })()}
 
-                      {/* Sub-card Products List */}
-                      <div className="bg-white border border-neutral-200/80 rounded-2xl p-3.5 sm:p-5 divide-y divide-neutral-100 space-y-3.5 sm:space-y-4 shadow-2xs">
+                      {/* Products List */}
+                      <div className="border-t border-neutral-100 divide-y divide-neutral-100">
                         {itemsList.map((item, itemIdx) => {
                           const itemImg = getSupabaseMediaUrl(item.image || (item.product && item.product.image) || item.image_url);
                           const itemPrice = Number(item.price || item.unit_price || 0);
                           return (
-                            <div key={itemIdx} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 pt-3.5 sm:pt-4 first:pt-0">
+                            <div key={itemIdx} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 pt-3.5 sm:pt-4">
                               <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                                <div className="w-14 h-18 sm:w-16 sm:h-20 bg-[#FAF8F3] rounded-xl overflow-hidden border border-neutral-200/80 p-0.5 shrink-0 shadow-2xs">
+                                <div className="w-16 h-20 sm:w-[72px] sm:h-[90px] bg-neutral-50 rounded-lg overflow-hidden border border-neutral-200 shrink-0">
                                   <img
                                     src={itemImg}
                                     alt={item.name || item.title || 'Product'}
-                                    className="w-full h-full object-cover object-top rounded-lg"
+                                    className="w-full h-full object-cover object-top"
                                     onError={(e) => {
                                       e.target.onerror = null;
                                       e.target.src = getSupabaseMediaUrl('Images/Blue02.png');
@@ -4614,29 +4631,29 @@ export const Account = () => {
                                 </div>
                               </div>
 
-                              <div className="flex items-center gap-2 shrink-0 flex-wrap sm:justify-end self-start sm:self-center pl-[68px] sm:pl-0">
+                              <div className="flex items-center gap-2 shrink-0 flex-wrap sm:justify-end self-start sm:self-center pl-[76px] sm:pl-0">
                                 <span className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] font-sans font-bold tracking-[0.14em] uppercase border shrink-0 ${
                                   isCancellationRejected
-                                    ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]'
+                                    ? 'hou-status--neutral'
                                     : isCancellationRequested
-                                    ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]'
+                                    ? 'hou-status--pending'
                                     : isCancelled
-                                    ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]'
+                                    ? (isRefundCompleted ? 'hou-status--success' : 'hou-status--danger')
                                     : isReturnRequested
-                                    ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]'
+                                    ? 'hou-status--pending'
                                     : isReturnApproved
-                                    ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]'
+                                    ? 'hou-status--pending'
                                     : isReceivedAtUrvaah
-                                    ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]'
+                                    ? 'hou-status--pending'
                                     : isReturned
-                                    ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]'
+                                    ? (isRefundCompleted ? 'hou-status--success' : 'hou-status--neutral')
                                     : isDelivered
-                                    ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]'
+                                    ? 'hou-status--success'
                                     : isOutForDelivery
-                                    ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]'
+                                    ? 'hou-status--transit'
                                     : isShipped
-                                    ? 'bg-[#FAF8F3] text-neutral-900 border-[#E7E2D8]'
-                                    : 'bg-neutral-100 text-neutral-800 border-neutral-200'
+                                    ? 'hou-status--transit'
+                                    : (/fail/i.test(orderStatus) ? 'hou-status--danger' : /process|pending/i.test(orderStatus) ? 'hou-status--pending' : 'hou-status--info')
                                 }`}>
                                   {getItemStatusLabel(item) || (isMixedRequest && !String(item.return_action || '') && isProductEverDelivered ? 'KEPT • DELIVERED' : null) || (isCancellationRejected ? 'CANCELLATION REJECTED' : isCancellationRequested ? 'CANCEL REQUESTED' : isCancelled ? 'CANCELLED' : isReturnRequested ? 'RETURN REQUESTED' : isReturnCollected ? 'RETURN IN TRANSIT' : isReturnApproved ? 'PICKUP SCHEDULED' : isReceivedAtUrvaah ? 'AT HOUSE OF URVAAH' : isReturned ? 'RETURNED' : isDelivered ? 'DELIVERED' : isOutForDelivery ? 'OUT FOR DELIVERY' : isShipped ? 'SHIPPED' : 'PROCESSING')}
                                 </span>
@@ -4646,33 +4663,35 @@ export const Account = () => {
                           );
                         })}
                       </div>
+                      </div>
 
-                      {/* Footer Row */}
-                      <div className="pt-4 border-t border-neutral-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                          <span className="text-[10px] uppercase tracking-[0.2em] font-sans font-semibold text-neutral-400 block">
-                            {totalItemsCount} {totalItemsCount === 1 ? 'ITEM' : 'ITEMS'} TOTAL
+                      {/* Footer Row: order total and actions */}
+                      <div className="border-t border-neutral-200 px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-6">
+                        <div className="flex items-baseline gap-2.5 flex-wrap shrink-0">
+                          <span className="text-[10px] uppercase tracking-[0.2em] font-sans font-semibold text-neutral-500">
+                            Order Total
                           </span>
-                          <span className="text-xl sm:text-2xl font-serif tracking-[0.04em] text-black font-semibold mt-0.5 block">
+                          <span className="text-lg sm:text-xl font-serif tracking-[0.04em] text-black font-semibold">
                             ₹{Number(orderTotal).toLocaleString('en-IN')}
-                            {Number(orderTotal) === 0 && isReplacementForwardOrder && (
-                              <span className="ml-2 align-middle text-[10px] font-sans font-semibold tracking-[0.12em] uppercase text-neutral-900 bg-[#FAF8F3] border border-[#E7E2D8] px-2 py-0.5 rounded-full">
-                                Exchange • No charge
-                              </span>
-                            )}
                           </span>
+                          {Number(orderTotal) === 0 && isReplacementForwardOrder && (
+                            <span className="self-center text-[10px] font-sans font-semibold tracking-[0.12em] uppercase hou-status--info border px-2 py-0.5 rounded-full">
+                              Exchange • No charge
+                            </span>
+                          )}
                         </div>
 
-                        <div className="grid grid-cols-2 gap-2 w-full sm:w-auto sm:flex sm:items-center sm:gap-2.5 sm:flex-wrap">
+                        <div className="flex flex-wrap gap-2 w-full lg:w-auto sm:justify-end">
                           <button
                             type="button"
                             onClick={() => {
                               const targetOrderNum = ord.order_number || ord.orderNumber || ord.id;
                               navigate(`/checkout?orderNumber=${encodeURIComponent(targetOrderNum)}`, { state: { viewOrder: ord } });
                             }}
-                            className="px-3 sm:px-5 py-2.5 rounded-xl justify-center text-center min-w-0 border border-neutral-300 hover:border-black bg-white hover:bg-neutral-50 text-[11px] sm:text-xs font-sans font-semibold tracking-[0.08em] sm:tracking-[0.16em] uppercase text-neutral-800 hover:text-black transition-all shadow-2xs cursor-pointer"
+                            className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_PRIMARY} flex-1 basis-full sm:flex-none sm:basis-auto order-first sm:order-last`}
                           >
-                            View Details
+                            <span>View Details</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
                           </button>
 
                           {/* Edit Address Quick Action (Available during 24-Hour Edit Window) */}
@@ -4683,10 +4702,10 @@ export const Account = () => {
                                 const targetOrderNum = ord.order_number || ord.orderNumber || ord.id;
                                 navigate(`/checkout?orderNumber=${encodeURIComponent(targetOrderNum)}`, { state: { viewOrder: ord, openAddressEdit: true } });
                               }}
-                              className="px-3 sm:px-5 py-2.5 rounded-xl justify-center text-center min-w-0 border border-[#E7E2D8] hover:border-black bg-[#FAF8F3] hover:bg-neutral-50 text-[11px] sm:text-xs font-sans font-semibold tracking-[0.08em] sm:tracking-[0.16em] uppercase text-neutral-900 transition-all shadow-2xs cursor-pointer flex items-center gap-1.5"
+                              className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_SECONDARY} ${ORDER_ACTION_HALF}`}
                               title={`Edit shipping address within 24 hours (${hoursRemaining}h remaining)`}
                             >
-                              <Pencil className="w-3.5 h-3.5 text-neutral-900" />
+                              <Pencil className="w-3.5 h-3.5" />
                               <span>Edit Address ({hoursRemaining}h)</span>
                             </button>
                           )}
@@ -4696,10 +4715,10 @@ export const Account = () => {
                             <button
                               type="button"
                               onClick={() => setSelectedOrderForInvoice(ord)}
-                              className="px-3 sm:px-5 py-2.5 rounded-xl justify-center text-center min-w-0 border border-[#c5a880] hover:border-black bg-white hover:bg-[#faf8f5] text-[11px] sm:text-xs font-sans font-semibold tracking-[0.08em] sm:tracking-[0.16em] uppercase text-neutral-900 transition-all shadow-2xs cursor-pointer flex items-center gap-1.5"
+                              className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_SECONDARY} ${ORDER_ACTION_HALF}`}
                               title="View or download official tax invoice"
                             >
-                              <FileText className="w-3.5 h-3.5 text-[#8c734b]" />
+                              <FileText className="w-3.5 h-3.5" />
                               <span>Invoice</span>
                             </button>
                           )}
@@ -4759,10 +4778,10 @@ export const Account = () => {
                                   }
                                 });
                               }}
-                              className="px-3 sm:px-5 py-2.5 rounded-xl justify-center text-center min-w-0 border border-neutral-900 bg-neutral-900 hover:bg-black text-white text-[11px] sm:text-xs font-sans font-semibold tracking-[0.08em] sm:tracking-[0.16em] uppercase transition-all shadow-2xs cursor-pointer flex items-center gap-1.5"
+                              className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_SECONDARY} ${ORDER_ACTION_HALF}`}
                               title="Give feedback for your delivered pieces"
                             >
-                              <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                              <Star className="w-3.5 h-3.5 fill-ui-rating text-ui-rating" />
                               <span>Give Feedback</span>
                             </button>
                           )}
@@ -4770,7 +4789,7 @@ export const Account = () => {
                           <button
                             type="button"
                             onClick={() => handleReorderOrder(ord)}
-                            className="px-3 sm:px-5 py-2.5 rounded-xl justify-center text-center min-w-0 border border-neutral-300 hover:border-black bg-white hover:bg-neutral-50 text-[11px] sm:text-xs font-sans font-semibold tracking-[0.08em] sm:tracking-[0.16em] uppercase text-neutral-800 hover:text-black transition-all shadow-2xs cursor-pointer flex items-center gap-1.5"
+                            className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_SECONDARY} ${ORDER_ACTION_HALF}`}
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
                             <span>Reorder</span>
@@ -4781,7 +4800,7 @@ export const Account = () => {
                             <button
                               type="button"
                               onClick={() => handleCancelOrderInAccount(ord)}
-                              className="col-span-2 sm:col-span-1 px-3 sm:px-5 py-2.5 rounded-xl justify-center text-center min-w-0 border border-[#E7E2D8] hover:border-black bg-white hover:bg-neutral-50 text-neutral-500 hover:text-black text-[11px] sm:text-xs font-sans font-semibold tracking-[0.08em] sm:tracking-[0.16em] uppercase transition-all shadow-2xs cursor-pointer flex items-center gap-1.5"
+                              className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_DANGER} ${ORDER_ACTION_HALF} sm:order-first`}
                             >
                               <XCircle className="w-3.5 h-3.5" />
                               <span>Cancel Order</span>
@@ -4793,10 +4812,10 @@ export const Account = () => {
                             <button
                               type="button"
                               onClick={() => handleOpenReturnReplaceModal(ord)}
-                              className="col-span-2 sm:col-span-1 px-3 sm:px-5 py-2.5 rounded-xl justify-center text-center min-w-0 border border-neutral-900 bg-white hover:bg-neutral-900 text-neutral-900 hover:text-white text-[11px] sm:text-xs font-sans font-semibold tracking-[0.08em] sm:tracking-[0.16em] uppercase transition-all shadow-2xs cursor-pointer flex items-center gap-1.5 group"
+                              className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_SECONDARY} ${ORDER_ACTION_HALF}`}
                               title="Request Return (Refund) or Replacement Piece"
                             >
-                              <RotateCcw className="w-3.5 h-3.5 text-neutral-600 group-hover:text-white transition-colors" />
+                              <RotateCcw className="w-3.5 h-3.5" />
                               <span>Return / Replace</span>
                             </button>
                           )}
@@ -4955,12 +4974,12 @@ export const Account = () => {
 
             {/* Wishlist Products Grid / Loading / Empty State */}
             {wishlistLoading && resolvedWishlist.length === 0 ? (
-              <div className="py-16 text-center font-serif text-neutral-400 bg-white border border-[#E7E2D8] rounded-2xl">
+              <div className="py-16 text-center font-serif text-neutral-400 bg-white border border-line rounded-2xl">
                 <div className="w-6 h-6 border-2 border-brand-dark border-t-transparent rounded-full animate-spin mx-auto mb-3" />
                 <p className="text-xs uppercase tracking-widest font-sans">Loading your saved luxury pieces...</p>
               </div>
             ) : resolvedWishlist.length === 0 ? (
-              <div className="bg-[#FAF8F3] border border-[#E7E2D8] rounded-2xl p-8 sm:p-12 md:p-16 text-center font-sans">
+              <div className="hou-account-surface border border-neutral-200 rounded-2xl p-8 sm:p-12 md:p-16 text-center font-sans">
                 <Heart className="w-10 h-10 text-neutral-300 mx-auto mb-4 stroke-[1.25]" />
                 <h3 className="text-lg sm:text-xl font-serif tracking-[0.15em] uppercase text-black mb-2 font-semibold">
                   YOUR WISHLIST IS EMPTY
@@ -5009,7 +5028,7 @@ export const Account = () => {
         )}
 
         {/* {activeTab === 'MY COUPONS' && (
-          <div className="w-full bg-[#FAF8F3] p-8 sm:p-12 md:p-16 border border-[#E7E2D8] rounded-2xl text-center font-sans shadow-xs">
+          <div className="w-full hou-account-surface p-8 sm:p-12 md:p-16 border border-neutral-200 rounded-2xl text-center font-sans shadow-xs">
             <Ticket className="w-10 h-10 text-neutral-300 mx-auto mb-4" />
             <h3 className="text-lg font-serif tracking-[0.15em] uppercase text-black mb-2 font-semibold">
               STORE VOUCHERS & COUPONS
@@ -5073,8 +5092,8 @@ export const Account = () => {
                       if (addressErrors.name) setAddressErrors((prev) => ({ ...prev, name: '' }));
                     }}
                     className={`w-full px-3.5 py-2.5 bg-white border ${
-                      addressErrors.name ? 'border-red-500' : 'border-neutral-300 focus:border-brand-dark'
-                    } focus:ring-1 focus:ring-brand-dark outline-none text-sm`}
+                      addressErrors.name ? 'border-red-500' : 'border-neutral-300 focus:border-ui-focus'
+                    } focus:ring-1 focus:ring-ui-focus outline-none text-sm`}
                     placeholder="Full name"
                   />
                   {addressErrors.name && (
@@ -5098,8 +5117,8 @@ export const Account = () => {
                       if (addressErrors.phone) setAddressErrors((prev) => ({ ...prev, phone: '' }));
                     }}
                     className={`w-full px-3.5 py-2.5 bg-white border ${
-                      addressErrors.phone ? 'border-red-500' : 'border-neutral-300 focus:border-brand-dark'
-                    } focus:ring-1 focus:ring-brand-dark outline-none text-sm`}
+                      addressErrors.phone ? 'border-red-500' : 'border-neutral-300 focus:border-ui-focus'
+                    } focus:ring-1 focus:ring-ui-focus outline-none text-sm`}
                     placeholder="10-digit mobile number"
                   />
                   {addressErrors.phone && (
@@ -5119,8 +5138,8 @@ export const Account = () => {
                       if (addressErrors.street) setAddressErrors((prev) => ({ ...prev, street: '' }));
                     }}
                     className={`w-full px-3.5 py-2.5 bg-white border ${
-                      addressErrors.street ? 'border-red-500' : 'border-neutral-300 focus:border-brand-dark'
-                    } focus:ring-1 focus:ring-brand-dark outline-none text-sm resize-none`}
+                      addressErrors.street ? 'border-red-500' : 'border-neutral-300 focus:border-ui-focus'
+                    } focus:ring-1 focus:ring-ui-focus outline-none text-sm resize-none`}
                     placeholder="House/Flat No., Street Name, Area"
                   />
                   {addressErrors.street && (
@@ -5141,8 +5160,8 @@ export const Account = () => {
                         if (addressErrors.city) setAddressErrors((prev) => ({ ...prev, city: '' }));
                       }}
                       className={`w-full px-3.5 py-2.5 bg-white border ${
-                        addressErrors.city ? 'border-red-500' : 'border-neutral-300 focus:border-brand-dark'
-                      } focus:ring-1 focus:ring-brand-dark outline-none text-sm`}
+                        addressErrors.city ? 'border-red-500' : 'border-neutral-300 focus:border-ui-focus'
+                      } focus:ring-1 focus:ring-ui-focus outline-none text-sm`}
                       placeholder="City"
                     />
                     {addressErrors.city && (
@@ -5163,8 +5182,8 @@ export const Account = () => {
                         if (addressErrors.pincode) setAddressErrors((prev) => ({ ...prev, pincode: '' }));
                       }}
                       className={`w-full px-3.5 py-2.5 bg-white border ${
-                        addressErrors.pincode ? 'border-red-500' : 'border-neutral-300 focus:border-brand-dark'
-                      } focus:ring-1 focus:ring-brand-dark outline-none text-sm`}
+                        addressErrors.pincode ? 'border-red-500' : 'border-neutral-300 focus:border-ui-focus'
+                      } focus:ring-1 focus:ring-ui-focus outline-none text-sm`}
                       placeholder="6-digit Pincode"
                     />
                     {addressErrors.pincode && (
@@ -5180,7 +5199,7 @@ export const Account = () => {
                   <select
                     value={addressForm.type}
                     onChange={(e) => setAddressForm({ ...addressForm, type: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-white border border-neutral-300 focus:border-brand-dark focus:ring-1 focus:ring-brand-dark outline-none text-sm cursor-pointer"
+                    className="w-full px-3.5 py-2.5 bg-white border border-neutral-300 focus:border-ui-focus focus:ring-1 focus:ring-ui-focus outline-none text-sm cursor-pointer"
                   >
                     <option value="Home">Home</option>
                     <option value="Work">Work</option>
@@ -5194,7 +5213,7 @@ export const Account = () => {
                     id="isDefault"
                     checked={addressForm.isDefault}
                     onChange={(e) => setAddressForm({ ...addressForm, isDefault: e.target.checked })}
-                    className="w-4 h-4 accent-black cursor-pointer"
+                    className="w-4 h-4 accent-ui-selected-control cursor-pointer"
                   />
                   <label htmlFor="isDefault" className="text-xs text-neutral-700 font-medium cursor-pointer">
                     Make this my default shipping address
@@ -5239,7 +5258,7 @@ export const Account = () => {
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="relative z-10 w-full max-w-md bg-[#FAF8F3] p-6 sm:p-8 shadow-2xl border border-neutral-200 text-center"
+              className="relative z-10 w-full max-w-md hou-account-surface p-6 sm:p-8 shadow-2xl border border-neutral-200 text-center"
             >
               <button
                 type="button"
@@ -5446,8 +5465,8 @@ export const Account = () => {
 
                     {/* Shiprocket Cancellation Banner if Cancelled */}
                     {isModalCancelled && (
-                      <div className="bg-[#FAF8F3] border border-[#E7E2D8] rounded-xl p-4 space-y-3">
-                        <div className="flex items-center justify-between pb-2 border-b border-[#E7E2D8]/70">
+                      <div className="hou-account-surface border border-neutral-200 rounded-xl p-4 space-y-3">
+                        <div className="flex items-center justify-between pb-2 border-b border-neutral-200/70">
                           <span className="text-[10px] font-serif tracking-[0.2em] uppercase font-semibold text-neutral-800 flex items-center gap-1.5">
                             <Package className="w-3.5 h-3.5 text-neutral-700" />
                             Shiprocket Logistics & Refund Sync
@@ -5527,7 +5546,7 @@ export const Account = () => {
                             if (!act && /^request declined:/i.test(item.cancel_reason || '')) {
                               const note = item.cancel_reason.replace(/^request declined:\s*/i, '');
                               return (
-                                <span className="text-[9px] font-bold text-neutral-800 uppercase bg-[#FAF8F3] border border-[#E7E2D8] px-1.5 py-0.5 rounded mt-0.5 inline-block" title={note || undefined}>
+                                <span className="text-[9px] font-bold text-neutral-800 uppercase bg-white border border-neutral-200 px-1.5 py-0.5 rounded mt-0.5 inline-block" title={note || undefined}>
                                   Request declined{note ? ` • ${note}` : ''}
                                 </span>
                               );

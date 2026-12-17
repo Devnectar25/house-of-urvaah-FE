@@ -390,7 +390,7 @@ export const AuthModal = () => {
           className="relative z-10 w-full max-w-md bg-white border border-neutral-200 shadow-2xl overflow-hidden my-auto transition-all duration-300"
         >
           {/* Header Bar */}
-          <div className="relative py-7 px-6 sm:py-8 border-b border-neutral-100 flex items-center justify-center bg-[#FAF8F3]">
+          <div className="relative py-7 px-6 sm:py-8 border-b border-neutral-100 flex items-center justify-center bg-brand-powder-blue-soft">
             <Logo className="h-20 sm:h-24 w-auto" />
             <button
               onClick={() => setIsAuthModalOpen(false)}
@@ -406,7 +406,7 @@ export const AuthModal = () => {
             {user ? (
               /* LOGGED IN USER PROFILE SUMMARY */
               <div className="text-center space-y-6 py-4 font-serif">
-                <div className="w-16 h-16 rounded-full bg-[#FAF8F3] border border-neutral-300 mx-auto flex items-center justify-center text-xl font-medium tracking-widest text-neutral-800">
+                <div className="w-16 h-16 rounded-full bg-brand-powder-blue-soft border border-neutral-300 mx-auto flex items-center justify-center text-xl font-medium tracking-widest text-neutral-800">
                   {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
                 </div>
 
@@ -414,7 +414,7 @@ export const AuthModal = () => {
                   <span className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 block mb-1">
                     STORE MEMBER
                   </span>
-                  <h3 className="text-xl font-serif tracking-[0.15em] uppercase text-[#111111]">
+                  <h3 className="text-xl font-serif tracking-[0.15em] uppercase text-brand-dark">
                     {user.name}
                   </h3>
                   <p className="text-xs text-neutral-500 font-light mt-1">{user.email}</p>
@@ -489,7 +489,7 @@ export const AuthModal = () => {
                             placeholder="eleanor@example.com"
                             className={`w-full bg-white border ${
                               fieldErrors.email ? 'border-red-500' : 'border-neutral-300'
-                            } pl-10 pr-4 py-3 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none focus:border-black transition-colors`}
+                            } pl-10 pr-4 py-3 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none focus:border-ui-focus transition-colors`}
                             autoFocus
                           />
                           <Mail className="w-4 h-4 text-neutral-700 absolute left-3 top-3.5 stroke-[1.75]" />
@@ -550,7 +550,7 @@ export const AuthModal = () => {
                       <button
                         type="submit"
                         disabled={isSubmitting || !isConsentChecked}
-                        className="w-full bg-[#111111] text-white text-xs font-semibold tracking-[0.25em] uppercase py-3.5 hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 cursor-pointer mt-6 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-brand-dark text-white text-xs font-semibold tracking-[0.25em] uppercase py-3.5 hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 cursor-pointer mt-6 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {isSubmitting ? (
                           <span className="animate-pulse flex items-center gap-2">
@@ -605,9 +605,9 @@ export const AuthModal = () => {
                             onChange={(e) => handleOtpChange(idx, e.target.value)}
                             onKeyDown={(e) => handleOtpKeyDown(idx, e)}
                             onPaste={handleOtpPaste}
-                            className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-lg sm:text-xl font-bold bg-[#FAF8F3] border ${
+                            className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-lg sm:text-xl font-bold bg-brand-powder-blue-soft border ${
                               digit ? 'border-black bg-white' : 'border-neutral-300'
-                            } focus:border-black focus:bg-white focus:outline-none transition-all`}
+                            } focus:border-ui-focus focus:bg-white focus:outline-none transition-all`}
                           />
                         ))}
                       </div>
@@ -615,7 +615,7 @@ export const AuthModal = () => {
                       <button
                         type="submit"
                         disabled={isSubmitting || otpDigits.join('').length !== 6}
-                        className="w-full bg-[#111111] text-white text-xs font-semibold tracking-[0.25em] uppercase py-3.5 hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-brand-dark text-white text-xs font-semibold tracking-[0.25em] uppercase py-3.5 hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {isSubmitting ? (
                           <span className="animate-pulse flex items-center gap-2">
@@ -680,7 +680,7 @@ export const AuthModal = () => {
                             placeholder="First name"
                             className={`w-full bg-white border ${
                               fieldErrors.firstName ? 'border-red-500' : 'border-neutral-300'
-                            } px-3.5 py-2.5 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium tracking-wider focus:outline-none focus:border-black transition-colors`}
+                            } px-3.5 py-2.5 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium tracking-wider focus:outline-none focus:border-ui-focus transition-colors`}
                             autoFocus
                           />
                           {fieldErrors.firstName && (
@@ -703,7 +703,7 @@ export const AuthModal = () => {
                             placeholder="Last name"
                             className={`w-full bg-white border ${
                               fieldErrors.lastName ? 'border-red-500' : 'border-neutral-300'
-                            } px-3.5 py-2.5 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium tracking-wider focus:outline-none focus:border-black transition-colors`}
+                            } px-3.5 py-2.5 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium tracking-wider focus:outline-none focus:border-ui-focus transition-colors`}
                           />
                           {fieldErrors.lastName && (
                             <p className="text-[11px] text-red-600 mt-1">{fieldErrors.lastName}</p>
@@ -732,7 +732,7 @@ export const AuthModal = () => {
                             placeholder="XXXXX XXXXX"
                             className={`w-full bg-white border ${
                               fieldErrors.phone ? 'border-red-500' : 'border-neutral-300'
-                            } pl-16 pr-4 py-2.5 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium tracking-wider focus:outline-none focus:border-black transition-colors`}
+                            } pl-16 pr-4 py-2.5 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium tracking-wider focus:outline-none focus:border-ui-focus transition-colors`}
                           />
                         </div>
                         {fieldErrors.phone && (
@@ -743,7 +743,7 @@ export const AuthModal = () => {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full bg-[#111111] text-white text-xs font-semibold tracking-[0.25em] uppercase py-3.5 hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 cursor-pointer mt-6 disabled:opacity-50"
+                        className="w-full bg-brand-dark text-white text-xs font-semibold tracking-[0.25em] uppercase py-3.5 hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 cursor-pointer mt-6 disabled:opacity-50"
                       >
                         {isSubmitting ? (
                           <span className="animate-pulse flex items-center gap-2">
@@ -761,7 +761,7 @@ export const AuthModal = () => {
           </div>
 
           {/* Footer Security Notice */}
-          <div className="bg-[#FAF8F3] px-6 py-3 border-t border-neutral-200/80 flex items-center justify-center gap-2 text-[10px] text-neutral-500 tracking-widest uppercase">
+          <div className="bg-brand-powder-blue-soft px-6 py-3 border-t border-neutral-200/80 flex items-center justify-center gap-2 text-[10px] text-neutral-500 tracking-widest uppercase">
             <Shield className="w-3.5 h-3.5 text-neutral-400 stroke-[1.5]" />
             256-BIT ENCRYPTED
           </div>

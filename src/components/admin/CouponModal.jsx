@@ -628,7 +628,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                     name="codeMode"
                     checked={codeMode === 'manual'}
                     onChange={() => handleCodeModeChange('manual')}
-                    className="w-4 h-4 accent-brand-dark cursor-pointer"
+                    className="w-4 h-4 accent-ui-selected-control cursor-pointer"
                   />
                   <span>Manual Entry</span>
                 </label>
@@ -639,7 +639,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                     name="codeMode"
                     checked={codeMode === 'auto'}
                     onChange={() => handleCodeModeChange('auto')}
-                    className="w-4 h-4 accent-brand-dark cursor-pointer"
+                    className="w-4 h-4 accent-ui-selected-control cursor-pointer"
                   />
                   <span>Auto Generate</span>
                 </label>
@@ -689,7 +689,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                     className={`w-full px-3.5 py-2.5 bg-neutral-50 border rounded-xl text-xs font-mono font-bold tracking-wide uppercase placeholder-neutral-400 focus:outline-none focus:bg-white focus:ring-1 transition-all ${
                       errors.code
                         ? 'border-rose-500 focus:ring-rose-500'
-                        : 'border-neutral-200 focus:border-brand-dark focus:ring-brand-dark'
+                        : 'border-neutral-200 focus:border-ui-focus focus:ring-ui-focus'
                     }`}
                   />
                 )}
@@ -708,7 +708,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                   name="discount_type"
                   value={formData.discount_type}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-medium text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-brand-dark transition-all cursor-pointer"
+                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-medium text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-ui-focus transition-all cursor-pointer"
                 >
                   <option value="percentage">Percentage (%)</option>
                   <option value="fixed">Fixed Amount (₹)</option>
@@ -748,7 +748,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                       className={`w-full pl-8 pr-3.5 py-2.5 bg-neutral-50 border rounded-xl text-xs font-semibold text-brand-dark placeholder-neutral-400 focus:outline-none focus:bg-white focus:ring-1 transition-all ${
                         errors.discount_value
                           ? 'border-rose-500 focus:ring-rose-500'
-                          : 'border-neutral-200 focus:border-brand-dark focus:ring-brand-dark'
+                          : 'border-neutral-200 focus:border-ui-focus focus:ring-ui-focus'
                       }`}
                     />
                   </div>
@@ -781,7 +781,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                     className={`w-full pl-8 pr-3.5 py-2.5 bg-neutral-50 border rounded-xl text-xs font-semibold text-brand-dark placeholder-neutral-400 focus:outline-none focus:bg-white focus:ring-1 transition-all ${
                       errors.min_order_value
                         ? 'border-rose-500 focus:ring-rose-500'
-                        : 'border-neutral-200 focus:border-brand-dark focus:ring-brand-dark'
+                        : 'border-neutral-200 focus:border-ui-focus focus:ring-ui-focus'
                     }`}
                   />
                 </div>
@@ -817,7 +817,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                     className={`w-full pl-8 pr-3.5 py-2.5 bg-neutral-50 border rounded-xl text-xs font-semibold text-brand-dark placeholder-neutral-400 focus:outline-none focus:bg-white focus:ring-1 transition-all ${
                       errors.max_discount
                         ? 'border-rose-500 focus:ring-rose-500'
-                        : 'border-neutral-200 focus:border-brand-dark focus:ring-brand-dark'
+                        : 'border-neutral-200 focus:border-ui-focus focus:ring-ui-focus'
                     }`}
                   />
                 </div>
@@ -840,7 +840,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                   name="apply_to"
                   value={formData.apply_to}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-medium text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-brand-dark transition-all cursor-pointer"
+                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-medium text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-ui-focus transition-all cursor-pointer"
                 >
                   <option value="all">All Products</option>
                   <option value="categories">Specific Categories</option>
@@ -868,7 +868,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                       value={categorySearch}
                       onChange={(e) => setCategorySearch(e.target.value)}
                       placeholder="Search categories..."
-                      className="w-full pl-8 pr-3 py-1.5 bg-white border border-neutral-200 rounded-lg text-xs font-sans text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                      className="w-full pl-8 pr-3 py-1.5 bg-white border border-neutral-200 rounded-lg text-xs font-sans text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus"
                     />
                   </div>
 
@@ -949,7 +949,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                       value={productSearch}
                       onChange={(e) => setProductSearch(e.target.value)}
                       placeholder="Search products by title or style code..."
-                      className="w-full pl-8 pr-3 py-1.5 bg-white border border-neutral-200 rounded-lg text-xs font-sans text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                      className="w-full pl-8 pr-3 py-1.5 bg-white border border-neutral-200 rounded-lg text-xs font-sans text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus"
                     />
                   </div>
 
@@ -1044,7 +1044,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                   className={`w-full px-3.5 py-2.5 bg-neutral-50 border rounded-xl text-xs font-semibold text-brand-dark placeholder-neutral-400 focus:outline-none focus:bg-white focus:ring-1 transition-all ${
                     errors.usage_limit
                       ? 'border-rose-500 focus:ring-rose-500'
-                      : 'border-neutral-200 focus:border-brand-dark focus:ring-brand-dark'
+                      : 'border-neutral-200 focus:border-ui-focus focus:ring-ui-focus'
                   }`}
                 />
                 <p className="text-[11px] text-neutral-400 font-sans mt-1">
@@ -1073,7 +1073,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                   className={`w-full px-3.5 py-2.5 bg-neutral-50 border rounded-xl text-xs font-semibold text-brand-dark placeholder-neutral-400 focus:outline-none focus:bg-white focus:ring-1 transition-all ${
                     errors.per_user_limit
                       ? 'border-rose-500 focus:ring-rose-500'
-                      : 'border-neutral-200 focus:border-brand-dark focus:ring-brand-dark'
+                      : 'border-neutral-200 focus:border-ui-focus focus:ring-ui-focus'
                   }`}
                 />
                 <p className="text-[11px] text-neutral-400 font-sans mt-1">
@@ -1098,7 +1098,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                   name="starts_at"
                   value={formData.starts_at}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-medium text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-brand-dark transition-all cursor-pointer font-sans"
+                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-medium text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-ui-focus transition-all cursor-pointer font-sans"
                 />
                 <p className="text-[11px] text-neutral-400 font-sans mt-1">
                   Defaults to current timestamp if unedited.
@@ -1120,7 +1120,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                   className={`w-full px-3.5 py-2.5 bg-neutral-50 border rounded-xl text-xs font-medium text-brand-dark focus:outline-none focus:bg-white focus:ring-1 transition-all cursor-pointer font-sans ${
                     errors.expiry_date
                       ? 'border-rose-500 focus:ring-rose-500'
-                      : 'border-neutral-200 focus:border-brand-dark focus:ring-brand-dark'
+                      : 'border-neutral-200 focus:border-ui-focus focus:ring-ui-focus'
                   }`}
                 />
                 {errors.expiry_date && (
@@ -1151,7 +1151,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                 className={`w-full px-3.5 py-2.5 bg-neutral-50 border rounded-xl text-xs font-sans text-brand-dark placeholder-neutral-400 focus:outline-none focus:bg-white focus:ring-1 transition-all ${
                   errors.description
                     ? 'border-rose-500 focus:ring-rose-500'
-                    : 'border-neutral-200 focus:border-brand-dark focus:ring-brand-dark'
+                    : 'border-neutral-200 focus:border-ui-focus focus:ring-ui-focus'
                 }`}
               />
               {errors.description && (
@@ -1208,7 +1208,7 @@ export const CouponModal = ({ isOpen, onClose, coupon, onCouponSaved }) => {
                       value={userSearch}
                       onChange={(e) => setUserSearch(e.target.value)}
                       placeholder="Search customers by name or email..."
-                      className="w-full pl-8 pr-3 py-1.5 bg-white border border-neutral-200 rounded-lg text-xs font-sans text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                      className="w-full pl-8 pr-3 py-1.5 bg-white border border-neutral-200 rounded-lg text-xs font-sans text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus"
                     />
                   </div>
 

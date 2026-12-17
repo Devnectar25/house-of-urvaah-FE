@@ -663,7 +663,7 @@ export const AdminRefundDesk = () => {
               type="button"
               onClick={handleExportExcel}
               disabled={isExporting || loading || refunds.length === 0}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-neutral-200/90 rounded-lg text-xs font-semibold text-brand-dark hover:bg-neutral-50 hover:border-neutral-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark transition-all duration-150 cursor-pointer shadow-2xs disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-neutral-200/90 rounded-lg text-xs font-semibold text-brand-dark hover:bg-neutral-50 hover:border-neutral-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus transition-all duration-150 cursor-pointer shadow-2xs disabled:opacity-50 disabled:cursor-not-allowed"
               title="Export filtered refund cases to Excel"
             >
               {isExporting ? (
@@ -684,7 +684,7 @@ export const AdminRefundDesk = () => {
               type="button"
               onClick={() => fetchRefunds()}
               disabled={loading}
-              className="p-1.5 bg-white border border-neutral-200/90 rounded-lg text-neutral-600 hover:text-brand-dark hover:bg-neutral-50 hover:border-neutral-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark transition-all duration-150 cursor-pointer shadow-2xs disabled:opacity-50"
+              className="p-1.5 bg-white border border-neutral-200/90 rounded-lg text-neutral-600 hover:text-brand-dark hover:bg-neutral-50 hover:border-neutral-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus transition-all duration-150 cursor-pointer shadow-2xs disabled:opacity-50"
               title="Refresh refund list"
               aria-label="Refresh list"
             >
@@ -706,7 +706,7 @@ export const AdminRefundDesk = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by Order ID (e.g. HOU-ORD-1008), customer name or email..."
-            className="w-full pl-9 pr-8 py-1.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-brand-dark focus:bg-white transition-all font-sans"
+            className="w-full pl-9 pr-8 py-1.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all font-sans"
           />
           {searchQuery && (
             <button
@@ -729,7 +729,7 @@ export const AdminRefundDesk = () => {
                 setSelectedStatus(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full appearance-none px-3 py-1.5 pr-8 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark focus:bg-white transition-all font-sans font-medium cursor-pointer"
+              className="w-full appearance-none px-3 py-1.5 pr-8 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all font-sans font-medium cursor-pointer"
             >
               {STATUS_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>

@@ -242,7 +242,7 @@ export const AdminLayout = () => {
   });
 
   return (
-    <div className="admin-panel-container min-h-screen h-[100dvh] w-full bg-[#FDFDFD] flex flex-col overflow-hidden antialiased selection:bg-brand-dark selection:text-white font-admin text-brand-dark">
+    <div className="admin-panel-container min-h-screen h-[100dvh] w-full bg-surface-snow flex flex-col overflow-hidden antialiased selection:bg-brand-dark selection:text-white font-admin text-brand-dark">
       {/* ========================================================================= */}
       {/* TOP HEADER: Crisp high-contrast top bar with House of Urvaah branding     */}
       {/* ========================================================================= */}
@@ -266,7 +266,7 @@ export const AdminLayout = () => {
               }
               window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-3.5 select-none group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark"
+            className="flex items-center gap-3.5 select-none group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
             title="House of Urvaah Admin Dashboard"
           >
             <Logo className="h-11 sm:h-13 md:h-14 shrink-0" />
@@ -282,7 +282,7 @@ export const AdminLayout = () => {
             <button
               type="button"
               onClick={() => setUserDropdownOpen((prev) => !prev)}
-              className="flex items-center gap-2.5 sm:gap-3 p-1 sm:px-3 sm:py-1.5 rounded-xl bg-neutral-50 hover:bg-neutral-100 border border-neutral-200/90 transition-all duration-200 cursor-pointer select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark"
+              className="flex items-center gap-2.5 sm:gap-3 p-1 sm:px-3 sm:py-1.5 rounded-xl bg-neutral-50 hover:bg-neutral-100 border border-neutral-200/90 transition-all duration-200 cursor-pointer select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
               aria-expanded={userDropdownOpen}
               aria-haspopup="true"
               aria-label="Admin user menu"
@@ -460,7 +460,7 @@ export const AdminLayout = () => {
                         className={`
                           w-full group flex items-center justify-between px-4 py-3.5 rounded-xl text-[14px] font-semibold transition-all duration-200 cursor-pointer select-none text-left
                           ${isParentActive
-                            ? 'bg-[#F4F1EA] text-neutral-950 border-l-[5px] border-neutral-950 shadow-2xs font-bold'
+                            ? 'bg-ui-nav-active-bg text-neutral-950 border-l-[5px] border-ui-nav-active shadow-2xs font-bold'
                             : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100/80 border-l-[5px] border-transparent'
                           }
                         `}
@@ -468,7 +468,7 @@ export const AdminLayout = () => {
                         <div className="flex items-center gap-3.5">
                           <Icon
                             className={`w-5 h-5 transition-colors ${isParentActive
-                                ? 'text-neutral-950 stroke-[2.2]'
+                                ? 'text-ui-nav-active stroke-[2.2]'
                                 : 'text-neutral-400 group-hover:text-neutral-900 stroke-[1.8]'
                               }`}
                           />
@@ -495,13 +495,13 @@ export const AdminLayout = () => {
                                 className={`
                                   flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[12.5px] transition-all duration-150 cursor-pointer select-none
                                   ${isSubActive
-                                    ? 'bg-neutral-950 text-white font-bold shadow-xs'
+                                    ? 'bg-ui-nav-active-bg text-neutral-950 font-bold shadow-xs'
                                     : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100 font-medium'
                                   }
                                 `}
                               >
                                 <SubIcon
-                                  className={`w-4 h-4 shrink-0 ${isSubActive ? 'text-white' : 'text-neutral-400'
+                                  className={`w-4 h-4 shrink-0 ${isSubActive ? 'text-ui-nav-active' : 'text-neutral-400'
                                     }`}
                                 />
                                 <span className="font-admin tracking-tight truncate">{sub.name}</span>
@@ -525,7 +525,7 @@ export const AdminLayout = () => {
                     className={`
                       group flex items-center justify-between px-4 py-3.5 rounded-xl text-[14px] font-semibold transition-all duration-200 cursor-pointer select-none
                       ${isActive
-                        ? 'bg-[#F4F1EA] text-neutral-950 border-l-[5px] border-neutral-950 shadow-2xs font-bold'
+                        ? 'bg-ui-nav-active-bg text-neutral-950 border-l-[5px] border-ui-nav-active shadow-2xs font-bold'
                         : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100/80 border-l-[5px] border-transparent'
                       }
                     `}
@@ -533,7 +533,7 @@ export const AdminLayout = () => {
                     <div className="flex items-center gap-3.5">
                       <Icon
                         className={`w-5 h-5 transition-colors ${isActive
-                            ? 'text-neutral-950 stroke-[2.2]'
+                            ? 'text-ui-nav-active stroke-[2.2]'
                             : 'text-neutral-400 group-hover:text-neutral-900 stroke-[1.8]'
                           }`}
                       />
@@ -634,7 +634,7 @@ export const AdminLayout = () => {
               <button
                 type="button"
                 onClick={handleConfirmLogout}
-                className="px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-neutral-950 hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-colors cursor-pointer shadow-sm"
+                className="px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-neutral-950 hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus transition-colors cursor-pointer shadow-sm"
               >
                 Yes, Sign Out
               </button>

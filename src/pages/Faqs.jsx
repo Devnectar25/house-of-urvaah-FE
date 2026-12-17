@@ -143,7 +143,7 @@ export const Faqs = () => {
   });
 
   return (
-    <div className="w-full max-w-full min-h-screen bg-white text-[#111111] font-serif pt-24 pb-12 md:pt-32 md:pb-16 overflow-x-hidden select-none">
+    <div className="w-full max-w-full min-h-screen bg-white text-brand-dark font-serif pt-24 pb-12 md:pt-32 md:pb-16 overflow-x-hidden select-none">
       <SEOHead
         title="FAQs | House of Urvaah — Frequently Asked Questions"
         description="Browse frequently asked questions regarding House of Urvaah collections, sizing, deliveries, payments, and returns."
@@ -157,7 +157,7 @@ export const Faqs = () => {
           transition={{ duration: 0.8 }}
           className="text-center flex flex-col items-center mb-8 sm:mb-10"
         >
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-serif font-normal tracking-wider uppercase text-[#111111]">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-serif font-normal tracking-wider uppercase text-brand-dark">
             FREQUENTLY ASKED QUESTIONS
           </h1>
         </motion.div>
@@ -171,7 +171,7 @@ export const Faqs = () => {
               value={faqSearch}
               onChange={(e) => setFaqSearch(e.target.value)}
               placeholder="Search frequently asked questions..."
-              className="w-full pl-11 pr-10 py-3 bg-[#FAF8F3] border border-neutral-300 rounded-full text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-black transition-colors"
+              className="w-full pl-11 pr-10 py-3 bg-brand-powder-blue-soft border border-neutral-300 rounded-full text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-ui-focus transition-colors"
             />
             {faqSearch && (
               <button
@@ -194,8 +194,8 @@ export const Faqs = () => {
                     onClick={() => setActiveCategory(cat)}
                     className={`px-4 py-2 rounded-full font-serif uppercase tracking-wider text-[11px] transition-all cursor-pointer border ${
                       isSelected
-                        ? 'bg-[#111111] text-white border-[#111111] font-semibold shadow-xs'
-                        : 'bg-[#FAF8F3] text-neutral-700 border-neutral-200/90 hover:bg-neutral-100 hover:text-black'
+                        ? 'bg-ui-selected-bg text-black border-ui-selected font-semibold shadow-xs'
+                        : 'bg-brand-powder-blue-soft text-neutral-700 border-neutral-200/90 hover:bg-ui-selected-bg hover:border-ui-selected hover:text-black'
                     }`}
                   >
                     {cat}
@@ -214,17 +214,17 @@ export const Faqs = () => {
               <p className="text-xs uppercase tracking-widest font-serif">Retrieving FAQs...</p>
             </div>
           ) : faqError ? (
-            <div className="py-12 px-6 text-center bg-[#FAF8F3] border border-neutral-200 rounded-lg">
+            <div className="py-12 px-6 text-center bg-brand-powder-blue-soft border border-neutral-200 rounded-lg">
               <p className="text-xs text-neutral-700 mb-3">{faqError}</p>
               <button
                 onClick={fetchFAQs}
-                className="px-4 py-2 bg-[#111111] text-white text-xs font-serif uppercase tracking-wider rounded-none hover:bg-neutral-800"
+                className="px-4 py-2 bg-ui-cta text-ui-cta-text text-xs font-serif uppercase tracking-wider rounded-none hover:bg-ui-cta-hover"
               >
                 Retry
               </button>
             </div>
           ) : filteredFaqs.length === 0 ? (
-            <div className="py-16 text-center bg-[#FAF8F3] border border-neutral-200 rounded-lg p-8">
+            <div className="py-16 text-center bg-brand-powder-blue-soft border border-neutral-200 rounded-lg p-8">
               <HelpCircle className="w-8 h-8 text-neutral-400 mx-auto mb-3" />
               <h3 className="text-sm font-serif uppercase tracking-wider text-neutral-900 font-semibold mb-1">
                 No matching questions found
@@ -237,7 +237,7 @@ export const Faqs = () => {
               {faqSearch && (
                 <button
                   onClick={() => setFaqSearch('')}
-                  className="px-4 py-2 bg-[#111111] text-white text-xs uppercase tracking-wider hover:bg-neutral-800"
+                  className="px-4 py-2 bg-ui-cta text-ui-cta-text text-xs uppercase tracking-wider hover:bg-ui-cta-hover"
                 >
                   Clear Search
                 </button>
@@ -273,8 +273,8 @@ export const Faqs = () => {
                       <div
                         className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 border transition-all duration-300 mt-1 ${
                           isOpen
-                            ? 'bg-[#111111] border-[#111111] text-white rotate-180'
-                            : 'bg-neutral-50 border-neutral-200 text-neutral-600 group-hover:border-neutral-400'
+                            ? 'bg-ui-selected-bg border-ui-selected text-ui-selected-control rotate-180'
+                            : 'bg-neutral-50 border-neutral-200 text-neutral-600 group-hover:border-ui-selected'
                         }`}
                       >
                         <ChevronDown className="w-3.5 h-3.5 stroke-[2]" />

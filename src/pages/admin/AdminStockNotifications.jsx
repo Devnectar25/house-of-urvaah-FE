@@ -148,8 +148,8 @@ export const AdminStockNotifications = () => {
       text: `Send back-in-stock notification email to ${sub.contactEmail} and remove them from the waitlist?`,
       icon: 'question',
       showCancelButton: true,
-      confirmButtonColor: '#171717',
-      cancelButtonColor: '#737373',
+      confirmButtonColor: 'var(--hou-color-btn-confirm)',
+      cancelButtonColor: 'var(--hou-color-btn-cancel)',
       confirmButtonText: 'Yes, Send Alert',
       cancelButtonText: 'Cancel',
       reverseButtons: true,
@@ -216,8 +216,8 @@ export const AdminStockNotifications = () => {
       text: 'Are you sure you want to cancel this customer restock alert request?',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#e11d48',
-      cancelButtonColor: '#737373',
+      confirmButtonColor: 'var(--hou-color-btn-danger)',
+      cancelButtonColor: 'var(--hou-color-btn-cancel)',
       confirmButtonText: 'Yes, Cancel Alert',
       cancelButtonText: 'Keep Active',
       reverseButtons: true,
@@ -463,7 +463,7 @@ export const AdminStockNotifications = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by product title, email, or phone..."
-            className="w-full pl-9 pr-4 py-2 border border-neutral-300 rounded-xl text-xs focus:border-black focus:outline-hidden bg-white text-neutral-900"
+            className="w-full pl-9 pr-4 py-2 border border-neutral-300 rounded-xl text-xs focus:border-ui-focus focus:outline-hidden bg-white text-neutral-900"
           />
         </div>
 
@@ -477,7 +477,7 @@ export const AdminStockNotifications = () => {
                 setStatusFilter(e.target.value);
                 setPagination((prev) => ({ ...prev, page: 1 }));
               }}
-              className="border border-neutral-300 rounded-xl px-3 py-1.5 text-xs bg-white text-neutral-900 focus:border-black focus:outline-hidden"
+              className="border border-neutral-300 rounded-xl px-3 py-1.5 text-xs bg-white text-neutral-900 focus:border-ui-focus focus:outline-hidden"
             >
               <option value="all">All Statuses</option>
               <option value="active">Active (Waiting)</option>
@@ -494,7 +494,7 @@ export const AdminStockNotifications = () => {
                 setChannelFilter(e.target.value);
                 setPagination((prev) => ({ ...prev, page: 1 }));
               }}
-              className="border border-neutral-300 rounded-xl px-3 py-1.5 text-xs bg-white text-neutral-900 focus:border-black focus:outline-hidden"
+              className="border border-neutral-300 rounded-xl px-3 py-1.5 text-xs bg-white text-neutral-900 focus:border-ui-focus focus:outline-hidden"
             >
               <option value="all">All Channels</option>
               <option value="email">Email</option>
@@ -796,7 +796,7 @@ export const AdminStockNotifications = () => {
                   value={testProductId}
                   onChange={(e) => setTestProductId(e.target.value)}
                   placeholder="e.g. 101 or 105"
-                  className="w-full px-3 py-2 border border-neutral-300 rounded-xl focus:border-black focus:outline-hidden"
+                  className="w-full px-3 py-2 border border-neutral-300 rounded-xl focus:border-ui-focus focus:outline-hidden"
                 />
               </div>
 
@@ -809,7 +809,7 @@ export const AdminStockNotifications = () => {
                   value={testSize}
                   onChange={(e) => setTestSize(e.target.value)}
                   placeholder="e.g. M, L, or leave empty for all"
-                  className="w-full px-3 py-2 border border-neutral-300 rounded-xl focus:border-black focus:outline-hidden"
+                  className="w-full px-3 py-2 border border-neutral-300 rounded-xl focus:border-ui-focus focus:outline-hidden"
                 />
               </div>
 
@@ -822,7 +822,7 @@ export const AdminStockNotifications = () => {
                   value={testNewStock}
                   onChange={(e) => setTestNewStock(e.target.value)}
                   placeholder="5"
-                  className="w-full px-3 py-2 border border-neutral-300 rounded-xl focus:border-black focus:outline-hidden"
+                  className="w-full px-3 py-2 border border-neutral-300 rounded-xl focus:border-ui-focus focus:outline-hidden"
                 />
               </div>
 

@@ -80,7 +80,7 @@ export const Sitemap = () => {
   ];
 
   return (
-    <div className="w-full max-w-full min-h-screen bg-white text-[#111111] font-serif pt-24 pb-20 md:pt-32 md:pb-28 overflow-x-hidden select-none">
+    <div className="w-full max-w-full min-h-screen bg-white text-brand-dark font-serif pt-24 pb-20 md:pt-32 md:pb-28 overflow-x-hidden select-none">
       <SEOHead
         title="Sitemap & Site Directory | House of Urvaah"
         description="Comprehensive index of House of Urvaah pages, collections, customer care, client support, and policies."
@@ -99,7 +99,7 @@ export const Sitemap = () => {
             <Map className="w-3.5 h-3.5 text-neutral-700" />
             SITE ARCHITECTURE & DIRECTORY
           </span>
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-serif font-normal tracking-wider uppercase text-[#111111] mb-5">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-serif font-normal tracking-wider uppercase text-brand-dark mb-5">
             SITEMAP
           </h1>
           <div className="w-16 h-[1px] bg-neutral-900/30 mb-5" />
@@ -120,7 +120,7 @@ export const Sitemap = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="bg-[#FAF8F3] border border-neutral-200/80 p-6 sm:p-8 rounded-xs hover:border-black/30 transition-all"
+                className="bg-brand-powder-blue-soft border border-neutral-200/80 p-6 sm:p-8 rounded-xs hover:border-ui-selected transition-all"
               >
                 <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-neutral-300">
                   <SectionIcon className="w-4 h-4 text-brand-dark stroke-[1.5]" />

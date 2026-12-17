@@ -763,7 +763,7 @@ export const AdminTrendingGram = () => {
       <AdminPageHeader
         badge={
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wider uppercase bg-white/90 border border-[#E5E0D5] text-neutral-800 shadow-2xs">
+            <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wider uppercase bg-white/90 border border-line-strong text-neutral-800 shadow-2xs">
               Edit Home page
             </span>
             <span className="text-xs text-neutral-400">•</span>
@@ -778,7 +778,7 @@ export const AdminTrendingGram = () => {
               type="button"
               onClick={fetchPosts}
               disabled={loading}
-              className="p-2.5 bg-white border border-[#E5E0D5] hover:bg-neutral-50 text-neutral-700 rounded-xl transition-all cursor-pointer shadow-2xs"
+              className="p-2.5 bg-white border border-line-strong hover:bg-neutral-50 text-neutral-700 rounded-xl transition-all cursor-pointer shadow-2xs"
               title="Refresh Posts"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-neutral-900' : ''}`} />
@@ -1301,7 +1301,7 @@ export const AdminTrendingGram = () => {
                       setSelectedGalleryIdx(0);
                     }}
                     placeholder="Or enter image URL (e.g. /assets/Images/Blue01.png)"
-                    className="w-full px-3 py-1.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-mono text-neutral-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-black transition-all"
+                    className="w-full px-3 py-1.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-mono text-neutral-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-ui-focus transition-all"
                   />
                   <p className="text-[10px] text-neutral-500 mt-1">
                     Only 1:1 square images (e.g., 1080×1080) are allowed for upload.
@@ -1319,7 +1319,7 @@ export const AdminTrendingGram = () => {
                       value={formData.product_name}
                       onChange={(e) => setFormData({ ...formData, product_name: e.target.value })}
                       placeholder="TEAL EMBROIDERED FLORAL CO-ORD SET"
-                      className="w-full font-serif text-base sm:text-lg md:text-xl font-normal tracking-[0.04em] uppercase text-neutral-900 border-b border-transparent hover:border-neutral-300 focus:border-black focus:outline-none transition-all pb-0.5 bg-transparent"
+                      className="w-full font-serif text-base sm:text-lg md:text-xl font-normal tracking-[0.04em] uppercase text-neutral-900 border-b border-transparent hover:border-neutral-300 focus:border-ui-focus focus:outline-none transition-all pb-0.5 bg-transparent"
                     />
                   </div>
 
@@ -1332,7 +1332,7 @@ export const AdminTrendingGram = () => {
                       value={formData.product_price}
                       onChange={(e) => setFormData({ ...formData, product_price: e.target.value })}
                       placeholder="₹ 10,990"
-                      className="font-sans text-sm sm:text-base font-semibold text-neutral-900 border-b border-transparent hover:border-neutral-300 focus:border-black focus:outline-none transition-all bg-transparent w-40"
+                      className="font-sans text-sm sm:text-base font-semibold text-neutral-900 border-b border-transparent hover:border-neutral-300 focus:border-ui-focus focus:outline-none transition-all bg-transparent w-40"
                     />
                   </div>
                 </div>
@@ -1410,7 +1410,7 @@ export const AdminTrendingGram = () => {
                     value={formData.product_id}
                     onChange={(e) => setFormData({ ...formData, product_id: e.target.value })}
                     placeholder="bs-102 (opens /product/bs-102)"
-                    className="w-full px-2.5 py-1 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-mono text-neutral-800 focus:outline-none focus:ring-1 focus:ring-black"
+                    className="w-full px-2.5 py-1 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-mono text-neutral-800 focus:outline-none focus:ring-1 focus:ring-ui-focus"
                   />
                 </div>
 
@@ -1422,7 +1422,7 @@ export const AdminTrendingGram = () => {
                   <select
                     value={formData.more_info_url || ''}
                     onChange={(e) => setFormData({ ...formData, more_info_url: e.target.value })}
-                    className="w-full px-2.5 py-1.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-neutral-800 focus:outline-none focus:ring-1 focus:ring-black cursor-pointer"
+                    className="w-full px-2.5 py-1.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs text-neutral-800 focus:outline-none focus:ring-1 focus:ring-ui-focus cursor-pointer"
                   >
                     <option value="">-- Default (Use Product ID / Slug) --</option>
                     {catalogProducts.map((prod) => {

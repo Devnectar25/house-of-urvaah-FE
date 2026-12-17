@@ -5,7 +5,7 @@ import { SEOHead } from '../components/common/SEOHead';
 
 export const ReturnRefundPolicy = () => {
   return (
-    <div className="w-full max-w-full min-h-screen bg-white text-[#111111] font-serif pt-20 pb-16 md:pt-28 md:pb-24 overflow-x-hidden">
+    <div className="w-full max-w-full min-h-screen bg-white text-brand-dark font-serif pt-20 pb-16 md:pt-28 md:pb-24 overflow-x-hidden">
       <SEOHead
         title="Cancellation, Return & Refund Policy | House of Urvaah"
         description="Understand House of Urvaah return, exchange, and refund policies for online purchases. Enjoy hassle-free returns on eligible luxury garments."
@@ -22,7 +22,7 @@ export const ReturnRefundPolicy = () => {
           <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.3em] text-neutral-400 block mb-2">
             CUSTOMER CARE &amp; POLICIES
           </span>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-normal tracking-wider uppercase text-[#111111] mb-2">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-normal tracking-wider uppercase text-brand-dark mb-2">
             Cancellation, Return &amp; Refund Policy
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 font-serif italic mb-4">
@@ -47,11 +47,11 @@ export const ReturnRefundPolicy = () => {
             </h2>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
               At House of Urvaah, we want you to love what you order. This policy explains how order cancellations, returns, exchanges and refunds work when you shop with us on our website and mobile application (the &quot;Platform&quot;). It should be read together with our{' '}
-              <Link to="/shipping-delivery-policy" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+              <Link to="/shipping-delivery-policy" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                 Shipping &amp; Delivery Policy
               </Link>{' '}
               and{' '}
-              <Link to="/terms-and-conditions" className="underline underline-offset-4 hover:text-neutral-900 transition-colors font-normal">
+              <Link to="/terms-and-conditions" className="underline underline-offset-4 hover:text-ui-link-hover transition-colors font-normal">
                 Terms &amp; Conditions
               </Link>
               .
@@ -331,7 +331,7 @@ export const ReturnRefundPolicy = () => {
                 <span className="font-semibold text-neutral-900">Email:</span>{' '}
                 <a
                   href="mailto:houseofurvaah@yahoo.com"
-                  className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors break-all sm:break-normal"
+                  className="font-normal underline underline-offset-4 hover:text-ui-link-hover transition-colors break-all sm:break-normal"
                 >
                   houseofurvaah@yahoo.com
                 </a>
@@ -340,7 +340,7 @@ export const ReturnRefundPolicy = () => {
                 <span className="font-semibold text-neutral-900">Phone:</span>{' '}
                 <a
                   href="tel:+919833325657"
-                  className="font-normal underline underline-offset-4 hover:text-neutral-900 transition-colors break-all sm:break-normal"
+                  className="font-normal underline underline-offset-4 hover:text-ui-link-hover transition-colors break-all sm:break-normal"
                 >
                   +91 98333 25657
                 </a>

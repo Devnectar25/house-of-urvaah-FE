@@ -974,7 +974,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                 {/* Rating Badge */}
                 {formData.reviews > 0 ? (
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200/80 shadow-2xs">
-                    <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
+                    <Star className="w-3 h-3 fill-ui-rating text-ui-rating" />
                     <span>{Number(formData.rating || 5.0).toFixed(1)}</span>
                     <span className="text-neutral-500 font-normal">({formData.reviews} {formData.reviews === 1 ? 'review' : 'reviews'})</span>
                   </span>
@@ -1083,7 +1083,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                       <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                         Customer Rating
                       </span>
-                      <Star className={`w-4 h-4 ${formData.reviews > 0 ? 'text-amber-500 fill-amber-400' : 'text-neutral-300'}`} />
+                      <Star className={`w-4 h-4 ${formData.reviews > 0 ? 'fill-ui-rating text-ui-rating' : 'text-neutral-300'}`} />
                     </div>
                     {formData.reviews > 0 ? (
                       <div className="flex items-baseline gap-1.5 mt-0.5">
@@ -1226,7 +1226,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                   onBlur={() => handleBlur('name')}
                   placeholder="e.g. Silk Zari Embroidered Anarkali"
                   className={`w-full px-3.5 py-2.5 bg-neutral-50 border rounded-xl text-xs font-sans text-brand-dark focus:outline-none focus:bg-white focus:ring-1 transition-all ${
-                    errors.name ? 'border-rose-400 focus:ring-rose-400 bg-rose-50/30' : 'border-neutral-200 focus:ring-brand-dark'
+                    errors.name ? 'border-rose-400 focus:ring-rose-400 bg-rose-50/30' : 'border-neutral-200 focus:ring-ui-focus'
                   }`}
                 />
                 {errors.name && <p className="text-[11px] text-rose-600 font-medium">{errors.name}</p>}
@@ -1246,7 +1246,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                   }}
                   onBlur={() => handleBlur('category_id')}
                   className={`w-full px-3.5 py-2.5 bg-neutral-50 border rounded-xl text-xs font-sans text-brand-dark focus:outline-none focus:bg-white focus:ring-1 transition-all ${
-                    errors.category_id ? 'border-rose-400 focus:ring-rose-400' : 'border-neutral-200 focus:ring-brand-dark'
+                    errors.category_id ? 'border-rose-400 focus:ring-rose-400' : 'border-neutral-200 focus:ring-ui-focus'
                   }`}
                 >
                   <option value="">Select Category</option>
@@ -1276,7 +1276,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                 <select
                   value={formData.new_arrival_option || 'auto'}
                   onChange={(e) => setFormData(prev => ({ ...prev, new_arrival_option: e.target.value }))}
-                  className="px-3 py-2 bg-white border border-neutral-300 rounded-lg text-xs font-semibold text-neutral-800 focus:outline-none focus:border-black cursor-pointer"
+                  className="px-3 py-2 bg-white border border-neutral-300 rounded-lg text-xs font-semibold text-neutral-800 focus:outline-none focus:border-ui-focus cursor-pointer"
                 >
                   <option value="auto">Automatic (3 months)</option>
                   <option value="always">Always show</option>
@@ -1294,7 +1294,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                   value={formData.shortDescription}
                   onChange={(e) => setFormData(prev => ({ ...prev, shortDescription: e.target.value }))}
                   placeholder="Single-line summary for product card hover/subtitles"
-                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-sans text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-brand-dark transition-all"
+                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-sans text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-ui-focus transition-all"
                 />
               </div>
 
@@ -1399,7 +1399,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                     step="0.01"
                     value={formData.originalPrice}
                     onChange={handleOriginalPriceChange}
-                    className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                    className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                   />
                 </div>
 
@@ -1416,7 +1416,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                     onChange={handleDiscountChange}
                     onBlur={() => handleBlur('discountPercent')}
                     className={`w-full px-3 py-2 bg-white border rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 ${
-                      errors.discountPercent ? 'border-rose-400 focus:ring-rose-400 bg-rose-50' : 'border-neutral-200 focus:ring-brand-dark'
+                      errors.discountPercent ? 'border-rose-400 focus:ring-rose-400 bg-rose-50' : 'border-neutral-200 focus:ring-ui-focus'
                     }`}
                   />
                   {errors.discountPercent && <p className="text-[10px] text-rose-600">{errors.discountPercent}</p>}
@@ -1435,7 +1435,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                     onChange={handlePriceChange}
                     onBlur={() => handleBlur('price')}
                     className={`w-full px-3 py-2 bg-white border rounded-lg text-xs font-sans font-semibold text-brand-dark focus:outline-none focus:ring-1 ${
-                      errors.price ? 'border-rose-400 focus:ring-rose-400 bg-rose-50' : 'border-neutral-200 focus:ring-brand-dark'
+                      errors.price ? 'border-rose-400 focus:ring-rose-400 bg-rose-50' : 'border-neutral-200 focus:ring-ui-focus'
                     }`}
                   />
                   {errors.price && <p className="text-[10px] text-rose-600">{errors.price}</p>}
@@ -1468,7 +1468,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                         };
                       });
                     }}
-                    className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                    className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                   />
                 </div>
               </div>
@@ -1493,7 +1493,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                       type="checkbox"
                       checked={formData.active}
                       onChange={(e) => setFormData(prev => ({ ...prev, active: e.target.checked }))}
-                      className="mt-0.5 w-4 h-4 rounded text-brand-dark focus:ring-brand-dark border-neutral-300 cursor-pointer"
+                      className="mt-0.5 w-4 h-4 rounded text-brand-dark focus:ring-ui-focus border-neutral-300 cursor-pointer"
                     />
                     <div className="space-y-0.5">
                       <span className="text-xs font-bold text-neutral-900 block">Active on Storefront</span>
@@ -1725,7 +1725,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                                   stockQuantity: newTotal
                                 }));
                               }}
-                              className="w-full px-2.5 py-1.5 bg-white border border-neutral-300 rounded text-xs font-bold text-neutral-900 focus:outline-none focus:ring-1 focus:ring-black"
+                              className="w-full px-2.5 py-1.5 bg-white border border-neutral-300 rounded text-xs font-bold text-neutral-900 focus:outline-none focus:ring-1 focus:ring-ui-focus"
                               placeholder="0"
                             />
                           </div>

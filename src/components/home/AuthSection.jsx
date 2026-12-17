@@ -30,7 +30,7 @@ export const AuthSection = () => {
   };
 
   return (
-    <section id="account-section" className="w-full bg-[#FAF8F3] pt-6 md:pt-8 pb-8 md:pb-10 border-b border-neutral-200/80 font-serif select-none overflow-hidden">
+    <section id="account-section" className="w-full bg-brand-powder-blue-soft pt-6 md:pt-8 pb-8 md:pb-10 border-b border-neutral-200/80 font-serif select-none overflow-hidden">
       <div className="w-full max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-16">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 md:mb-12">
@@ -53,14 +53,14 @@ export const AuthSection = () => {
             animate={{ opacity: 1, y: 0 }}
             className="max-w-2xl mx-auto bg-white p-8 sm:p-12 border border-neutral-200 shadow-xs text-center space-y-6"
           >
-            <div className="w-20 h-20 rounded-full bg-[#FAF8F3] border border-neutral-300 mx-auto flex items-center justify-center text-2xl font-serif font-normal tracking-widest text-neutral-800">
+            <div className="w-20 h-20 rounded-full bg-brand-powder-blue-soft border border-neutral-300 mx-auto flex items-center justify-center text-2xl font-serif font-normal tracking-widest text-neutral-800">
               {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
             </div>
             <div>
               <span className="text-[10px] tracking-[0.3em] uppercase text-neutral-400 block mb-1">
                 AUTHENTICATED STORE MEMBER
               </span>
-              <h3 className="text-2xl font-serif tracking-[0.15em] uppercase text-[#111111]">
+              <h3 className="text-2xl font-serif tracking-[0.15em] uppercase text-brand-dark">
                 WELCOME BACK, {user.name}
               </h3>
               <p className="text-xs text-neutral-500 font-light mt-1">{user.email}</p>
@@ -94,7 +94,7 @@ export const AuthSection = () => {
               <span className="text-[10px] tracking-[0.25em] uppercase text-neutral-400 block mb-1">
                 INSTANT EMAIL OTP LOGIN
               </span>
-              <h3 className="text-xl sm:text-2xl font-serif font-normal tracking-[0.15em] uppercase text-[#111111]">
+              <h3 className="text-xl sm:text-2xl font-serif font-normal tracking-[0.15em] uppercase text-brand-dark">
                 SIGN IN / SIGN UP
               </h3>
               <p className="text-xs text-neutral-500 font-light mt-2">
@@ -123,7 +123,7 @@ export const AuthSection = () => {
                       if (error) setError('');
                     }}
                     placeholder="eleanor@example.com"
-                    className={`w-full bg-white border ${error ? 'border-red-500' : 'border-neutral-300'} pl-10 pr-4 py-3 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none focus:border-black transition-colors`}
+                    className={`w-full bg-white border ${error ? 'border-red-500' : 'border-neutral-300'} pl-10 pr-4 py-3 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none focus:border-ui-focus transition-colors`}
                   />
                   <Mail className="w-4 h-4 text-neutral-700 absolute left-3 top-3.5 stroke-[1.75]" />
                 </div>
@@ -131,7 +131,7 @@ export const AuthSection = () => {
 
               <button
                 type="submit"
-                className="w-full bg-[#111111] text-white text-xs font-semibold tracking-[0.25em] uppercase py-4 hover:bg-neutral-800 transition-colors flex items-center justify-center gap-3 cursor-pointer mt-6"
+                className="w-full bg-brand-dark text-white text-xs font-semibold tracking-[0.25em] uppercase py-4 hover:bg-neutral-800 transition-colors flex items-center justify-center gap-3 cursor-pointer mt-6"
               >
                 CONTINUE WITH OTP <ArrowRight className="w-4 h-4 stroke-[1.5]" />
               </button>

@@ -120,7 +120,7 @@ export const PieceVariantsEditor = ({ value, onChange, productSizes = ['XS', 'S'
             type="checkbox"
             checked={Boolean(pv.enabled)}
             onChange={(e) => handleToggleMaster(e.target.checked)}
-            className="w-4 h-4 rounded border-neutral-300 text-brand-dark focus:ring-brand-dark cursor-pointer"
+            className="w-4 h-4 rounded border-neutral-300 text-brand-dark focus:ring-ui-focus cursor-pointer"
           />
           <span className="text-xs font-semibold text-neutral-800">Enable</span>
         </label>
@@ -158,7 +158,7 @@ export const PieceVariantsEditor = ({ value, onChange, productSizes = ['XS', 'S'
                       type="checkbox"
                       checked={Boolean(opt.enabled)}
                       onChange={(e) => updateOption(key, { enabled: e.target.checked })}
-                      className="w-4 h-4 rounded border-neutral-300 text-brand-dark focus:ring-brand-dark cursor-pointer"
+                      className="w-4 h-4 rounded border-neutral-300 text-brand-dark focus:ring-ui-focus cursor-pointer"
                     />
                     <span className="text-xs font-bold uppercase tracking-wider text-neutral-900">{label}</span>
                   </label>

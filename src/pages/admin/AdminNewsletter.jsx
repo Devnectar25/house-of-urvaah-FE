@@ -430,7 +430,7 @@ export const AdminNewsletter = () => {
               setSearchQuery(e.target.value);
               setCurrentPage(1);
             }}
-            className="w-full pl-9 pr-8 py-2 text-xs bg-neutral-50 hover:bg-neutral-100/70 focus:bg-white border border-neutral-200 rounded-lg outline-none focus:border-black transition-all"
+            className="w-full pl-9 pr-8 py-2 text-xs bg-neutral-50 hover:bg-neutral-100/70 focus:bg-white border border-neutral-200 rounded-lg outline-none focus:border-ui-focus transition-all"
           />
           {searchQuery && (
             <button
@@ -712,7 +712,7 @@ export const AdminNewsletter = () => {
                       if (addError) setAddError('');
                     }}
                     required
-                    className="w-full pl-9 pr-3 py-2.5 text-xs bg-neutral-50 hover:bg-white focus:bg-white border border-neutral-300 focus:border-black rounded-lg outline-none transition-all"
+                    className="w-full pl-9 pr-3 py-2.5 text-xs bg-neutral-50 hover:bg-white focus:bg-white border border-neutral-300 focus:border-ui-focus rounded-lg outline-none transition-all"
                   />
                 </div>
                 {addError && <p className="text-xs text-rose-600 font-medium mt-1.5">{addError}</p>}
@@ -755,7 +755,7 @@ export const AdminNewsletter = () => {
                 <select
                   value={newSource}
                   onChange={(e) => setNewSource(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg outline-none focus:border-black cursor-pointer"
+                  className="w-full px-3 py-2 text-xs bg-neutral-50 border border-neutral-300 rounded-lg outline-none focus:border-ui-focus cursor-pointer"
                 >
                   <option value="admin">Admin Manual Entry</option>
                   <option value="vip_client">VIP Client List</option>

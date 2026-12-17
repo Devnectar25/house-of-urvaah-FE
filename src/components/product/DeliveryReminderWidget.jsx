@@ -51,7 +51,7 @@ export const DeliveryReminderWidget = ({
   }, []);
 
   return (
-    <div className="bg-[#FAF8F5] border border-neutral-200 p-4 sm:p-5 font-sans text-brand-dark mb-4 space-y-3 shadow-2xs">
+    <div className="bg-ui-delivery-bg border border-neutral-200 p-4 sm:p-5 font-sans text-brand-dark mb-4 space-y-3 shadow-2xs">
       {/* =========================================================================
           TEMPORARILY HIDDEN SECTION (As requested):
           3-5 Day Delivery PAN India Countdown & 3-Step Icons Grid.
@@ -126,7 +126,7 @@ export const DeliveryReminderWidget = ({
               }}
               placeholder="Enter 6-digit pincode"
               maxLength={6}
-              className="flex-1 bg-white border border-neutral-300 focus:border-black focus:outline-hidden px-3.5 py-2.5 text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 font-sans tracking-wide transition-colors h-11"
+              className="flex-1 bg-white border border-neutral-300 focus:border-ui-focus focus:outline-hidden px-3.5 py-2.5 text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 font-sans tracking-wide transition-colors h-11"
             />
             <button
               type="submit"

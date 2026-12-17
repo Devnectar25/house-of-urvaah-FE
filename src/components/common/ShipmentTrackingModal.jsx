@@ -129,7 +129,7 @@ export const ShipmentTrackingModal = ({
           aria-modal="true"
         >
           {/* Header */}
-          <div className="p-5 sm:p-6 border-b border-neutral-100 flex items-start justify-between bg-[#FAF8F3]">
+          <div className="p-5 sm:p-6 border-b border-neutral-100 flex items-start justify-between hou-account-surface">
             <div className="space-y-1">
               <span className="text-[10px] font-sans font-bold tracking-[0.25em] uppercase text-neutral-400 block">
                 {isReturn ? 'REVERSE LOGISTICS DISPATCH' : 'SHIPROCKET LOGISTICS DISPATCH'}
@@ -189,7 +189,7 @@ export const ShipmentTrackingModal = ({
             ) : (
               <>
                 {/* AWB & Status Strip */}
-                <div className="bg-[#FAF8F3] border border-[#E7E2D8] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="hou-account-surface border border-neutral-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block mb-0.5">
                       Air Waybill (AWB) Code
@@ -226,21 +226,17 @@ export const ShipmentTrackingModal = ({
                     )}
                     <span className={`px-3 py-1 rounded-full text-[11px] font-sans font-bold tracking-[0.16em] uppercase border flex items-center gap-1.5 ${
                       isDelivered
-                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                        : isOutForDelivery
-                        ? 'bg-blue-50 text-blue-900 border-blue-200'
-                        : isInTransit
-                        ? 'bg-amber-50 text-amber-900 border-amber-200'
-                        : 'bg-neutral-100 text-neutral-800 border-neutral-200'
+                        ? 'hou-status--success'
+                        : isOutForDelivery || isInTransit
+                        ? 'hou-status--transit'
+                        : 'hou-status--info'
                     }`}>
                       <span className={`w-2 h-2 rounded-full ${
                         isDelivered
-                          ? 'bg-emerald-600'
-                          : isOutForDelivery
-                          ? 'bg-blue-600 animate-pulse'
-                          : isInTransit
-                          ? 'bg-amber-500 animate-pulse'
-                          : 'bg-neutral-400'
+                          ? 'bg-current'
+                          : isOutForDelivery || isInTransit
+                          ? 'bg-current animate-pulse'
+                          : 'bg-current'
                       }`} />
                       <span>{trackingData?.current_status ? statusUpper : 'NO STATUS YET'}</span>
                     </span>
@@ -255,19 +251,22 @@ export const ShipmentTrackingModal = ({
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 relative">
                     {currentSteps.map((step, idx) => {
                       const Icon = step.icon;
+                      const lastActiveIdx = currentSteps.reduce((acc, s, i) => (s.active ? i : acc), -1);
+                      const isCurrent = step.active && idx === lastActiveIdx && !isDelivered;
+                      const isDone = step.active && !isCurrent;
                       return (
                         <div key={idx} className="flex flex-col items-center text-center p-2 rounded-lg bg-neutral-50/50">
                           <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shadow-2xs mb-2 transition-all ${
-                            step.active
-                              ? isDelivered && idx === currentSteps.length - 1
-                                ? 'bg-emerald-700 text-white'
-                                : 'bg-brand-dark text-white'
+                            isDone
+                              ? 'hou-step--done'
+                              : isCurrent
+                              ? 'hou-step--current'
                               : 'bg-white border border-neutral-300 text-neutral-400'
                           }`}>
                             <Icon className="w-4 h-4 stroke-[2]" />
                           </div>
                           <span className={`text-[9px] uppercase font-bold tracking-wider ${
-                            step.active ? 'text-black' : 'text-neutral-400'
+                            isDone ? 'hou-step-label--done' : isCurrent ? 'hou-step-label--current' : 'text-neutral-400'
                           }`}>
                             {step.label}
                           </span>
@@ -340,7 +339,7 @@ export const ShipmentTrackingModal = ({
           </div>
 
           {/* Footer */}
-          <div className="p-4 sm:p-5 border-t border-neutral-100 bg-[#FAF8F3] flex items-center justify-between text-xs text-neutral-500">
+          <div className="p-4 sm:p-5 border-t border-neutral-100 hou-account-surface flex items-center justify-between text-xs text-neutral-500">
             <span className="text-[11px] font-sans">
               Logistics Powered by <strong>House of Urvaah Express &amp; Shiprocket</strong>
             </span>

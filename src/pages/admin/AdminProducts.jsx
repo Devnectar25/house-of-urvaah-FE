@@ -297,7 +297,7 @@ export const AdminProducts = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by product name..."
-            className="w-full pl-9 pr-4 py-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-sans text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-brand-dark focus:bg-white transition-all"
+            className="w-full pl-9 pr-4 py-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-sans text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all"
           />
           {searchQuery && (
             <button
@@ -315,7 +315,7 @@ export const AdminProducts = () => {
             <select
               value={selectedCategory}
               onChange={handleCategoryChange}
-              className="w-full appearance-none bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-lg px-3 py-2 pr-8 focus:outline-none focus:ring-1 focus:ring-brand-dark focus:bg-white transition-all font-medium"
+              className="w-full appearance-none bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-lg px-3 py-2 pr-8 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all font-medium"
             >
               <option value="">All Categories</option>
               {categories.map((cat) => (

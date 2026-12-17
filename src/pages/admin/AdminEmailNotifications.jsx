@@ -364,7 +364,7 @@ export const AdminEmailNotifications = () => {
               placeholder="Search by Order #, Invoice #, or Recipient..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs border border-neutral-300 rounded focus:outline-none focus:border-neutral-900 transition-colors"
+              className="w-full pl-8 pr-3 py-1.5 text-xs border border-neutral-300 rounded focus:outline-none focus:border-ui-focus transition-colors"
             />
           </div>
 
@@ -376,7 +376,7 @@ export const AdminEmailNotifications = () => {
                 setStatusFilter(e.target.value);
                 setPagination((p) => ({ ...p, page: 1 }));
               }}
-              className="text-xs border border-neutral-300 rounded px-2.5 py-1.5 focus:outline-none focus:border-neutral-900 bg-white"
+              className="text-xs border border-neutral-300 rounded px-2.5 py-1.5 focus:outline-none focus:border-ui-focus bg-white"
             >
               <option value="all">All Statuses</option>
               <option value="sent">Sent ({stats?.sent_count || 0})</option>

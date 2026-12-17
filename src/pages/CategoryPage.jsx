@@ -455,7 +455,7 @@ export const CategoryPage = ({ defaultCategory }) => {
                   style={{ fontFamily: 'Roboto, sans-serif' }}
                   className={`px-4 py-1.5 text-xs tracking-wider uppercase transition-all rounded-full border whitespace-nowrap ${
                     isSelected
-                      ? 'bg-black text-white border-black font-semibold shadow-2xs'
+                      ? 'bg-ui-selected-bg text-black border-ui-selected font-semibold shadow-2xs'
                       : 'bg-neutral-50 text-neutral-600 border-neutral-200/80 hover:border-black hover:text-black font-normal'
                   }`}
                 >
@@ -477,7 +477,7 @@ export const CategoryPage = ({ defaultCategory }) => {
                 aria-expanded={isFilterPanelOpen}
                 className={`inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-[10px] font-semibold tracking-[0.14em] uppercase transition-colors border cursor-pointer select-none ${
                   isFilterPanelOpen || hasActiveFilters
-                    ? 'bg-black text-white border-black'
+                    ? 'bg-ui-selected-bg text-black border-ui-selected'
                     : 'bg-white text-neutral-800 border-neutral-300 hover:border-black'
                 }`}
               >
@@ -493,7 +493,7 @@ export const CategoryPage = ({ defaultCategory }) => {
                   aria-pressed={isWearItTwoWays}
                   className={`inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-[10px] font-semibold tracking-[0.14em] uppercase transition-colors border cursor-pointer select-none ${
                     isWearItTwoWays
-                      ? 'bg-black text-white border-black'
+                      ? 'bg-ui-selected-bg text-black border-ui-selected'
                       : 'bg-white text-neutral-800 border-neutral-300 hover:border-black'
                   }`}
                 >
@@ -548,7 +548,7 @@ export const CategoryPage = ({ defaultCategory }) => {
                               group.key === 'size' ? 'min-w-[32px] px-2 font-semibold' : 'px-3'
                             } ${
                               isSelected
-                                ? 'bg-black text-white border-black cursor-pointer'
+                                ? 'bg-ui-selected-bg text-black border-ui-selected cursor-pointer'
                                 : isEmpty
                                 ? 'bg-white text-neutral-300 border-neutral-200 cursor-not-allowed line-through decoration-neutral-300'
                                 : 'bg-white text-neutral-700 border-neutral-300 hover:border-black cursor-pointer'
