@@ -242,11 +242,11 @@ export const AdminLayout = () => {
   });
 
   return (
-    <div className="admin-panel-container min-h-screen h-[100dvh] w-full bg-surface-snow flex flex-col overflow-hidden antialiased selection:bg-brand-dark selection:text-white font-admin text-brand-dark">
+    <div className="admin-panel-container min-h-screen h-[100dvh] w-full bg-white flex flex-col overflow-hidden antialiased selection:bg-brand-dark selection:text-white font-admin text-brand-dark">
       {/* ========================================================================= */}
       {/* TOP HEADER: Crisp high-contrast top bar with House of Urvaah branding     */}
       {/* ========================================================================= */}
-      <header className="h-16 sm:h-18 bg-white border-b border-neutral-200/90 shrink-0 z-30 px-4 sm:px-8 flex items-center justify-between shadow-2xs">
+      <header className="h-16 sm:h-18 bg-brand-powder-blue-tint border-b border-ui-card-border shrink-0 z-30 px-4 sm:px-8 flex items-center justify-between shadow-2xs">
         {/* Left: Mobile hamburger + Urvaah Brand Block */}
         <div className="flex items-center gap-3 sm:gap-5 min-w-0">
           <button
@@ -258,22 +258,30 @@ export const AdminLayout = () => {
             <Menu className="w-6 h-6" />
           </button>
 
-          <Link
-            to="/admin/dashboard"
-            onClick={() => {
-              if (contentScrollRef.current) {
-                contentScrollRef.current.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
-              }
-              window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
-            }}
-            className="flex items-center gap-3.5 select-none group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
-            title="House of Urvaah Admin Dashboard"
-          >
-            <Logo className="h-11 sm:h-13 md:h-14 shrink-0" />
-            <span className="font-admin font-bold text-xl sm:text-2xl md:text-[26px] text-neutral-950 tracking-tight group-hover:text-neutral-700 transition-colors ml-[140px] translate-y-[5px]">
-              Admin Panel
-            </span>
-          </Link>
+          <div className="flex items-center gap-3.5 select-none">
+            <Link
+              to="/"
+              className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
+              title="Go to House of Urvaah Home"
+            >
+              <Logo className="h-11 sm:h-13 md:h-14 shrink-0" />
+            </Link>
+            <Link
+              to="/admin/dashboard"
+              onClick={() => {
+                if (contentScrollRef.current) {
+                  contentScrollRef.current.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+                }
+                window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+              }}
+              className="group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
+              title="House of Urvaah Admin Dashboard"
+            >
+              <span className="font-admin font-bold text-xl sm:text-2xl md:text-[26px] text-neutral-950 tracking-tight group-hover:text-neutral-700 transition-colors ml-[140px] translate-y-[5px] inline-block">
+                Admin Panel
+              </span>
+            </Link>
+          </div>
         </div>
 
         {/* Right: User Profile Dropdown & Quick Actions */}
@@ -282,7 +290,7 @@ export const AdminLayout = () => {
             <button
               type="button"
               onClick={() => setUserDropdownOpen((prev) => !prev)}
-              className="flex items-center gap-2.5 sm:gap-3 p-1 sm:px-3 sm:py-1.5 rounded-xl bg-neutral-50 hover:bg-neutral-100 border border-neutral-200/90 transition-all duration-200 cursor-pointer select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
+              className="no-global-hover flex items-center gap-2.5 sm:gap-3 p-1 sm:px-3 sm:py-1.5 rounded-lg bg-white hover:bg-brand-powder-blue-soft border border-ui-inner-border hover:border-ui-accent-border transition-all duration-200 cursor-pointer select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
               aria-expanded={userDropdownOpen}
               aria-haspopup="true"
               aria-label="Admin user menu"
@@ -318,7 +326,7 @@ export const AdminLayout = () => {
             {/* Dropdown Menu Popover */}
             {userDropdownOpen && (
               <div
-                className="absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-neutral-200/90 py-2 z-50 animate-in fade-in zoom-in-95 duration-150 font-admin origin-top-right divide-y divide-neutral-100"
+                className="absolute right-0 mt-2 w-72 bg-white rounded-xl shadow-xl border border-ui-card-border py-2 z-50 animate-in fade-in zoom-in-95 duration-150 font-admin origin-top-right divide-y divide-neutral-100"
                 role="menu"
                 aria-orientation="vertical"
               >
@@ -334,8 +342,8 @@ export const AdminLayout = () => {
                         <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Active now" />
                       </div>
                       <p className="text-[11px] text-neutral-500 truncate">{adminEmail}</p>
-                      <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-neutral-200/80 text-[10px] font-bold text-neutral-800 tracking-wide uppercase">
-                        <ShieldCheck className="w-3 h-3 text-neutral-700" />
+                      <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-ui-selected-bg text-[10px] font-bold text-ui-nav-active tracking-wide uppercase">
+                        <ShieldCheck className="w-3 h-3 text-ui-nav-active" />
                         {adminRoleLabel}
                       </div>
                     </div>
@@ -347,7 +355,7 @@ export const AdminLayout = () => {
                   <Link
                     to="/admin/settings"
                     onClick={() => setUserDropdownOpen(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100 rounded-xl transition-colors cursor-pointer"
+                    className="flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-neutral-700 hover:text-ui-nav-active hover:bg-brand-powder-blue-soft rounded-xl transition-colors cursor-pointer"
                     role="menuitem"
                   >
                     <Settings className="w-4 h-4 text-neutral-500" />
@@ -358,7 +366,7 @@ export const AdminLayout = () => {
                     <Link
                       to="/admin/subadmins"
                       onClick={() => setUserDropdownOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100 rounded-xl transition-colors cursor-pointer"
+                      className="flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-neutral-700 hover:text-ui-nav-active hover:bg-brand-powder-blue-soft rounded-xl transition-colors cursor-pointer"
                       role="menuitem"
                     >
                       <UserCheck className="w-4 h-4 text-neutral-500" />
@@ -371,7 +379,7 @@ export const AdminLayout = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setUserDropdownOpen(false)}
-                    className="flex items-center justify-between px-3 py-2 text-xs font-semibold text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100 rounded-xl transition-colors cursor-pointer"
+                    className="flex items-center justify-between px-3 py-2 text-xs font-semibold text-neutral-700 hover:text-ui-nav-active hover:bg-brand-powder-blue-soft rounded-xl transition-colors cursor-pointer"
                     role="menuitem"
                   >
                     <div className="flex items-center gap-2.5">
@@ -419,7 +427,7 @@ export const AdminLayout = () => {
         {/* SIDEBAR (Stuck on position, w-72 width, high contrast text) */}
         <aside
           className={`
-            fixed top-16 sm:top-18 bottom-0 left-0 z-50 w-72 bg-white border-r border-neutral-200/90
+            fixed top-16 sm:top-18 bottom-0 left-0 z-50 w-72 bg-white border-r border-ui-card-border
             flex flex-col transition-transform duration-300 ease-in-out shrink-0 select-none
             lg:relative lg:top-0 lg:bottom-auto lg:h-full lg:z-20 lg:translate-x-0
             ${mobileMenuOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'}
@@ -461,7 +469,7 @@ export const AdminLayout = () => {
                           w-full group flex items-center justify-between px-4 py-3.5 rounded-xl text-[14px] font-semibold transition-all duration-200 cursor-pointer select-none text-left
                           ${isParentActive
                             ? 'bg-ui-nav-active-bg text-neutral-950 border-l-[5px] border-ui-nav-active shadow-2xs font-bold'
-                            : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100/80 border-l-[5px] border-transparent'
+                            : 'text-neutral-600 hover:text-ui-nav-active hover:bg-brand-powder-blue-soft border-l-[5px] border-transparent'
                           }
                         `}
                       >
@@ -469,7 +477,7 @@ export const AdminLayout = () => {
                           <Icon
                             className={`w-5 h-5 transition-colors ${isParentActive
                                 ? 'text-ui-nav-active stroke-[2.2]'
-                                : 'text-neutral-400 group-hover:text-neutral-900 stroke-[1.8]'
+                                : 'text-neutral-400 group-hover:text-ui-nav-active stroke-[1.8]'
                               }`}
                           />
                           <span className="font-admin tracking-tight">{item.name}</span>
@@ -483,7 +491,7 @@ export const AdminLayout = () => {
 
                       {/* Sub-items list */}
                       {modifyUiOpen && (
-                        <div className="pl-6 pr-1 py-1 space-y-1 border-l-2 border-neutral-200/80 ml-5 animate-in fade-in slide-in-from-top-1">
+                        <div className="pl-6 pr-1 py-1 space-y-1 border-l-2 border-brand-powder-blue/70 ml-5 animate-in fade-in slide-in-from-top-1">
                           {item.children.map((sub) => {
                             const SubIcon = sub.icon;
                             const isSubActive = location.pathname === sub.path;
@@ -493,15 +501,15 @@ export const AdminLayout = () => {
                                 key={sub.path}
                                 to={sub.path}
                                 className={`
-                                  flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[12.5px] transition-all duration-150 cursor-pointer select-none
+                                  group flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[12.5px] transition-all duration-150 cursor-pointer select-none
                                   ${isSubActive
                                     ? 'bg-ui-nav-active-bg text-neutral-950 font-bold shadow-xs'
-                                    : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100 font-medium'
+                                    : 'text-neutral-600 hover:text-ui-nav-active hover:bg-brand-powder-blue-soft font-medium'
                                   }
                                 `}
                               >
                                 <SubIcon
-                                  className={`w-4 h-4 shrink-0 ${isSubActive ? 'text-ui-nav-active' : 'text-neutral-400'
+                                  className={`w-4 h-4 shrink-0 ${isSubActive ? 'text-ui-nav-active' : 'text-neutral-400 group-hover:text-ui-nav-active'
                                     }`}
                                 />
                                 <span className="font-admin tracking-tight truncate">{sub.name}</span>
@@ -526,7 +534,7 @@ export const AdminLayout = () => {
                       group flex items-center justify-between px-4 py-3.5 rounded-xl text-[14px] font-semibold transition-all duration-200 cursor-pointer select-none
                       ${isActive
                         ? 'bg-ui-nav-active-bg text-neutral-950 border-l-[5px] border-ui-nav-active shadow-2xs font-bold'
-                        : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100/80 border-l-[5px] border-transparent'
+                        : 'text-neutral-600 hover:text-ui-nav-active hover:bg-brand-powder-blue-soft border-l-[5px] border-transparent'
                       }
                     `}
                   >
@@ -534,7 +542,7 @@ export const AdminLayout = () => {
                       <Icon
                         className={`w-5 h-5 transition-colors ${isActive
                             ? 'text-ui-nav-active stroke-[2.2]'
-                            : 'text-neutral-400 group-hover:text-neutral-900 stroke-[1.8]'
+                            : 'text-neutral-400 group-hover:text-ui-nav-active stroke-[1.8]'
                           }`}
                       />
                       <span className="font-admin tracking-tight">{item.name}</span>
@@ -606,7 +614,7 @@ export const AdminLayout = () => {
           aria-modal="true"
           aria-labelledby="logout-dialog-title"
         >
-          <div className="bg-white rounded-2xl max-w-md w-full p-7 shadow-2xl border border-neutral-200 relative animate-in zoom-in-95 duration-200">
+          <div className="bg-white rounded-xl max-w-md w-full p-7 shadow-2xl border border-ui-card-border relative animate-in zoom-in-95 duration-200">
             <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4 border border-amber-200">
               <LogOut className="w-6 h-6 stroke-[2]" />
             </div>

@@ -618,7 +618,7 @@ export const AdminSubAdmins = () => {
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-neutral-200 flex flex-col max-h-[85vh] sm:max-h-[88vh] overflow-hidden animate-in zoom-in-95 duration-200 font-admin">
+          <div className="bg-white rounded-xl max-w-lg w-full shadow-2xl border border-ui-card-border flex flex-col max-h-[85vh] sm:max-h-[88vh] overflow-hidden animate-in zoom-in-95 duration-200 font-admin">
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-neutral-100 flex items-center justify-between bg-neutral-50/80 shrink-0">
               <h3 className="text-xl font-bold text-neutral-950 tracking-tight font-admin">
@@ -858,7 +858,7 @@ export const AdminSubAdmins = () => {
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-2xl max-w-md w-full p-7 shadow-2xl border border-neutral-200 relative animate-in zoom-in-95 duration-200">
+          <div className="bg-white rounded-xl max-w-md w-full p-7 shadow-2xl border border-ui-card-border relative animate-in zoom-in-95 duration-200">
             <div className="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-4 border border-red-200">
               <Trash2 className="w-6 h-6 stroke-[2]" />
             </div>

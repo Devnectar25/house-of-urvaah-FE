@@ -58,7 +58,7 @@ export default {
         ui: Object.fromEntries([
           'primary', 'secondary', 'accent', 'accent-gold', 'page-bg', 'section-bg', 'section-bg-alt', 'section-bg-sand',
           'header-bg', 'header-text', 'footer-bg', 'footer-text', 'footer-muted', 'heading', 'text', 'text-body',
-          'text-muted', 'text-subtle', 'text-inverse', 'card-bg', 'card-bg-cream', 'border', 'border-warm',
+          'text-muted', 'text-subtle', 'text-inverse', 'card-bg', 'card-bg-cream', 'card-border', 'inner-border', 'accent-border', 'border', 'border-warm',
           'border-strong', 'divider', 'icon', 'icon-muted', 'link', 'link-accent', 'input-bg', 'input-bg-cream',
           'input-border', 'input-focus', 'price', 'price-compare', 'price-sale', 'badge-bg', 'badge-text',
           'badge-gold', 'cart-bg', 'cart-panel', 'wishlist-active', 'modal-bg', 'dropdown-bg',

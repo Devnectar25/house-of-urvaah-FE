@@ -376,6 +376,9 @@
    /* Cards, borders & dividers */
    --hou-color-card-bg: var(--hou-white);
    --hou-color-card-bg-cream: var(--hou-surface-ivory);
+   --hou-color-card-border: #999999;
+   --hou-color-inner-border: #AAAAAA;
+   --hou-color-accent-border: #80BFD3;
    --hou-color-border: var(--hou-neutral-200);
    --hou-color-border-warm: var(--hou-line);
    --hou-color-border-strong: var(--hou-brand-dark);
@@ -463,11 +466,11 @@
    /* Order History / Order Details: grey page, white cards with visible borders and a soft shadow */
    --hou-account-page-bg: var(--hou-white);
    --hou-order-card-bg: var(--hou-white);
-   --hou-order-card-border: color-mix(in srgb, var(--hou-neutral-200) 60%, var(--hou-neutral-300));
-   --hou-order-card-border-hover: var(--hou-neutral-300);
+   --hou-order-card-border: var(--hou-color-card-border);
+   --hou-order-card-border-hover: var(--hou-brand-gray);
    --hou-order-card-shadow: 0 1px 2px color-mix(in srgb, var(--hou-neutral-900) 5%, transparent), 0 6px 16px -8px color-mix(in srgb, var(--hou-neutral-900) 12%, transparent);
    --hou-order-card-head-bg: var(--hou-brand-powder-blue-tint);
-   --hou-order-card-head-border: color-mix(in srgb, var(--hou-brand-powder-blue) 70%, var(--hou-neutral-200));
+   --hou-order-card-head-border: var(--hou-color-accent-border);
    --hou-order-card-foot-bg: var(--hou-neutral-50);
    --hou-order-card-divider: var(--hou-neutral-200);
    /* Privilege member badge: soft champagne gold, muted gold border, umber text */

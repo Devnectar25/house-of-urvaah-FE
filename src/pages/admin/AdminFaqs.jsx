@@ -348,7 +348,7 @@ export const AdminFaqs = () => {
             <button
               onClick={() => fetchFaqs(true)}
               disabled={isRefreshing || loading}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-line-strong text-neutral-700 hover:bg-neutral-100 active:scale-95 transition-all cursor-pointer shadow-2xs disabled:opacity-50"
+              className="no-global-hover inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-neutral-300 text-neutral-700 hover:bg-brand-powder-blue-soft hover:text-ui-nav-active hover:border-ui-selected active:scale-95 transition-all cursor-pointer shadow-2xs disabled:opacity-50"
               title="Refresh FAQ data"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-neutral-900' : ''}`} />
@@ -367,45 +367,45 @@ export const AdminFaqs = () => {
 
       {/* Metric Stat Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-        <div className="bg-surface-ivory border border-line-strong rounded-2xl p-4 sm:p-5 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 sm:p-5 shadow-2xs">
           <div className="flex items-center justify-between text-neutral-500 mb-2">
             <span className="text-xs font-medium tracking-wide uppercase">Total FAQs</span>
             <HelpCircle className="w-4 h-4 text-neutral-400" />
           </div>
-          <div className="text-2xl sm:text-3xl font-serif font-bold text-neutral-900">{totalCount}</div>
+          <div className="text-2xl sm:text-3xl font-admin font-bold text-neutral-900">{totalCount}</div>
           <p className="text-[11px] text-neutral-500 mt-1">Total questions stored in database</p>
         </div>
 
-        <div className="bg-surface-ivory border border-line-strong rounded-2xl p-4 sm:p-5 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 sm:p-5 shadow-2xs">
           <div className="flex items-center justify-between text-emerald-700 mb-2">
             <span className="text-xs font-medium tracking-wide uppercase">Live & Active</span>
             <Eye className="w-4 h-4 text-emerald-600" />
           </div>
-          <div className="text-2xl sm:text-3xl font-serif font-bold text-emerald-700">{activeCount}</div>
+          <div className="text-2xl sm:text-3xl font-admin font-bold text-emerald-700">{activeCount}</div>
           <p className="text-[11px] text-neutral-500 mt-1">Visible on FAQs page</p>
         </div>
 
-        <div className="bg-surface-ivory border border-line-strong rounded-2xl p-4 sm:p-5 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 sm:p-5 shadow-2xs">
           <div className="flex items-center justify-between text-neutral-500 mb-2">
             <span className="text-xs font-medium tracking-wide uppercase">Hidden / Draft</span>
             <EyeOff className="w-4 h-4 text-neutral-400" />
           </div>
-          <div className="text-2xl sm:text-3xl font-serif font-bold text-neutral-600">{inactiveCount}</div>
+          <div className="text-2xl sm:text-3xl font-admin font-bold text-neutral-600">{inactiveCount}</div>
           <p className="text-[11px] text-neutral-500 mt-1">Inactive & unpublished</p>
         </div>
 
-        <div className="bg-surface-ivory border border-line-strong rounded-2xl p-4 sm:p-5 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 sm:p-5 shadow-2xs">
           <div className="flex items-center justify-between text-neutral-500 mb-2">
             <span className="text-xs font-medium tracking-wide uppercase">Categories</span>
             <Layers className="w-4 h-4 text-neutral-400" />
           </div>
-          <div className="text-2xl sm:text-3xl font-serif font-bold text-neutral-900">{categoryCount}</div>
+          <div className="text-2xl sm:text-3xl font-admin font-bold text-neutral-900">{categoryCount}</div>
           <p className="text-[11px] text-neutral-500 mt-1">Distinct support sections</p>
         </div>
       </div>
 
       {/* Search & Filter Toolbar */}
-      <div className="bg-white border border-line-strong rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4">
+      <div className="bg-white border border-ui-card-border rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
         <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           {/* Search Input */}
           <div className="relative flex-1 max-w-md">
@@ -415,7 +415,7 @@ export const AdminFaqs = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by question, answer, or keyword..."
-              className="w-full pl-10 pr-9 py-2.5 bg-surface-ivory border border-neutral-300 rounded-xl text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-ui-focus transition-colors"
+              className="w-full pl-10 pr-9 py-2.5 bg-white border border-ui-inner-border rounded-lg text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-ui-focus transition-colors"
             />
             {searchQuery && (
               <button
@@ -428,7 +428,7 @@ export const AdminFaqs = () => {
           </div>
 
           {/* Status Segmented Filter */}
-          <div className="flex items-center gap-1 bg-surface-ivory border border-neutral-200 p-1 rounded-xl self-start md:self-center">
+          <div className="flex items-center gap-1 bg-brand-powder-blue-soft/80 border border-neutral-200/90 p-1 rounded-xl self-start md:self-center">
             <button
               onClick={() => setStatusFilter('all')}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
@@ -463,16 +463,16 @@ export const AdminFaqs = () => {
         </div>
 
         {/* Category Pills Bar */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs no-scrollbar">
-          <span className="text-neutral-400 font-medium shrink-0 flex items-center gap-1 mr-1">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="text-neutral-500 font-medium shrink-0 flex items-center gap-1 mr-1">
             <Filter className="w-3.5 h-3.5" /> Category:
           </span>
           <button
             onClick={() => setSelectedCategory('all')}
-            className={`px-3 py-1 rounded-full whitespace-nowrap transition-all border ${
+            className={`no-global-hover px-3 py-1 rounded-full whitespace-nowrap transition-all border cursor-pointer ${
               selectedCategory === 'all'
                 ? 'bg-neutral-900 text-white border-neutral-900 font-medium'
-                : 'bg-surface-ivory text-neutral-600 border-line-strong hover:bg-neutral-100'
+                : 'bg-white text-neutral-600 border-neutral-300 hover:bg-brand-powder-blue-soft hover:text-ui-nav-active hover:border-ui-selected'
             }`}
           >
             All Categories
@@ -483,15 +483,15 @@ export const AdminFaqs = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1 rounded-full whitespace-nowrap transition-all border flex items-center gap-1.5 ${
+                className={`no-global-hover px-3 py-1 rounded-full whitespace-nowrap transition-all border flex items-center gap-1.5 cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-neutral-900 text-white border-neutral-900 font-medium'
-                    : 'bg-surface-ivory text-neutral-600 border-line-strong hover:bg-neutral-100'
+                    : 'bg-white text-neutral-600 border-neutral-300 hover:bg-brand-powder-blue-soft hover:text-ui-nav-active hover:border-ui-selected'
                 }`}
               >
                 <span>{cat}</span>
                 <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                  selectedCategory === cat ? 'bg-neutral-800 text-neutral-200' : 'bg-neutral-200 text-neutral-700'
+                  selectedCategory === cat ? 'bg-neutral-800 text-neutral-200' : 'bg-brand-powder-blue-tint text-ui-nav-active'
                 }`}>
                   {countInCat}
                 </span>
@@ -502,7 +502,7 @@ export const AdminFaqs = () => {
       </div>
 
       {/* Main FAQ Content Table / Cards */}
-      <div className="bg-white border border-line-strong rounded-2xl overflow-hidden shadow-2xs">
+      <div className="bg-white border border-ui-card-border rounded-xl overflow-hidden shadow-2xs">
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3 text-neutral-400">
             <Loader2 className="w-7 h-7 animate-spin text-neutral-800" />
@@ -522,7 +522,7 @@ export const AdminFaqs = () => {
           </div>
         ) : filteredFaqs.length === 0 ? (
           <div className="py-20 px-6 text-center">
-            <div className="w-14 h-14 bg-surface-ivory border border-line-strong rounded-full flex items-center justify-center mx-auto mb-3 text-neutral-400">
+            <div className="w-14 h-14 bg-brand-powder-blue-soft border border-neutral-200 rounded-full flex items-center justify-center mx-auto mb-3 text-ui-nav-active">
               <HelpCircle className="w-6 h-6" />
             </div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-neutral-800 mb-1">
@@ -544,7 +544,7 @@ export const AdminFaqs = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-surface-ivory border-b border-line-strong text-[11px] font-serif uppercase tracking-wider text-neutral-600">
+                <tr className="bg-brand-powder-blue-soft/80 border-b border-neutral-200/80 text-[11px] font-admin font-semibold uppercase tracking-wider text-neutral-600">
                   <th className="py-3.5 px-4 sm:px-6 w-16">Order</th>
                   <th className="py-3.5 px-4 sm:px-6">Question & Answer</th>
                   <th className="py-3.5 px-4 sm:px-6 w-44">Category</th>
@@ -552,11 +552,11 @@ export const AdminFaqs = () => {
                   <th className="py-3.5 px-4 sm:px-6 w-44 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line-strong/70 text-xs text-neutral-800">
+              <tbody className="divide-y divide-neutral-200/70 text-xs text-neutral-800">
                 {paginatedFaqs.map((faq) => (
                   <tr
                     key={faq.id}
-                    className="hover:bg-surface-ivory/60 transition-colors group"
+                    className="hover:bg-brand-powder-blue-soft/70 transition-colors group"
                   >
                     {/* Display Order */}
                     <td className="py-4 px-4 sm:px-6 align-top">
@@ -641,7 +641,7 @@ export const AdminFaqs = () => {
 
         {/* Pagination Footer */}
         {!loading && !error && filteredFaqs.length > 0 && (
-          <div className="border-t border-line-strong bg-surface-ivory/70 px-4 sm:px-6 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="border-t border-neutral-200/80 bg-brand-powder-blue-soft/80 px-4 sm:px-6 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
             {/* Left: Summary Count & Page Size Dropdown */}
             <div className="flex items-center gap-3 text-xs text-neutral-600 font-sans flex-wrap">
               <div>
@@ -650,7 +650,7 @@ export const AdminFaqs = () => {
                 <strong className="text-neutral-900 font-bold">{totalFiltered}</strong> FAQs
               </div>
 
-              <div className="flex items-center gap-1.5 border-l border-line-strong pl-3">
+              <div className="flex items-center gap-1.5 border-l border-neutral-300 pl-3">
                 <span className="text-neutral-400 text-xs">Show:</span>
                 <select
                   value={pageSize}
@@ -658,7 +658,7 @@ export const AdminFaqs = () => {
                     setPageSize(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className="px-2 py-1 text-xs rounded-lg border border-line-strong bg-white font-medium text-neutral-800 focus:outline-none focus:ring-1 focus:ring-ui-focus cursor-pointer"
+                  className="px-2 py-1 text-xs rounded-lg border border-neutral-300 bg-white font-medium text-neutral-800 focus:outline-none focus:ring-1 focus:ring-ui-focus cursor-pointer"
                 >
                   <option value={5}>5 / page</option>
                   <option value={10}>10 / page</option>
@@ -674,7 +674,7 @@ export const AdminFaqs = () => {
                 type="button"
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 disabled={validCurrentPage <= 1}
-                className="px-3 py-1.5 rounded-lg border border-line-strong bg-white hover:bg-neutral-100 text-xs font-semibold text-neutral-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors shadow-2xs"
+                className="no-global-hover px-3 py-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-brand-powder-blue-soft hover:text-ui-nav-active text-xs font-semibold text-neutral-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors shadow-2xs"
               >
                 Previous
               </button>
@@ -703,7 +703,7 @@ export const AdminFaqs = () => {
                       className={`min-w-7 h-7 px-2 text-xs font-bold rounded-lg transition-colors cursor-pointer flex items-center justify-center font-mono ${
                         isActive
                           ? 'bg-neutral-900 text-white shadow-2xs'
-                          : 'bg-white hover:bg-neutral-100 text-neutral-700 border border-line-strong'
+                          : 'no-global-hover bg-white hover:bg-brand-powder-blue-soft hover:text-ui-nav-active text-neutral-700 border border-neutral-300'
                       }`}
                     >
                       {pNum}
@@ -716,7 +716,7 @@ export const AdminFaqs = () => {
                 type="button"
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                 disabled={validCurrentPage >= totalPages}
-                className="px-3 py-1.5 rounded-lg border border-line-strong bg-white hover:bg-neutral-100 text-xs font-semibold text-neutral-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors shadow-2xs"
+                className="no-global-hover px-3 py-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-brand-powder-blue-soft hover:text-ui-nav-active text-xs font-semibold text-neutral-700 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors shadow-2xs"
               >
                 Next
               </button>
@@ -730,7 +730,7 @@ export const AdminFaqs = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
           <div className="bg-white border border-neutral-300 rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
             {/* Modal Header */}
-            <div className="px-6 py-4.5 bg-surface-ivory border-b border-line-strong flex items-center justify-between">
+            <div className="px-6 py-4.5 bg-brand-powder-blue-tint border-b border-neutral-200/80 flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-serif tracking-[0.2em] uppercase text-neutral-500 font-semibold block">
                   {editingFaq ? 'UPDATE ENTRY' : 'NEW CUSTOMER CARE FAQ'}
@@ -766,7 +766,7 @@ export const AdminFaqs = () => {
                   onChange={(e) =>
                     setModalFormData(prev => ({ ...prev, category: e.target.value }))
                   }
-                  className="w-full bg-surface-ivory border border-neutral-300 rounded-xl px-3.5 py-2.5 text-xs text-neutral-900 focus:outline-none focus:border-ui-focus transition-colors"
+                  className="w-full bg-white border border-neutral-300 rounded-xl px-3.5 py-2.5 text-xs text-neutral-900 focus:outline-none focus:border-ui-focus transition-colors"
                 >
                   {categories.map((c) => (
                     <option key={c} value={c}>{c}</option>
@@ -801,7 +801,7 @@ export const AdminFaqs = () => {
                     setModalFormData(prev => ({ ...prev, question: e.target.value }))
                   }
                   placeholder="e.g. How long does made-to-measure tailoring take?"
-                  className="w-full bg-surface-ivory border border-neutral-300 rounded-xl px-3.5 py-2.5 text-xs text-neutral-900 focus:outline-none focus:border-ui-focus transition-colors"
+                  className="w-full bg-white border border-neutral-300 rounded-xl px-3.5 py-2.5 text-xs text-neutral-900 focus:outline-none focus:border-ui-focus transition-colors"
                 />
               </div>
 
@@ -818,7 +818,7 @@ export const AdminFaqs = () => {
                     setModalFormData(prev => ({ ...prev, answer: e.target.value }))
                   }
                   placeholder="Provide a clear, detailed, and elegant answer for the customer..."
-                  className="w-full bg-surface-ivory border border-neutral-300 rounded-xl p-3.5 text-xs text-neutral-900 focus:outline-none focus:border-ui-focus transition-colors resize-y"
+                  className="w-full bg-white border border-neutral-300 rounded-xl p-3.5 text-xs text-neutral-900 focus:outline-none focus:border-ui-focus transition-colors resize-y"
                 />
               </div>
 
@@ -836,7 +836,7 @@ export const AdminFaqs = () => {
                     onChange={(e) =>
                       setModalFormData(prev => ({ ...prev, display_order: e.target.value }))
                     }
-                    className="w-full bg-surface-ivory border border-neutral-300 rounded-xl px-3.5 py-2.5 text-xs text-neutral-900 focus:outline-none focus:border-ui-focus transition-colors"
+                    className="w-full bg-white border border-neutral-300 rounded-xl px-3.5 py-2.5 text-xs text-neutral-900 focus:outline-none focus:border-ui-focus transition-colors"
                   />
                   <span className="text-[10px] text-neutral-500 block">
                     Lower numbers display first (e.g. 1, 2, 3)
@@ -848,7 +848,7 @@ export const AdminFaqs = () => {
                   <label className="text-xs font-semibold uppercase tracking-wider text-neutral-700 block">
                     Storefront Visibility
                   </label>
-                  <label className="flex items-center gap-2.5 bg-surface-ivory border border-neutral-300 rounded-xl p-2.5 cursor-pointer hover:bg-neutral-100 transition-colors">
+                  <label className="flex items-center gap-2.5 bg-brand-powder-blue-soft/60 border border-neutral-300 rounded-xl p-2.5 cursor-pointer hover:bg-brand-powder-blue-soft transition-colors">
                     <input
                       type="checkbox"
                       checked={modalFormData.is_active}

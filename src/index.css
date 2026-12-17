@@ -360,6 +360,28 @@ button:not(.no-global-hover):not([data-no-hover="true"]) {
   }
 }
 
+/* Consistent frontend Powder-Blue hover for Admin Panel table rows */
+.admin-panel-container tbody tr:hover {
+  background-color: var(--hou-brand-powder-blue-soft);
+}
+
+/* Global Card & Border Design System utilities */
+.hou-card-main {
+  background-color: var(--hou-color-card-bg);
+  border: 1px solid var(--hou-color-card-border);
+  border-radius: 12px;
+}
+
+.hou-card-inner {
+  background-color: var(--hou-color-card-bg);
+  border: 1px solid var(--hou-color-inner-border);
+  border-radius: 8px;
+}
+
+.hou-card-accent {
+  border: 1px solid var(--hou-color-accent-border);
+}
+
 /* Hide scrollbar for Chrome, Safari and Opera */
 .no-scrollbar::-webkit-scrollbar,
 .scrollbar-none::-webkit-scrollbar {

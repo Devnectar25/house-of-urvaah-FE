@@ -114,7 +114,7 @@ export const QuickViewModal = () => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ duration: 0.2 }}
-          className="relative z-10 w-full max-w-3xl bg-white shadow-2xl overflow-y-auto max-h-[96vh] md:max-h-[88vh] flex flex-col md:flex-row text-brand-dark rounded-none sm:rounded-sm border border-neutral-200"
+          className="relative z-10 w-full max-w-3xl bg-white shadow-2xl overflow-y-auto max-h-[96vh] md:max-h-[88vh] flex flex-col md:flex-row text-brand-dark rounded-none sm:rounded-sm border border-ui-card-border"
         >
           {/* Close Button */}
           <button

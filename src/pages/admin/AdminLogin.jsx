@@ -190,24 +190,25 @@ export const AdminLogin = () => {
   return (
     <div
       data-allow-guest="true"
-      className="min-h-screen w-full bg-brand-sand flex items-center justify-center p-4 sm:p-6 md:p-8 font-admin"
+      className="min-h-screen w-full bg-brand-powder-blue-soft flex items-center justify-center p-4 sm:p-6 md:p-8 font-admin text-brand-dark"
     >
       {/* Centered Admin Card */}
-      <div className="w-full max-w-md bg-white rounded-2xl border border-neutral-200/90 shadow-editorial p-8 sm:p-10 text-center">
-        {/* 1. House of Urvaah Logo */}
-        <div className="flex justify-center mb-6">
+      <div className="w-full max-w-md bg-white rounded-xl border border-ui-card-border shadow-editorial overflow-hidden text-center">
+        {/* 1. Brand Header */}
+        <div className="bg-brand-powder-blue-tint px-8 pt-7 pb-6 border-b border-ui-inner-border flex justify-center">
           <Logo className="h-12 sm:h-14" />
         </div>
 
-        {/* 2. Bold Title */}
-        <h1 className="text-xl sm:text-2xl font-admin font-bold tracking-[0.1em] text-brand-dark uppercase mb-2">
-          House of Urvaah Admin
-        </h1>
+        <div className="p-7 sm:p-9">
+          {/* 2. Bold Title */}
+          <h1 className="text-xl sm:text-2xl font-admin font-bold tracking-[0.1em] text-brand-dark uppercase mb-2">
+            House of Urvaah Admin
+          </h1>
 
-        {/* 3. Muted Subtitle */}
-        <p className="text-xs sm:text-sm text-brand-gray font-admin tracking-wider mb-8">
-          Sign in to access the admin dashboard
-        </p>
+          {/* 3. Muted Subtitle */}
+          <p className="text-xs sm:text-sm text-brand-gray font-admin tracking-wider mb-7">
+            Sign in to access the admin dashboard
+          </p>
 
         {/* Session Expiry or Unauthorized Notice */}
         {sessionNotice && !serverError && (
@@ -257,11 +258,11 @@ export const AdminLogin = () => {
                 placeholder="Enter admin username"
                 aria-invalid={Boolean(errors.username)}
                 aria-describedby={errors.username ? 'username-error' : undefined}
-                className={`w-full bg-brand-sand/40 border ${
+                className={`w-full bg-white border ${
                   errors.username
                     ? 'border-red-500 focus:border-red-500 ring-1 ring-red-500/20'
-                    : 'border-neutral-300 focus:border-ui-focus'
-                } rounded-lg pl-10 pr-4 py-3 text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none focus:bg-white transition-colors`}
+                    : 'border-ui-inner-border focus:border-brand-dark'
+                } rounded-lg pl-10 pr-4 py-3 text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none transition-colors`}
               />
             </div>
             {errors.username && (
@@ -299,11 +300,11 @@ export const AdminLogin = () => {
                 placeholder="Enter password"
                 aria-invalid={Boolean(errors.password)}
                 aria-describedby={errors.password ? 'password-error' : undefined}
-                className={`w-full bg-brand-sand/40 border ${
+                className={`w-full bg-white border ${
                   errors.password
                     ? 'border-red-500 focus:border-red-500 ring-1 ring-red-500/20'
-                    : 'border-neutral-300 focus:border-ui-focus'
-                } rounded-lg pl-10 pr-10 py-3 text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none focus:bg-white transition-colors`}
+                    : 'border-ui-inner-border focus:border-brand-dark'
+                } rounded-lg pl-10 pr-10 py-3 text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none transition-colors`}
               />
               <button
                 type="button"
@@ -347,6 +348,11 @@ export const AdminLogin = () => {
             </button>
           </div>
         </form>
+        </div>
+
+        <div className="bg-brand-powder-blue-tint px-6 py-3 border-t border-ui-inner-border text-[10px] text-neutral-600 tracking-widest uppercase">
+          House of Urvaah &bull; Admin Portal
+        </div>
       </div>
     </div>
   );

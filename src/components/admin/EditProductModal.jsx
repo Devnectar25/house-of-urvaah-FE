@@ -957,7 +957,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
       }}
     >
       <div
-        className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh] sm:max-h-[88vh] border border-neutral-200 overscroll-contain"
+        className="relative w-full max-w-3xl bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh] sm:max-h-[88vh] border border-ui-card-border overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >
 
@@ -1075,9 +1075,9 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
               )}
 
               {/* Product Status & Merchandising Highlights Overview Banner */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-gradient-to-br from-neutral-50 to-neutral-100/70 rounded-2xl border border-neutral-200/90 shadow-2xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-white rounded-xl border border-ui-card-border shadow-2xs">
                 {/* 1. Customer Rating & Reviews */}
-                <div className="bg-white p-3.5 rounded-xl border border-neutral-200/80 shadow-2xs flex flex-col justify-between">
+                <div className="bg-white p-3.5 rounded-lg border border-ui-inner-border shadow-2xs flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-1 mb-1.5">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
@@ -1126,7 +1126,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                 <div className={`p-3.5 rounded-xl border transition-all duration-200 flex flex-col justify-between ${
                   formData.promoted
                     ? 'bg-amber-50/80 border-amber-300 shadow-2xs'
-                    : 'bg-white border-neutral-200/80'
+                    : 'bg-white border-ui-inner-border'
                 }`}>
                   <div>
                     <div className="flex items-center justify-between gap-1 mb-1.5">
@@ -1167,7 +1167,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                 <div className={`p-3.5 rounded-xl border transition-all duration-200 flex flex-col justify-between ${
                   formData.is_recommended
                     ? 'bg-indigo-50/80 border-indigo-300 shadow-2xs'
-                    : 'bg-white border-neutral-200/80'
+                    : 'bg-white border-ui-inner-border'
                 }`}>
                   <div>
                     <div className="flex items-center justify-between gap-1 mb-1.5">
@@ -1294,7 +1294,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                   value={formData.shortDescription}
                   onChange={(e) => setFormData(prev => ({ ...prev, shortDescription: e.target.value }))}
                   placeholder="Single-line summary for product card hover/subtitles"
-                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-sans text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-ui-focus transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white border border-ui-inner-border rounded-lg text-xs font-sans text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus transition-all"
                 />
               </div>
 
@@ -1388,7 +1388,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
               />
 
               {/* 5. Pricing & Stock Row */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-neutral-50/60 p-4 rounded-xl border border-neutral-200/80">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white p-4 rounded-xl border border-ui-card-border">
                 <div className="space-y-1">
                   <label className="block text-[11px] font-semibold text-neutral-600 uppercase tracking-wider">
                     Original Price (₹)
@@ -1399,7 +1399,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                     step="0.01"
                     value={formData.originalPrice}
                     onChange={handleOriginalPriceChange}
-                    className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
+                    className="w-full px-3 py-2 bg-white border border-ui-inner-border rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                   />
                 </div>
 
@@ -1468,13 +1468,13 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
                         };
                       });
                     }}
-                    className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
+                    className="w-full px-3 py-2 bg-white border border-ui-inner-border rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                   />
                 </div>
               </div>
 
               {/* 6. Product Status & Visibility */}
-              <div className="space-y-4 p-5 bg-neutral-50 rounded-2xl border border-neutral-200">
+              <div className="space-y-4 p-5 bg-white rounded-xl border border-ui-card-border">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-bold text-neutral-800 uppercase tracking-wider font-admin">
                     Product Visibility, Badges & Merchandising
@@ -1663,7 +1663,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
 
                 {/* 7b. Size-Wise Inventory & Stock Management */}
                 {formData.sizes.length > 0 && (
-                  <div className="mt-3 p-4 bg-white rounded-xl border border-neutral-200 shadow-2xs space-y-3">
+                  <div className="mt-3 p-4 bg-white rounded-lg border border-ui-inner-border shadow-2xs space-y-3">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-100 pb-2.5">
                       <div>
                         <div className="flex items-center gap-1.5">
@@ -1988,7 +1988,7 @@ export const EditProductModal = ({ product, isOpen, onClose, onProductUpdated, o
             type="button"
             onClick={() => setShowDeleteConfirm(true)}
             disabled={updating || deleting || showDeleteConfirm}
-            className="px-5 py-2.5 h-10 bg-red-600 text-white hover:bg-red-700 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer disabled:opacity-50"
+            className="px-5 py-2.5 h-10 bg-red-700 text-white hover:bg-red-800 rounded-xl text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer disabled:opacity-50"
           >
             <Trash2 className="w-4 h-4" />
             <span>Delete Product</span>

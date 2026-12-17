@@ -976,7 +976,7 @@ export const AdminOrders = () => {
       {/* ========================================================================= */}
       {/* 2. DETAILED SEARCH & FILTERS PANEL (BELOW METRIC CARDS)                   */}
       {/* ========================================================================= */}
-      <div id="orders-filters-section" className="bg-white border border-neutral-200/80 rounded-xl p-5 shadow-sm space-y-4">
+      <div id="orders-filters-section" className="bg-white border border-ui-card-border rounded-xl p-5 shadow-sm space-y-4">
         {/* Filters Header */}
         <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
           <div className="flex items-center gap-2 text-brand-dark font-semibold text-sm tracking-tight font-admin">
@@ -1020,7 +1020,7 @@ export const AdminOrders = () => {
                 const searchStr = params.toString();
                 navigate(searchStr ? `/admin/orders?${searchStr}` : '/admin/orders', { replace: true });
               }}
-              className="w-full bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all font-medium"
+              className="w-full bg-white border border-ui-inner-border text-brand-dark text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-ui-focus transition-all font-medium"
             >
               {ORDER_STATUS_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -1050,7 +1050,7 @@ export const AdminOrders = () => {
                 const searchStr = params.toString();
                 navigate(searchStr ? `/admin/orders?${searchStr}` : '/admin/orders', { replace: true });
               }}
-              className="w-full bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all font-medium"
+              className="w-full bg-white border border-ui-inner-border text-brand-dark text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-ui-focus transition-all font-medium"
             >
               {PAYMENT_STATUS_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -1071,7 +1071,7 @@ export const AdminOrders = () => {
                 setSelectedPaymentType(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all font-medium"
+              className="w-full bg-white border border-ui-inner-border text-brand-dark text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-ui-focus transition-all font-medium"
             >
               {PAYMENT_TYPE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -1133,7 +1133,7 @@ export const AdminOrders = () => {
                 value={customerInput}
                 onChange={(e) => setCustomerInput(e.target.value)}
                 placeholder="Search by name or email..."
-                className="w-full pl-8 pr-3 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all"
+                className="w-full pl-8 pr-3 py-2 bg-white border border-ui-inner-border rounded-lg text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus transition-all"
               />
             </div>
           </div>
@@ -1147,7 +1147,7 @@ export const AdminOrders = () => {
               type="date"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
-              className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
+              className="w-full px-3 py-2 bg-white border border-ui-inner-border rounded-lg text-xs text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
             />
           </div>
 
@@ -1160,7 +1160,7 @@ export const AdminOrders = () => {
               type="date"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
-              className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
+              className="w-full px-3 py-2 bg-white border border-ui-inner-border rounded-lg text-xs text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
             />
           </div>
         </div>
@@ -1178,7 +1178,7 @@ export const AdminOrders = () => {
       {/* ========================================================================= */}
       {/* 3. ORDERS TABLE CONTAINER (RECENT ORDERS ON TOP)                          */}
       {/* ========================================================================= */}
-      <div id="orders-table-section" className="bg-white border border-neutral-200/80 rounded-xl shadow-sm overflow-hidden">
+      <div id="orders-table-section" className="bg-white border border-ui-card-border rounded-xl shadow-sm overflow-hidden">
         {/* Table Subheader Count, Quick Controls & Recency Indicator */}
         <div className="px-6 py-4 border-b border-neutral-200/80 flex flex-wrap items-center justify-between gap-3 bg-neutral-50/50">
           <div className="flex flex-wrap items-center gap-2.5">

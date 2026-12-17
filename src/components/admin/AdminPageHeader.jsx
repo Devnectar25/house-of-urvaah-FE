@@ -16,7 +16,7 @@ export const AdminPageHeader = ({
 }) => {
   return (
     <div
-      className={`bg-surface-dune border border-line-strong rounded-2xl p-5 sm:p-6 shadow-2xs transition-all ${className}`}
+      className={`bg-brand-powder-blue-tint border border-ui-card-border rounded-xl p-5 sm:p-6 shadow-2xs transition-all ${className}`}
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="min-w-0">
@@ -44,7 +44,7 @@ export const AdminPageHeader = ({
       </div>
 
       {children && (
-        <div className="mt-4 pt-4 border-t border-line-strong/70">
+        <div className="mt-4 pt-4 border-t border-ui-inner-border">
           {children}
         </div>
       )}

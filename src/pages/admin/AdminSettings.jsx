@@ -229,7 +229,7 @@ export const AdminSettings = () => {
       />
 
       {loading ? (
-        <div className="bg-white border border-neutral-200/90 rounded-2xl p-12 text-center space-y-3">
+        <div className="bg-white border border-ui-card-border rounded-xl p-12 text-center space-y-3">
           <RefreshCw className="w-8 h-8 text-neutral-400 animate-spin mx-auto stroke-[1.75]" />
           <p className="text-xs uppercase tracking-widest text-neutral-500 font-semibold">
             Loading Live Store Settings...
@@ -246,7 +246,7 @@ export const AdminSettings = () => {
               {/* ─────────────────────────────────────────────────────────────
                   CARD 1: GST & TAX PERCENTAGE CONFIGURATION
                   ───────────────────────────────────────────────────────────── */}
-              <div className="bg-white border border-neutral-200/90 rounded-2xl p-6 shadow-2xs space-y-5 transition-all">
+              <div className="bg-white border border-ui-card-border rounded-xl p-6 shadow-2xs space-y-5 transition-all">
                 <div className="border-b border-neutral-100 pb-3.5 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-lg bg-neutral-900 text-white flex items-center justify-center shrink-0 shadow-2xs">
@@ -451,7 +451,7 @@ export const AdminSettings = () => {
               {/* ─────────────────────────────────────────────────────────────
                   CARD 2: CREDIT / DEBIT CARD SURCHARGE CONFIGURATION
                   ───────────────────────────────────────────────────────────── */}
-              <div className="bg-white border border-neutral-200/90 rounded-2xl p-6 shadow-2xs space-y-5 transition-all">
+              <div className="bg-white border border-ui-card-border rounded-xl p-6 shadow-2xs space-y-5 transition-all">
                 <div className="border-b border-neutral-100 pb-3.5 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-lg bg-amber-700 text-white flex items-center justify-center shrink-0 shadow-2xs">
@@ -550,7 +550,7 @@ export const AdminSettings = () => {
               {/* ─────────────────────────────────────────────────────────────
                   CARD 2B: CASH ON DELIVERY CHARGE
                   ───────────────────────────────────────────────────────────── */}
-              <div className="bg-white border border-neutral-200/90 rounded-2xl p-6 shadow-2xs space-y-5 transition-all">
+              <div className="bg-white border border-ui-card-border rounded-xl p-6 shadow-2xs space-y-5 transition-all">
                 <div className="border-b border-neutral-100 pb-3.5 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-lg bg-sky-800 text-white flex items-center justify-center shrink-0 shadow-2xs">
@@ -646,7 +646,7 @@ export const AdminSettings = () => {
               {/* ─────────────────────────────────────────────────────────────
                   CARD 3: GLOBAL STOREFRONT PARAMETERS
                   ───────────────────────────────────────────────────────────── */}
-              <div className="bg-white border border-neutral-200/90 rounded-2xl p-6 shadow-2xs space-y-4">
+              <div className="bg-white border border-ui-card-border rounded-xl p-6 shadow-2xs space-y-4">
                 <h3 className="text-sm font-admin font-bold text-brand-dark uppercase tracking-wider border-b border-neutral-100 pb-3 flex items-center gap-2">
                   <Sliders className="w-4 h-4 text-neutral-500" />
                   <span>Storefront &amp; Operational Settings</span>
@@ -745,7 +745,7 @@ export const AdminSettings = () => {
                 </p>
 
                 {/* Simulator Inputs */}
-                <div className="space-y-3 bg-white p-4 rounded-xl border border-neutral-200/80 shadow-2xs">
+                <div className="space-y-3 bg-white p-4 rounded-lg border border-ui-inner-border shadow-2xs">
                   <div>
                     <label className="block text-[11px] font-semibold text-neutral-700 uppercase tracking-wider mb-1">
                       Sample Order Subtotal ({settings.currency_symbol || '₹'})
@@ -822,7 +822,7 @@ export const AdminSettings = () => {
                 </div>
 
                 {/* Calculation Breakdown Receipt */}
-                <div className="bg-white p-4 rounded-xl border border-neutral-200/90 shadow-2xs space-y-2.5 text-xs font-mono">
+                <div className="bg-white p-4 rounded-lg border border-ui-inner-border shadow-2xs space-y-2.5 text-xs font-mono">
                   <div className="flex justify-between items-center text-neutral-600">
                     <span className="font-sans uppercase text-[11px] tracking-wider">Subtotal</span>
                     <span className="font-bold text-neutral-900">{formatCurrency(simSubtotal)}</span>
@@ -875,7 +875,7 @@ export const AdminSettings = () => {
               </div>
 
               {/* Action Buttons Box */}
-              <div className="bg-white border border-neutral-200/90 rounded-2xl p-5 shadow-2xs space-y-3">
+              <div className="bg-white border border-ui-card-border rounded-xl p-5 shadow-2xs space-y-3">
                 {hasChanges && (
                   <div className="text-xs text-amber-800 bg-amber-50 p-3 rounded-xl border border-amber-200 flex items-center justify-between animate-in fade-in">
                     <div className="flex items-center gap-2">
@@ -924,7 +924,7 @@ export const AdminSettings = () => {
               </div>
 
               {/* Cookie Settings Card */}
-              <div className="bg-white border border-neutral-200/90 rounded-2xl p-6 shadow-2xs space-y-4">
+              <div className="bg-white border border-ui-card-border rounded-xl p-6 shadow-2xs space-y-4">
                 <div className="border-b border-neutral-100 pb-3.5 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-lg bg-neutral-900 text-white flex items-center justify-center shrink-0">

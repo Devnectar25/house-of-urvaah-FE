@@ -583,13 +583,13 @@ export const UpdateRefundModal = ({
       }}
     >
       <div
-        className="bg-white rounded-2xl max-w-[900px] w-full shadow-2xl border border-neutral-200 relative max-h-[85vh] sm:max-h-[88vh] flex flex-col overflow-hidden"
+        className="bg-white rounded-xl max-w-[900px] w-full shadow-2xl border border-ui-card-border relative max-h-[85vh] sm:max-h-[88vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ========================================================================= */}
         {/* FIXED HEADER                                                              */}
         {/* ========================================================================= */}
-        <div className="px-6 py-4.5 sm:px-7 sm:py-5 border-b border-neutral-100 flex items-start justify-between bg-white shrink-0">
+        <div className="px-6 py-4.5 sm:px-7 sm:py-5 border-b border-neutral-200/80 flex items-start justify-between bg-brand-powder-blue-tint shrink-0">
           <div className="flex items-start gap-3.5 min-w-0 pr-4">
             <div className="w-10 h-10 rounded-xl bg-brand-dark text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
               <RotateCcw className="w-5 h-5 text-white" />
@@ -695,7 +695,7 @@ export const UpdateRefundModal = ({
           {/* ======================================================================= */}
           {/* SECTION 1 — REFUND SUMMARY (Amount Editable)                            */}
           {/* ======================================================================= */}
-          <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-4 sm:p-5 shadow-2xs">
+          <div className="bg-white border border-ui-inner-border rounded-lg p-4 sm:p-5 shadow-2xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
               {/* Left Column: Editable Amount To Refund */}
               <div className="space-y-1.5">
@@ -772,7 +772,7 @@ export const UpdateRefundModal = ({
           {/* ======================================================================= */}
           {/* SECTION 2 — RETURN REQUEST DETAILS & ITEMS REQUESTED                    */}
           {/* ======================================================================= */}
-          <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
+          <div className="bg-white border border-ui-inner-border rounded-lg p-4 sm:p-5 shadow-2xs space-y-4">
             {/* Header: RETURN REQUEST DETAILS */}
             <div className="text-xs font-semibold text-brand-dark uppercase tracking-wider font-admin border-b border-neutral-200/60 pb-2.5 flex items-center gap-2">
               <RotateCcw className="w-3.5 h-3.5 text-neutral-500" />
@@ -953,7 +953,7 @@ export const UpdateRefundModal = ({
           {/* ======================================================================= */}
           {/* SECTION 3 — PAYOUT DETAILS (Read-Only with Copy Options)                */}
           {/* ======================================================================= */}
-          <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3.5">
+          <div className="bg-white border border-ui-inner-border rounded-lg p-4 sm:p-5 shadow-2xs space-y-3.5">
             {/* Payout Header Bar: Title + Order Reference + Method + Date + Verify Status */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-200/60 pb-2.5">
               <div className="flex items-center gap-2">
@@ -1412,7 +1412,7 @@ export const UpdateRefundModal = ({
           {/* ======================================================================= */}
           {/* SECTION 6 — NOTIFY CUSTOMER (Editable Checkbox)                         */}
           {/* ======================================================================= */}
-          <div className="p-3.5 bg-surface-paper border border-neutral-200/80 rounded-xl flex items-start gap-3">
+          <div className="p-3.5 bg-white border border-ui-inner-border rounded-lg flex items-start gap-3">
             <input
               type="checkbox"
               id="notify-customer-checkbox"
@@ -1435,13 +1435,13 @@ export const UpdateRefundModal = ({
         {/* ========================================================================= */}
         {/* FIXED FOOTER (Single Cancel & Save Changes)                               */}
         {/* ========================================================================= */}
-        <div className="px-6 py-4 sm:px-7 border-t border-neutral-200 bg-neutral-50/90 flex items-center justify-end gap-3 shrink-0 font-admin">
+        <div className="px-6 py-4 sm:px-7 border-t border-neutral-200/80 bg-brand-powder-blue-tint flex items-center justify-end gap-3 shrink-0 font-admin">
           {/* 1. Cancel Button */}
           <button
             type="button"
             onClick={handleAttemptClose}
             disabled={submitting}
-            className="px-5 py-2.5 h-10 border border-neutral-300 text-neutral-700 hover:bg-neutral-100 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50 flex items-center justify-center"
+            className="no-global-hover px-5 py-2.5 h-10 bg-white border border-neutral-300 text-neutral-700 hover:bg-brand-powder-blue-soft hover:text-ui-nav-active hover:border-ui-selected rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50 flex items-center justify-center"
           >
             Cancel
           </button>

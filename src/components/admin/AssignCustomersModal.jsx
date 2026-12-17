@@ -555,7 +555,7 @@ export const AssignCustomersModal = ({ isOpen, onClose, coupon, onAssignmentUpda
                                 Assigned
                               </span>
                             ) : isSelected ? (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-brand-dark bg-brand-sand px-2 py-0.5 rounded-full border border-neutral-300">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-ui-nav-active bg-brand-powder-blue-tint px-2 py-0.5 rounded-full border border-ui-selected/50">
                                 Selected
                               </span>
                             ) : (

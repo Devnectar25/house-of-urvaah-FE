@@ -252,7 +252,7 @@ export const AdminReviews = () => {
 
       {/* Metric Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-white border border-neutral-200/90 rounded-xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold font-sans">
               Total Reviews
@@ -266,7 +266,7 @@ export const AdminReviews = () => {
           </div>
         </div>
 
-        <div className="bg-white border border-neutral-200/90 rounded-xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold font-sans">
               Average Rating
@@ -281,7 +281,7 @@ export const AdminReviews = () => {
           </div>
         </div>
 
-        <div className="bg-white border border-neutral-200/90 rounded-xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold font-sans">
               5-Star Feedback
@@ -295,7 +295,7 @@ export const AdminReviews = () => {
           </div>
         </div>
 
-        <div className="bg-white border border-neutral-200/90 rounded-xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold font-sans">
               Critical (1-2★)
@@ -311,7 +311,7 @@ export const AdminReviews = () => {
       </div>
 
       {/* Filter Row */}
-      <div className="bg-white border border-neutral-200/80 rounded-xl p-4 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
           <input
@@ -346,7 +346,7 @@ export const AdminReviews = () => {
       </div>
 
       {/* Table Container */}
-      <div className="bg-white border border-neutral-200/80 rounded-xl shadow-2xs overflow-hidden">
+      <div className="bg-white border border-ui-card-border rounded-xl shadow-2xs overflow-hidden">
         <div className="px-6 py-4 border-b border-neutral-200/80 flex items-center justify-between bg-neutral-50/50">
           <h2 className="text-xs font-semibold tracking-wider text-brand-dark uppercase">
             Product Feedback <span className="ml-1 px-2 py-0.5 bg-neutral-200/60 rounded-full text-neutral-700 text-[11px]">{totalFiltered}</span>

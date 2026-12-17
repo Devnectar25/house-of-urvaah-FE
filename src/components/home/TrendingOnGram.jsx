@@ -433,6 +433,7 @@ const VideoCard = ({ item, isActive, isMobile, isSectionInView, onOpenLook, onEn
 // Shop The Look Modal (Full Video & Shoppable Look Experience)
 const ShopTheLookModal = ({ look, currentIndex, totalLooks, onClose, onPrev, onNext }) => {
   const modalVideoRef = useRef(null);
+  const sizeSectionRef = useRef(null);
   const [selectedImage, setSelectedImage] = useState(look.product.image);
   const [selectedImgIndex, setSelectedImgIndex] = useState(0);
   const [isAdded, setIsAdded] = useState(false);
@@ -581,6 +582,7 @@ const ShopTheLookModal = ({ look, currentIndex, totalLooks, onClose, onPrev, onN
     if (e) e.stopPropagation();
     if (!selectedSize) {
       setSizeError('Please select a size.');
+      sizeSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
 
@@ -943,7 +945,7 @@ const ShopTheLookModal = ({ look, currentIndex, totalLooks, onClose, onPrev, onN
               </div>
 
               {/* Size Selection */}
-              <div className="pt-2 border-t border-neutral-100">
+              <div ref={sizeSectionRef} className="pt-2 border-t border-neutral-100">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[11px] font-semibold text-neutral-800 uppercase tracking-wider font-sans">
                     Size:{' '}
