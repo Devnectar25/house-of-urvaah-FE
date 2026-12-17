@@ -382,7 +382,7 @@ export const AdminDashboard = () => {
                 <div
                   key={card.id}
                   onClick={isCustomerCard ? () => setIsUsersModalOpen(true) : undefined}
-                  className={`bg-white border border-neutral-200/90 rounded-xl p-3.5 sm:p-4 shadow-2xs hover:border-neutral-300 hover:shadow-xs transition-all flex flex-col justify-between group ${
+                  className={`bg-white border border-ui-card-border rounded-xl p-3.5 sm:p-4 shadow-2xs hover:border-ui-accent-border hover:bg-brand-powder-blue-soft/50 hover:shadow-xs transition-all flex flex-col justify-between group ${
                     isCustomerCard ? 'cursor-pointer' : ''
                   }`}
                 >
@@ -451,17 +451,17 @@ export const AdminDashboard = () => {
                 <Link
                   key={idx}
                   to={action.link}
-                  className="bg-white border border-neutral-200/90 rounded-xl p-5 shadow-2xs hover:border-brand-dark/50 hover:bg-brand-sand/40 hover:shadow-xs transition-all group flex items-start gap-4"
+                  className="bg-white border border-ui-card-border rounded-xl p-5 shadow-2xs hover:border-ui-accent-border hover:bg-brand-powder-blue-soft hover:shadow-xs transition-all group flex items-start gap-4"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-neutral-100 text-neutral-700 flex items-center justify-center shrink-0 group-hover:bg-brand-dark group-hover:text-white transition-colors shadow-2xs">
+                  <div className="w-10 h-10 rounded-xl bg-brand-powder-blue-soft text-ui-nav-active flex items-center justify-center shrink-0 group-hover:bg-ui-nav-active group-hover:text-white transition-colors shadow-2xs">
                     <Icon className="w-5 h-5 stroke-[1.75]" />
                   </div>
                   <div className="flex-1 min-w-0 font-sans">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-xs sm:text-[13px] font-bold text-brand-dark font-admin uppercase tracking-wider group-hover:text-brand-dark transition-colors truncate">
+                      <h3 className="text-xs sm:text-[13px] font-bold text-brand-dark font-admin uppercase tracking-wider group-hover:text-ui-nav-active transition-colors truncate">
                         {action.title}
                       </h3>
-                      <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-brand-dark group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
+                      <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-ui-nav-active group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
                     </div>
                     <p className="text-[11px] text-neutral-500 mt-1 line-clamp-2 leading-relaxed">
                       {action.description}

@@ -236,7 +236,7 @@ export const AdminCategories = () => {
           }}
         >
           <div
-            className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-neutral-200 p-6 text-center space-y-4 overscroll-contain"
+            className="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden border border-ui-card-border p-6 text-center space-y-4 overscroll-contain"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
@@ -308,7 +308,7 @@ export const AdminCategories = () => {
       />
 
       {/* Search & Filter Row */}
-      <div className="bg-white border border-neutral-200/80 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         {/* Search Input */}
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
@@ -317,7 +317,7 @@ export const AdminCategories = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search categories by name..."
-            className="w-full pl-9 pr-4 py-2 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-sans text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all"
+            className="w-full pl-9 pr-4 py-2 bg-white border border-ui-inner-border rounded-lg text-xs font-sans text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus transition-all"
           />
           {searchQuery && (
             <button
@@ -343,7 +343,7 @@ export const AdminCategories = () => {
       </div>
 
       {/* Main Table Container */}
-      <div className="bg-white border border-neutral-200/80 rounded-xl shadow-sm overflow-hidden">
+      <div className="bg-white border border-ui-card-border rounded-xl shadow-sm overflow-hidden">
         {/* Table Subheader Count */}
         <div className="px-6 py-4 border-b border-neutral-200/80 flex items-center justify-between bg-neutral-50/50">
           <h2 className="text-base font-semibold tracking-wider text-brand-dark uppercase flex items-center gap-2">

@@ -353,7 +353,7 @@ export const AdminLeads = () => {
       {/* Metric Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {/* Total Leads */}
-        <div className="bg-white border border-neutral-200/90 rounded-xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold font-sans">
               Total Leads
@@ -368,7 +368,7 @@ export const AdminLeads = () => {
         </div>
 
         {/* New Leads */}
-        <div className="bg-white border border-neutral-200/90 rounded-xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold font-sans">
               New / Unread
@@ -383,7 +383,7 @@ export const AdminLeads = () => {
         </div>
 
         {/* Contacted */}
-        <div className="bg-white border border-neutral-200/90 rounded-xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold font-sans">
               Contacted
@@ -398,7 +398,7 @@ export const AdminLeads = () => {
         </div>
 
         {/* Resolved */}
-        <div className="bg-white border border-neutral-200/90 rounded-xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold font-sans">
               Resolved
@@ -414,7 +414,7 @@ export const AdminLeads = () => {
       </div>
 
       {/* Main Leads Table Card */}
-      <div className="bg-white border border-neutral-200/90 rounded-2xl shadow-2xs overflow-hidden">
+      <div className="bg-white border border-ui-card-border rounded-xl shadow-2xs overflow-hidden">
         {/* Card Filter Bar */}
         <div className="p-4 sm:p-5 border-b border-neutral-200/80 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-neutral-50/40">
           <div className="flex items-center gap-2">
@@ -435,7 +435,7 @@ export const AdminLeads = () => {
                 placeholder="Search by name, email, phone, topic..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-9 py-2 bg-white border border-neutral-200 rounded-xl text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all"
+                className="w-full pl-9 pr-9 py-2 bg-white border border-ui-inner-border rounded-lg text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all"
               />
               {searchQuery && (
                 <button
@@ -453,7 +453,7 @@ export const AdminLeads = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="bg-white border border-neutral-200 rounded-xl px-3 py-2 text-xs font-medium text-neutral-800 outline-none focus:border-ui-focus transition-colors cursor-pointer"
+              className="bg-white border border-ui-inner-border rounded-lg px-3 py-2 text-xs font-medium text-neutral-800 outline-none focus:border-ui-focus transition-colors cursor-pointer"
             >
               <option value="all">All Statuses</option>
               <option value="new">New / Unread</option>
@@ -538,7 +538,7 @@ export const AdminLeads = () => {
                     {/* Client Name */}
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-brand-sand text-brand-dark font-bold font-admin flex items-center justify-center uppercase text-xs shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-brand-powder-blue-tint text-ui-nav-active font-bold font-admin flex items-center justify-center uppercase text-xs shrink-0">
                           {(lead.name || 'C').charAt(0)}
                         </div>
                         <div>
@@ -756,7 +756,7 @@ export const AdminLeads = () => {
             {/* Modal Header */}
             <div className="px-6 py-4.5 border-b border-neutral-200/80 flex items-center justify-between bg-neutral-50/50">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-brand-sand text-brand-dark font-bold font-admin flex items-center justify-center text-sm">
+                <div className="w-9 h-9 rounded-full bg-brand-powder-blue-tint text-ui-nav-active font-bold font-admin flex items-center justify-center text-sm">
                   {(selectedLead.name || 'C').charAt(0)}
                 </div>
                 <div>

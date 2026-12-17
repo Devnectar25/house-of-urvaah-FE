@@ -387,7 +387,7 @@ export const AuthModal = () => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 20 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-full max-w-md bg-white border border-neutral-200 shadow-2xl overflow-hidden my-auto transition-all duration-300"
+          className="relative z-10 w-full max-w-md bg-white border border-ui-card-border shadow-2xl overflow-hidden my-auto transition-all duration-300"
         >
           {/* Header Bar */}
           <div className="relative py-7 px-6 sm:py-8 border-b border-neutral-100 flex items-center justify-center bg-brand-powder-blue-soft">

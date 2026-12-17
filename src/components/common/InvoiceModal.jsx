@@ -582,22 +582,22 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
       `}</style>
 
       <div
-        className="invoice-modal-dialog relative w-full max-w-4xl bg-neutral-100 rounded-2xl shadow-2xl border border-neutral-200 overflow-hidden my-auto max-h-[92vh] flex flex-col invoice-font-roboto"
+        className="invoice-modal-dialog relative w-full max-w-4xl bg-white rounded-xl shadow-2xl border border-ui-card-border overflow-hidden my-auto max-h-[92vh] flex flex-col invoice-font-roboto"
         style={{ fontFamily: "'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" }}
         onClick={(e) => e.stopPropagation()}
       >
         
         {/* Top Control Bar */}
-        <div className="invoice-modal-control-bar bg-neutral-900 text-white px-5 py-3.5 flex items-center justify-between gap-4 border-b border-neutral-800 shrink-0">
+        <div className="invoice-modal-control-bar bg-brand-powder-blue-tint text-brand-dark px-5 py-3.5 flex items-center justify-between gap-4 border-b border-ui-card-border shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-xs">
+            <div className="w-8 h-8 rounded-full bg-brand-dark border border-brand-dark flex items-center justify-center text-white font-bold text-xs">
               U
             </div>
             <div>
-              <h3 className="text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-white truncate">
+              <h3 className="text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-brand-dark truncate">
                 House of Urvaah &bull; Official Tax Invoice
               </h3>
-              <p className="text-[10px] text-neutral-400 tracking-wider">
+              <p className="text-[10px] text-ui-nav-active tracking-wider font-medium">
                 {invoiceData?.invoiceNumber
                   ? `Invoice #${invoiceData.invoiceNumber} • Order #${invoiceData?.orderNumber || targetId}`
                   : `Order #${invoiceData?.orderNumber || targetId}`}
@@ -610,7 +610,7 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
               type="button"
               onClick={handlePrint}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-medium transition cursor-pointer border border-neutral-700 disabled:opacity-50"
+              className="no-global-hover inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-brand-powder-blue-soft text-neutral-800 text-xs font-medium transition cursor-pointer border border-ui-inner-border hover:border-ui-accent-border disabled:opacity-50"
               title="Print Invoice directly to printer or save as PDF"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -621,7 +621,7 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
               type="button"
               onClick={handleDownloadPdf}
               disabled={loading || downloadingPdf}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gilt-muted hover:bg-gilt-antique text-neutral-950 text-xs font-bold transition cursor-pointer disabled:opacity-50 shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-dark hover:bg-black text-white text-xs font-bold transition cursor-pointer disabled:opacity-50 shadow-xs"
               title="Download vector PDF file"
             >
               {downloadingPdf ? (
@@ -635,7 +635,7 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
             <button
               type="button"
               onClick={handleOpenNewWindow}
-              className="p-1.5 text-neutral-400 hover:text-white rounded-lg hover:bg-neutral-800 transition"
+              className="no-global-hover p-1.5 text-neutral-600 hover:text-brand-dark rounded-lg hover:bg-white/80 transition cursor-pointer"
               title="Open full page invoice"
             >
               <ExternalLink className="w-4 h-4" />
@@ -647,7 +647,7 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
                 e.stopPropagation();
                 onClose?.();
               }}
-              className="p-1.5 text-neutral-400 hover:text-white rounded-lg hover:bg-neutral-800 transition ml-1"
+              className="no-global-hover p-1.5 text-neutral-600 hover:text-brand-dark rounded-lg hover:bg-white/80 transition ml-1 cursor-pointer"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
@@ -657,7 +657,7 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
 
         {/* Scrollable Document Container */}
         <div
-          className="invoice-modal-scroll overflow-y-auto no-scrollbar scrollbar-none p-4 sm:p-8 bg-surface-oat flex justify-center"
+          className="invoice-modal-scroll overflow-y-auto no-scrollbar scrollbar-none p-4 sm:p-8 bg-brand-powder-blue-soft flex justify-center"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {loading ? (
@@ -685,15 +685,15 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
             <div
               id="urvaah-invoice-print-area"
               ref={printAreaRef}
-              className="w-full max-w-[840px] bg-white border border-line-taupe p-6 sm:p-12 rounded-sm shadow-xl text-neutral-900 text-xs relative"
+              className="w-full max-w-[840px] bg-white border border-ui-card-border p-6 sm:p-12 rounded-xl shadow-xl text-neutral-900 text-xs relative"
               style={{
                 fontFamily: "'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif",
                 boxShadow: '0 12px 40px rgba(0,0,0,0.06)'
               }}
             >
-              {/* Inner Gold Filigree Border Accent */}
+              {/* Inner Accent Border */}
               <div
-                className="invoice-gold-border absolute inset-2 pointer-events-none rounded-xs border border-gilt-muted/30"
+                className="invoice-gold-border absolute inset-2 pointer-events-none rounded-lg border border-ui-accent-border/60"
                 style={{ zIndex: 1 }}
               />
 
@@ -708,7 +708,7 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
                       e.target.style.display = 'none';
                     }}
                   />
-                  <p className="text-[9px] sm:text-[10px] tracking-[0.28em] text-gilt-bronze uppercase font-semibold">
+                  <p className="text-[9px] sm:text-[10px] tracking-[0.28em] text-ui-nav-active uppercase font-semibold">
                     Haute Couture &bull; Luxury Pret Store &bull; New Delhi
                   </p>
                 </div>
@@ -724,9 +724,9 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
               </div>
 
               {/* Metadata Banner Strip */}
-              <div className="invoice-meta-banner grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 bg-surface-pearl border border-line-light rounded-md p-4 my-6 relative z-10">
+              <div className="invoice-meta-banner grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 bg-brand-powder-blue-soft/80 border border-ui-inner-border rounded-lg p-4 my-6 relative z-10">
                 <div>
-                  <span className="text-[9px] font-bold uppercase tracking-widest text-gilt-bronze block">
+                  <span className="text-[9px] font-bold uppercase tracking-widest text-ui-nav-active block">
                     Invoice No.
                   </span>
                   <span className="font-bold text-xs sm:text-[13px] text-neutral-950 block mt-1">
@@ -734,7 +734,7 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
                   </span>
                 </div>
                 <div>
-                  <span className="text-[9px] font-bold uppercase tracking-widest text-gilt-bronze block">
+                  <span className="text-[9px] font-bold uppercase tracking-widest text-ui-nav-active block">
                     Order Number
                   </span>
                   <span className="font-bold text-xs sm:text-[13px] text-neutral-950 block mt-1">
@@ -742,15 +742,15 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
                   </span>
                 </div>
                 <div>
-                  <span className="text-[9px] font-bold uppercase tracking-widest text-gilt-bronze block">
+                  <span className="text-[9px] font-bold uppercase tracking-widest text-ui-nav-active block">
                     Client / Patron
                   </span>
-                  <span className="font-bold text-xs sm:text-[13px] text-gilt-bronze block mt-1 truncate">
+                  <span className="font-bold text-xs sm:text-[13px] text-ui-nav-active block mt-1 truncate">
                     {invoiceData?.userName || 'Valued Client'}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[9px] font-bold uppercase tracking-widest text-gilt-bronze block">
+                  <span className="text-[9px] font-bold uppercase tracking-widest text-ui-nav-active block">
                     Date of Issue
                   </span>
                   <span className="font-bold text-xs sm:text-[13px] text-neutral-950 block mt-1">
@@ -758,7 +758,7 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
                   </span>
                 </div>
                 <div>
-                  <span className="text-[9px] font-bold uppercase tracking-widest text-gilt-bronze block">
+                  <span className="text-[9px] font-bold uppercase tracking-widest text-ui-nav-active block">
                     Place of Supply
                   </span>
                   <span className="font-bold text-xs sm:text-[13px] text-neutral-950 block mt-1">
@@ -769,8 +769,8 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
 
               {/* Dossier: Store Details vs Customer Details */}
               <div className="invoice-dossier-grid grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6 relative z-10">
-                <div className="border border-line-light rounded-md p-4 sm:p-5 bg-surface-chalk">
-                  <div className="text-[9.5px] font-bold tracking-widest uppercase text-gilt-bronze pb-2 mb-2.5 border-b border-line-soft flex justify-between">
+                <div className="border border-ui-inner-border rounded-lg p-4 sm:p-5 bg-white">
+                  <div className="text-[9.5px] font-bold tracking-widest uppercase text-ui-nav-active pb-2 mb-2.5 border-b border-neutral-200 flex justify-between">
                     <span>Sold By &bull; Registered Store</span>
                     <span>Customer Care</span>
                   </div>
@@ -783,8 +783,8 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
                   </div>
                 </div>
 
-                <div className="border border-line-light rounded-md p-4 sm:p-5 bg-surface-chalk">
-                  <div className="text-[9.5px] font-bold tracking-widest uppercase text-gilt-bronze pb-2 mb-2.5 border-b border-line-soft flex justify-between">
+                <div className="border border-ui-inner-border rounded-lg p-4 sm:p-5 bg-white">
+                  <div className="text-[9.5px] font-bold tracking-widest uppercase text-ui-nav-active pb-2 mb-2.5 border-b border-neutral-200 flex justify-between">
                     <span>Billed &amp; Shipped To &bull; Client</span>
                     <span>Order Dispatch</span>
                   </div>
@@ -812,10 +812,10 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
               </div>
 
               {/* Garment Line Items Table */}
-              <div className="invoice-items-table border border-brand-charcoal rounded-md overflow-hidden mb-6 relative z-10 shadow-xs">
+              <div className="invoice-items-table border border-ui-card-border rounded-lg overflow-hidden mb-6 relative z-10 shadow-xs">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-brand-charcoal text-surface-alabaster text-[9.5px] tracking-widest uppercase font-bold">
+                    <tr className="bg-brand-dark text-white text-[9.5px] tracking-widest uppercase font-bold">
                       <th className="py-3 px-4 text-center w-10">#</th>
                       <th className="py-3 px-4">Couture Item Description</th>
                       <th className="py-3 px-4 text-center w-28">Size / Specs</th>
@@ -824,10 +824,10 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
                       <th className="py-3 px-4 text-right w-32">Total</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-line-light text-xs">
+                  <tbody className="divide-y divide-neutral-200 text-xs">
                     {invoiceData?.items?.map((item, idx) => (
-                      <tr key={item.index} className={idx % 2 === 1 ? 'bg-surface-pearl' : 'bg-white'}>
-                        <td className="py-3.5 px-4 text-center font-bold text-gilt-bronze">
+                      <tr key={item.index} className={idx % 2 === 1 ? 'bg-brand-powder-blue-soft/50' : 'bg-white'}>
+                        <td className="py-3.5 px-4 text-center font-bold text-ui-nav-active">
                           {item.index}
                         </td>
                         <td className="py-3.5 px-4">
@@ -864,8 +864,8 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
                 {/* Left Column (7 cols): In Words & Bank Details */}
                 <div className="sm:col-span-7 space-y-4">
                   {/* Amount in words */}
-                  <div className="bg-surface-pearl border border-line-light border-l-4 border-l-gilt-muted rounded-md p-4">
-                    <span className="text-[8.5px] font-bold uppercase tracking-widest text-gilt-bronze block mb-1">
+                  <div className="bg-brand-powder-blue-soft/70 border border-ui-inner-border border-l-4 border-l-ui-accent-border rounded-lg p-4">
+                    <span className="text-[8.5px] font-bold uppercase tracking-widest text-ui-nav-active block mb-1">
                       Amount Chargeable (in words)
                     </span>
                     <span className="italic font-semibold text-neutral-950 text-xs sm:text-[13px] leading-relaxed block">
@@ -874,8 +874,8 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
                   </div>
 
                   {/* Bank Details */}
-                  <div className="border border-dashed border-line-stone rounded-md p-3.5 bg-surface-chalk text-[10px] text-neutral-600 leading-relaxed">
-                    <span className="font-bold uppercase tracking-widest text-gilt-bronze block mb-1">
+                  <div className="border border-dashed border-ui-inner-border rounded-lg p-3.5 bg-white text-[10px] text-neutral-600 leading-relaxed">
+                    <span className="font-bold uppercase tracking-widest text-ui-nav-active block mb-1">
                       Store Remittance &amp; Audit Reference
                     </span>
                     Beneficiary: <strong>HOUSE OF URVAAH PRIVATE LIMITED</strong> &bull; Bank: HDFC Bank Ltd<br />
@@ -885,18 +885,18 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
 
                 {/* Right Column (5 cols): Itemized Charges & Grand Total */}
                 <div className="sm:col-span-5">
-                  <div className="border border-line-light rounded-md overflow-hidden bg-white shadow-xs">
-                    <div className="divide-y divide-line-faint text-xs">
+                  <div className="border border-ui-inner-border rounded-lg overflow-hidden bg-white shadow-xs">
+                    <div className="divide-y divide-neutral-200 text-xs">
                       <div className="flex justify-between p-3 text-neutral-700">
                         <span>Gross Subtotal</span>
                         <span className="font-bold text-neutral-900">₹{Number(invoiceData?.subtotal || 0).toLocaleString('en-IN')}</span>
                       </div>
 
                       {invoiceData?.hasDiscount && (
-                        <div className="flex justify-between p-3 bg-surface-cream text-amber-900">
+                        <div className="flex justify-between p-3 bg-brand-powder-blue-soft text-ui-nav-active">
                           <div>
                             <span className="font-bold block">{invoiceData?.discountLabel}</span>
-                            <span className="text-[8.5px] uppercase tracking-wider text-amber-700">Coupon: {invoiceData?.couponCode}</span>
+                            <span className="text-[8.5px] uppercase tracking-wider text-ui-nav-active">Coupon: {invoiceData?.couponCode}</span>
                           </div>
                           <span className="font-bold">-₹{Number(invoiceData?.discountAmount || 0).toLocaleString('en-IN')}</span>
                         </div>
@@ -912,10 +912,10 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
                         <span className="font-bold text-neutral-900">₹{Number(invoiceData?.taxAmount || 0).toLocaleString('en-IN')}</span>
                       </div>
 
-                      {/* Grand Total Luxury Obsidian Card */}
-                      <div className="bg-brand-charcoal text-white p-4 flex items-center justify-between">
+                      {/* Grand Total Card */}
+                      <div className="bg-brand-dark text-white p-4 flex items-center justify-between">
                         <div>
-                          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-gilt-sand block">
+                          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-powder-blue block">
                             Grand Total
                           </span>
                           <span className="text-[8px] uppercase tracking-wider text-neutral-400 block mt-0.5">
@@ -932,9 +932,9 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
               </div>
 
               {/* Digital Seal & Authorized Signatory Block */}
-              <div className="invoice-signature-block grid grid-cols-1 sm:grid-cols-2 gap-5 pt-6 border-t border-line-light items-center relative z-10">
+              <div className="invoice-signature-block grid grid-cols-1 sm:grid-cols-2 gap-5 pt-6 border-t border-ui-inner-border items-center relative z-10">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-full border-2 border-gilt-muted flex items-center justify-center font-bold text-gilt-bronze text-base shrink-0 bg-surface-pearl shadow-xs">
+                  <div className="w-11 h-11 rounded-full border-2 border-ui-accent-border flex items-center justify-center font-bold text-ui-nav-active text-base shrink-0 bg-brand-powder-blue-soft shadow-xs">
                     U
                   </div>
                   <div className="text-[10px] text-neutral-600 leading-snug">
@@ -946,13 +946,13 @@ export const InvoiceModal = ({ isOpen, onClose, order, orderId }) => {
                 </div>
 
                 <div className="sm:text-right">
-                  <span className="text-[9px] uppercase tracking-widest text-gilt-bronze font-semibold block mb-0.5">
+                  <span className="text-[9px] uppercase tracking-widest text-ui-nav-active font-semibold block mb-0.5">
                     For House of Urvaah Private Limited
                   </span>
                   <div className="italic font-semibold text-lg sm:text-xl text-neutral-950 leading-tight">
                     House of Urvaah
                   </div>
-                  <span className="text-[8.5px] uppercase tracking-widest text-neutral-500 font-bold border-t border-line-stone pt-1 inline-block mt-1">
+                  <span className="text-[8.5px] uppercase tracking-widest text-neutral-500 font-bold border-t border-ui-inner-border pt-1 inline-block mt-1">
                     Authorized Signatory &bull; {invoiceData?.authSignatoryDate}
                   </span>
                 </div>

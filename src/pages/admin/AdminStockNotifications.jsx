@@ -347,7 +347,7 @@ export const AdminStockNotifications = () => {
       {/* KPI Metrics Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
         {/* Card 1: Total Subscriptions */}
-        <div className="bg-white border border-neutral-200 rounded-2xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="flex items-center justify-between text-neutral-500 mb-2">
             <span className="text-[11px] font-bold tracking-wider uppercase">Total Waitlist</span>
             <Bell className="w-4 h-4 text-neutral-400" />
@@ -359,7 +359,7 @@ export const AdminStockNotifications = () => {
         </div>
 
         {/* Card 2: Active Waitlist */}
-        <div className="bg-white border border-neutral-200 rounded-2xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="flex items-center justify-between text-emerald-700 mb-2">
             <span className="text-[11px] font-bold tracking-wider uppercase">Awaiting Stock</span>
             <Clock className="w-4 h-4 text-emerald-600" />
@@ -371,7 +371,7 @@ export const AdminStockNotifications = () => {
         </div>
 
         {/* Card 3: Notifications Sent */}
-        <div className="bg-white border border-neutral-200 rounded-2xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="flex items-center justify-between text-blue-700 mb-2">
             <span className="text-[11px] font-bold tracking-wider uppercase">Alerts Dispatched</span>
             <CheckCircle2 className="w-4 h-4 text-blue-600" />
@@ -383,7 +383,7 @@ export const AdminStockNotifications = () => {
         </div>
 
         {/* Card 4: Failed Jobs */}
-        <div className="bg-white border border-neutral-200 rounded-2xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="flex items-center justify-between text-rose-700 mb-2">
             <span className="text-[11px] font-bold tracking-wider uppercase">Failed Deliveries</span>
             <AlertCircle className="w-4 h-4 text-rose-600" />
@@ -395,7 +395,7 @@ export const AdminStockNotifications = () => {
         </div>
 
         {/* Card 5: Highest Demand Item */}
-        <div className="bg-white border border-neutral-200 rounded-2xl p-4 shadow-2xs col-span-2 lg:col-span-1">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs col-span-2 lg:col-span-1">
           <div className="flex items-center justify-between text-amber-700 mb-2">
             <span className="text-[11px] font-bold tracking-wider uppercase">Top Desired Piece</span>
             <TrendingUp className="w-4 h-4 text-amber-600" />
@@ -423,7 +423,7 @@ export const AdminStockNotifications = () => {
             {metrics.topDemandProducts.map((p) => (
               <div
                 key={p.productId}
-                className="bg-white border border-neutral-200 rounded-xl p-2.5 flex items-center gap-2.5 shadow-2xs"
+                className="bg-white border border-ui-inner-border rounded-lg p-2.5 flex items-center gap-2.5 shadow-2xs"
               >
                 {p.imageUrl ? (
                   <img
@@ -454,7 +454,7 @@ export const AdminStockNotifications = () => {
       )}
 
       {/* Filters & Search Toolbar */}
-      <div className="bg-white border border-neutral-200 rounded-2xl p-4 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
         {/* Search */}
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -506,7 +506,7 @@ export const AdminStockNotifications = () => {
       </div>
 
       {/* Subscriptions Table */}
-      <div className="bg-white border border-neutral-200 rounded-2xl shadow-2xs overflow-hidden">
+      <div className="bg-white border border-ui-card-border rounded-xl shadow-2xs overflow-hidden">
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
             <Loader2 className="w-7 h-7 text-neutral-500 animate-spin" />
@@ -768,7 +768,7 @@ export const AdminStockNotifications = () => {
       {/* Test Restock Modal */}
       {isTestModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-neutral-200">
+          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-ui-card-border">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-base font-bold text-neutral-900 flex items-center gap-2">
                 <Play className="w-4 h-4 text-emerald-600" />

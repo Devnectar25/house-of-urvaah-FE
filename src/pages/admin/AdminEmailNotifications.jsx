@@ -230,21 +230,22 @@ export const AdminEmailNotifications = () => {
       <AdminPageHeader
         title="Email Notifications"
         description="Monitor, audit, and safely retry strictly separated Order Confirmation, Payment Status, and Invoice delivery workflows."
-      >
-        <button
-          onClick={handleRefresh}
-          disabled={refreshing}
-          className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium tracking-wider uppercase bg-white border border-neutral-300 text-neutral-700 hover:bg-neutral-50 transition-colors rounded shadow-sm disabled:opacity-50"
-          title="Refresh Notification Log"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
-          Refresh
-        </button>
-      </AdminPageHeader>
+        actions={
+          <button
+            onClick={handleRefresh}
+            disabled={refreshing}
+            className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium tracking-wider uppercase bg-white border border-neutral-300 text-neutral-700 hover:bg-neutral-50 transition-colors rounded shadow-sm disabled:opacity-50 cursor-pointer"
+            title="Refresh Notification Log"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+            Refresh
+          </button>
+        }
+      />
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white p-3.5 rounded border border-neutral-200 shadow-sm">
+        <div className="bg-white p-3.5 rounded-xl border border-ui-card-border shadow-sm">
           <div className="flex items-center justify-between text-neutral-500 mb-1.5">
             <span className="text-[10.5px] font-medium uppercase tracking-wider">Total Dispatched</span>
             <Mail className="w-3.5 h-3.5 text-neutral-400" />
@@ -253,7 +254,7 @@ export const AdminEmailNotifications = () => {
           <div className="text-[9.5px] text-neutral-400 mt-0.5 uppercase tracking-wider">Across all 3 workflows</div>
         </div>
 
-        <div className="bg-white p-3.5 rounded border border-neutral-200 shadow-sm">
+        <div className="bg-white p-3.5 rounded-xl border border-ui-card-border shadow-sm">
           <div className="flex items-center justify-between text-neutral-500 mb-1.5">
             <span className="text-[10.5px] font-medium uppercase tracking-wider">Order Confirmations</span>
             <PackageCheck className="w-3.5 h-3.5 text-stone-600" />
@@ -262,7 +263,7 @@ export const AdminEmailNotifications = () => {
           <div className="text-[9.5px] text-stone-500 mt-0.5 uppercase tracking-wider">Workflow 1 &bull; Created orders</div>
         </div>
 
-        <div className="bg-white p-3.5 rounded border border-neutral-200 shadow-sm">
+        <div className="bg-white p-3.5 rounded-xl border border-ui-card-border shadow-sm">
           <div className="flex items-center justify-between text-neutral-500 mb-1.5">
             <span className="text-[10.5px] font-medium uppercase tracking-wider">Payment Status Updates</span>
             <CreditCard className="w-3.5 h-3.5 text-amber-600" />
@@ -271,7 +272,7 @@ export const AdminEmailNotifications = () => {
           <div className="text-[9.5px] text-amber-600 mt-0.5 uppercase tracking-wider">Workflow 2 &bull; State changes</div>
         </div>
 
-        <div className="bg-white p-3.5 rounded border border-neutral-200 shadow-sm">
+        <div className="bg-white p-3.5 rounded-xl border border-ui-card-border shadow-sm">
           <div className="flex items-center justify-between text-neutral-500 mb-1.5">
             <span className="text-[10.5px] font-medium uppercase tracking-wider">Invoices Issued</span>
             <FileText className="w-3.5 h-3.5 text-emerald-600" />
@@ -282,7 +283,7 @@ export const AdminEmailNotifications = () => {
       </div>
 
       {/* Main Panel */}
-      <div className="bg-white rounded border border-neutral-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-xl border border-ui-card-border shadow-sm overflow-hidden">
         {/* Navigation Tabs (Strictly Separated Workflows) */}
         <div className="border-b border-neutral-200 flex items-center gap-1 sm:gap-2 px-3 pt-2 bg-neutral-50/50 overflow-x-auto no-scrollbar">
           <button
@@ -554,7 +555,7 @@ export const AdminEmailNotifications = () => {
       {/* Audit Detail Modal */}
       {selectedNotification && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full border border-neutral-200 overflow-hidden">
+          <div className="bg-white rounded-xl shadow-xl max-w-2xl w-full border border-ui-card-border overflow-hidden">
             <div className="p-4 border-b border-neutral-200 flex items-center justify-between bg-neutral-50">
               <div className="flex items-center gap-2">
                 <Shield className="w-4 h-4 text-neutral-700" />

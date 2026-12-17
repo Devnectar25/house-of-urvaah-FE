@@ -158,7 +158,7 @@ export const AdminCancellationFlowDemo = () => {
       />
 
       {/* 2. Scenario Mode Switcher */}
-      <div className="bg-white border border-neutral-200/80 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
+      <div className="bg-white border border-ui-card-border rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
         <div className="flex items-center gap-2">
           <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 font-admin">
             Select Cancellation Scenario:
@@ -219,7 +219,7 @@ export const AdminCancellationFlowDemo = () => {
       </div>
 
       {/* 3. Visual 5-Step Glowing Progress Stepper */}
-      <div className="bg-white border border-neutral-200/80 rounded-2xl p-6 shadow-2xs space-y-4">
+      <div className="bg-white border border-ui-card-border rounded-xl p-6 shadow-2xs space-y-4">
         <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 font-admin">
@@ -276,7 +276,7 @@ export const AdminCancellationFlowDemo = () => {
       {/* 4. Split-Screen Simulation Showcase */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: What the Customer Experiences */}
-        <div className="lg:col-span-5 bg-white border border-neutral-200/80 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div className="lg:col-span-5 bg-white border border-ui-card-border rounded-xl p-5 sm:p-6 shadow-2xs space-y-4">
           <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
             <div className="flex items-center gap-2">
               <Package className="w-4 h-4 text-brand-dark" />

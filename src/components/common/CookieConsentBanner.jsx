@@ -115,7 +115,7 @@ export const CookieConsentBanner = () => {
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             role="dialog"
             aria-label="Cookie consent"
-            className="fixed bottom-4 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-auto sm:w-full sm:max-w-[540px] z-[60] bg-white/95 backdrop-blur-md border border-neutral-200/90 shadow-[0_12px_40px_rgba(0,0,0,0.14)] rounded-[20px] p-5 sm:p-6 font-serif text-brand-dark"
+            className="fixed bottom-20 left-3 right-3 sm:bottom-20 sm:left-auto sm:right-5 sm:w-full sm:max-w-[540px] z-[60] bg-white/95 backdrop-blur-md border border-ui-card-border shadow-[0_12px_40px_rgba(0,0,0,0.14)] rounded-[20px] p-5 sm:p-6 font-serif text-brand-dark"
           >
             <div className="flex items-start gap-3">
               <div className="w-8 h-8 rounded-full bg-brand-powder-blue border border-brand-powder-blue flex items-center justify-center shrink-0 mt-0.5">
@@ -181,7 +181,7 @@ export const CookieConsentBanner = () => {
               role="dialog"
               aria-modal="true"
               aria-label="Customize cookie preferences"
-              className="relative w-full max-w-xl bg-white border border-neutral-200 shadow-2xl rounded-[20px] font-serif text-brand-dark max-h-[90vh] flex flex-col overflow-hidden"
+              className="relative w-full max-w-xl bg-white border border-ui-card-border shadow-2xl rounded-[20px] font-serif text-brand-dark max-h-[90vh] flex flex-col overflow-hidden"
             >
               {/* Header */}
               <div className="px-5 py-4 sm:px-6 border-b border-neutral-200 flex items-center justify-between bg-brand-powder-blue-soft">
@@ -273,21 +273,21 @@ export const CookieConsentBanner = () => {
                 <button
                   type="button"
                   onClick={handleRejectNonEssential}
-                  className="flex-1 rounded-lg bg-white hover:bg-neutral-100 text-neutral-900 border border-neutral-300 text-[11px] font-sans font-semibold tracking-[0.15em] uppercase py-2.5 px-3 transition-colors cursor-pointer"
+                  className="flex-1 min-w-fit whitespace-nowrap rounded-lg bg-white hover:bg-neutral-100 text-neutral-900 border border-neutral-300 text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.12em] uppercase py-2.5 px-3.5 transition-colors cursor-pointer"
                 >
                   Reject Non-Essential
                 </button>
                 <button
                   type="button"
                   onClick={handleSavePreferences}
-                  className="flex-1 rounded-lg bg-white hover:bg-neutral-100 text-neutral-900 border border-black text-[11px] font-sans font-semibold tracking-[0.15em] uppercase py-2.5 px-3 transition-colors cursor-pointer"
+                  className="flex-1 whitespace-nowrap rounded-lg bg-white hover:bg-neutral-100 text-neutral-900 border border-black text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.12em] uppercase py-2.5 px-3.5 transition-colors cursor-pointer"
                 >
                   Save Preferences
                 </button>
                 <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="flex-1 rounded-lg bg-ui-cta hover:bg-ui-cta-hover text-ui-cta-text text-[11px] font-sans font-semibold tracking-[0.18em] uppercase py-2.5 px-3 transition-colors cursor-pointer"
+                  className="flex-1 whitespace-nowrap rounded-lg bg-ui-cta hover:bg-ui-cta-hover text-ui-cta-text text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.14em] uppercase py-2.5 px-3.5 transition-colors cursor-pointer"
                 >
                   Accept All
                 </button>

@@ -480,7 +480,7 @@ export const AdminErrorMonitoring = () => {
         {/* Total Errors */}
         <div
           onClick={() => { setStatusFilter('all'); setSeverityFilter('all'); }}
-          className="bg-white border border-neutral-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs cursor-pointer hover:border-neutral-400 transition-colors"
+          className="bg-white border border-ui-card-border rounded-xl p-4 sm:p-5 shadow-2xs cursor-pointer hover:border-ui-accent-border transition-colors"
         >
           <div className="flex items-center justify-between text-neutral-500 mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">Unique Issues</span>
@@ -497,7 +497,7 @@ export const AdminErrorMonitoring = () => {
         {/* Unresolved Issues */}
         <div
           onClick={() => setStatusFilter('unresolved')}
-          className="bg-white border border-neutral-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs cursor-pointer hover:border-neutral-400 transition-colors"
+          className="bg-white border border-ui-card-border rounded-xl p-4 sm:p-5 shadow-2xs cursor-pointer hover:border-ui-accent-border transition-colors"
         >
           <div className="flex items-center justify-between text-neutral-500 mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">Unresolved</span>
@@ -514,7 +514,7 @@ export const AdminErrorMonitoring = () => {
         {/* Critical / Fatal */}
         <div
           onClick={() => setSeverityFilter('fatal')}
-          className="bg-white border border-neutral-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs cursor-pointer hover:border-neutral-400 transition-colors"
+          className="bg-white border border-ui-card-border rounded-xl p-4 sm:p-5 shadow-2xs cursor-pointer hover:border-ui-accent-border transition-colors"
         >
           <div className="flex items-center justify-between text-neutral-500 mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">Critical / Fatal</span>
@@ -531,7 +531,7 @@ export const AdminErrorMonitoring = () => {
         {/* Errors in Last 24 Hours */}
         <div
           onClick={() => setTimeRange('24h')}
-          className="bg-white border border-neutral-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs cursor-pointer hover:border-neutral-400 transition-colors"
+          className="bg-white border border-ui-card-border rounded-xl p-4 sm:p-5 shadow-2xs cursor-pointer hover:border-ui-accent-border transition-colors"
         >
           <div className="flex items-center justify-between text-neutral-500 mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider">Past 24 Hours</span>
@@ -547,7 +547,7 @@ export const AdminErrorMonitoring = () => {
       </div>
 
       {/* 3. Filter & Search Toolbar */}
-      <div className="bg-white border border-neutral-200/80 rounded-2xl p-4 shadow-2xs space-y-3">
+      <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           {/* Search Input */}
           <div className="lg:col-span-2 relative">
@@ -655,7 +655,7 @@ export const AdminErrorMonitoring = () => {
       </div>
 
       {/* 4. Error Logs List */}
-      <div className="bg-white border border-neutral-200/80 rounded-2xl shadow-2xs overflow-hidden">
+      <div className="bg-white border border-ui-card-border rounded-xl shadow-2xs overflow-hidden">
         {loading ? (
           <div className="p-8 space-y-4">
             {Array.from({ length: 5 }).map((_, i) => (
@@ -873,7 +873,7 @@ export const AdminErrorMonitoring = () => {
                       )}
 
                       {/* URL & Full Path Details */}
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 bg-white rounded-xl border border-neutral-200 text-neutral-700">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 bg-white rounded-lg border border-ui-inner-border text-neutral-700">
                         <div>
                           <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-0.5">Occurrence Page</span>
                           <a
@@ -1118,7 +1118,7 @@ export const AdminErrorMonitoring = () => {
       {/* 6. Purge / Clear Modal */}
       {showClearModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
-          <div className="max-w-md w-full bg-white rounded-2xl border border-neutral-200 p-6 shadow-2xl font-sans space-y-4">
+          <div className="max-w-md w-full bg-white rounded-xl border border-ui-card-border p-6 shadow-2xl font-sans space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-neutral-900 flex items-center gap-2">
                 <Trash2 className="w-4 h-4 text-rose-600" />

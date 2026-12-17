@@ -210,7 +210,7 @@ export const AdminCustomers = () => {
 
       {/* Metric Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white border border-neutral-200/90 rounded-xl p-3 sm:p-3.5 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-3 sm:p-3.5 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[10px] uppercase tracking-wider text-neutral-500 font-semibold font-sans">
               Total Customers
@@ -224,7 +224,7 @@ export const AdminCustomers = () => {
           </div>
         </div>
 
-        <div className="bg-white border border-neutral-200/90 rounded-xl p-3 sm:p-3.5 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-3 sm:p-3.5 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[10px] uppercase tracking-wider text-neutral-500 font-semibold font-sans">
               Active Accounts
@@ -238,7 +238,7 @@ export const AdminCustomers = () => {
           </div>
         </div>
 
-        <div className="bg-white border border-neutral-200/90 rounded-xl p-3 sm:p-3.5 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-3 sm:p-3.5 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[10px] uppercase tracking-wider text-neutral-500 font-semibold font-sans">
               Inactive / Restricted
@@ -252,7 +252,7 @@ export const AdminCustomers = () => {
           </div>
         </div>
 
-        <div className="bg-white border border-neutral-200/90 rounded-xl p-3 sm:p-3.5 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-3 sm:p-3.5 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[10px] uppercase tracking-wider text-neutral-500 font-semibold font-sans">
               Total Revenue
@@ -268,7 +268,7 @@ export const AdminCustomers = () => {
       </div>
 
       {/* Table Container with Integrated Search & Filter Header */}
-      <div className="bg-white border border-neutral-200/80 rounded-xl shadow-2xs overflow-hidden">
+      <div className="bg-white border border-ui-card-border rounded-xl shadow-2xs overflow-hidden">
         <div className="p-3 sm:p-3.5 border-b border-neutral-200/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3 bg-neutral-50/50">
           <div className="flex items-center gap-2">
             <h2 className="text-xs font-semibold tracking-wider text-brand-dark uppercase">
@@ -290,7 +290,7 @@ export const AdminCustomers = () => {
                   setCurrentPage(1);
                 }}
                 placeholder="Search by name, email, phone..."
-                className="w-full pl-8 pr-3 py-1.5 bg-white border border-neutral-200 rounded-lg text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:border-ui-focus transition-all font-sans"
+                className="w-full pl-8 pr-3 py-1.5 bg-white border border-ui-inner-border rounded-lg text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:border-ui-focus transition-all font-sans"
               />
             </div>
 
@@ -300,7 +300,7 @@ export const AdminCustomers = () => {
                 setStatusFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="bg-white border border-neutral-200 text-brand-dark text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-ui-focus font-medium cursor-pointer"
+              className="bg-white border border-ui-inner-border text-brand-dark text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-ui-focus font-medium cursor-pointer"
             >
               <option value="all">All Statuses</option>
               <option value="active">Active Only</option>
@@ -401,7 +401,7 @@ export const AdminCustomers = () => {
                     <tr key={user.id || user.email} className="hover:bg-neutral-50/80 transition-colors">
                       <td className="py-2.5 px-3">
                         <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-full bg-brand-sand text-brand-dark font-bold font-admin flex items-center justify-center uppercase text-[11px] shrink-0">
+                          <div className="w-7 h-7 rounded-full bg-brand-powder-blue-tint text-ui-nav-active font-bold font-admin flex items-center justify-center uppercase text-[11px] shrink-0">
                             {(user.name || 'U').charAt(0)}
                           </div>
                           <div className="min-w-0">
@@ -616,7 +616,7 @@ export const AdminCustomers = () => {
       {/* Customer Profile Modal */}
       {isModalOpen && selectedCustomer && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-neutral-200 relative max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-xl max-w-xl w-full p-6 shadow-2xl border border-ui-card-border relative max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setIsModalOpen(false)}
               className="absolute right-4 top-4 text-neutral-400 hover:text-brand-dark p-1 rounded-lg hover:bg-neutral-100"
@@ -644,7 +644,7 @@ export const AdminCustomers = () => {
             ) : (
               <div className="space-y-6 text-xs">
                 {/* Contact block */}
-                <div className="bg-neutral-50 p-4 rounded-xl space-y-2 border border-neutral-200/60">
+                <div className="bg-white p-4 rounded-lg space-y-2 border border-ui-inner-border">
                   <h4 className="font-semibold text-brand-dark uppercase tracking-wider text-[11px]">
                     Account & Contact Information
                   </h4>
@@ -710,7 +710,7 @@ export const AdminCustomers = () => {
                             const phoneLine = addr.phone || addr.mobile;
 
                             return (
-                              <div key={addr.id || idx} className="p-3.5 bg-neutral-50/80 border border-neutral-200/90 rounded-xl text-neutral-700 space-y-1.5 shadow-2xs">
+                              <div key={addr.id || idx} className="p-3.5 bg-white border border-ui-inner-border rounded-lg text-neutral-700 space-y-1.5 shadow-2xs">
                                 <div className="flex items-center justify-between gap-2">
                                   <div className="font-semibold text-brand-dark flex items-center gap-2">
                                     <span>{recipient}</span>
@@ -758,7 +758,7 @@ export const AdminCustomers = () => {
                   {customerDetails?.ordersSummary && customerDetails.ordersSummary.length > 0 ? (
                     <div className="space-y-2">
                       {customerDetails.ordersSummary.map((ord) => (
-                        <div key={ord.id} className="p-3 bg-neutral-50 border border-neutral-200 rounded-lg flex items-center justify-between">
+                        <div key={ord.id} className="p-3 bg-white border border-ui-inner-border rounded-lg flex items-center justify-between">
                           <div>
                             <div className="font-semibold text-brand-dark">#{ord.order_number || ord.id}</div>
                             <div className="text-[10px] text-neutral-400">

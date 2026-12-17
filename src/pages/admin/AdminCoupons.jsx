@@ -633,7 +633,7 @@ export const AdminCoupons = () => {
       {/* Delete Confirmation Modal */}
       {deleteTargetCoupon && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto animate-in fade-in duration-200 font-admin">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-neutral-200 p-6 text-center space-y-4">
+          <div className="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden border border-ui-card-border p-6 text-center space-y-4">
             <div className="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto border border-rose-200">
               <Trash2 className="w-6 h-6" />
             </div>
@@ -716,7 +716,7 @@ export const AdminCoupons = () => {
       {/* 2. SUMMARY STRIP (COMPACT STAT CARDS)                                     */}
       {/* ========================================================================= */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 font-sans">
-        <div className="bg-white border border-neutral-200/80 rounded-xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
             Total Coupons
           </div>
@@ -725,7 +725,7 @@ export const AdminCoupons = () => {
           </div>
         </div>
 
-        <div className="bg-white border border-neutral-200/80 rounded-xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider flex items-center justify-between">
             <span>Active</span>
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -735,7 +735,7 @@ export const AdminCoupons = () => {
           </div>
         </div>
 
-        <div className="bg-white border border-neutral-200/80 rounded-xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider flex items-center justify-between">
             <span>Private</span>
             <Lock className="w-3.5 h-3.5 text-neutral-400" />
@@ -745,7 +745,7 @@ export const AdminCoupons = () => {
           </div>
         </div>
 
-        <div className="bg-white border border-neutral-200/80 rounded-xl p-4 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs">
           <div className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider flex items-center justify-between">
             <span>Expired / Ended</span>
             <span className="w-2 h-2 rounded-full bg-rose-500" />
@@ -759,7 +759,7 @@ export const AdminCoupons = () => {
       {/* ========================================================================= */}
       {/* 3. TOOLBAR ROW (SEARCH, FILTERS, VIEW TOGGLE & CLEAR FILTERS)             */}
       {/* ========================================================================= */}
-      <div className="bg-white border border-neutral-200/80 rounded-xl p-4 shadow-2xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 font-sans">
+      <div className="bg-white border border-ui-card-border rounded-xl p-4 shadow-2xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 font-sans">
         {/* Search & Select Filters */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
           {/* Search Box */}

@@ -318,7 +318,7 @@ export const AdminNewsletter = () => {
       {/* Metric Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Total Subscribers */}
-        <div className="bg-white p-4 sm:p-5 rounded-xl border border-neutral-200/80 shadow-2xs">
+        <div className="bg-white p-4 sm:p-5 rounded-xl border border-ui-card-border shadow-2xs">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">Total Subscribers</span>
             <span className="p-2 bg-neutral-100 rounded-lg text-neutral-800">
@@ -332,7 +332,7 @@ export const AdminNewsletter = () => {
         </div>
 
         {/* Active Subscribers */}
-        <div className="bg-white p-4 sm:p-5 rounded-xl border border-neutral-200/80 shadow-2xs">
+        <div className="bg-white p-4 sm:p-5 rounded-xl border border-ui-card-border shadow-2xs">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Active Audience</span>
             <span className="p-2 bg-emerald-50 rounded-lg text-emerald-700">
@@ -346,7 +346,7 @@ export const AdminNewsletter = () => {
         </div>
 
         {/* Unsubscribed */}
-        <div className="bg-white p-4 sm:p-5 rounded-xl border border-neutral-200/80 shadow-2xs">
+        <div className="bg-white p-4 sm:p-5 rounded-xl border border-ui-card-border shadow-2xs">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">Unsubscribed</span>
             <span className="p-2 bg-neutral-100 rounded-lg text-neutral-600">
@@ -360,7 +360,7 @@ export const AdminNewsletter = () => {
         </div>
 
         {/* Joined This Month */}
-        <div className="bg-white p-4 sm:p-5 rounded-xl border border-neutral-200/80 shadow-2xs">
+        <div className="bg-white p-4 sm:p-5 rounded-xl border border-ui-card-border shadow-2xs">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Joined This Month</span>
             <span className="p-2 bg-indigo-50 rounded-lg text-indigo-700">
@@ -377,7 +377,7 @@ export const AdminNewsletter = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 rounded-xl border border-neutral-200/80 shadow-2xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div className="bg-white p-4 rounded-xl border border-ui-card-border shadow-2xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         {/* Status Filter Tabs */}
         <div className="flex items-center bg-neutral-100 p-1 rounded-lg self-start">
           <button
@@ -430,7 +430,7 @@ export const AdminNewsletter = () => {
               setSearchQuery(e.target.value);
               setCurrentPage(1);
             }}
-            className="w-full pl-9 pr-8 py-2 text-xs bg-neutral-50 hover:bg-neutral-100/70 focus:bg-white border border-neutral-200 rounded-lg outline-none focus:border-ui-focus transition-all"
+            className="w-full pl-9 pr-8 py-2 text-xs bg-white border border-ui-inner-border rounded-lg outline-none focus:border-ui-focus transition-all"
           />
           {searchQuery && (
             <button
@@ -447,7 +447,7 @@ export const AdminNewsletter = () => {
       </div>
 
       {/* Main Table Card */}
-      <div className="bg-white rounded-xl border border-neutral-200/80 shadow-2xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-ui-card-border shadow-2xs overflow-hidden">
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3 text-neutral-400">
             <Loader2 className="w-7 h-7 animate-spin text-neutral-700" />
@@ -678,7 +678,7 @@ export const AdminNewsletter = () => {
           onClick={() => setIsAddModalOpen(false)}
         >
           <div
-            className="bg-white max-w-md w-full rounded-2xl shadow-2xl border border-neutral-200 overflow-hidden"
+            className="bg-white max-w-md w-full rounded-xl shadow-2xl border border-ui-card-border overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-5 border-b border-neutral-200 flex items-center justify-between">
@@ -794,7 +794,7 @@ export const AdminNewsletter = () => {
           onClick={() => setDeleteTarget(null)}
         >
           <div
-            className="bg-white max-w-sm w-full p-6 rounded-2xl shadow-2xl border border-neutral-200 text-center"
+            className="bg-white max-w-sm w-full p-6 rounded-xl shadow-2xl border border-ui-card-border text-center"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-12 h-12 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-3">

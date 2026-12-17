@@ -87,23 +87,18 @@ export const AdminAnalytics = () => {
     setError(null);
 
     try {
+      let firstError = null;
+      const captureErr = (label) => (err) => {
+        console.error(`${label} API Error:`, err);
+        if (!firstError) firstError = err;
+        return null;
+      };
+
       const [sumRes, prodRes, catRes, usersRes] = await Promise.all([
-        apiClient(`/api/admin/analytics/summary?period=${period}`).catch(err => {
-          console.error('Summary API Error:', err);
-          return null;
-        }),
-        apiClient(`/api/admin/analytics/top-products?period=${period}&limit=10&sortBy=revenue`).catch(err => {
-          console.error('Products API Error:', err);
-          return null;
-        }),
-        apiClient(`/api/admin/analytics/top-categories?period=${period}&limit=10&sortBy=revenue`).catch(err => {
-          console.error('Categories API Error:', err);
-          return null;
-        }),
-        apiClient(`/api/admin/analytics/top-users?period=${period}&limit=10`).catch(err => {
-          console.error('Top Users API Error:', err);
-          return null;
-        })
+        apiClient(`/api/admin/analytics/summary?period=${period}`).catch(captureErr('Summary')),
+        apiClient(`/api/admin/analytics/top-products?period=${period}&limit=10&sortBy=revenue`).catch(captureErr('Products')),
+        apiClient(`/api/admin/analytics/top-categories?period=${period}&limit=10&sortBy=revenue`).catch(captureErr('Categories')),
+        apiClient(`/api/admin/analytics/top-users?period=${period}&limit=10`).catch(captureErr('Top Users'))
       ]);
 
       if (sumRes?.data) setSummary(sumRes.data);
@@ -112,7 +107,9 @@ export const AdminAnalytics = () => {
       if (usersRes?.data) setTopUsers(usersRes.data);
 
       if (!sumRes && !prodRes && !catRes && !usersRes) {
-        throw new Error('Could not connect to analytics service. Please verify backend connection.');
+        throw new Error(
+          firstError?.message || 'Could not connect to analytics service. Please verify backend connection.'
+        );
       }
     } catch (err) {
       console.error('[AdminAnalytics Error]:', err);
@@ -322,7 +319,7 @@ export const AdminAnalytics = () => {
             {/* Row 1, Card 1: Total Users (1 col) */}
             <div
               onClick={() => setIsUsersModalOpen(true)}
-              className="col-span-1 bg-white border border-neutral-200/80 rounded-2xl p-5 shadow-2xs hover:border-neutral-300 hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group"
+              className="col-span-1 bg-white border border-ui-card-border rounded-xl p-5 shadow-2xs hover:border-ui-accent-border hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-medium text-neutral-600 font-sans group-hover:text-neutral-900 transition-colors">
@@ -342,7 +339,7 @@ export const AdminAnalytics = () => {
             {/* Row 1, Card 2: Active Users (1 col) */}
             <div
               onClick={() => setIsActiveUsersModalOpen(true)}
-              className="col-span-1 bg-white border border-neutral-200/80 rounded-2xl p-5 shadow-2xs hover:border-neutral-300 hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group"
+              className="col-span-1 bg-white border border-ui-card-border rounded-xl p-5 shadow-2xs hover:border-ui-accent-border hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-medium text-neutral-600 font-sans group-hover:text-neutral-900 transition-colors">
@@ -362,7 +359,7 @@ export const AdminAnalytics = () => {
             {/* Row 1, Card 3: Total Revenue (2 cols) */}
             <div
               onClick={() => setIsRevenueModalOpen(true)}
-              className="col-span-1 md:col-span-2 lg:col-span-2 bg-white border border-neutral-200/80 rounded-2xl p-5 shadow-2xs hover:border-neutral-300 hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group"
+              className="col-span-1 md:col-span-2 lg:col-span-2 bg-white border border-ui-card-border rounded-xl p-5 shadow-2xs hover:border-ui-accent-border hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-medium text-neutral-600 font-sans group-hover:text-neutral-900 transition-colors">
@@ -382,7 +379,7 @@ export const AdminAnalytics = () => {
             {/* Row 2, Card 4: Top Customers (Top 15) (2 cols) */}
             <div
               onClick={() => setIsTopCustomersModalOpen(true)}
-              className="col-span-1 md:col-span-1 lg:col-span-2 bg-white border border-neutral-200/80 rounded-2xl p-5 shadow-2xs hover:border-neutral-300 hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group"
+              className="col-span-1 md:col-span-1 lg:col-span-2 bg-white border border-ui-card-border rounded-xl p-5 shadow-2xs hover:border-ui-accent-border hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-medium text-neutral-600 font-sans group-hover:text-neutral-900 transition-colors">
@@ -405,7 +402,7 @@ export const AdminAnalytics = () => {
 
             {/* Row 2, Card 5: Average Order Value (2 cols) */}
             <div
-              className="col-span-1 md:col-span-1 lg:col-span-2 bg-white border border-neutral-200/80 rounded-2xl p-5 shadow-2xs hover:border-neutral-300 hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group"
+              className="col-span-1 md:col-span-1 lg:col-span-2 bg-white border border-ui-card-border rounded-xl p-5 shadow-2xs hover:border-ui-accent-border hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-medium text-neutral-600 font-sans group-hover:text-neutral-900 transition-colors">
@@ -505,7 +502,7 @@ export const AdminAnalytics = () => {
           ];
 
           return (
-            <div className="lg:col-span-2 bg-white border border-neutral-200/90 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
+            <div className="lg:col-span-2 bg-white border border-ui-card-border rounded-xl p-6 shadow-xs flex flex-col justify-between">
               <div>
                 {/* Header matching provided reference layout */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-100 pb-4 mb-6">
@@ -668,7 +665,7 @@ export const AdminAnalytics = () => {
         {/* RIGHT 1 COL: Total Orders, Conversion Rate, Potential Users */}
         <div className="space-y-4">
           {/* Right Card 1: Total Orders */}
-          <div className="bg-white border border-neutral-200/90 rounded-2xl p-5 shadow-2xs hover:border-neutral-300 hover:shadow-xs transition-all flex flex-col justify-between">
+          <div className="bg-white border border-ui-card-border rounded-xl p-5 shadow-2xs hover:border-ui-accent-border hover:shadow-xs transition-all flex flex-col justify-between">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 font-bold font-admin">
                 Total Orders
@@ -687,7 +684,7 @@ export const AdminAnalytics = () => {
           </div>
 
           {/* Right Card 2: Conversion Rate */}
-          <div className="bg-white border border-neutral-200/90 rounded-2xl p-5 shadow-2xs hover:border-neutral-300 hover:shadow-xs transition-all flex flex-col justify-between">
+          <div className="bg-white border border-ui-card-border rounded-xl p-5 shadow-2xs hover:border-ui-accent-border hover:shadow-xs transition-all flex flex-col justify-between">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 font-bold font-admin">
                 Conversion Rate
@@ -704,7 +701,7 @@ export const AdminAnalytics = () => {
           </div>
 
           {/* Right Card 3: Potential / Abandoned Users */}
-          <div className="bg-white border border-neutral-200/90 rounded-2xl p-5 shadow-2xs hover:border-neutral-300 hover:shadow-xs transition-all flex flex-col justify-between">
+          <div className="bg-white border border-ui-card-border rounded-xl p-5 shadow-2xs hover:border-ui-accent-border hover:shadow-xs transition-all flex flex-col justify-between">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 font-bold font-admin">
                 Potential / Abandoned
@@ -728,7 +725,7 @@ export const AdminAnalytics = () => {
       {/* ========================================================================= */}
       <section aria-label="Catalog Performance Tables" className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Table 1: Top Products */}
-        <div className="bg-white border border-neutral-200/90 rounded-2xl p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+        <div className="bg-white border border-ui-card-border rounded-xl p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-100 pb-4 mb-4">
               <div className="flex items-center gap-2.5">
@@ -834,7 +831,7 @@ export const AdminAnalytics = () => {
         </div>
 
         {/* Table 2: Top Categories */}
-        <div className="bg-white border border-neutral-200/90 rounded-2xl p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
+        <div className="bg-white border border-ui-card-border rounded-xl p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-100 pb-4 mb-4">
               <div className="flex items-center gap-2.5">
@@ -944,7 +941,7 @@ export const AdminAnalytics = () => {
       {/* 6. TOP ACTIVE CUSTOMERS TABLE SECTION                                     */}
       {/* ========================================================================= */}
       <section aria-label="Customer Spend Leaders">
-        <div className="bg-white border border-neutral-200/90 rounded-2xl p-5 sm:p-6 shadow-2xs">
+        <div className="bg-white border border-ui-card-border rounded-xl p-5 sm:p-6 shadow-2xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-100 pb-4 mb-4">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 flex items-center justify-center shrink-0">

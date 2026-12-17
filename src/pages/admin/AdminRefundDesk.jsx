@@ -697,7 +697,7 @@ export const AdminRefundDesk = () => {
       {/* ========================================================================= */}
       {/* 2. COMPACT SEARCH & FILTERS ROW                                           */}
       {/* ========================================================================= */}
-          <div className="bg-white border border-neutral-200/80 rounded-xl px-3.5 py-2.5 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+          <div className="bg-white border border-ui-card-border rounded-xl px-3.5 py-2.5 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
         {/* Search Input */}
         <div className="relative flex-1">
           <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" />
@@ -757,7 +757,7 @@ export const AdminRefundDesk = () => {
       {/* ========================================================================= */}
       {/* 3. TABLE SHELL: Refund Cases Table (Compact & Scrollbar Removed)          */}
       {/* ========================================================================= */}
-      <div className="bg-white border border-neutral-200/80 rounded-xl shadow-xs overflow-hidden">
+      <div className="bg-white border border-ui-card-border rounded-xl shadow-xs overflow-hidden">
         {/* Table Subheader Count */}
         <div className="px-4 py-2 border-b border-neutral-200/80 flex items-center justify-between bg-neutral-50/50">
           <div className="flex items-center gap-2">

@@ -150,7 +150,7 @@ export const Footer = () => {
             </button>
             <div className={`space-y-4 ${openSections.connect ? 'block pt-2' : 'hidden sm:block'}`}>
               {/* Social Media Links */}
-              <div className="flex items-center gap-3 sm:gap-4">
+              <div className="flex items-center gap-3 sm:gap-4 -ml-2">
                 <a 
                   href="https://instagram.com/houseofurvaah" 
                   target="_blank" 
@@ -158,7 +158,7 @@ export const Footer = () => {
                   aria-label="Instagram" 
                   className="hou-social--instagram p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center"
                 >
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="w-7 h-7" viewBox="0 0 24 24" aria-hidden="true">
                     <defs>
                       {/* Official Instagram app-icon gradient: stops come from brand-theme.css */}
                       <radialGradient id="hou-instagram-gradient" cx="0.3" cy="1.07" r="1.25">
@@ -184,7 +184,7 @@ export const Footer = () => {
                   aria-label="Facebook" 
                   className="hou-social--facebook p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center"
                 >
-                  <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <svg className="w-7 h-7 fill-current" viewBox="0 0 24 24">
                     {/* Facebook brand mark: blue circle with the "f" cut out */}
                     <path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/>
                   </svg>
@@ -196,7 +196,7 @@ export const Footer = () => {
                   aria-label="Pinterest" 
                   className="hou-social--pinterest p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center"
                 >
-                  <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <svg className="w-7 h-7 fill-current" viewBox="0 0 24 24">
                     <path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.627 0 12-5.373 12-12C24 5.372 18.627 0 12 0z"/>
                   </svg>
                 </a>
@@ -207,7 +207,7 @@ export const Footer = () => {
                   aria-label="X (Twitter)" 
                   className="hou-social--x p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center"
                 >
-                  <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <svg className="w-7 h-7 fill-current" viewBox="0 0 24 24">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                   </svg>
                 </a>
@@ -223,7 +223,7 @@ export const Footer = () => {
                     href={`mailto:${concierge.email || 'houseofurvaah@gmail.com'}`}
                     className="flex items-center gap-2 hover:text-ui-link-hover transition-colors group"
                   >
-                    <Mail className="w-3.5 h-3.5 text-neutral-400 group-hover:text-ui-link-hover transition-colors shrink-0" />
+                    <Mail className="w-3.5 h-3.5 text-neutral-700 group-hover:text-ui-link-hover transition-colors shrink-0" />
                     <span className="truncate">{concierge.email || 'houseofurvaah@gmail.com'}</span>
                   </a>
                   <a
@@ -232,11 +232,11 @@ export const Footer = () => {
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 hover:text-ui-link-hover transition-colors group"
                   >
-                    <Phone className="w-3.5 h-3.5 text-neutral-400 group-hover:text-ui-link-hover transition-colors shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-neutral-700 group-hover:text-ui-link-hover transition-colors shrink-0" />
                     <span>{concierge.phone || '+91 98333 25657'}</span>
                   </a>
-                  <div className="flex items-start gap-2 text-[11px] text-neutral-400 pt-0.5">
-                    <Clock className="w-3.5 h-3.5 text-neutral-400 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2 text-neutral-600 pt-0.5">
+                    <Clock className="w-3.5 h-3.5 text-neutral-700 shrink-0 mt-0.5" />
                     <span className="leading-tight">{concierge.hours || 'Mon – Sat: 10:00 AM – 7:00 PM IST'}</span>
                   </div>
                 </div>
