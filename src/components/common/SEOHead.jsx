@@ -19,6 +19,7 @@ export const SEOHead = ({
   ogImageAlt,
   ogType = 'website',
   noindex = false,
+  omitCanonical = false,
   schema = null
 }) => {
   const location = useLocation();
@@ -70,13 +71,22 @@ export const SEOHead = ({
       setMetaTag('name', 'robots', 'index, follow');
     }
 
-    // Canonical Link
-    setLinkTag('canonical', fullCanonicalUrl);
+    // Canonical Link (never canonicalize missing / 404 URLs to homepage or another page)
+    if (omitCanonical) {
+      const existingCanonical = document.querySelector('link[rel="canonical"]');
+      if (existingCanonical) existingCanonical.remove();
+      const existingOgUrl = document.querySelector('meta[property="og:url"]');
+      if (existingOgUrl) existingOgUrl.remove();
+    } else {
+      setLinkTag('canonical', fullCanonicalUrl);
+    }
 
     // Open Graph Tags
     setMetaTag('property', 'og:title', title);
     setMetaTag('property', 'og:description', description);
-    setMetaTag('property', 'og:url', fullCanonicalUrl);
+    if (!omitCanonical) {
+      setMetaTag('property', 'og:url', fullCanonicalUrl);
+    }
     setMetaTag('property', 'og:type', ogType);
     if (ogImage) {
       const fullOgImage = ogImage.startsWith('http') ? ogImage : `${DEFAULT_DOMAIN}${ogImage}`;
@@ -112,7 +122,7 @@ export const SEOHead = ({
       schemaScript.remove();
     }
 
-  }, [title, description, keywords, canonicalUrl, ogImage, ogImageAlt, ogType, noindex, schema, location.pathname]);
+  }, [title, description, keywords, canonicalUrl, ogImage, ogImageAlt, ogType, noindex, omitCanonical, schema, location.pathname]);
 
   return null;
 };

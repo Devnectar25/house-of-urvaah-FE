@@ -29,12 +29,113 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/404.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/mocha-brown-embroidered-co-ord-set",
+      "destination": "/product/bs-101/mocha-brown-embroidered-co-ord-set",
+      "permanent": true
+    },
+    {
+      "source": "/teal-embroidered-floral-co-ord-set",
+      "destination": "/product/bs-102/teal-embroidered-floral-co-ord-set",
+      "permanent": true
+    },
+    {
+      "source": "/blush-pink-embroidered-floral-co-ord-set",
+      "destination": "/product/bs-104/blush-pink-embroidered-floral-co-ord-set",
+      "permanent": true
+    },
+    {
+      "source": "/sage-bloom-embroidered-corset",
+      "destination": "/product/bs-103/sage-bloom-embroidered-corset",
+      "permanent": true
+    },
+    {
+      "source": "/ivory-heart-corset-kurti",
+      "destination": "/product/109/ivory-heart-corset-kurti",
+      "permanent": true
+    },
+    {
+      "source": "/firoza-aqua-gold-embroidered-crop-top-sharara-set",
+      "destination": "/product/81/firoza-aqua-gold-embroidered-crop-top-sharara-set",
+      "permanent": true
+    },
+    {
+      "source": "/sona-co-ord-set",
+      "destination": "/product/96/sona-co-ord-set",
+      "permanent": true
     }
   ],
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/true-to-fabric", "destination": "/index.html" },
+    { "source": "/true-to-fabric/:path*", "destination": "/index.html" },
+    { "source": "/explore-fabrics", "destination": "/index.html" },
+    { "source": "/blog/explore-fabrics", "destination": "/index.html" },
+    { "source": "/fabric-guide", "destination": "/index.html" },
+    { "source": "/fabrics", "destination": "/index.html" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/about-us", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/contact-us", "destination": "/index.html" },
+    { "source": "/sitemap", "destination": "/index.html" },
+    { "source": "/sidemap", "destination": "/index.html" },
+    { "source": "/faqs", "destination": "/index.html" },
+    { "source": "/faq", "destination": "/index.html" },
+    { "source": "/privacy-policy", "destination": "/index.html" },
+    { "source": "/shipping-policy", "destination": "/index.html" },
+    { "source": "/cookie-policy", "destination": "/index.html" },
+    { "source": "/cookie-setting", "destination": "/index.html" },
+    { "source": "/cookie-settings", "destination": "/index.html" },
+    { "source": "/terms-and-conditions", "destination": "/index.html" },
+    { "source": "/terms-of-purchase", "destination": "/index.html" },
+    { "source": "/terms", "destination": "/index.html" },
+    { "source": "/return-refund-policy", "destination": "/index.html" },
+    { "source": "/returns", "destination": "/index.html" },
+    { "source": "/returns-exchanges", "destination": "/index.html" },
+    { "source": "/stock-notifications/unsubscribe", "destination": "/index.html" },
+    { "source": "/product/:path*", "destination": "/index.html" },
+    { "source": "/category", "destination": "/index.html" },
+    { "source": "/category/:path*", "destination": "/index.html" },
+    { "source": "/collection/:path*", "destination": "/index.html" },
+    { "source": "/collections", "destination": "/index.html" },
+    { "source": "/new-arrivals", "destination": "/index.html" },
+    { "source": "/co-ord-sets", "destination": "/index.html" },
+    { "source": "/top", "destination": "/index.html" },
+    { "source": "/bottom", "destination": "/index.html" },
+    { "source": "/bottoms", "destination": "/index.html" },
+    { "source": "/festive-wear", "destination": "/index.html" },
+    { "source": "/kurtis-and-dresses", "destination": "/index.html" },
+    { "source": "/corset-tops", "destination": "/index.html" },
+    { "source": "/new-in", "destination": "/index.html" },
+    { "source": "/clothing", "destination": "/index.html" },
+    { "source": "/dresses", "destination": "/index.html" },
+    { "source": "/tops", "destination": "/index.html" },
+    { "source": "/knitwear", "destination": "/index.html" },
+    { "source": "/outerwear", "destination": "/index.html" },
+    { "source": "/trousers", "destination": "/index.html" },
+    { "source": "/shoes", "destination": "/index.html" },
+    { "source": "/accessories", "destination": "/index.html" },
+    { "source": "/sale", "destination": "/index.html" },
+    { "source": "/cart", "destination": "/index.html" },
+    { "source": "/checkout", "destination": "/index.html" },
+    { "source": "/wishlist", "destination": "/index.html" },
+    { "source": "/account", "destination": "/index.html" },
+    { "source": "/account-details", "destination": "/index.html" },
+    { "source": "/auth/callback", "destination": "/index.html" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/admin/:path*", "destination": "/index.html" }
   ]
 }

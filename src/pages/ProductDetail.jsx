@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useLayoutEffect, useMemo } from 'react';
 import { useParams, useNavigate, useLocation, Link, useSearchParams } from 'react-router-dom';
+import { NotFound } from './NotFound';
 import {
   Heart,
   ShoppingBag,
@@ -1028,20 +1029,11 @@ export const ProductDetail = () => {
 
   if (!product) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center p-8 pt-32 text-center font-serif">
-        <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-2">
-          HOUSE OF URVAAH
-        </span>
-        <h1 className="text-2xl tracking-[0.2em] uppercase mb-4 text-brand-dark font-normal">
-          PRODUCT NOT FOUND
-        </h1>
-        <Link
-          to="/"
-          className="inline-block bg-ui-cta text-ui-cta-text text-xs font-semibold tracking-widest px-8 py-3.5 uppercase hover:bg-ui-cta-hover transition-colors"
-        >
-          RETURN TO HOMEPAGE
-        </Link>
-      </div>
+      <NotFound
+        title="404 — Product Not Found | House of Urvaah"
+        heading="Oops! Product Not Found"
+        message="This piece may have sold out, been archived, or the link you followed may be incorrect."
+      />
     );
   }
 

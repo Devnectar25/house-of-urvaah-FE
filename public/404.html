@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | House of Urvaah</title>
+  <meta name="description" content="The requested page could not be found on House of Urvaah." />
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background-color: #FFFFFF;
+      color: #111111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: 100%;
+      max-width: 640px;
+      background: #FFFFFF;
+      border: 1px solid #999999;
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+    }
+    .card-header {
+      background-color: #E2F2F6;
+      border-bottom: 1px solid #AAAAAA;
+      padding: 36px 24px;
+    }
+    .eyebrow {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #365D69;
+      margin-bottom: 8px;
+    }
+    .code {
+      font-size: 72px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      color: #111111;
+    }
+    .card-body {
+      padding: 32px 28px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+    p {
+      margin: 0 auto 24px;
+      max-width: 460px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #525252;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .btn-primary {
+      background-color: #BEE3EE;
+      color: #000000;
+      border: 1px solid #BEE3EE;
+    }
+    .btn-primary:hover {
+      background-color: #A4D2E0;
+      border-color: #A4D2E0;
+    }
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: #111111;
+      border: 1px solid #AAAAAA;
+    }
+    .btn-secondary:hover {
+      background-color: #F0F8FA;
+      border-color: #80BFD3;
+    }
+    .collections {
+      background-color: #F0F8FA;
+      border: 1px solid #AAAAAA;
+      border-radius: 8px;
+      padding: 18px 16px;
+    }
+    .collections-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #365D69;
+      margin-bottom: 12px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      border: 1px solid #AAAAAA;
+      color: #262626;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .pill:hover {
+      background-color: #F0F8FA;
+      border-color: #80BFD3;
+      color: #365D69;
+    }
+    @media (max-width: 600px) {
+      .code { font-size: 56px; }
+      .card-body { padding: 24px 18px; }
+      .actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="card-header">
+      <span class="eyebrow">House of Urvaah</span>
+      <div class="code">404</div>
+    </div>
+    <div class="card-body">
+      <h1>Oops! Page Not Found</h1>
+      <p>The page you're looking for may have been moved, renamed, or is no longer available.</p>
+      <div class="actions">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+        <button type="button" class="btn btn-secondary" onclick="window.history.length > 1 ? window.history.back() : (window.location.href = '/')">Go Back</button>
+      </div>
+      <div class="collections">
+        <div class="collections-title">Explore Our Collections</div>
+        <nav aria-label="Popular collections" class="pills">
+          <a href="/co-ord-sets" class="pill">Co-Ord Sets</a>
+          <a href="/corset-tops" class="pill">Corset Tops</a>
+          <a href="/kurtis-and-dresses" class="pill">Kurtis &amp; Dresses</a>
+          <a href="/festive-wear" class="pill">Festive Wear</a>
+          <a href="/new-arrivals" class="pill">New Arrivals</a>
+          <a href="/collections" class="pill">All Collections</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

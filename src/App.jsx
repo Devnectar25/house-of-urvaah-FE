@@ -42,6 +42,7 @@ const CategoryPage = lazyNamed(() => import('./pages/CategoryPage'), 'CategoryPa
 const ExploreFabricsBlog = lazyNamed(() => import('./pages/ExploreFabricsBlog'), 'ExploreFabricsBlog');
 const TrueToFabricPage = lazyNamed(() => import('./pages/TrueToFabricPage'), 'TrueToFabricPage');
 const StockUnsubscribe = lazyNamed(() => import('./pages/StockUnsubscribe'), 'StockUnsubscribe');
+const NotFound = lazyNamed(() => import('./pages/NotFound'), 'NotFound');
 
 // Lazy-loaded Admin routes (keeps admin portal + xlsx out of main storefront bundle)
 const AdminLogin = lazyNamed(() => import('./pages/admin/AdminLogin'), 'AdminLogin');
@@ -70,8 +71,8 @@ const AdminErrorMonitoring = lazyNamed(() => import('./pages/admin/AdminErrorMon
 const AdminEmailNotifications = lazyNamed(() => import('./pages/admin/AdminEmailNotifications'), 'AdminEmailNotifications');
 
 // Resolves root-level product SEO slugs (e.g. /firoza-aqua-gold-embroidered-crop-top-sharara-set)
-// to their canonical /product/:id/:slug route, falling back to Home for unknown routes.
-const SlugOrHomeFallback = () => {
+// to their canonical /product/:id/:slug route, falling back to 404 NotFound for unknown routes.
+const SlugOrNotFoundFallback = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const candidate = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
@@ -112,7 +113,7 @@ const SlugOrHomeFallback = () => {
     return <div className="w-full min-h-screen bg-white" />;
   }
 
-  return <Home />;
+  return <NotFound />;
 };
 
 function PermissionGuard({ moduleKey, children }) {
@@ -232,7 +233,7 @@ export function StorefrontLayout() {
           <Route path="/account-details" element={<Account />} />
           <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path="/login" element={<Home />} />
-          <Route path="*" element={<SlugOrHomeFallback />} />
+          <Route path="*" element={<SlugOrNotFoundFallback />} />
         </Routes>
         </Suspense>
       </div>
