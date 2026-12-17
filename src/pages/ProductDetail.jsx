@@ -1812,8 +1812,8 @@ export const ProductDetail = () => {
                       }}
                       className={`relative w-11 h-11 sm:w-12 sm:h-12 border flex items-center justify-center text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all cursor-pointer overflow-hidden ${isSelected
                         ? isSizeOut
-                          ? 'bg-neutral-800 text-neutral-300 border-neutral-900 shadow-sm scale-105'
-                          : 'bg-ui-selected-bg text-black border-ui-selected shadow-sm scale-105'
+                          ? 'bg-neutral-800 text-neutral-300 border-neutral-900 shadow-sm'
+                          : 'bg-ui-selected-bg text-black border-ui-selected ring-1 ring-inset ring-ui-selected shadow-sm'
                         : isSizeOut
                           ? 'bg-neutral-100 text-neutral-400 border-neutral-200 hover:border-neutral-400'
                           : 'bg-white text-brand-dark border-neutral-300 hover:border-ui-selected hover:bg-ui-selected-bg no-global-hover'

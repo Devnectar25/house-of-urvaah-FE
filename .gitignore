@@ -29,6 +29,7 @@ Thumbs.db
 # Environment Variables
 .env
 .env.*
+.env.local
 !.env.example
 
 # Temporary and Cache files

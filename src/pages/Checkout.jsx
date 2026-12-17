@@ -51,6 +51,7 @@ import { subscribeToOrderUpdates, broadcastOrderUpdate } from '../lib/orderSync'
 import { startVisiblePolling } from '../lib/livePolling';
 import Swal from 'sweetalert2';
 import { getProductUrl } from '../utils/productUrl';
+import { OrderProgressTracker, OrderStatusJourney, getOrderItemStatuses, getItemJourneySteps } from '../components/orders/OrderTracking';
 
 const ORDER_SESSION_KEY = 'urvaah_last_placed_order';
 
@@ -199,6 +200,12 @@ const formatOrderDetails = (ord, currentUser) => {
       size: it.size || it.selectedSize || null,
       cancel_reason: it.cancel_reason || ord.cancel_reason || null,
       return_reason: it.return_reason || ord.return_reason || null,
+      // Item-level refund (partial cancellation / return), when the item record carries one
+      refund_status: it.refund_status || null,
+      refund_amount: it.refund_amount || null,
+      refunded_at: it.refunded_at || null,
+      // Item-level shipment status, only when the item record carries its own (never derived)
+      shipment_status: it.shipment_status || null,
       product: {
         id: String(realProdId || '1'),
         product_id: realProdId,
@@ -288,6 +295,9 @@ const formatOrderDetails = (ord, currentUser) => {
     shipmentStatus: ord.shipment_status || ord.shipmentStatus || null,
     delivered_at: ord.delivered_at || ord.deliveredAt || null,
     deliveredAt: ord.delivered_at || ord.deliveredAt || null,
+    shipped_at: ord.shipped_at || ord.shippedAt || null,
+    refunded_at: ord.refunded_at || ord.refundedAt || null,
+    return_request_at: ord.return_request_at || ord.returnRequestAt || null,
     replacement_order_id: ord.replacement_order_id || ord.replacementOrderId || null,
     replacement_order_number: ord.replacement_order_number || ord.replacementOrderNumber || null,
     original_order_id: ord.original_order_id || ord.originalOrderId || null,
@@ -632,6 +642,8 @@ export const Checkout = () => {
     return () => clearTimeout(timer);
   }, [toast]);
   const [orderCancelled, setOrderCancelled] = useState(false);
+  // Multi-item orders with differing item statuses: the piece whose journey the tracker shows
+  const [detailTrackedByOrder, setDetailTrackedByOrder] = useState({});
   const [isCancellingOrder, setIsCancellingOrder] = useState(false);
   const [isInvoiceModalOpen, setIsInvoiceModalOpen] = useState(false);
   const [isCancelOrderModalOpen, setIsCancelOrderModalOpen] = useState(false);
@@ -2239,7 +2251,9 @@ export const Checkout = () => {
     );
 
     // 1. Return Flow States (Post-Delivery only, Mutually exclusive from Replacement and Forward orders)
-    const isReturned = !isReplacementForwardOrder && !isReplacementIntent && !isMixedReturnReplace && (
+    // A completed refund on a cancelled order is a cancellation refund, not a return
+    const isCancelledStatus = currentStatusStr === 'cancelled' || currentStatusStr === 'canceled';
+    const isReturned = !isReplacementForwardOrder && !isReplacementIntent && !isMixedReturnReplace && !isCancelledStatus && (
       currentStatusStr === 'returned' || 
       currentStatusStr === 'return completed' ||
       currentStatusStr === 'refunded' ||
@@ -2344,6 +2358,34 @@ export const Checkout = () => {
     const isInvoiceEligible = isDelivered || isReplacementDelivered || isReturnQcRejected || isReturnRejected || isCustomerInvoiceEligible(details); // kept items stay invoiceable on partial returns
     const isOutForDelivery = !isOrderCancelled && !isCancellationRequested && !isInReturnFlow && !isInReplacementFlow && (isDelivered || currentStatusStr.includes('out') || currentStatusStr.includes('delivery'));
     const isShipped = !isOrderCancelled && !isCancellationRequested && !isInReturnFlow && !isInReplacementFlow && (isOutForDelivery || currentStatusStr.includes('shipped') || currentStatusStr.includes('transit') || currentStatusStr.includes('dispatched'));
+
+    // Item-level statuses (same rule as the order cards): one tracker, switched by selecting a piece
+    const detailPieces = getOrderItemStatuses(details.items);
+    const detailOrderKey = String(details.orderNumber || details.id || '');
+    const storedDetailIdx = detailTrackedByOrder[detailOrderKey];
+    const detailTrackedIdx = detailPieces.isMixed
+      ? (Number.isInteger(storedDetailIdx) && storedDetailIdx < details.items.length ? storedDetailIdx : detailPieces.defaultIndex)
+      : null;
+    const detailTrackedItem = detailPieces.isMixed ? details.items[detailTrackedIdx] : null;
+    const detailTrackedInfo = detailPieces.isMixed ? detailPieces.infos[detailTrackedIdx] : null;
+    const selectDetailPiece = (i) => setDetailTrackedByOrder((prev) => ({ ...prev, [detailOrderKey]: i }));
+    const isDetailOnlinePayment = !/cod|cash/i.test(String(details.paymentMethod || details.payment_method || ''));
+
+    // Refund summary: the whole-order refund, or else the sum of refunded pieces (never both)
+    const detailPaidTotal = Number(details.totalPaid || details.subtotal || 0);
+    const isDetailFullRefund = isRefundCompleted && (isOrderCancelled || isReturned);
+    const detailPieceRefunds = (details.items || []).reduce((sum, it, i) => {
+      const info = detailPieces.infos[i];
+      if (!info || !info.refundDone) return sum;
+      return sum + (Number(it.refund_amount || 0) > 0 ? Number(it.refund_amount) : Number(it.price || 0) * (Number(it.quantity) || 1));
+    }, 0);
+    const detailRefunded = isReplacementForwardOrder ? 0 : Math.min(
+      detailPaidTotal,
+      isDetailFullRefund
+        ? (Number(details.refund_eligible_amount || 0) > 0 ? Number(details.refund_eligible_amount) : detailPaidTotal)
+        : detailPieceRefunds
+    );
+    const detailNetAmount = Math.max(0, detailPaidTotal - detailRefunded);
 
     // 24-hour shipping address editing rule
     const rawOrderTime = details.createdAt || details.placedAt || details.created_at;
@@ -3257,7 +3299,7 @@ export const Checkout = () => {
     };
 
     return (
-      <div className="w-full bg-white text-brand-dark pt-24 sm:pt-28 pb-4 sm:pb-6 font-serif selection:bg-brand-dark selection:text-white">
+      <div className="w-full hou-account-page text-brand-dark pt-24 sm:pt-28 pb-4 sm:pb-6 font-serif selection:bg-brand-dark selection:text-white">
         <SEOHead title="Order Confirmed | House of Urvaah" noindex={true} />
 
         {/* Reorder picker: choose which items of a multi-item order to reorder */}
@@ -3457,7 +3499,7 @@ export const Checkout = () => {
           {/* Top 3 Metric Status Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-8 sm:mb-10">
             {/* Card 1: Order Number */}
-            <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-4 sm:p-5 flex items-start gap-3.5 text-left h-full">
+            <div className="hou-order-card rounded-xl p-4 sm:p-5 flex items-start gap-3.5 text-left h-full">
               <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 border hou-status--info">
                 <Package className="w-5 h-5 stroke-[1.8]" />
               </div>
@@ -3496,7 +3538,7 @@ export const Checkout = () => {
             </div>
 
             {/* Card 2: Tracking Number / Shiprocket Status */}
-            <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-4 sm:p-5 flex items-start gap-3.5 text-left h-full">
+            <div className="hou-order-card rounded-xl p-4 sm:p-5 flex items-start gap-3.5 text-left h-full">
               <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 border ${
                 isOrderCancelled || isReturnQcRejected
                   ? 'hou-status--danger'
@@ -3547,7 +3589,7 @@ export const Checkout = () => {
             </div>
 
             {/* Card 3: Estimated Delivery / Settlement */}
-            <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-4 sm:p-5 flex items-start gap-3.5 text-left h-full">
+            <div className="hou-order-card rounded-xl p-4 sm:p-5 flex items-start gap-3.5 text-left h-full">
               <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 border ${
                 isReturnQcRejected
                   ? 'hou-status--danger'
@@ -3597,7 +3639,7 @@ export const Checkout = () => {
             {/* LEFT COLUMN: Order Summary & Shipping Address */}
             <div className="lg:col-span-7 space-y-6 text-left">
               {/* Card 1: Order Summary */}
-              <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-5 sm:p-7">
+              <div className="hou-order-card rounded-xl p-5 sm:p-7">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-neutral-100">
                   <h2 className="text-base sm:text-lg font-serif tracking-[0.14em] uppercase text-black font-semibold">
                     ORDER SUMMARY
@@ -3618,9 +3660,31 @@ export const Checkout = () => {
                 </div>
 
                 {/* Items List */}
-                <div className="space-y-5 mb-6 font-sans">
+                <div className={`${detailPieces.isMixed ? 'space-y-1.5' : 'space-y-5'} mb-6 font-sans`}>
                   {details.items.map((item, idx) => (
-                    <div key={idx} className="flex items-start sm:items-center justify-between gap-4 pb-5 border-b border-neutral-100 last:border-b-0 last:pb-0">
+                    <div
+                      key={idx}
+                      {...(detailPieces.isMixed
+                        ? {
+                            role: 'button',
+                            tabIndex: 0,
+                            'aria-pressed': idx === detailTrackedIdx,
+                            'aria-label': `Track ${item.name || 'this piece'}`,
+                            onClick: () => selectDetailPiece(idx),
+                            onKeyDown: (e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                selectDetailPiece(idx);
+                              }
+                            },
+                          }
+                        : {})}
+                      className={`flex items-start sm:items-center justify-between gap-4 ${
+                        detailPieces.isMixed
+                          ? `p-3 -mx-3 rounded-lg border cursor-pointer transition-colors outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${idx === detailTrackedIdx ? 'border-brand-powder-blue bg-brand-powder-blue-soft' : 'border-transparent [&:not(:last-child)]:border-b-neutral-200 rounded-b-none hover:bg-neutral-50'}`
+                          : 'pb-5 border-b border-neutral-200 last:border-b-0 last:pb-0'
+                      }`}
+                    >
                       <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 min-w-0">
                         <div className="w-[72px] h-[90px] sm:w-20 sm:h-[100px] bg-neutral-50 flex-shrink-0 border border-neutral-200 rounded-lg overflow-hidden">
                           <img
@@ -3634,11 +3698,11 @@ export const Checkout = () => {
                           />
                         </div>
                         <div className="min-w-0">
-                          <h4 className="text-[13px] sm:text-sm font-semibold uppercase text-black font-serif tracking-wide leading-snug">
+                          <h4 className="text-sm sm:text-[15px] font-medium text-neutral-900 font-sans leading-snug">
                             {item.name}
                           </h4>
                           <div className="flex items-center gap-2 mt-1.5 font-sans flex-wrap">
-                            <span className="text-[11px] text-neutral-500 font-medium">Qty: {item.quantity}{item.size ? ` • Size: ${item.size}` : ''}</span>
+                            <span className="text-[11px] text-neutral-500 font-medium">{item.size ? `Size ${item.size} · ` : ''}Qty {item.quantity}</span>
                             {(() => {
                               const itemAct = (item.return_action || '').toLowerCase();
                               const itemStat = (item.status || '').toLowerCase();
@@ -3646,10 +3710,23 @@ export const Checkout = () => {
                               const orderHasFlaggedItems = details.items.some(i => ['return', 'replace'].includes((i.return_action || '').toLowerCase()));
                               // Item-level admin decision: this piece's return / replacement request was declined
                               const declinedNote = /^request declined:/i.test(item.cancel_reason || '') ? item.cancel_reason.replace(/^request declined:\s*/i, '') : null;
+                              // Same rule as the order cards: item badges only when the pieces' statuses differ
+                              const { infos: pieceInfos, isMixed: piecesDiffer } = getOrderItemStatuses(details.items);
+                              if (!piecesDiffer) {
+                                return declinedNote ? <span className="basis-full text-[11px] text-neutral-500 leading-snug">Reason: {declinedNote}</span> : null;
+                              }
+                              const pieceInfo = pieceInfos[idx];
+                              if (pieceInfo && (pieceInfo.kind === 'cancel' || pieceInfo.kind === 'forward')) {
+                                return (
+                                  <span className={`px-2 py-0.5 rounded-full text-[11px] font-sans font-medium inline-block lowercase first-letter:uppercase border hou-status--${pieceInfo.tone}`}>
+                                    {pieceInfo.label}
+                                  </span>
+                                );
+                              }
                               if (declinedNote !== null && !['return', 'replace'].includes(itemAct)) {
                                 return (
                                   <>
-                                    <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase hou-status--info border">
+                                    <span className="px-2 py-0.5 rounded-full text-[11px] font-sans font-medium inline-block lowercase first-letter:uppercase hou-status--info border">
                                       Request declined • Kept
                                     </span>
                                     {declinedNote && (
@@ -3660,28 +3737,28 @@ export const Checkout = () => {
                               }
                               if (orderHasFlaggedItems && !['return', 'replace'].includes(itemAct)) {
                                 return (
-                                  <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase hou-status--success border">
+                                  <span className="px-2 py-0.5 rounded-full text-[11px] font-sans font-medium inline-block lowercase first-letter:uppercase hou-status--success border">
                                     Kept • Delivered
                                   </span>
                                 );
                               }
                               if (isReturnQcRejected || itemStat.includes('qc reject') || (isReturnRejected && (details.return_qc_status || '').toLowerCase() === 'rejected')) {
                                 return (
-                                  <span className="px-2 py-0.5 text-[9px] font-sans font-bold tracking-[0.16em] uppercase hou-status--info border">
+                                  <span className="px-2 py-0.5 rounded-full text-[11px] font-sans font-medium inline-block lowercase first-letter:uppercase hou-status--info border">
                                     QC REJECTED
                                   </span>
                                 );
                               }
                               if (isReturnRejected || itemStat.includes('return reject')) {
                                 return (
-                                  <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase hou-status--info border">
+                                  <span className="px-2 py-0.5 rounded-full text-[11px] font-sans font-medium inline-block lowercase first-letter:uppercase hou-status--info border">
                                     Return Rejected
                                   </span>
                                 );
                               }
                               if (itemAct === 'replace' || itemStat.includes('replace') || itemStat.includes('exchange')) {
                                 return (
-                                  <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase hou-status--info border">
+                                  <span className="px-2 py-0.5 rounded-full text-[11px] font-sans font-medium inline-block lowercase first-letter:uppercase hou-status--info border">
                                     Replace (Size: {item.replacement_size || details.replacement_size || 'M'})
                                   </span>
                                 );
@@ -3697,7 +3774,7 @@ export const Checkout = () => {
                                   : 'Return Requested';
                                 const isDone = isRefundDone || itemStat === 'returned';
                                 return (
-                                  <span className={`px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase ${
+                                  <span className={`px-2 py-0.5 rounded-full text-[11px] font-sans font-medium inline-block lowercase first-letter:uppercase ${
                                     isDone ? 'hou-status--success border' : 'hou-status--pending border'
                                   }`}>
                                     {label}
@@ -3706,13 +3783,13 @@ export const Checkout = () => {
                               }
                               if (itemAct === 'keep') {
                                 return (
-                                  <span className="px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase hou-status--info border">
+                                  <span className="px-2 py-0.5 rounded-full text-[11px] font-sans font-medium inline-block lowercase first-letter:uppercase hou-status--info border">
                                     Kept
                                   </span>
                                 );
                               }
                               return (
-                                <span className={`px-2 py-0.5 text-[9px] font-sans font-semibold tracking-[0.16em] uppercase ${
+                                <span className={`px-2 py-0.5 rounded-full text-[11px] font-sans font-medium inline-block lowercase first-letter:uppercase ${
                                   isOrderCancelled
                                     ? 'hou-status--danger border'
                                     : isReturned
@@ -3753,7 +3830,7 @@ export const Checkout = () => {
                         <span className="text-sm sm:text-[15px] font-bold text-black block font-serif">
                           {formatPrice((item.price || details.subtotal || details.totalPaid) * item.quantity)}
                         </span>
-                        <span className="text-[10px] text-neutral-400 font-medium block uppercase tracking-wider">
+                        <span className="text-[11px] text-neutral-400 font-medium block">
                           {formatPrice(item.price || details.subtotal || details.totalPaid)} each
                         </span>
                       </div>
@@ -3764,12 +3841,12 @@ export const Checkout = () => {
                 {/* Price Subtotals */}
                 <div className="pt-5 border-t border-neutral-100 space-y-2.5 text-xs font-sans text-neutral-500">
                   <div className="flex justify-between items-center">
-                    <span className="uppercase tracking-wider">Original Order Total</span>
+                    <span>Subtotal</span>
                     <span className="font-semibold text-black">{formatPrice(details.subtotal || details.totalPaid)}</span>
                   </div>
                   {details.discount > 0 && (
                     <div className="flex justify-between items-center text-neutral-900 font-medium">
-                      <span className="uppercase tracking-wider">Effective Subtotal</span>
+                      <span>Effective Subtotal</span>
                       <span>-{formatPrice(details.discount)}</span>
                     </div>
                   )}
@@ -3787,7 +3864,7 @@ export const Checkout = () => {
                     if (effectiveTax > 0) {
                       return (
                         <div className="flex justify-between items-center text-neutral-600">
-                          <span className="uppercase tracking-wider">GST ({effectiveRate}%)</span>
+                          <span>GST ({effectiveRate}%)</span>
                           <span className="font-semibold text-black">+{formatPrice(effectiveTax)}</span>
                         </div>
                       );
@@ -3796,34 +3873,46 @@ export const Checkout = () => {
                   })()}
                   {Number(details.cod_charge || 0) > 0 && (
                     <div className="flex justify-between items-center">
-                      <span className="uppercase tracking-wider">Cash on Delivery Charge</span>
+                      <span>Cash on Delivery Charge</span>
                       <span className="font-semibold text-black">+{formatPrice(Number(details.cod_charge))}</span>
                     </div>
                   )}
                   <div className="flex justify-between items-center">
-                    <span className="uppercase tracking-wider">Shipping</span>
+                    <span>Shipping</span>
                     <span className="font-semibold text-black">
-                      {details.shippingFee === 0 ? 'COMPLIMENTARY EXPRESS' : formatPrice(details.shippingFee)}
+                      {details.shippingFee === 0 ? 'Complimentary express' : formatPrice(details.shippingFee)}
                     </span>
                   </div>
                 </div>
 
-                {/* Total */}
-                <div className="mt-5 px-4 py-3.5 sm:px-5 sm:py-4 rounded-lg bg-brand-powder-blue-soft border border-neutral-200 flex justify-between items-baseline gap-4 font-serif">
-                  <span className="text-sm sm:text-base tracking-[0.16em] uppercase font-semibold text-black">TOTAL</span>
+                {/* Total: with a completed refund, order total and refund are listed and the box shows the net amount */}
+                {detailRefunded > 0 && (
+                  <div className="mt-2.5 pt-2.5 border-t border-neutral-100 space-y-2.5 text-xs font-sans">
+                    <div className="flex justify-between items-center">
+                      <span className="text-neutral-500">Order total</span>
+                      <span className="font-semibold text-neutral-900 tabular-nums">{formatPrice(detailPaidTotal)}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-neutral-500">Refund completed</span>
+                      <span className="font-semibold hou-refund-amount tabular-nums">−{formatPrice(detailRefunded)}</span>
+                    </div>
+                  </div>
+                )}
+                <div className={`${detailRefunded > 0 ? 'mt-4' : 'mt-5'} px-4 py-3.5 sm:px-5 sm:py-4 rounded-lg bg-brand-powder-blue-soft border border-neutral-200 flex justify-between items-baseline gap-4 font-serif`}>
+                  <span className="text-sm sm:text-base font-semibold text-black">{detailRefunded > 0 ? 'Net amount' : 'Total'}</span>
                   {isReplacementForwardOrder ? (
                     <div className="text-right">
                       <span className="text-xl sm:text-2xl font-bold text-black font-serif">₹0</span>
                       <span className="text-[10px] font-sans font-bold text-neutral-900 block tracking-wider uppercase mt-0.5">100% Exchange Credit Applied</span>
                     </div>
                   ) : (
-                    <span className="text-xl sm:text-2xl font-bold text-black font-serif">{formatPrice(details.totalPaid || details.subtotal)}</span>
+                    <span className="text-xl sm:text-2xl font-bold text-black font-serif">{formatPrice(detailRefunded > 0 ? detailNetAmount : (details.totalPaid || details.subtotal))}</span>
                   )}
                 </div>
               </div>
 
               {/* Card 2: Shipping Address */}
-              <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-5 sm:p-7">
+              <div className="hou-order-card rounded-xl p-5 sm:p-7">
                 <div className="flex items-center justify-between mb-5 border-b border-neutral-100 pb-4 flex-wrap gap-3">
                   <div className="flex items-center gap-2">
                     <div className="w-8 h-8 rounded-lg bg-brand-powder-blue text-brand-powder-blue-ink flex items-center justify-center shrink-0">
@@ -3895,7 +3984,7 @@ export const Checkout = () => {
             <div className="lg:col-span-5 space-y-6 text-left">
               {/* Card 1: ORDER JOURNEY Timeline, CANCELLATION LIFECYCLE, RETURN QC LIFECYCLE, or REPLACEMENT JOURNEY */}
               {isReturnQcRejected ? (
-                <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-5 sm:p-7">
+                <div className="hou-order-card rounded-xl p-5 sm:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-neutral-100">
                     <h3 className="text-sm sm:text-base font-serif tracking-[0.14em] uppercase text-black font-semibold flex items-center gap-2">
                       <XCircle className="w-3.5 h-3.5 text-neutral-500" />
@@ -3934,7 +4023,7 @@ export const Checkout = () => {
 
                     {/* Step 1: Return Requested */}
                     <div className="relative flex items-start gap-4">
-                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done shadow-xs">
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done">
                         <Check className="w-4 h-4 stroke-[2.5]" />
                       </div>
                       <div className="font-sans pt-0.5">
@@ -3947,7 +4036,7 @@ export const Checkout = () => {
 
                     {/* Step 2: Collected & In Transit */}
                     <div className="relative flex items-start gap-4">
-                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done shadow-xs">
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done">
                         <Check className="w-4 h-4 stroke-[2.5]" />
                       </div>
                       <div className="font-sans pt-0.5">
@@ -4001,7 +4090,7 @@ export const Checkout = () => {
                   </div>
                 </div>
               ) : isInReplacementFlow ? (
-                <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-5 sm:p-7">
+                <div className="hou-order-card rounded-xl p-5 sm:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-neutral-100">
                     <h3 className="text-sm sm:text-base font-serif tracking-[0.14em] uppercase text-black font-semibold flex items-center gap-2">
                       <RefreshCw className="w-3.5 h-3.5 text-neutral-900" />
@@ -4018,7 +4107,7 @@ export const Checkout = () => {
 
                     {/* Step 1: REPLACEMENT / MIXED REQUESTED */}
                     <div className="relative flex items-start gap-4">
-                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done shadow-xs">
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done">
                         <Check className="w-4 h-4 stroke-[2.5]" />
                       </div>
                       <div className="font-sans pt-0.5">
@@ -4035,7 +4124,7 @@ export const Checkout = () => {
 
                     {/* Step 2: STORE APPROVED */}
                     <div className="relative flex items-start gap-4">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${isReplacementApproved || isReplacementCollected || isReplacementQCReceived || isReplaced ? 'hou-step--done shadow-xs font-bold' : 'hou-step--pending'}`}>
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${isReplacementApproved || isReplacementCollected || isReplacementQCReceived || isReplaced ? 'hou-step--done font-bold' : 'hou-step--pending'}`}>
                         {isReplacementApproved || isReplacementCollected || isReplacementQCReceived || isReplaced ? <Check className="w-4 h-4 stroke-[2.5]" /> : <Clock className="w-4 h-4" />}
                       </div>
                       <div className="font-sans pt-0.5">
@@ -4048,7 +4137,7 @@ export const Checkout = () => {
 
                     {/* Step 3: PARCEL COLLECTED */}
                     <div className="relative flex items-start gap-4">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${isReplacementCollected || isReplacementQCReceived || isReplaced ? 'hou-step--done shadow-xs font-bold' : 'hou-step--pending'}`}>
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${isReplacementCollected || isReplacementQCReceived || isReplaced ? 'hou-step--done font-bold' : 'hou-step--pending'}`}>
                         {isReplacementCollected || isReplacementQCReceived || isReplaced ? <Check className="w-4 h-4 stroke-[2.5]" /> : <Truck className="w-4 h-4" />}
                       </div>
                       <div className="font-sans pt-0.5">
@@ -4061,7 +4150,7 @@ export const Checkout = () => {
 
                     {/* Step 4: QUALITY CHECK PASSED */}
                     <div className="relative flex items-start gap-4">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${isReplacementQCReceived || isReplaced ? 'hou-step--done shadow-xs font-bold' : 'hou-step--pending'}`}>
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${isReplacementQCReceived || isReplaced ? 'hou-step--done font-bold' : 'hou-step--pending'}`}>
                         {isReplacementQCReceived || isReplaced ? <Check className="w-4 h-4 stroke-[2.5]" /> : <ShieldCheck className="w-4 h-4" />}
                       </div>
                       <div className="font-sans pt-0.5">
@@ -4074,7 +4163,7 @@ export const Checkout = () => {
 
                     {/* Step 5: REPLACEMENT ORDER DISPATCHED / REFUND SETTLED */}
                     <div className="relative flex items-start gap-4">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${isReplaced || Boolean(details.replacement_order_number) ? 'hou-step--done shadow-xs font-bold' : 'hou-step--pending'}`}>
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${isReplaced || Boolean(details.replacement_order_number) ? 'hou-step--done font-bold' : 'hou-step--pending'}`}>
                         <PackageCheck className="w-4 h-4" />
                       </div>
                       <div className="font-sans pt-0.5">
@@ -4110,16 +4199,26 @@ export const Checkout = () => {
                   )}
                 </div>
               ) : isInReturnFlow ? (
-                <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-5 sm:p-7">
+                <div className="hou-order-card rounded-xl p-5 sm:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-neutral-100">
                     <h3 className="text-sm sm:text-base font-serif tracking-[0.14em] uppercase text-black font-semibold flex items-center gap-2">
                       <RotateCcw className="w-3.5 h-3.5 text-neutral-900" />
                       <span>RETURN & REVERSE PICKUP JOURNEY</span>
                     </h3>
-                    <span className="text-[10px] font-sans font-bold tracking-[0.16em] uppercase hou-status--info px-2.5 py-1 rounded-full border">
-                      STEP {isReturned ? '5 OF 5' : isReceivedAtUrvaah ? '4 OF 5' : isReturnCollected ? '4 OF 5' : isReturnApproved ? '3 OF 5' : '1 OF 5'}
-                    </span>
+
                   </div>
+
+                  <OrderStatusJourney
+                    className="mb-6"
+                    steps={[
+                      { label: 'Return Requested', tone: 'pending', reached: true, date: details.return_request_at },
+                      ...(isReturnApproved || isReturnCollected || isReceivedAtUrvaah
+                        ? [{ label: isReceivedAtUrvaah ? 'Received by us' : isReturnCollected ? 'Picked up' : 'Pickup scheduled', tone: 'transit', reached: true }]
+                        : []),
+                      { label: 'Returned', tone: 'neutral', reached: isReturned },
+                      { label: 'Refund Completed', tone: 'success', reached: isReturned && isRefundCompleted, date: details.refunded_at },
+                    ]}
+                  />
 
                   {/* Reverse Pickup Courier Card */}
                   <div className="mb-6 p-4 bg-brand-powder-blue-soft border border-neutral-200 rounded-xl space-y-2.5 text-xs font-sans">
@@ -4168,7 +4267,7 @@ export const Checkout = () => {
 
                     {/* Step 1: Return Requested */}
                     <div className="relative flex items-start gap-4">
-                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done shadow-xs">
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done">
                         <Check className="w-4 h-4 stroke-[2.5]" />
                       </div>
                       <div className="font-sans pt-0.5">
@@ -4183,7 +4282,7 @@ export const Checkout = () => {
                     <div className="relative flex items-start gap-4">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${
                         isReturnApproved || isReturnCollected || isReceivedAtUrvaah || isReturned
-                          ? 'hou-step--done shadow-xs font-bold'
+                          ? 'hou-step--done font-bold'
                           : 'hou-step--pending'
                       }`}>
                         {isReturnApproved || isReturnCollected || isReceivedAtUrvaah || isReturned ? (
@@ -4216,7 +4315,7 @@ export const Checkout = () => {
                     <div className="relative flex items-start gap-4">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${
                         isReturnCollected || isReceivedAtUrvaah || isReturned
-                          ? 'hou-step--done shadow-xs font-bold'
+                          ? 'hou-step--done font-bold'
                           : isReturnApproved
                           ? 'hou-step--current font-bold'
                           : 'hou-step--pending'
@@ -4255,7 +4354,7 @@ export const Checkout = () => {
                     <div className="relative flex items-start gap-4">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${
                         isReceivedAtUrvaah || isReturned
-                          ? 'hou-step--done shadow-xs font-bold'
+                          ? 'hou-step--done font-bold'
                           : isReturnCollected
                           ? 'hou-step--current font-bold'
                           : 'hou-step--pending'
@@ -4294,7 +4393,7 @@ export const Checkout = () => {
                     <div className="relative flex items-start gap-4">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${
                         isReturned
-                          ? 'hou-step--done shadow-xs font-bold'
+                          ? 'hou-step--done font-bold'
                           : isReceivedAtUrvaah
                           ? 'hou-step--current font-bold'
                           : 'hou-step--pending'
@@ -4321,18 +4420,25 @@ export const Checkout = () => {
                   </div>
                 </div>
               ) : isCancellationRequested ? (
-                <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-5 sm:p-7">
+                <div className="hou-order-card rounded-xl p-5 sm:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-neutral-100">
                     <h3 className="text-sm sm:text-base font-serif tracking-[0.14em] uppercase text-black font-semibold flex items-center gap-2">
                       <Clock className="w-3.5 h-3.5 text-neutral-900" />
                       <span>CANCELLATION REVIEW JOURNEY</span>
                     </h3>
-                    <span className="text-[10px] font-sans font-bold tracking-[0.16em] uppercase hou-status--info px-2.5 py-1 rounded-full border">
-                      STEP 2 OF 4
-                    </span>
+
                   </div>
 
-                  <div className="mb-6 p-4 bg-brand-powder-blue-soft border border-neutral-200 rounded-xl space-y-2 text-xs font-sans">
+                  <OrderStatusJourney
+                    className="mb-5"
+                    steps={[
+                      { label: 'Cancellation Requested', tone: 'pending', reached: true },
+                      { label: 'Cancelled', tone: 'danger', reached: false },
+                      ...(!(details.paymentMethod || '').toLowerCase().includes('cod') ? [{ label: 'Refund Completed', tone: 'success', reached: false }] : []),
+                    ]}
+                  />
+
+                  <div className="mb-6 p-4 hou-status--pending border rounded-xl space-y-2 text-xs font-sans">
                     <span className="text-[11px] font-bold text-neutral-900 uppercase tracking-wider flex items-center gap-1.5">
                       <AlertCircle className="w-3.5 h-3.5 text-neutral-900" />
                       <span>Cancellation Under Store Review</span>
@@ -4347,7 +4453,7 @@ export const Checkout = () => {
 
                     {/* Step 1: ORDER PLACED */}
                     <div className="relative flex items-start gap-4">
-                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done shadow-xs">
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done">
                         <Check className="w-4 h-4 stroke-[2.5]" />
                       </div>
                       <div className="font-sans pt-0.5">
@@ -4360,7 +4466,7 @@ export const Checkout = () => {
 
                     {/* Step 2: CANCELLATION REQUESTED */}
                     <div className="relative flex items-start gap-4">
-                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done shadow-xs">
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done">
                         <Check className="w-4 h-4 stroke-[2.5]" />
                       </div>
                       <div className="font-sans pt-0.5">
@@ -4399,10 +4505,25 @@ export const Checkout = () => {
                   </div>
                 </div>
               ) : (
-                <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-5 sm:p-7">
+                <div className="hou-order-card rounded-xl p-5 sm:p-7">
                   <h3 className="text-base sm:text-lg font-serif tracking-[0.14em] uppercase text-black block mb-6 font-semibold pb-4 border-b border-neutral-100">
                     {isOrderCancelled ? 'CANCELLATION & SHIPROCKET LIFECYCLE' : 'ORDER JOURNEY'}
                   </h3>
+
+                {isOrderCancelled && (
+                  <OrderStatusJourney
+                    className="mb-6"
+                    steps={[
+                      ...(details.cancel_reason && !/rejected/i.test(details.cancel_reason) ? [{ label: 'Cancellation Requested', tone: 'pending', reached: true }] : []),
+                      { label: 'Cancelled', tone: 'danger', reached: true },
+                      ...(!(details.paymentMethod || '').toLowerCase().includes('cod')
+                        ? [isRefundCompleted
+                            ? { label: 'Refund Completed', tone: 'success', reached: true, date: details.refunded_at }
+                            : { label: 'Refund Processing', tone: 'pending', reached: true }]
+                        : []),
+                    ]}
+                  />
+                )}
 
                 {isOrderCancelled ? (
                   <div className="space-y-6 relative pl-1">
@@ -4411,7 +4532,7 @@ export const Checkout = () => {
 
                     {/* Step 1: ORDER PLACED */}
                     <div className="relative flex items-start gap-4">
-                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done shadow-xs">
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done">
                         <Check className="w-4 h-4 stroke-[2.5]" />
                       </div>
                       <div className="font-sans pt-0.5">
@@ -4437,7 +4558,7 @@ export const Checkout = () => {
 
                     {/* Step 3: SHIPROCKET VOIDED */}
                     <div className="relative flex items-start gap-4">
-                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done shadow-xs">
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done">
                         <Package className="w-4 h-4 stroke-[2]" />
                       </div>
                       <div className="font-sans pt-0.5">
@@ -4450,7 +4571,7 @@ export const Checkout = () => {
 
                     {/* Step 4: REFUND COMPLETED */}
                     <div className="relative flex items-start gap-4">
-                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done shadow-xs">
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 z-10 font-bold text-xs hou-step--done">
                         <CheckCircle2 className="w-4 h-4 stroke-[2.2]" />
                       </div>
                       <div className="font-sans pt-0.5">
@@ -4469,48 +4590,62 @@ export const Checkout = () => {
                     </div>
                   </div>
                 ) : (
-                  <ol className="relative pl-1">
-                    {[
-                      { key: 'placed', title: isReplacementForwardOrder ? 'REPLACEMENT ORDER PLACED' : 'ORDER PLACED', Icon: ShoppingBag, active: 'PROCESSING', note: isReplacementForwardOrder ? '100% EXCHANGE CREDIT APPLIED' : null },
-                      { key: 'shipped', title: 'SHIPPED', Icon: Package, active: 'IN TRANSIT', note: null },
-                      { key: 'out-for-delivery', title: 'OUT FOR DELIVERY', Icon: Truck, active: 'ARRIVING TODAY', note: null },
-                      { key: 'delivered', title: 'DELIVERED', Icon: CheckCircle2, active: 'DELIVERED', note: null }
-                    ].map((step, i, all) => {
-                      // Presentation only: completed milestones, the latest milestone reached (active) and pending ones
-                      const fwdStage = isDelivered ? 4 : isOutForDelivery ? 3 : isShipped ? 2 : 1;
-                      const stage = i + 1;
-                      const isDone = stage < fwdStage || (stage === 4 && isDelivered);
-                      const isActive = !isDone && stage === fwdStage;
-                      const StepIcon = step.Icon;
+                  <>
+                  {detailPieces.isMixed && detailTrackedItem && (
+                    <p className="mb-5 text-xs font-sans text-neutral-500 truncate">
+                      Tracking <span className="font-semibold text-neutral-900">{detailTrackedItem.name || 'selected piece'}</span>
+                    </p>
+                  )}
+                  {detailTrackedInfo && !['forward', 'kept'].includes(detailTrackedInfo.kind) ? (
+                    (() => {
+                      const info = detailTrackedInfo;
+                      const amt = Number(detailTrackedItem.refund_amount || 0) > 0
+                        ? Number(detailTrackedItem.refund_amount)
+                        : Number(detailTrackedItem.price || 0) * (Number(detailTrackedItem.quantity) || 1);
+                      const money = formatPrice(amt);
+                      const note = info.kind === 'cancel'
+                        ? (info.step === 'requested' ? "We'll update you shortly."
+                          : !isDetailOnlinePayment ? 'Nothing was charged for this item.'
+                          : info.refundDone ? `Your refund of ${money} has been processed.` : `Your refund of ${money} is on its way (3–5 business days).`)
+                        : info.kind === 'return' ? (info.refundDone ? `Your refund of ${money} has been processed.` : info.returned ? `Your refund of ${money} will follow.` : "We'll update you shortly.")
+                        : info.note || 'We are handling this item.';
+                      const steps = getItemJourneySteps(info, detailTrackedItem, { online: isDetailOnlinePayment });
                       return (
-                        <li key={step.key} className="relative flex items-start gap-4 pb-7 last:pb-0">
-                          {i < all.length - 1 && (
-                            <span
-                              aria-hidden="true"
-                              className={`absolute left-[15px] top-9 bottom-1 w-0.5 rounded-full ${stage < fwdStage ? 'hou-step-line--done' : 'bg-neutral-200'}`}
-                            />
-                          )}
-                          <div className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${isDone ? 'hou-step--done' : isActive ? 'hou-step--current' : 'hou-step--pending'}`}>
-                            {isDone ? <Check className="w-4 h-4 stroke-[2.5]" /> : <StepIcon className="w-4 h-4 stroke-[1.8]" />}
+                        <div className="space-y-4">
+                          <div>
+                            <p className="text-sm font-semibold font-sans text-neutral-900">
+                              {info.kind === 'cancel' ? (info.step === 'requested' ? "We're reviewing your cancellation request." : 'This item was cancelled.')
+                                : info.kind === 'return' ? (info.returned ? 'This item has been returned.' : "We're reviewing your return request.")
+                                : info.label}
+                            </p>
+                            <p className="text-xs text-neutral-500 font-sans mt-1">{note}</p>
                           </div>
-                          <div className="font-sans pt-0.5 min-w-0">
-                            <h4 className={`text-xs font-bold tracking-[0.14em] uppercase ${isDone ? 'text-black' : isActive ? 'hou-step-label--current' : 'text-neutral-400'}`}>
-                              {step.title}
-                            </h4>
-                            <span className={`block mt-1 text-[9px] font-semibold tracking-[0.16em] uppercase ${isDone ? 'hou-step-label--done' : isActive ? 'hou-step-label--current' : 'text-neutral-400'}`}>
-                              {step.note || (isDone ? (stage === 4 ? 'DELIVERED' : 'COMPLETED') : isActive ? step.active : 'PENDING')}
-                            </span>
-                          </div>
-                        </li>
+                          {steps && <OrderStatusJourney steps={steps} />}
+                        </div>
                       );
-                    })}
-                  </ol>
+                    })()
+                  ) : (
+                    <OrderProgressTracker
+                      stage={detailTrackedInfo ? (detailTrackedInfo.kind === 'kept' ? 4 : detailTrackedInfo.stage) : (isDelivered ? 4 : isOutForDelivery ? 3 : isShipped ? 2 : 1)}
+                      complete={detailTrackedInfo ? (detailTrackedInfo.kind === 'kept' || detailTrackedInfo.stage === 4) : isDelivered}
+                      placedLabel={isReplacementForwardOrder ? 'Placed' : undefined}
+                      caption={detailTrackedInfo ? (detailTrackedInfo.caption || '') : (isDelivered ? '' : isOutForDelivery ? 'Arriving today' : isShipped ? 'In transit'
+                        : isReplacementForwardOrder ? 'Preparing replacement' : currentStatusStr.includes('process') ? 'Preparing for dispatch' : '')}
+                      dates={[details.createdAt, details.shipped_at, null, details.delivered_at]}
+                    />
+                  )}
+                  {detailPieces.isMixed && (
+                    <p className="mt-5 pt-4 border-t border-neutral-100 text-[11px] sm:text-xs font-sans text-neutral-500 leading-relaxed">
+                      The pieces in this order have different statuses. Select a piece in the Order Summary to see its journey.
+                    </p>
+                  )}
+                  </>
                 )}
               </div>
             )}
 
               {/* Card 2: Order Status & Actions */}
-              <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-5 sm:p-7 font-sans">
+              <div className="hou-order-card rounded-xl p-5 sm:p-7 font-sans">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-neutral-100">
                   <h3 className="text-base sm:text-lg font-serif tracking-[0.14em] uppercase text-black font-semibold">
                     ORDER STATUS
@@ -6805,7 +6940,7 @@ export const Checkout = () => {
             <div className="lg:sticky lg:top-28 bg-ui-summary-bg border border-neutral-200/80 p-6 sm:p-8 space-y-6 font-sans">
               <div className="flex items-center justify-between pb-4 border-b border-neutral-200">
                 <h3 className="font-serif text-base sm:text-lg tracking-[0.15em] uppercase text-black font-semibold">
-                  ORDER SUMMARY ({selectedItems.reduce((a, b) => a + b.quantity, 0)})
+                  ORDER SUMMARY ({selectedItems.length})
                 </h3>
                 <Link
                   to="/collections"

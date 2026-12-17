@@ -18,7 +18,7 @@ Logos are image assets. Never recolour them with CSS.
 
 - Identity: Black `#000000`, White `#FFFFFF`, Charcoal `#111111` (primary text), Dark Grey `#525252` (body text, `neutral-600`), Neutral Grey `#737373` (secondary text, `neutral-500`), Light Grey `#E5E5E5` (borders and dividers, `neutral-200`).
 - Accent: the Powder Blue family, used for shopping actions, selection, focus, active navigation, link hovers and a few highlighted panels.
-- Meaning: Green (success), Error Red (errors), Amber (warnings), Gold (ratings), Carpet Red (wishlist and promotions).
+- Meaning: Green (success), Error Red (errors), Amber (warnings), Gold (ratings), Carpet Red (promotions), Red 700 (wishlist hearts and Shopping Bag checkboxes).
 - Avoid both extremes: an all black-and-white interface and an all Powder Blue one. Keep generous white space, white product cards and black headings.
 
 ## 2. Typography
@@ -80,7 +80,7 @@ To re-colour a single role (for example only primary buttons) without affecting 
 |---|---|---|---|
 | Gold | `#E2C06F` | `--hou-brand-gold` → `--hou-color-rating` | **All** rating stars, premium highlights |
 | Green | `#047857` | `--hou-color-success` (emerald-700) | Success, verified, savings, free delivery |
-| Carpet Red | `#7A1426` | `--hou-brand-carpet-red` | Wishlist hearts, "% OFF" and promo labels |
+| Carpet Red | `#7A1426` | `--hou-brand-carpet-red` | "% OFF" and promo labels |
 | Deep Maroon | `#600E22` | `--hou-brand-deep-maroon` | Related promotional hover states, `brand-accent` links |
 | Error Red | `#DC2626` | `--hou-color-error` (red-600) | Errors and destructive actions |
 | Amber | `#B45309` | `--hou-color-warning` (amber-700) | Warnings and pending states |
@@ -158,7 +158,7 @@ To re-colour a single role (for example only primary buttons) without affecting 
 | Forms | `input-bg`, `input-bg-cream`, `input-border`, `input-focus`, `placeholder` |
 | **Shopping actions** (Powder Blue) | `cta` `#BEE3EE`, `cta-text` black, `cta-hover` `#A4D2E0`, `cta-hover-text` black, `selected` `#6899AB` (borders), `selected-bg` `#E2F2F6`, `selected-control` `#365D69` (radios/checkboxes), `selected-highlight` and `shop-link` `#365D69` |
 | **Interaction** (Deep Blue) | `link-hover` (text-link and text-action hovers), `focus` (focus rings and borders; `input-focus` aliases it), `nav-active` (active-nav indicator), `nav-active-bg` `#E2F2F6` |
-| **Surfaces, sale and gold** | `summary-bg` / `bag-header-bg` / `fabric-section-bg` / `rating-card-bg` `#F0F8FA`, `rating-bar` `#365D69`, `delivery-bg` `#F0F8FA`, `promo` / `price-sale` / `wishlist-active` (Carpet Red), `rating` / `premium` (Gold) |
+| **Surfaces, sale and gold** | `summary-bg` / `bag-header-bg` / `fabric-section-bg` / `rating-card-bg` `#F0F8FA`, `rating-bar` `#365D69`, `delivery-bg` `#F0F8FA`, `promo` / `price-sale` (Carpet Red), `wishlist-active` (`red-700` `#B91C1C`), `rating` / `premium` (Gold) |
 | Prices and badges | `price`, `price-compare`, `price-sale`, `badge-bg`, `badge-text`, `badge-gold` |
 | Cart and wishlist | `cart-bg`, `cart-panel`, `wishlist-active` |
 | Modals and dropdowns | `modal-bg`, `overlay`, `dropdown-bg`, `modal-scroll-*` |
@@ -174,7 +174,8 @@ Currently consumed by:
 | `!bg-ui-selected-bg border-ui-selected ring-ui-selected/20` | Selected delivery address and payment-method cards (Checkout) |
 | `bg-ui-selected-bg text-black border-ui-selected` | Selected size and selected product (piece) option on the PDP |
 | `accent-ui-selected-control` | Native radios and checkboxes (Checkout, Account) |
-| `fill-ui-wishlist-active text-ui-wishlist-active` | Active wishlist hearts (PDP, cart drawer) |
+| `fill-ui-wishlist-active text-ui-wishlist-active` | Active wishlist hearts (PDP, Quick View, Home category grid, cart drawer). The locked ProductCard's `red-700` heart is the same colour |
+| `accent-ui-wishlist-active` | Shopping Bag checkboxes (each item and Select All, including its mixed state) |
 | `text-ui-promo` | PDP "% OFF" label and coupon badges |
 | `bg-ui-summary-bg` / `bg-ui-bag-header-bg` / `bg-ui-delivery-bg` | Checkout order summary / cart drawer header / PDP delivery widget |
 | `.hou-fabric-section` in `index.css` (`--hou-color-fabric-section-bg: #F0F8FA`; Tailwind alias `bg-ui-fabric-section-bg` also available) | Homepage "Fabric, Unfiltered" section (`EditorialBanner.jsx`), soft Powder Blue |
@@ -244,13 +245,13 @@ Status tone mapping:
 2. Use an existing class (`brand-*`, `surface-*`, `line-*`, `gilt-*`, the Tailwind scales or `ui-*`) or a `var(--hou-…)` in CSS and inline styles.
 3. Need a new colour? Add the token to `src/styles/brand-theme.css` in the right layer with a comment, then map it in `tailwind.config.js` using `v('token-name')`.
 4. Prefer semantic `ui-*` / `--hou-color-*` aliases in new components, so a role can be re-coloured on its own.
-5. Keep status meanings: green for success and free delivery, red/rose for errors (out of stock, validation), amber for warnings, sky for information. Carpet Red is for sale, promo and wishlist accents only, not errors.
+5. Keep status meanings: green for success and free delivery, red/rose for errors (out of stock, validation), amber for warnings, sky for information. Carpet Red is for sale and promo accents only, not errors. Wishlist hearts and Shopping Bag checkboxes use `ui-wishlist-active` (`red-700`).
 6. Do not apply accent colours to every black element. Powder Blue is for shopping actions, selection, focus, active navigation, link hovers and a few highlighted panels. Logo, header, headings, secondary and admin primary buttons stay black and white. Don't place Powder Blue backgrounds on several consecutive sections, and don't mix prominent Ivory and Powder Blue panels side by side.
 7. **Customer website:** white page and product cards; black headings; `neutral-600` body text; `neutral-500` secondary text; shopping CTAs `ui-cta`; selected states `ui-selected-*`; text links hover to `ui-link-hover`; ratings `ui-rating`.
 8. **Admin panel:** white/neutral backgrounds, black headings and primary buttons, `ui-nav-active*` for the active sidebar item, `ui-focus` for focus, green/red/amber status badges unchanged. Chart series keep distinct colours from the functional scales (`emerald`, `amber`, `sky`, `indigo`, `purple`) so data stays distinguishable.
 9. **Text emphasis:** colour key information only when it has meaning (savings in green, promos in Carpet Red, actionable links on hover in Deep Blue). Never colour random words or change copy.
 10. **Buttons:** primary shopping action = Brand Powder Blue + black text, hover Medium Powder Blue; secondary = outlined/neutral; brand/utility buttons may stay black; disabled = original dark at 50% with white text.
-11. Locked sections (see `LOCKED_SECTIONS.md`) inherit palette changes automatically. Do not edit their class names. `ProductCard` (used by the locked Best Sellers section) still uses black buttons and `red-600` hearts; moving it to `ui-cta` / `ui-selected-*` / `ui-wishlist-active` needs the owner's approval.
+11. Locked sections (see `LOCKED_SECTIONS.md`) inherit palette changes automatically. Do not edit their class names. `ProductCard` (used by the locked Best Sellers section) still uses black buttons and `red-700` hearts (the same red as `ui-wishlist-active`); moving it to `ui-cta` / `ui-selected-*` needs the owner's approval.
 
 ## 7. Accessibility and consistency
 

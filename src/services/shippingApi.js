@@ -23,16 +23,30 @@ export const shippingApi = {
       weight: String(weight),
       cod: String(cod)
     });
+    // TEMPORARY client demo (dev server only): answered locally for the demo account
+    if (import.meta.env.DEV && import.meta.env.VITE_ORDER_DEMO_MODE === 'true') {
+      const demo = (await import('../lib/orderDemo')).demoServiceability();
+      if (demo) return demo;
+    }
     return apiFetch(`/api/shipping/serviceability?${params.toString()}`);
   },
 
   // 2. Track Forward Shipment
   async trackShipment(awb) {
+    // TEMPORARY client demo (dev server only): sample tracking for demo orders, never sent to the courier
+    if (import.meta.env.DEV && import.meta.env.VITE_ORDER_DEMO_MODE === 'true') {
+      const demo = (await import('../lib/orderDemo')).demoTrackingFor(awb, false);
+      if (demo) return demo;
+    }
     return apiFetch(`/api/shipping/track/${encodeURIComponent(awb)}`);
   },
 
   // 3. Track Return Parcel
   async trackReturnParcel(awb) {
+    if (import.meta.env.DEV && import.meta.env.VITE_ORDER_DEMO_MODE === 'true') {
+      const demo = (await import('../lib/orderDemo')).demoTrackingFor(awb, true);
+      if (demo) return demo;
+    }
     return apiFetch(`/api/shipping/return/track/${encodeURIComponent(awb)}`);
   },
 

@@ -33,6 +33,7 @@ export const CartDrawer = () => {
     selectAllCartItems,
     selectOnlyCartItem,
     getCartItemKey,
+    cartAddedAt,
   } = useCart();
 
   // Lock background screen scroll while Cart Drawer is open
@@ -75,6 +76,17 @@ export const CartDrawer = () => {
   const hasNoSelection = cart.length > 0 && selectedItems.length === 0;
   const selectedOutOfStockItems = selectedItems.filter((item) => checkItemStockStatus(item).isOutOfStock);
   const hasSelectedOutOfStock = selectedOutOfStockItems.length > 0;
+
+  // Bag display order (display only): selected lines first, newest-first within each group.
+  // Newest = last added to the bag; a line with no record keeps its bag position (later = newer).
+  const displayCart = cart
+    .map((item, index) => ({ item, index, key: getCartItemKey(item) }))
+    .sort((a, b) => {
+      const aSelected = validSelectedKeys.includes(a.key);
+      const bSelected = validSelectedKeys.includes(b.key);
+      if (aSelected !== bSelected) return aSelected ? -1 : 1;
+      return ((cartAddedAt?.[b.key] || 0) - (cartAddedAt?.[a.key] || 0)) || b.index - a.index;
+    });
 
   const handleRemoveOutOfStockItems = () => {
     outOfStockItems.forEach(item => {
@@ -171,7 +183,7 @@ export const CartDrawer = () => {
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="w-5 h-5 text-neutral-800 stroke-[1.75]" />
                 <h2 className="text-sm sm:text-base font-semibold tracking-widest uppercase text-neutral-900">
-                  SHOPPING BAG ({cart.reduce((a, b) => a + b.quantity, 0)})
+                  SHOPPING BAG ({cart.length})
                 </h2>
               </div>
               <button
@@ -275,8 +287,12 @@ export const CartDrawer = () => {
                       <input
                         type="checkbox"
                         checked={allSelected}
+                        ref={(el) => {
+                          // Some but not all lines selected: mixed (indeterminate) state
+                          if (el) el.indeterminate = selectedItems.length > 0 && !allSelected;
+                        }}
                         onChange={() => (allSelected ? setSelectedCartItemKeys([]) : selectAllCartItems())}
-                        className="w-4 h-4 accent-ui-selected-control border-neutral-300 rounded-none cursor-pointer"
+                        className="w-4 h-4 accent-ui-wishlist-active border-neutral-300 rounded-none cursor-pointer"
                       />
                       <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.14em] text-neutral-800">
                         Select All ({selectedItems.length}/{cart.length})
@@ -284,7 +300,7 @@ export const CartDrawer = () => {
                     </label>
                   </div>
 
-                  {cart.map((item, idx) => {
+                  {displayCart.map(({ item, index: idx }) => {
                     const itemKey = getCartItemKey(item);
                     const isItemSelected = validSelectedKeys.includes(itemKey);
                     return (
@@ -297,7 +313,7 @@ export const CartDrawer = () => {
                       checked={isItemSelected}
                       onChange={() => toggleCartItemSelection(itemKey)}
                       aria-label={`Select ${item.product.name} for checkout`}
-                      className="mt-1 w-4 h-4 accent-ui-selected-control border-neutral-300 rounded-none cursor-pointer shrink-0"
+                      className="mt-1 w-4 h-4 accent-ui-wishlist-active border-neutral-300 rounded-none cursor-pointer shrink-0"
                     />
                     <img
                       src={getSupabaseMediaUrl(item.product.image)}
@@ -329,8 +345,8 @@ export const CartDrawer = () => {
                               onClick={() => handleMoveToWishlist(item.product, item.selectedSize)}
                               className={`p-1 rounded-full hover:bg-neutral-100 transition-colors cursor-pointer ${
                                 isInWishlist(item.product.id)
-                                  ? 'text-red-600'
-                                  : 'text-neutral-700 hover:text-black'
+                                  ? 'text-ui-wishlist-active'
+                                  : 'text-neutral-400 hover:text-neutral-900'
                               }`}
                               title="Move to Wishlist"
                               aria-label="Move to Wishlist"

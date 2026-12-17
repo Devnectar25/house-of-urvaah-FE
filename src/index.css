@@ -586,10 +586,15 @@ body[data-modal-open="true"] .admin-panel-container {
 .hou-social--pinterest { color: var(--hou-social-pinterest); }
 .hou-social--x { color: var(--hou-social-x); }
 
-.hou-social--instagram:hover { background-color: color-mix(in srgb, var(--hou-social-instagram-pink) var(--hou-social-hover-tint), var(--hou-social-icon-bg)); }
-.hou-social--facebook:hover { background-color: color-mix(in srgb, var(--hou-social-facebook) var(--hou-social-hover-tint), var(--hou-social-icon-bg)); }
-.hou-social--pinterest:hover { background-color: color-mix(in srgb, var(--hou-social-pinterest) var(--hou-social-hover-tint), var(--hou-social-icon-bg)); }
-.hou-social--x:hover { background-color: color-mix(in srgb, var(--hou-social-x) var(--hou-social-hover-tint), var(--hou-social-icon-bg)); }
+/* Footer social logos: brand colours on a transparent background; hover lifts and softens slightly */
+.hou-social--instagram, .hou-social--facebook, .hou-social--pinterest, .hou-social--x {
+  background-color: transparent !important;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.hou-social--instagram:hover, .hou-social--facebook:hover, .hou-social--pinterest:hover, .hou-social--x:hover {
+  opacity: 0.75;
+  transform: translateY(-2px);
+}
 
 /* Homepage "Fabric, Unfiltered" section background (token in brand-theme.css) */
 .hou-fabric-section { background-color: var(--hou-color-fabric-section-bg); }
@@ -598,6 +603,14 @@ body[data-modal-open="true"] .admin-panel-container {
    Account / order tracking (tokens in brand-theme.css)
    ========================================================================== */
 .hou-account-surface { background-color: var(--hou-color-account-surface); }
+.hou-account-page { background-color: var(--hou-account-page-bg); }
+.hou-order-card { background-color: var(--hou-order-card-bg); border: 1px solid var(--hou-order-card-border); box-shadow: var(--hou-order-card-shadow); transition: border-color 0.3s ease; }
+.hou-order-card:hover { border-color: var(--hou-order-card-border-hover); }
+.hou-order-card-head { background-color: var(--hou-order-card-head-bg); border-bottom: 1px solid var(--hou-order-card-head-border); }
+.hou-order-card-foot { background-color: var(--hou-order-card-foot-bg); border-top: 1px solid var(--hou-order-card-divider); }
+.hou-order-divider { border-color: var(--hou-order-card-divider); }
+.hou-privilege-badge { background-color: var(--hou-privilege-bg); border: 1px solid var(--hou-privilege-border); color: var(--hou-privilege-text); }
+.hou-privilege-badge__icon { color: var(--hou-privilege-icon); }
 .hou-account-active { background-color: var(--hou-color-account-active-bg); }
 .hou-account-action { transition: background-color .2s, border-color .2s, color .2s; }
 .hou-account-action:hover { background-color: var(--hou-color-selected-bg); border-color: var(--hou-color-selected); color: var(--hou-color-link-hover); }
@@ -610,12 +623,32 @@ body[data-modal-open="true"] .admin-panel-container {
 .hou-status--neutral { background-color: var(--hou-status-neutral-bg); color: var(--hou-status-neutral-text); border-color: var(--hou-status-neutral-border); }
 .hou-status--danger  { background-color: var(--hou-status-danger-bg);  color: var(--hou-status-danger-text);  border-color: var(--hou-status-danger-border); }
 
-.hou-step-line--done { background-color: var(--hou-step-done); }
-.hou-step--done { background-color: var(--hou-step-done); color: var(--hou-white); }
-.hou-step--current { background-color: var(--hou-step-current-bg); color: var(--hou-step-current); box-shadow: 0 0 0 2px var(--hou-white), 0 0 0 4px var(--hou-step-current); }
+.hou-step-line--done { background-color: var(--hou-track-done-line); }
+.hou-step--done { background-color: var(--hou-track-done-bg); color: var(--hou-track-done-icon); }
+.hou-step--current { background-color: var(--hou-track-current-bg); color: var(--hou-track-current-icon); }
 .hou-step--pending { background-color: var(--hou-white); color: var(--hou-neutral-400); border: 1.5px dashed var(--hou-neutral-300); }
 /* Order details hero status icon: soft halo in the icon's own status colour */
 .hou-hero-icon { box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 12%, transparent); }
 .hou-step-ping { box-shadow: 0 0 0 2px color-mix(in srgb, var(--hou-step-current) 25%, transparent); }
 .hou-step-label--done { color: var(--hou-step-done-text); }
 .hou-step-label--current { color: var(--hou-step-current); }
+/* Shared order tracker (OrderTracking.jsx): Account order cards and Order Details */
+.hou-track-rail { container-type: inline-size; background-color: var(--hou-track-surface); border: 1px solid var(--hou-track-border); border-radius: 0.75rem; padding: 0.875rem 0.5rem; overflow-x: clip; box-shadow: none; backdrop-filter: none; }
+.hou-track-list { --hou-track-edge: 2.25rem; }
+@container (min-width: 560px) { .hou-track-list { --hou-track-edge: 4.5rem; } }
+.hou-track-line, .hou-track-line--upcoming { background-color: var(--hou-track-upcoming-line); }
+.hou-track-line--done { background-color: var(--hou-track-done-line); }
+.hou-track-line--pending { background-color: var(--hou-track-pending-line); }
+.hou-track-line--danger { background-color: var(--hou-track-danger-line); }
+.hou-track-line--neutral { background-color: var(--hou-track-neutral-line); }
+.hou-track-node { transition: background-color 0.3s ease, color 0.3s ease; }
+.hou-track-node--done { background-color: var(--hou-track-done-bg); color: var(--hou-track-done-icon); }
+.hou-track-node--current { background-color: var(--hou-track-current-bg); color: var(--hou-track-current-icon); }
+.hou-track-node--upcoming { background-color: var(--hou-track-upcoming-bg); color: var(--hou-track-upcoming-icon); }
+.hou-track-node--pending { background-color: var(--hou-track-pending-bg); color: var(--hou-track-pending-icon); }
+.hou-track-node--danger { background-color: var(--hou-track-danger-bg); color: var(--hou-track-danger-icon); }
+.hou-track-node--neutral { background-color: var(--hou-track-neutral-bg); color: var(--hou-track-neutral-icon); }
+.hou-track-label--done, .hou-track-label--current, .hou-track-label--neutral, .hou-track-label--pending, .hou-track-label--danger { color: var(--hou-track-label); }
+.hou-track-label--upcoming { color: var(--hou-track-label-muted); }
+.hou-track-caption { color: var(--hou-neutral-600); }
+.hou-refund-amount { color: var(--hou-status-success-text); }

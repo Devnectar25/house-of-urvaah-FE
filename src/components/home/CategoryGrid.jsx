@@ -377,11 +377,11 @@ export const CategoryGrid = () => {
                     e.stopPropagation();
                     toggleWishlist(product.id);
                   }}
-                  className="absolute top-2.5 right-2.5 z-10 p-2.5 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full bg-white/90 shadow-sm text-neutral-700 hover:text-red-600 transition-colors"
+                  className="absolute top-2.5 right-2.5 z-10 p-2.5 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full bg-white/90 shadow-sm text-neutral-700 hover:text-ui-wishlist-active transition-colors"
                   aria-label="Wishlist"
                 >
                   <Heart
-                    className={`w-4 h-4 ${isInWishlist(product.id) ? 'fill-red-600 text-red-600' : 'stroke-[1.5]'
+                    className={`w-4 h-4 ${isInWishlist(product.id) ? 'fill-ui-wishlist-active text-ui-wishlist-active' : 'stroke-[1.5]'
                       }`}
                   />
                 </button>

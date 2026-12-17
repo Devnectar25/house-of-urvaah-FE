@@ -2,7 +2,7 @@ import { getProductUrl } from '../utils/productUrl';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { User, Mail, Phone, MapPin, Plus, Trash2, Pencil, Check, X, Shield, ShieldCheck, Lock, Ticket, Package, Heart, LogOut, Truck, CheckCircle2, RotateCcw, XCircle, ShoppingBag, AlertCircle, ChevronDown, Clock, PackageCheck, FileText, RefreshCw, ChevronLeft, ChevronRight, Star, Building2, Banknote, Loader2 } from 'lucide-react';
+import { User, Mail, Phone, MapPin, Plus, Trash2, Pencil, Check, X, Shield, ShieldCheck, Lock, Ticket, Package, Heart, LogOut, Truck, CheckCircle2, RotateCcw, XCircle, AlertCircle, ChevronDown, Clock, PackageCheck, FileText, RefreshCw, ChevronLeft, ChevronRight, Star, Building2, Banknote, Loader2, Crown } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useModalScrollLock } from '../hooks/useModalScrollLock';
 import apiClient from '../lib/apiClient';
@@ -19,9 +19,10 @@ import { buildReorderItems, addReorderEntriesToCart } from '../utils/reorder';
 import { ReorderSelectModal } from '../components/common/ReorderSelectModal';
 import { subscribeToOrderUpdates, broadcastOrderUpdate } from '../lib/orderSync';
 import Swal from 'sweetalert2';
+import { OrderProgressTracker, OrderStatusJourney, getOrderItemStatuses, getItemJourneySteps } from '../components/orders/OrderTracking';
 
 // Order history card actions: one Powder Blue primary and consistent outlined secondaries (colours from brand-theme.css)
-const ORDER_ACTION_BTN = 'inline-flex items-center justify-center gap-1.5 min-h-10 px-3 sm:px-4 py-2 rounded-lg text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.1em] sm:tracking-[0.12em] uppercase leading-tight text-center sm:whitespace-nowrap transition-colors cursor-pointer';
+const ORDER_ACTION_BTN = 'inline-flex items-center justify-center gap-1.5 min-h-10 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-[13px] font-sans font-medium leading-tight text-center sm:whitespace-nowrap transition-colors cursor-pointer';
 const ORDER_ACTION_PRIMARY = 'no-global-hover border border-ui-cta bg-ui-cta text-ui-cta-text hover:bg-ui-cta-hover hover:border-ui-cta-hover';
 const ORDER_ACTION_SECONDARY = 'hou-account-action no-global-hover border border-neutral-300 bg-white text-neutral-800';
 const ORDER_ACTION_DANGER = 'no-global-hover border border-neutral-300 bg-white text-neutral-600 hover:border-red-300 hover:bg-red-50 hover:text-red-700';
@@ -42,28 +43,6 @@ const findLocalProduct = (id) => {
     if (numId && pNumId && numId === pNumId) return true;
     return false;
   });
-};
-
-// Item-level label for a line item once it has its own state (cancelled, returned, exchanged, declined).
-// Returns null for forward states, where the order-level status is shown instead.
-const getItemStatusLabel = (item) => {
-  const st = String(item?.status || '').trim().toLowerCase();
-  const act = String(item?.return_action || '').trim().toLowerCase();
-  if (!st) return null;
-  if (st === 'cancellation requested' || st === 'cancel_requested') return 'CANCEL REQUESTED';
-  if (st === 'cancelled' || st === 'canceled' || st === 'cancel_approved') return 'CANCELLED';
-  if (st === 'return requested' || st === 'return request processing') return 'RETURN REQUESTED';
-  if (st === 'replace requested' || st === 'replacement request processing' || st === 'replacement requested') return 'REPLACEMENT REQUESTED';
-  if (st === 'return approved') return 'RETURN APPROVED';
-  if (st === 'replace approved' || st === 'replacement approved') return 'REPLACEMENT APPROVED';
-  if (st === 'return collected' || st.startsWith('in transit to')) return act === 'replace' ? 'EXCHANGE IN TRANSIT' : 'RETURN IN TRANSIT';
-  if (st.startsWith('received at')) return 'AT HOUSE OF URVAAH';
-  if (st === 'refunded') return act === 'replace' ? 'REPLACED' : 'RETURNED • REFUNDED';
-  if (st === 'returned') return 'RETURNED';
-  if (st === 'replaced') return 'REPLACED';
-  if (st === 'return qc rejected') return 'RETURN NOT ACCEPTED';
-  if (st === 'delivered' && /^request declined:/i.test(item?.cancel_reason || '')) return 'REQUEST DECLINED';
-  return null;
 };
 
 const VALID_TABS = ['VIEW ORDERS', 'VIEW WISHLIST', /* 'MY COUPONS', */ 'ACCOUNT DETAILS'];
@@ -1191,6 +1170,8 @@ export const Account = () => {
   // Orders state & pagination (10 orders per page)
   const [orders, setOrders] = useState([]);
   const [ordersLoading, setOrdersLoading] = useState(false);
+  // Multi-item orders with differing item statuses: the piece whose journey each card is tracking
+  const [trackedItemByOrder, setTrackedItemByOrder] = useState({});
   const [selectedOrderForInvoice, setSelectedOrderForInvoice] = useState(null);
   const [orderPage, setOrderPage] = useState(1);
   const ordersPerPage = 10;
@@ -1329,10 +1310,10 @@ export const Account = () => {
   const firstName = user?.firstName || user?.name?.split(' ')[0] || 'STORE MEMBER';
 
   const tabConfig = [
-    { name: 'VIEW ORDERS', shortLabel: 'Orders', icon: Package, badge: orders.length > 0 ? orders.length : null },
-    { name: 'VIEW WISHLIST', shortLabel: 'Wishlist', icon: Heart, badge: wishlist.length > 0 ? wishlist.length : null },
+    { name: 'VIEW ORDERS', label: 'My orders', shortLabel: 'Orders', icon: Package, badge: orders.length > 0 ? orders.length : null },
+    { name: 'VIEW WISHLIST', label: 'Wishlist', shortLabel: 'Wishlist', icon: Heart, badge: wishlist.length > 0 ? wishlist.length : null },
     // { name: 'MY COUPONS', icon: Ticket },
-    { name: 'ACCOUNT DETAILS', shortLabel: 'Account', icon: User }
+    { name: 'ACCOUNT DETAILS', label: 'Account details', shortLabel: 'Account', icon: User }
   ];
 
   const tabs = tabConfig.map(t => t.name);
@@ -1869,7 +1850,7 @@ export const Account = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white text-brand-dark pt-24 sm:pt-28 pb-20 font-serif selection:bg-brand-dark selection:text-white">
+    <div className="min-h-screen hou-account-page text-brand-dark pt-24 sm:pt-28 pb-20 font-serif selection:bg-brand-dark selection:text-white">
       <SEOHead
         title="My Account | House of Urvaah"
         description="Manage your House of Urvaah account, track order status, update shipping details, and view saved items."
@@ -3444,24 +3425,25 @@ export const Account = () => {
         )}
       </AnimatePresence>
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12">
-        {/* Profile Header Card: Soft Powder Blue account surface (brand-theme.css) */}
-        <div className="mb-5 sm:mb-6 px-4 py-4 sm:px-6 sm:py-5 hou-account-surface border border-neutral-200 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+        {/* Profile header: compact white card, avatar initial, name, membership and email */}
+        <div className="mb-4 sm:mb-5 px-4 py-4 sm:px-6 sm:py-5 bg-brand-powder-blue-tint border border-brand-powder-blue rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
             {/* Avatar / Initial Circle */}
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-brand-powder-blue flex items-center justify-center text-lg sm:text-xl font-serif font-semibold tracking-widest text-brand-powder-blue-ink shadow-sm shrink-0">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-brand-powder-blue flex items-center justify-center text-xl sm:text-2xl font-serif font-semibold text-brand-powder-blue-ink shrink-0">
               {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
             </div>
 
-            <div className="min-w-0 space-y-0.5">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] tracking-[0.25em] font-serif uppercase text-gilt-bronze font-semibold">
-                  PRIVILEGE VIP MEMBER
+            <div className="min-w-0">
+              <div className="flex items-center gap-x-2.5 gap-y-1 flex-wrap">
+                <h1 className="text-lg sm:text-xl font-serif text-neutral-900 font-semibold truncate">
+                  {user?.name || 'Store member'}
+                </h1>
+                <span className="hou-privilege-badge inline-flex items-center gap-1 px-2.5 py-[3px] rounded-full text-[10.5px] sm:text-[11px] font-sans font-medium tracking-[0.04em] leading-none whitespace-nowrap">
+                  <Crown aria-hidden="true" className="hou-privilege-badge__icon w-3 h-3 stroke-[2]" />
+                  Privilege member
                 </span>
               </div>
-              <h1 className="text-lg sm:text-xl font-serif tracking-[0.1em] uppercase text-black font-semibold truncate">
-                {user?.name || 'STORE MEMBER'}
-              </h1>
-              <p className="text-xs text-neutral-500 font-sans truncate">
+              <p className="text-xs sm:text-[13px] text-neutral-500 font-sans truncate mt-0.5">
                 {user?.email || 'member@houseofurvaah.com'}
               </p>
             </div>
@@ -3470,16 +3452,16 @@ export const Account = () => {
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <button
               onClick={() => setShowSignOutModal(true)}
-              className="hou-account-action no-global-hover w-full sm:w-auto h-10 px-5 bg-white border border-neutral-300 rounded-lg text-neutral-800 text-[11px] font-sans font-semibold tracking-[0.16em] uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="hou-account-action no-global-hover w-full sm:w-auto h-10 px-5 bg-white border border-neutral-300 rounded-lg text-neutral-800 text-[13px] font-sans font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <LogOut className="w-4 h-4 stroke-[1.5]" />
-              SIGN OUT
+              Sign out
             </button>
           </div>
         </div>
 
         {/* 1. Premium Luxury House Navigation Bar */}
-        <div className="mb-6 sm:mb-8 p-1 sm:p-1.5 bg-white border border-neutral-200 rounded-xl shadow-sm">
+        <div className="mb-5 sm:mb-6 p-1 sm:p-1.5 bg-white border border-neutral-200 rounded-2xl">
           {/* Phones: equal 3-column bar with icon above a short label. sm+: one row with full labels */}
           <div className="grid grid-cols-3 sm:flex sm:items-center w-full sm:justify-between gap-1 sm:gap-2" role="tablist">
             {tabConfig.map((item) => {
@@ -3492,7 +3474,7 @@ export const Account = () => {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleTabClick(item.name)}
-                  className={`relative sm:flex-1 flex items-center justify-center px-2 sm:px-5 py-2.5 rounded-lg text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.16em] font-sans uppercase transition-all duration-200 cursor-pointer whitespace-nowrap select-none min-w-0 ${
+                  className={`relative sm:flex-1 flex items-center justify-center px-2 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-sans transition-all duration-200 cursor-pointer whitespace-nowrap select-none min-w-0 ${
                     isActive
                       ? 'text-brand-dark font-semibold'
                       : item.isDanger
@@ -3503,7 +3485,7 @@ export const Account = () => {
                   {isActive && (
                     <motion.div
                       layoutId="activeTabPill"
-                      className="absolute inset-0 hou-account-active rounded-lg shadow-sm"
+                      className="absolute inset-0 hou-account-active rounded-xl"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     />
                   )}
@@ -3522,7 +3504,7 @@ export const Account = () => {
                       )}
                     </span>
                     <span className="sm:hidden truncate">{item.shortLabel || item.name}</span>
-                    <span className="hidden sm:inline">{item.name}</span>
+                    <span className="hidden sm:inline">{item.label || item.name}</span>
                     {typeof item.badge === 'number' && item.badge > 0 && (
                       <span className={`hidden sm:inline px-1.5 py-0.5 rounded-full text-[10px] font-sans font-semibold leading-none tabular-nums ${
                         isActive ? 'bg-white/70 text-brand-dark' : 'bg-neutral-200/80 text-neutral-800'
@@ -4034,11 +4016,11 @@ export const Account = () => {
         {activeTab === 'VIEW ORDERS' && (
           <div className="w-full space-y-6 font-sans text-left">
             <div>
-              <h2 className="text-lg sm:text-xl font-serif tracking-[0.15em] uppercase text-black font-semibold">
-                ORDER HISTORY
+              <h2 className="text-xl sm:text-2xl font-serif text-neutral-900 font-semibold">
+                My orders
               </h2>
-              <p className="text-xs text-neutral-500 tracking-wider font-sans mt-0.5">
-                View and manage your orders
+              <p className="text-xs sm:text-[13px] text-neutral-500 font-sans mt-0.5">
+                Track, manage and reorder your pieces
               </p>
             </div>
 
@@ -4287,8 +4269,8 @@ export const Account = () => {
                   }
 
                   const orderDateStr = ord.created_at
-                    ? new Date(ord.created_at).toLocaleDateString('en-US', {
-                        month: 'long',
+                    ? new Date(ord.created_at).toLocaleDateString('en-IN', {
+                        month: 'short',
                         day: 'numeric',
                         year: 'numeric'
                       })
@@ -4308,35 +4290,64 @@ export const Account = () => {
 
                   const totalItemsCount = itemsList.reduce((acc, item) => acc + (Number(item.quantity) || 1), 0);
 
+                  // Item-level statuses: badges and per-piece tracking only when the pieces differ
+                  const { infos: itemInfos, isMixed: isMixedItems, defaultIndex: defaultTrackedIdx } = getOrderItemStatuses(itemsList);
+                  const cardKey = String(ord.id || orderNum);
+                  const storedTrackedIdx = trackedItemByOrder[cardKey];
+                  const trackedIdx = isMixedItems
+                    ? (Number.isInteger(storedTrackedIdx) && storedTrackedIdx < itemsList.length ? storedTrackedIdx : defaultTrackedIdx)
+                    : null;
+                  const trackedItem = isMixedItems ? itemsList[trackedIdx] : null;
+                  const trackedInfo = isMixedItems ? itemInfos[trackedIdx] : null;
+                  const selectTrackedItem = (i) => setTrackedItemByOrder((prev) => ({ ...prev, [cardKey]: i }));
+                  // Header summary of pieces whose status differs from the order, e.g. "1 of 3 cancelled"
+                  const itemStatusSummary = isMixedItems
+                    ? Object.entries(
+                        itemInfos.reduce((acc, info) => {
+                          if (info && info.kind !== 'kept' && info.kind !== 'forward') acc[info.label] = (acc[info.label] || 0) + 1;
+                          return acc;
+                        }, {})
+                      ).slice(0, 2).map(([label, n]) => ({ label: `${n} of ${itemsList.length} ${label.toLowerCase()}`, tone: itemInfos.find((x) => x && x.label === label).tone }))
+                    : [];
+
+                  // Refund summary: a full refund (whole order) or the sum of refunded pieces, never both
+                  const isFullRefund = isRefundCompleted && (isCancelled || isReturned);
+                  const pieceRefunds = itemsList.reduce((sum, it, i) => {
+                    const info = itemInfos[i];
+                    if (!info || !info.refundDone) return sum;
+                    const amt = Number(it.refund_amount || 0) > 0 ? Number(it.refund_amount) : (Number(it.price || it.unit_price || 0) || 0) * (Number(it.quantity) || 1);
+                    return sum + amt;
+                  }, 0);
+                  const refundedAmount = isFullRefund
+                    ? Math.min(orderTotal, Number(ord.refund_eligible_amount || 0) > 0 ? Number(ord.refund_eligible_amount) : orderTotal)
+                    : Math.min(orderTotal, pieceRefunds);
+                  const netAmount = Math.max(0, orderTotal - refundedAmount);
+
                   return (
-                    <div key={ord.id || idx} className="bg-white border border-neutral-200 rounded-xl shadow-sm hover:shadow-md hover:border-neutral-300 transition-shadow duration-300 font-sans text-left overflow-hidden">
-                      {/* Header Row: order reference, date and status on a Soft Powder Blue band */}
-                      {/* Phones: status pill on its own line above the order info so long labels never squeeze it */}
-                      <div className="hou-account-surface border-b border-neutral-200 px-4 sm:px-6 py-3 sm:py-3.5 flex flex-col-reverse items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                    <div key={ord.id || idx} className="hou-order-card rounded-2xl font-sans text-left overflow-hidden">
+                      {/* Header: order reference, date and one overall status */}
+                      <div className="hou-order-card-head px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col-reverse items-start gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                         <div className="min-w-0 w-full sm:w-auto">
-                          <div className="flex items-baseline gap-2 flex-wrap">
-                            <span className="text-[10px] font-sans font-semibold tracking-[0.2em] uppercase text-neutral-500">
-                              Order
-                            </span>
-                            <h3 className="text-sm sm:text-base font-serif tracking-[0.06em] text-black font-semibold whitespace-nowrap">
-                              #{orderNum}
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <h3 className="text-[15px] sm:text-base font-sans text-neutral-900 font-semibold whitespace-nowrap">
+                              Order #{orderNum}
                             </h3>
                             {isReplacementForwardOrder && (
-                              <span className="self-center px-2 py-0.5 text-[9px] sm:text-[10px] font-sans font-bold tracking-wider uppercase rounded-full hou-status--info border">
-                                Replacement Piece {ord.original_order_number ? `(For #${ord.original_order_number})` : ''}
+                              <span className="px-2 py-0.5 text-[11px] font-sans font-medium rounded-full hou-status--info border">
+                                Replacement {ord.original_order_number ? `for #${ord.original_order_number}` : ''}
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] sm:text-xs text-neutral-500 font-sans tracking-wide mt-0.5 flex items-center gap-1.5 flex-wrap">
+                          <p className="text-xs sm:text-[13px] text-neutral-500 font-sans mt-0.5 flex items-center gap-1.5 flex-wrap">
                             <span>Placed on {orderDateStr}</span>
-                            <span className="text-neutral-300" aria-hidden="true">•</span>
+                            <span className="text-neutral-300" aria-hidden="true">·</span>
                             <span>{totalItemsCount} {totalItemsCount === 1 ? 'item' : 'items'}</span>
                           </p>
                         </div>
 
-                        <div className="flex items-center gap-2.5 flex-wrap">
+                        <div className="flex items-center gap-2 flex-wrap">
                           {/* Status Badge */}
-                          <span className={`px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.1em] sm:tracking-[0.14em] uppercase rounded-full border bg-white flex items-center gap-1.5 whitespace-nowrap ${
+                          <span className={`px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-sans font-medium rounded-full border bg-white flex items-center gap-1.5 whitespace-nowrap ${
                             isCancellationRejected
                               ? 'hou-status--neutral font-bold'
                               : isCancellationRequested
@@ -4398,7 +4409,7 @@ export const Account = () => {
                                 ? 'bg-current'
                                 : 'bg-current animate-pulse'
                             }`} />
-                            <span>{
+                            <span className="inline-block lowercase first-letter:uppercase">{
                               isCancellationRejected ? 'CANCELLATION REJECTED' :
                               isCancellationRequested ? 'CANCELLATION REQUESTED' :
                               isCancelled ? (isRefundCompleted ? 'CANCELLED & REFUNDED' : 'CANCELLED') :
@@ -4423,29 +4434,97 @@ export const Account = () => {
                               orderStatus
                             }</span>
                           </span>
-
+                          {itemStatusSummary.map((s) => (
+                            <span key={s.label} className={`px-2.5 py-1 text-[11px] sm:text-xs font-sans font-medium rounded-full border whitespace-nowrap hou-status--${s.tone}`}>
+                              <span className="inline-block lowercase first-letter:uppercase">{s.label}</span>
+                            </span>
+                          ))}
                         </div>
                       </div>
 
                       {/* Card body: status, tracking and products */}
-                      <div className="px-4 sm:px-6 py-4 sm:py-5 space-y-4">
+                      <div className="px-4 sm:px-6 pt-4 pb-4 sm:pb-5 space-y-4">
+                      {/* Status, tracking and products sit on one soft panel; pieces with different statuses name the one tracked */}
+                      {isMixedItems && trackedItem && (
+                        <p className="text-xs font-sans text-neutral-500 -mb-1 truncate">
+                          Tracking <span className="font-semibold text-neutral-900">{trackedItem.name || trackedItem.title || 'selected piece'}</span>
+                        </p>
+                      )}
                       {/* Compact status summary (the full journey lives on View Details) */}
                       {(() => {
+                        // A selected piece with its own status (cancelled, returned, exchanged...) shows that piece's journey
+                        if (trackedInfo) {
+                          const pieceAmt = Number(trackedItem.refund_amount || 0) > 0
+                            ? Number(trackedItem.refund_amount)
+                            : (Number(trackedItem.price || trackedItem.unit_price || 0) || 0) * (Number(trackedItem.quantity) || 1);
+                          const pieceMoney = pieceAmt > 0 ? `₹${pieceAmt.toLocaleString('en-IN')}` : 'the amount for this piece';
+                          const k = trackedInfo.kind;
+                          const pTitle = k === 'forward' ? ({ 1: trackedInfo.label === 'Processing' ? "We're preparing this item." : 'This item is confirmed!', 2: 'This item is on its way!', 3: 'This item is arriving today!', 4: 'This item has been delivered.' }[trackedInfo.stage])
+                            : k === 'cancel' ? (trackedInfo.step === 'requested' ? "We're reviewing your cancellation request." : 'This item was cancelled.')
+                            : k === 'return' ? (trackedInfo.returned ? 'This item has been returned.' : "We're reviewing your return request.")
+                            : k === 'kept' ? 'You kept this item.'
+                            : k === 'declined' ? trackedInfo.label
+                            : trackedInfo.label;
+                          const pDetail = k === 'forward'
+                            ? ({ 1: 'It will be packed and dispatched soon.', 2: ord.tracking_number ? `Tracking number ${ord.tracking_number}` : 'It has left our studio.', 3: 'Our delivery partner is on the way to you.', 4: 'We hope you love it.' }[trackedInfo.stage])
+                            : k === 'cancel'
+                            ? (trackedInfo.step === 'requested' ? "We'll update you shortly."
+                              : !isOnlinePayment ? 'Nothing was charged for this item.'
+                              : trackedInfo.refundDone ? `Your refund of ${pieceMoney} has been processed.` : `Your refund of ${pieceMoney} is on its way (3–5 business days).`)
+                            : k === 'return' ? (trackedInfo.refundDone ? `Your refund of ${pieceMoney} has been processed.` : trackedInfo.returned ? `Your refund of ${pieceMoney} will follow.` : "We'll update you shortly.")
+                            : k === 'kept' ? 'This item stays with you.'
+                            : k === 'declined' ? (trackedInfo.note || 'This piece remains delivered.')
+                            : 'We are handling the exchange of this item.';
+                          const PIcon = k === 'forward' ? ({ 1: Check, 2: Package, 3: Truck, 4: PackageCheck }[trackedInfo.stage])
+                            : k === 'cancel' ? (trackedInfo.step === 'requested' ? Clock : XCircle)
+                            : k === 'return' ? (trackedInfo.returned ? CheckCircle2 : RotateCcw)
+                            : k === 'kept' ? PackageCheck
+                            : k === 'declined' ? AlertCircle
+                            : RefreshCw;
+                          const pSteps = getItemJourneySteps(trackedInfo, trackedItem, { online: isOnlinePayment });
+                          return (
+                            <div>
+                              <div className="flex items-start gap-3">
+                                <span className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 border hou-status--${trackedInfo.tone}`}>
+                                  <PIcon className="w-[18px] h-[18px] stroke-[1.8]" />
+                                </span>
+                                <div className="min-w-0 flex-1 pt-0.5">
+                                  <p className="text-sm sm:text-[15px] font-semibold font-sans text-neutral-900 leading-tight">{pTitle}</p>
+                                  <p className="text-xs sm:text-[13px] text-neutral-500 font-sans leading-snug mt-1">{pDetail}</p>
+                                </div>
+                              </div>
+                              {k === 'forward' && (
+                                <OrderProgressTracker
+                                  className="mt-4"
+                                  stage={trackedInfo.stage}
+                                  complete={trackedInfo.stage === 4}
+                                  caption={trackedInfo.caption}
+                                  dates={[ord.created_at, ord.shipped_at, null, ord.delivered_at]}
+                                />
+                              )}
+                              {k === 'kept' && (
+                                <OrderProgressTracker className="mt-4" stage={4} complete dates={[ord.created_at, ord.shipped_at, null, ord.delivered_at]} />
+                              )}
+                              {pSteps && <OrderStatusJourney className="mt-4" steps={pSteps} />}
+                            </div>
+                          );
+                        }
                         const refundAmt = Number(ord.refund_eligible_amount || 0) > 0 ? Number(ord.refund_eligible_amount) : Number(ord.total || 0);
                         const money = `₹${refundAmt.toLocaleString('en-IN')}`;
                         const reason = ord.return_rejection_reason || ord.rejection_reason || '';
                         let tone = 'neutral';
-                        let title = isReplacementForwardOrder ? 'Replacement being prepared' : 'Order confirmed';
+                        const isPreparing = /process/i.test(orderStatus);
+                        let title = isReplacementForwardOrder ? "We're preparing your replacement." : isPreparing ? "We're preparing your order." : 'Your order is confirmed!';
                         let detail = isReplacementForwardOrder
                           ? 'Your replacement piece is being prepared for dispatch.'
-                          : 'We are preparing your order for dispatch.';
+                          : isPreparing ? 'Your pieces are being packed for dispatch.' : "We'll let you know as soon as it ships.";
                         if (isCancelled) {
-                          tone = 'rose'; title = 'Order cancelled';
+                          tone = 'rose'; title = 'Your order was cancelled.';
                           detail = !(isPaid || isOnlinePayment)
-                            ? 'Cancelled before dispatch. Nothing was charged (Cash on Delivery).'
-                            : isRefundCompleted ? `Refund of ${money} completed.` : `Refund of ${money} is being processed (3–5 business days).`;
+                            ? 'Nothing was charged for this order.'
+                            : isRefundCompleted ? `Your refund of ${money} has been processed.` : `Your refund of ${money} is on its way (3–5 business days).`;
                         } else if (isCancellationRequested) {
-                          tone = 'amber'; title = 'Cancellation requested'; detail = 'Our team is reviewing your request.';
+                          tone = 'amber'; title = "We're reviewing your cancellation request."; detail = "We'll update you shortly.";
                         } else if (isCancellationRejected) {
                           tone = 'amber'; title = 'Cancellation declined'; detail = 'Your order will continue as planned.';
                         } else if (isReturnQcRejected) {
@@ -4467,7 +4546,7 @@ export const Account = () => {
                           tone = 'emerald'; title = 'Returned & replaced';
                           detail = ord.replacement_order_number ? `Refund of ${money} completed. Replacement ${ord.replacement_order_number} sent.` : `Refund of ${money} completed.`;
                         } else if (isReturned) {
-                          tone = 'emerald'; title = 'Returned & refunded'; detail = `Refund of ${money} completed.`;
+                          tone = 'emerald'; title = 'Your return is complete.'; detail = isRefundCompleted ? `Your refund of ${money} has been processed.` : `Your refund of ${money} will follow.`;
                         } else if (isReceivedAtUrvaah) {
                           tone = 'indigo'; title = 'Return received'; detail = `We are inspecting the piece. Your refund of ${money} follows.`;
                         } else if (isReturnCollected) {
@@ -4475,7 +4554,7 @@ export const Account = () => {
                         } else if (isReturnApproved) {
                           tone = 'indigo'; title = 'Return approved'; detail = 'A courier will pick up the piece within 24–48 hours.';
                         } else if (isReturnRequested) {
-                          tone = 'amber'; title = 'Return requested'; detail = 'Our team is reviewing your request.';
+                          tone = 'amber'; title = "We're reviewing your return request."; detail = "We'll update you shortly.";
                         } else if (isReplaced) {
                           tone = 'emerald'; title = 'Replacement dispatched';
                           detail = ord.replacement_order_number ? `New order ${ord.replacement_order_number} is on its way.` : 'Your replacement is on its way.';
@@ -4486,14 +4565,14 @@ export const Account = () => {
                         } else if (isReplacementRequested) {
                           tone = 'amber'; title = 'Replacement requested'; detail = 'Our team is reviewing your request.';
                         } else if (isDelivered) {
-                          tone = 'emerald'; title = 'Delivered';
+                          tone = 'emerald'; title = 'Your order has been delivered.';
                           detail = ord.delivered_at
-                            ? `Delivered on ${new Date(ord.delivered_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}.`
-                            : 'Your order has been delivered.';
+                            ? `Delivered on ${new Date(ord.delivered_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}. We hope you love it.`
+                            : 'We hope you love it.';
                         } else if (isOutForDelivery) {
-                          tone = 'indigo'; title = 'Out for delivery'; detail = 'Arriving today.';
+                          tone = 'indigo'; title = 'Your order is arriving today!'; detail = 'Our delivery partner is on the way to you.';
                         } else if (isShipped) {
-                          tone = 'indigo'; title = 'Shipped'; detail = ord.tracking_number ? `Tracking number ${ord.tracking_number}` : 'Your order is on its way.';
+                          tone = 'indigo'; title = 'Your order is on its way!'; detail = ord.tracking_number ? `Tracking number ${ord.tracking_number}` : 'It has left our studio.';
                         }
                         // The icon badge carries the status colour
                         const badgeClasses = 'border ' + (tone === 'emerald' ? 'hou-status--success'   // finished
@@ -4509,96 +4588,108 @@ export const Account = () => {
                           : isInReturnFlow ? RotateCcw
                           : isInReplacementFlow || isReplaced ? RefreshCw
                           : isDelivered ? PackageCheck
-                          : isShipped || isOutForDelivery ? Truck
-                          : Package;
+                          : isOutForDelivery ? Truck
+                          : isShipped ? Package
+                          : Check; // same icons as the stepper: Placed check, Shipped box, Out for delivery truck, Delivered box-check
                         // Stepper only for normal forward orders
                         const isForwardFlow = !isCancelled && !isCancellationRequested && !isInReturnFlow && !isInReplacementFlow &&
                           !isReturnRejected && !isReturnQcRejected && !isReplacementRejected;
                         const forwardStep = isDelivered ? 4 : isOutForDelivery ? 3 : isShipped ? 2 : 1;
                         const isComplete = forwardStep === 4;
-                        const steps = [
-                          { label: 'Placed', Icon: ShoppingBag },
-                          { label: 'Shipped', Icon: Package },
-                          { label: 'Out for delivery', Icon: Truck },
-                          { label: 'Delivered', Icon: PackageCheck }
-                        ];
-                                                const deliveredOn = isDelivered && ord.delivered_at
-                          ? new Date(ord.delivered_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
-                          : null;
-                        const placedOn = ord.created_at
-                          ? new Date(ord.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+                        const trackerCaption = forwardStep === 1 ? (isReplacementForwardOrder ? 'Preparing replacement' : isPreparing ? 'Preparing for dispatch' : '')
+                          : forwardStep === 2 ? 'In transit' : forwardStep === 3 ? 'Arriving today' : '';
+                        // Exceptional journeys show their own status chips instead of the delivery tracker
+                        const refundStep = { label: 'Refund Completed', tone: 'success', reached: isRefundCompleted, date: ord.refunded_at };
+                        const exceptionSteps = isCancellationRequested
+                          ? [
+                              { label: 'Cancellation Requested', tone: 'pending', reached: true },
+                              { label: 'Cancelled', tone: 'danger', reached: false },
+                              ...(isOnlinePayment ? [refundStep] : []),
+                            ]
+                          : isCancelled
+                          ? [
+                              ...(ord.cancel_reason && !cancelReasonIsRejection ? [{ label: 'Cancellation Requested', tone: 'pending', reached: true }] : []),
+                              { label: 'Cancelled', tone: 'danger', reached: true },
+                              ...(isOnlinePayment ? [isRefundCompleted ? refundStep : { label: 'Refund Processing', tone: 'pending', reached: true }] : []),
+                            ]
+                          : isInReturnFlow && !isMixedRequest && !isReplacementIntent
+                          ? [
+                              { label: 'Return Requested', tone: 'pending', reached: true, date: ord.return_request_at },
+                              ...(isReturnApproved || isReturnCollected || isReceivedAtUrvaah
+                                ? [{ label: isReceivedAtUrvaah ? 'Received by us' : isReturnCollected ? 'Picked up' : 'Pickup scheduled', tone: 'transit', reached: true }]
+                                : []),
+                              { label: 'Returned', tone: 'neutral', reached: isReturned },
+                              { ...refundStep, reached: isReturned && isRefundCompleted },
+                            ]
                           : null;
                         return (
                           <div>
                             {/* Status: icon, message and step / date */}
                             <div className="flex items-start gap-3">
-                              <span className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${badgeClasses}`}>
-                                <StatusIcon className="w-4 h-4 stroke-[1.8]" />
+                              <span className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${badgeClasses}`}>
+                                <StatusIcon className="w-[18px] h-[18px] stroke-[1.8]" />
                               </span>
                               <div className="min-w-0 flex-1 pt-0.5">
-                                <p className="text-[13px] sm:text-sm font-semibold font-sans text-neutral-900 leading-tight">{title}</p>
-                                {detail && <p className="text-xs text-neutral-500 font-sans leading-snug mt-1">{detail}</p>}
+                                <p className="text-sm sm:text-[15px] font-semibold font-sans text-neutral-900 leading-tight">{title}</p>
+                                {detail && <p className="text-xs sm:text-[13px] text-neutral-500 font-sans leading-snug mt-1">{detail}</p>}
                               </div>
-                              {isForwardFlow && (
-                                <span className="hidden sm:inline-flex shrink-0 px-2.5 py-1 rounded-full hou-account-surface border border-neutral-200 text-[10px] font-sans font-semibold uppercase tracking-wider text-neutral-600">
-                                  {deliveredOn ? `Delivered ${deliveredOn}` : `Step ${forwardStep} of 4`}
-                                </span>
-                              )}
+
                             </div>
 
-                            {/* Stepper: icon nodes joined by a progress line */}
+                            {/* Forward journey tracker (shared with Order Details) */}
                             {isForwardFlow && (
-                              <div className="relative mt-4 sm:mt-5 grid grid-cols-4" aria-label={`Step ${forwardStep} of 4`}>
-                                <div className="absolute top-4 left-[12.5%] right-[12.5%] h-0.5 rounded-full bg-neutral-200" />
-                                <div
-                                  className="absolute top-4 left-[12.5%] h-0.5 rounded-full transition-all duration-500 hou-step-line--done"
-                                  style={{ width: `${((forwardStep - 1) / 3) * 75}%` }}
-                                />
-                                {steps.map(({ label, Icon }, i) => {
-                                  const isDone = i < forwardStep - 1 || isComplete;
-                                  const isCurrent = !isComplete && i === forwardStep - 1;
-                                  const stepDate = i === 0 ? placedOn : i === 3 ? deliveredOn : null;
-                                  return (
-                                    <div key={label} className="relative flex flex-col items-center text-center px-1">
-                                      <span
-                                        className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
-                                          isDone
-                                            ? 'hou-step--done'
-                                            : isCurrent
-                                            ? 'hou-step--current'
-                                            : 'hou-step--pending'
-                                        }`}
-                                      >
-                                        {isDone ? <Check className="w-4 h-4 stroke-[2.5]" /> : <Icon className="w-4 h-4 stroke-[1.8]" />}
-                                      </span>
-                                      <span
-                                        className={`mt-2 text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.08em] leading-tight ${
-                                          isDone ? 'hou-step-label--done font-semibold' : isCurrent ? 'hou-step-label--current font-semibold' : 'text-neutral-400 font-medium'
-                                        }`}
-                                      >
-                                        {label}
-                                      </span>
-                                      {stepDate && (isDone || isCurrent) && (
-                                        <span className="mt-0.5 text-[10px] text-neutral-400 font-sans">{stepDate}</span>
-                                      )}
-                                    </div>
-                                  );
-                                })}
-                              </div>
+                              <OrderProgressTracker
+                                className="mt-4"
+                                stage={forwardStep}
+                                complete={isComplete}
+                                caption={trackerCaption}
+                                placedLabel={isReplacementForwardOrder ? 'Placed' : undefined}
+                                dates={[ord.created_at, ord.shipped_at, null, ord.delivered_at]}
+                              />
                             )}
+
+                            {/* Cancellation / return journey */}
+                            {exceptionSteps && <OrderStatusJourney className="mt-4" steps={exceptionSteps} />}
                           </div>
                         );
                       })()}
 
                       {/* Products List */}
-                      <div className="border-t border-neutral-100 divide-y divide-neutral-100">
+                      <div className={`border-t hou-order-divider ${isMixedItems ? 'pt-3 space-y-1.5' : 'divide-y divide-neutral-200'}`}>
                         {itemsList.map((item, itemIdx) => {
                           const itemImg = getSupabaseMediaUrl(item.image || (item.product && item.product.image) || item.image_url);
                           const itemPrice = Number(item.price || item.unit_price || 0);
+                          const isTracked = isMixedItems && itemIdx === trackedIdx;
+                          // Cancelled or returned pieces of a partly active order are shown muted
+                          const isInactivePiece = isMixedItems && ['cancel', 'return'].includes(itemInfos[itemIdx]?.kind) && itemInfos[itemIdx]?.step !== 'requested' && (itemInfos[itemIdx]?.kind !== 'return' || itemInfos[itemIdx]?.returned);
+                          // Pieces with different statuses can be selected to show their journey above
+                          const selectProps = isMixedItems
+                            ? {
+                                role: 'button',
+                                tabIndex: 0,
+                                'aria-pressed': isTracked,
+                                'aria-label': `Track ${item.name || item.title || 'this piece'}`,
+                                onClick: () => selectTrackedItem(itemIdx),
+                                onKeyDown: (e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    selectTrackedItem(itemIdx);
+                                  }
+                                },
+                              }
+                            : {};
                           return (
-                            <div key={itemIdx} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 pt-3.5 sm:pt-4">
+                            <div
+                              key={itemIdx}
+                              {...selectProps}
+                              className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 ${
+                                isMixedItems
+                                  ? `p-2.5 -mx-2.5 rounded-lg border cursor-pointer transition-colors outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${isTracked ? 'border-brand-powder-blue bg-brand-powder-blue-soft' : 'border-transparent [&:not(:last-child)]:border-b-neutral-200 rounded-b-none hover:bg-neutral-50'}`
+                                  : 'py-3.5 sm:py-4 last:pb-1'
+                              }`}
+                            >
                               <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                                <div className="w-16 h-20 sm:w-[72px] sm:h-[90px] bg-neutral-50 rounded-lg overflow-hidden border border-neutral-200 shrink-0">
+                                <div className={`w-[72px] h-24 sm:w-20 sm:h-[106px] bg-neutral-50 rounded-lg overflow-hidden shrink-0 ${isInactivePiece ? 'opacity-55 grayscale-[35%]' : ''}`}>
                                   <img
                                     src={itemImg}
                                     alt={item.name || item.title || 'Product'}
@@ -4610,55 +4701,38 @@ export const Account = () => {
                                   />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <h5 className="text-xs sm:text-sm font-serif tracking-[0.04em] uppercase text-black font-semibold truncate leading-snug" title={item.name || item.title}>
-                                    {item.name || item.title || 'Store Item'}
+                                  <h5 className={`text-sm sm:text-[15px] font-sans font-medium leading-snug line-clamp-2 ${isInactivePiece ? 'text-neutral-500' : 'text-neutral-900'}`} title={item.name || item.title}>
+                                    {item.name || item.title || 'Store item'}
                                   </h5>
-                                  <div className="flex items-center gap-2 text-xs text-neutral-500 font-sans tracking-wide mt-1 flex-wrap">
-                                    <span>Qty: {item.quantity || 1}</span>
-                                    {item.size && (
-                                      <>
-                                        <span className="text-neutral-300">•</span>
-                                        <span>Size: {item.size}</span>
-                                      </>
-                                    )}
-                                    {itemPrice > 0 && (
-                                      <>
-                                        <span className="text-neutral-300">•</span>
-                                        <span className="font-semibold text-neutral-900">₹{itemPrice.toLocaleString('en-IN')}</span>
-                                      </>
-                                    )}
-                                  </div>
+                                  <p className="text-xs sm:text-[13px] text-neutral-500 font-sans mt-1">
+                                    {item.size ? `Size ${item.size} · ` : ''}Qty {item.quantity || 1}
+                                  </p>
+                                  {itemPrice > 0 && (
+                                    <p className={`text-sm font-sans font-semibold mt-1.5 tabular-nums ${isInactivePiece ? 'text-neutral-400 line-through' : 'text-neutral-900'}`}>
+                                      ₹{(itemPrice * (Number(item.quantity) || 1)).toLocaleString('en-IN')}
+                                    </p>
+                                  )}
                                 </div>
                               </div>
 
-                              <div className="flex items-center gap-2 shrink-0 flex-wrap sm:justify-end self-start sm:self-center pl-[76px] sm:pl-0">
-                                <span className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] font-sans font-bold tracking-[0.14em] uppercase border shrink-0 ${
-                                  isCancellationRejected
-                                    ? 'hou-status--neutral'
-                                    : isCancellationRequested
-                                    ? 'hou-status--pending'
-                                    : isCancelled
-                                    ? (isRefundCompleted ? 'hou-status--success' : 'hou-status--danger')
-                                    : isReturnRequested
-                                    ? 'hou-status--pending'
-                                    : isReturnApproved
-                                    ? 'hou-status--pending'
-                                    : isReceivedAtUrvaah
-                                    ? 'hou-status--pending'
-                                    : isReturned
-                                    ? (isRefundCompleted ? 'hou-status--success' : 'hou-status--neutral')
-                                    : isDelivered
-                                    ? 'hou-status--success'
-                                    : isOutForDelivery
-                                    ? 'hou-status--transit'
-                                    : isShipped
-                                    ? 'hou-status--transit'
-                                    : (/fail/i.test(orderStatus) ? 'hou-status--danger' : /process|pending/i.test(orderStatus) ? 'hou-status--pending' : 'hou-status--info')
-                                }`}>
-                                  {getItemStatusLabel(item) || (isMixedRequest && !String(item.return_action || '') && isProductEverDelivered ? 'KEPT • DELIVERED' : null) || (isCancellationRejected ? 'CANCELLATION REJECTED' : isCancellationRequested ? 'CANCEL REQUESTED' : isCancelled ? 'CANCELLED' : isReturnRequested ? 'RETURN REQUESTED' : isReturnCollected ? 'RETURN IN TRANSIT' : isReturnApproved ? 'PICKUP SCHEDULED' : isReceivedAtUrvaah ? 'AT HOUSE OF URVAAH' : isReturned ? 'RETURNED' : isDelivered ? 'DELIVERED' : isOutForDelivery ? 'OUT FOR DELIVERY' : isShipped ? 'SHIPPED' : 'PROCESSING')}
-                                </span>
-
-                              </div>
+                              {/* Item status badge only when the pieces' statuses differ (otherwise the header already says it) */}
+                              {isMixedItems && (
+                                <div className="flex items-center gap-2 shrink-0 flex-wrap sm:justify-end self-start sm:self-center pl-[84px] sm:pl-0">
+                                  <span className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-sans font-medium border shrink-0 inline-block lowercase first-letter:uppercase ${
+                                    itemInfos[itemIdx]
+                                      ? `hou-status--${itemInfos[itemIdx].tone}`
+                                      : isCancellationRequested ? 'hou-status--pending'
+                                      : isCancelled ? 'hou-status--danger'
+                                      : isDelivered ? 'hou-status--success'
+                                      : isOutForDelivery || isShipped ? 'hou-status--transit'
+                                      : (/fail/i.test(orderStatus) ? 'hou-status--danger' : /process|pending/i.test(orderStatus) ? 'hou-status--pending' : 'hou-status--info')
+                                  }`}>
+                                    {itemInfos[itemIdx]
+                                      ? itemInfos[itemIdx].label
+                                      : (isCancellationRequested ? 'CANCEL REQUESTED' : isCancelled ? 'CANCELLED' : isDelivered ? 'DELIVERED' : isOutForDelivery ? 'OUT FOR DELIVERY' : isShipped ? 'SHIPPED' : /process/i.test(orderStatus) ? 'PROCESSING' : 'CONFIRMED')}
+                                  </span>
+                                </div>
+                              )}
                             </div>
                           );
                         })}
@@ -4666,20 +4740,35 @@ export const Account = () => {
                       </div>
 
                       {/* Footer Row: order total and actions */}
-                      <div className="border-t border-neutral-200 px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-6">
-                        <div className="flex items-baseline gap-2.5 flex-wrap shrink-0">
-                          <span className="text-[10px] uppercase tracking-[0.2em] font-sans font-semibold text-neutral-500">
-                            Order Total
-                          </span>
-                          <span className="text-lg sm:text-xl font-serif tracking-[0.04em] text-black font-semibold">
-                            ₹{Number(orderTotal).toLocaleString('en-IN')}
-                          </span>
-                          {Number(orderTotal) === 0 && isReplacementForwardOrder && (
-                            <span className="self-center text-[10px] font-sans font-semibold tracking-[0.12em] uppercase hou-status--info border px-2 py-0.5 rounded-full">
-                              Exchange • No charge
+                      <div className="hou-order-card-foot px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 lg:gap-6">
+                        {refundedAmount > 0 ? (
+                          <dl className="grid grid-cols-3 gap-3 sm:gap-6 text-left shrink-0 font-sans">
+                            <div>
+                              <dt className="text-[11px] sm:text-xs text-neutral-500">Order total</dt>
+                              <dd className="text-sm sm:text-[15px] font-semibold text-neutral-900 tabular-nums">₹{Number(orderTotal).toLocaleString('en-IN')}</dd>
+                            </div>
+                            <div>
+                              <dt className="text-[11px] sm:text-xs text-neutral-500">Refunded</dt>
+                              <dd className="text-sm sm:text-[15px] font-semibold hou-refund-amount tabular-nums">−₹{refundedAmount.toLocaleString('en-IN')}</dd>
+                            </div>
+                            <div>
+                              <dt className="text-[11px] sm:text-xs text-neutral-500">Net amount</dt>
+                              <dd className="text-sm sm:text-[15px] font-semibold text-neutral-900 tabular-nums">₹{netAmount.toLocaleString('en-IN')}</dd>
+                            </div>
+                          </dl>
+                        ) : (
+                          <div className="flex items-baseline gap-2 flex-wrap shrink-0 font-sans">
+                            <span className="text-xs sm:text-[13px] text-neutral-500">Order total</span>
+                            <span className="text-base sm:text-lg text-neutral-900 font-semibold tabular-nums">
+                              ₹{Number(orderTotal).toLocaleString('en-IN')}
                             </span>
-                          )}
-                        </div>
+                            {Number(orderTotal) === 0 && isReplacementForwardOrder && (
+                              <span className="self-center text-[11px] font-medium hou-status--info border px-2 py-0.5 rounded-full">
+                                Exchange · no charge
+                              </span>
+                            )}
+                          </div>
+                        )}
 
                         <div className="flex flex-wrap gap-2 w-full lg:w-auto sm:justify-end">
                           <button
@@ -4690,7 +4779,7 @@ export const Account = () => {
                             }}
                             className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_PRIMARY} flex-1 basis-full sm:flex-none sm:basis-auto order-first sm:order-last`}
                           >
-                            <span>View Details</span>
+                            <span>View order</span>
                             <ChevronRight className="w-3.5 h-3.5" />
                           </button>
 
@@ -4706,7 +4795,7 @@ export const Account = () => {
                               title={`Edit shipping address within 24 hours (${hoursRemaining}h remaining)`}
                             >
                               <Pencil className="w-3.5 h-3.5" />
-                              <span>Edit Address ({hoursRemaining}h)</span>
+                              <span>Edit address · {hoursRemaining}h left</span>
                             </button>
                           )}
 
@@ -4782,7 +4871,7 @@ export const Account = () => {
                               title="Give feedback for your delivered pieces"
                             >
                               <Star className="w-3.5 h-3.5 fill-ui-rating text-ui-rating" />
-                              <span>Give Feedback</span>
+                              <span>Give feedback</span>
                             </button>
                           )}
 
@@ -4792,7 +4881,7 @@ export const Account = () => {
                             className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_SECONDARY} ${ORDER_ACTION_HALF}`}
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
-                            <span>Reorder</span>
+                            <span>Buy again</span>
                           </button>
 
                           {/* Cancel Order Button (Pre-Dispatch Only: cannot cancel once shipped, out for delivery, or if cancellation was already rejected) */}
@@ -4803,7 +4892,7 @@ export const Account = () => {
                               className={`${ORDER_ACTION_BTN} ${ORDER_ACTION_DANGER} ${ORDER_ACTION_HALF} sm:order-first`}
                             >
                               <XCircle className="w-3.5 h-3.5" />
-                              <span>Cancel Order</span>
+                              <span>Cancel order</span>
                             </button>
                           )}
 
@@ -4816,7 +4905,7 @@ export const Account = () => {
                               title="Request Return (Refund) or Replacement Piece"
                             >
                               <RotateCcw className="w-3.5 h-3.5" />
-                              <span>Return / Replace</span>
+                              <span>Return or exchange</span>
                             </button>
                           )}
 
