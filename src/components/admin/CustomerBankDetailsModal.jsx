@@ -134,7 +134,7 @@ export const CustomerBankDetailsModal = ({
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 p-1.5 text-neutral-400 hover:text-brand-dark rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark"
+          className="absolute right-4 top-4 p-1.5 text-neutral-400 hover:text-brand-dark rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus"
           aria-label="Close customer bank details"
         >
           <X className="w-5 h-5" />
@@ -188,7 +188,7 @@ export const CustomerBankDetailsModal = ({
           /* Main Bank Details Content Cards */
           <div className="space-y-3 flex-1 overflow-y-auto custom-modal-scrollbar pr-1">
             {/* 1. Account Holder Name Card */}
-            <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-3 sm:px-3.5 sm:py-3 flex items-center justify-between gap-3 shadow-2xs min-h-[64px]">
+            <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-3 sm:px-3.5 sm:py-3 flex items-center justify-between gap-3 shadow-2xs min-h-[64px]">
               <div className="min-w-0 flex-1">
                 <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider font-admin block leading-tight mb-1">
                   ACCOUNT HOLDER NAME
@@ -201,7 +201,7 @@ export const CustomerBankDetailsModal = ({
                 <button
                   type="button"
                   onClick={() => handleCopy('holder', holderName)}
-                  className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark"
+                  className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus"
                   title="Copy account holder name"
                   aria-label="Copy account holder name"
                 >
@@ -215,7 +215,7 @@ export const CustomerBankDetailsModal = ({
             </div>
 
             {/* 2. Account Number Card */}
-            <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-3 sm:px-3.5 sm:py-3 flex items-center justify-between gap-3 shadow-2xs min-h-[64px]">
+            <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-3 sm:px-3.5 sm:py-3 flex items-center justify-between gap-3 shadow-2xs min-h-[64px]">
               <div className="min-w-0 flex-1">
                 <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider font-admin block leading-tight mb-1">
                   ACCOUNT NUMBER
@@ -228,7 +228,7 @@ export const CustomerBankDetailsModal = ({
                 <button
                   type="button"
                   onClick={() => handleCopy('account', accountNumber)}
-                  className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark"
+                  className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus"
                   title="Copy account number"
                   aria-label="Copy account number"
                 >
@@ -242,7 +242,7 @@ export const CustomerBankDetailsModal = ({
             </div>
 
             {/* 3. IFSC Code Card */}
-            <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-3 sm:px-3.5 sm:py-3 flex items-center justify-between gap-3 shadow-2xs min-h-[64px]">
+            <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-3 sm:px-3.5 sm:py-3 flex items-center justify-between gap-3 shadow-2xs min-h-[64px]">
               <div className="min-w-0 flex-1">
                 <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider font-admin block leading-tight mb-1">
                   IFSC CODE
@@ -255,7 +255,7 @@ export const CustomerBankDetailsModal = ({
                 <button
                   type="button"
                   onClick={() => handleCopy('ifsc', ifscCode)}
-                  className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark"
+                  className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus"
                   title="Copy IFSC code"
                   aria-label="Copy IFSC code"
                 >
@@ -293,7 +293,7 @@ export const CustomerBankDetailsModal = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-full h-10 px-4 bg-brand-dark hover:bg-black text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark flex items-center justify-center"
+            className="w-full h-10 px-4 bg-brand-dark hover:bg-black text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus flex items-center justify-center"
           >
             Got it
           </button>

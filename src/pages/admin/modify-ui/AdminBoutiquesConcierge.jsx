@@ -424,7 +424,7 @@ export const AdminBoutiquesConcierge = () => {
                     value={conciergeData.section_badge}
                     onChange={(e) => setConciergeData({ ...conciergeData, section_badge: e.target.value })}
                     placeholder="e.g. CLIENT SERVICES"
-                    className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                    className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                   />
                 </div>
                 <div>
@@ -436,7 +436,7 @@ export const AdminBoutiquesConcierge = () => {
                     value={conciergeData.section_title}
                     onChange={(e) => setConciergeData({ ...conciergeData, section_title: e.target.value })}
                     placeholder="e.g. CUSTOMER CARE"
-                    className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                    className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                   />
                 </div>
               </div>
@@ -452,7 +452,7 @@ export const AdminBoutiquesConcierge = () => {
                   value={conciergeData.email}
                   onChange={(e) => setConciergeData({ ...conciergeData, email: e.target.value })}
                   placeholder="e.g. houseofurvaah@gmail.com"
-                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                 />
               </div>
 
@@ -467,7 +467,7 @@ export const AdminBoutiquesConcierge = () => {
                   value={conciergeData.phone}
                   onChange={(e) => setConciergeData({ ...conciergeData, phone: e.target.value })}
                   placeholder="e.g. +91 98333 25657"
-                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                 />
               </div>
 
@@ -482,7 +482,7 @@ export const AdminBoutiquesConcierge = () => {
                   value={conciergeData.hours}
                   onChange={(e) => setConciergeData({ ...conciergeData, hours: e.target.value })}
                   placeholder="e.g. Monday – Saturday: 10:00 AM – 7:00 PM IST"
-                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                 />
               </div>
 
@@ -523,7 +523,7 @@ export const AdminBoutiquesConcierge = () => {
               <span className="text-[10px] sm:text-xs font-serif tracking-[0.3em] uppercase text-neutral-800 font-semibold block">
                 {conciergeData.section_badge || 'CLIENT SERVICES'}
               </span>
-              <h3 className="text-xl font-serif tracking-[0.15em] uppercase text-[#111111]">
+              <h3 className="text-xl font-serif tracking-[0.15em] uppercase text-brand-dark">
                 {conciergeData.section_title || 'CUSTOMER CARE'}
               </h3>
 
@@ -581,7 +581,7 @@ export const AdminBoutiquesConcierge = () => {
                     value={boutiquesHeader.section_badge}
                     onChange={(e) => setBoutiquesHeader({ ...boutiquesHeader, section_badge: e.target.value })}
                     placeholder="e.g. FLAGSHIP BOUTIQUES"
-                    className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                    className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                   />
                 </div>
                 <div>
@@ -593,7 +593,7 @@ export const AdminBoutiquesConcierge = () => {
                     value={boutiquesHeader.section_title}
                     onChange={(e) => setBoutiquesHeader({ ...boutiquesHeader, section_title: e.target.value })}
                     placeholder="e.g. STORE LOCATIONS"
-                    className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                    className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                   />
                 </div>
               </div>
@@ -659,7 +659,7 @@ export const AdminBoutiquesConcierge = () => {
                           </h4>
                           {loc.is_primary && (
                             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-100 text-amber-900 border border-amber-300">
-                              <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
+                              <Star className="w-3 h-3 fill-ui-rating text-ui-rating" />
                               <span>Primary Flagship (Footer)</span>
                             </span>
                           )}
@@ -767,7 +767,7 @@ export const AdminBoutiquesConcierge = () => {
                 <span className="text-[10px] sm:text-xs font-serif tracking-[0.3em] uppercase text-neutral-800 font-semibold block">
                   {boutiquesHeader.section_badge || 'FLAGSHIP BOUTIQUES'}
                 </span>
-                <h3 className="text-xl font-serif tracking-[0.15em] uppercase text-[#111111]">
+                <h3 className="text-xl font-serif tracking-[0.15em] uppercase text-brand-dark">
                   {boutiquesHeader.section_title || 'STORE LOCATIONS'}
                 </h3>
 
@@ -841,7 +841,7 @@ export const AdminBoutiquesConcierge = () => {
                   value={locationForm.name}
                   onChange={(e) => setLocationForm({ ...locationForm, name: e.target.value })}
                   placeholder="e.g. MUMBAI FLAGSHIP & STYLING SALON"
-                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark uppercase"
+                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus uppercase"
                 />
               </div>
 
@@ -855,7 +855,7 @@ export const AdminBoutiquesConcierge = () => {
                   value={locationForm.address}
                   onChange={(e) => setLocationForm({ ...locationForm, address: e.target.value })}
                   placeholder={"e.g. Eastern winds, 1402, E wing,\nKurla East, Mumbai 400070"}
-                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                 />
               </div>
 
@@ -868,7 +868,7 @@ export const AdminBoutiquesConcierge = () => {
                   value={locationForm.phone}
                   onChange={(e) => setLocationForm({ ...locationForm, phone: e.target.value })}
                   placeholder="e.g. +91 98333 25657"
-                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg text-xs font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                 />
               </div>
 
@@ -878,7 +878,7 @@ export const AdminBoutiquesConcierge = () => {
                     type="checkbox"
                     checked={locationForm.is_primary}
                     onChange={(e) => setLocationForm({ ...locationForm, is_primary: e.target.checked })}
-                    className="w-4 h-4 rounded text-brand-dark focus:ring-brand-dark cursor-pointer"
+                    className="w-4 h-4 rounded text-brand-dark focus:ring-ui-focus cursor-pointer"
                   />
                   <span>Designate as Primary Flagship (Featured in Footer)</span>
                 </label>
@@ -888,7 +888,7 @@ export const AdminBoutiquesConcierge = () => {
                     type="checkbox"
                     checked={locationForm.is_active}
                     onChange={(e) => setLocationForm({ ...locationForm, is_active: e.target.checked })}
-                    className="w-4 h-4 rounded text-brand-dark focus:ring-brand-dark cursor-pointer"
+                    className="w-4 h-4 rounded text-brand-dark focus:ring-ui-focus cursor-pointer"
                   />
                   <span>Active & Visible on Storefront</span>
                 </label>

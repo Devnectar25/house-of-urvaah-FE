@@ -627,7 +627,7 @@ export const UpdateRefundModal = ({
             type="button"
             onClick={handleAttemptClose}
             disabled={submitting}
-            className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-100 rounded-lg transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark shrink-0"
+            className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-100 rounded-lg transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus shrink-0"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -695,7 +695,7 @@ export const UpdateRefundModal = ({
           {/* ======================================================================= */}
           {/* SECTION 1 — REFUND SUMMARY (Amount Editable)                            */}
           {/* ======================================================================= */}
-          <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-4 sm:p-5 shadow-2xs">
+          <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-4 sm:p-5 shadow-2xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
               {/* Left Column: Editable Amount To Refund */}
               <div className="space-y-1.5">
@@ -718,7 +718,7 @@ export const UpdateRefundModal = ({
                       max={totalOrderAmount > 0 ? totalOrderAmount * 2 : 999999}
                       value={refundAmountInput}
                       onChange={(e) => setRefundAmountInput(e.target.value)}
-                      className="pl-7 pr-3 py-1.5 bg-white border border-neutral-200 rounded-xl text-base sm:text-lg font-bold font-admin text-brand-dark w-36 sm:w-44 focus:outline-none focus:ring-1 focus:ring-brand-dark shadow-2xs transition-all"
+                      className="pl-7 pr-3 py-1.5 bg-white border border-neutral-200 rounded-xl text-base sm:text-lg font-bold font-admin text-brand-dark w-36 sm:w-44 focus:outline-none focus:ring-1 focus:ring-ui-focus shadow-2xs transition-all"
                       placeholder="0.00"
                     />
                   </div>
@@ -772,7 +772,7 @@ export const UpdateRefundModal = ({
           {/* ======================================================================= */}
           {/* SECTION 2 — RETURN REQUEST DETAILS & ITEMS REQUESTED                    */}
           {/* ======================================================================= */}
-          <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
+          <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-4 sm:p-5 shadow-2xs space-y-4">
             {/* Header: RETURN REQUEST DETAILS */}
             <div className="text-xs font-semibold text-brand-dark uppercase tracking-wider font-admin border-b border-neutral-200/60 pb-2.5 flex items-center gap-2">
               <RotateCcw className="w-3.5 h-3.5 text-neutral-500" />
@@ -835,7 +835,7 @@ export const UpdateRefundModal = ({
                   value={customerReasonInput}
                   onChange={(e) => setCustomerReasonInput(e.target.value)}
                   placeholder="Reason for return/refund"
-                  className="w-full bg-white border border-neutral-200/90 rounded-lg px-2.5 py-1.5 text-xs text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark shadow-2xs font-sans transition-all"
+                  className="w-full bg-white border border-neutral-200/90 rounded-lg px-2.5 py-1.5 text-xs text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus shadow-2xs font-sans transition-all"
                 />
               </div>
             </div>
@@ -953,7 +953,7 @@ export const UpdateRefundModal = ({
           {/* ======================================================================= */}
           {/* SECTION 3 — PAYOUT DETAILS (Read-Only with Copy Options)                */}
           {/* ======================================================================= */}
-          <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3.5">
+          <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-4 sm:p-5 shadow-2xs space-y-3.5">
             {/* Payout Header Bar: Title + Order Reference + Method + Date + Verify Status */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-200/60 pb-2.5">
               <div className="flex items-center gap-2">
@@ -1088,7 +1088,7 @@ export const UpdateRefundModal = ({
                         setAdminBankDetails(prev => ({ ...prev, holderName: val }));
                       }}
                       placeholder="e.g. Aditi Sharma"
-                      className="w-full px-3 py-2 bg-white border border-neutral-300 rounded text-xs text-neutral-900 focus:outline-none focus:border-black"
+                      className="w-full px-3 py-2 bg-white border border-neutral-300 rounded text-xs text-neutral-900 focus:outline-none focus:border-ui-focus"
                     />
                     <span className="text-[10px] text-neutral-400 mt-0.5 block">Name as per bank records</span>
                   </div>
@@ -1106,7 +1106,7 @@ export const UpdateRefundModal = ({
                         setAdminBankDetails(prev => ({ ...prev, ifscCode: val }));
                       }}
                       placeholder="e.g. HDFC0008718"
-                      className="w-full px-3 py-2 bg-white border border-neutral-300 rounded text-xs font-mono uppercase text-neutral-900 focus:outline-none focus:border-black"
+                      className="w-full px-3 py-2 bg-white border border-neutral-300 rounded text-xs font-mono uppercase text-neutral-900 focus:outline-none focus:border-ui-focus"
                     />
                     <span className="text-[10px] text-neutral-400 mt-0.5 block">11 characters (5th character 0)</span>
                   </div>
@@ -1124,7 +1124,7 @@ export const UpdateRefundModal = ({
                         setAdminBankDetails(prev => ({ ...prev, accountNumber: val }));
                       }}
                       placeholder="e.g. 50100234567890"
-                      className="w-full px-3 py-2 bg-white border border-neutral-300 rounded text-xs font-mono text-neutral-900 focus:outline-none focus:border-black"
+                      className="w-full px-3 py-2 bg-white border border-neutral-300 rounded text-xs font-mono text-neutral-900 focus:outline-none focus:border-ui-focus"
                     />
                     <span className="text-[10px] text-neutral-400 mt-0.5 block">9 to 18 digits</span>
                   </div>
@@ -1142,7 +1142,7 @@ export const UpdateRefundModal = ({
                         setAdminBankDetails(prev => ({ ...prev, confirmAccountNumber: val }));
                       }}
                       placeholder="Re-enter account number"
-                      className="w-full px-3 py-2 bg-white border border-neutral-300 rounded text-xs font-mono text-neutral-900 focus:outline-none focus:border-black"
+                      className="w-full px-3 py-2 bg-white border border-neutral-300 rounded text-xs font-mono text-neutral-900 focus:outline-none focus:border-ui-focus"
                     />
                     <span className="text-[10px] text-neutral-400 mt-0.5 block">Must match account number</span>
                   </div>
@@ -1188,7 +1188,7 @@ export const UpdateRefundModal = ({
                       e.stopPropagation();
                       handleCopy('holder', holderName);
                     }}
-                    className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-100 rounded-md transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark"
+                    className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-100 rounded-md transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus"
                     title="Copy Account Holder"
                     aria-label="Copy Account Holder"
                   >
@@ -1231,7 +1231,7 @@ export const UpdateRefundModal = ({
                       e.stopPropagation();
                       handleCopy('acc', rawAccountNumber || accountNumber);
                     }}
-                    className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-100 rounded-md transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark"
+                    className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-100 rounded-md transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus"
                     title="Copy Account Number"
                     aria-label="Copy Account Number"
                   >
@@ -1274,7 +1274,7 @@ export const UpdateRefundModal = ({
                       e.stopPropagation();
                       handleCopy('ifsc', ifscCode);
                     }}
-                    className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-100 rounded-md transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark"
+                    className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-100 rounded-md transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus"
                     title="Copy IFSC Code"
                     aria-label="Copy IFSC Code"
                   >
@@ -1350,7 +1350,7 @@ export const UpdateRefundModal = ({
                 id="refund-stage-select"
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
-                className="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-3.5 py-2.5 text-xs text-brand-dark font-medium focus:outline-none focus:ring-1 focus:ring-brand-dark focus:bg-white transition-all cursor-pointer appearance-none font-admin shadow-2xs"
+                className="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-3.5 py-2.5 text-xs text-brand-dark font-medium focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all cursor-pointer appearance-none font-admin shadow-2xs"
               >
                 {REFUND_STATUS_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -1385,7 +1385,7 @@ export const UpdateRefundModal = ({
               value={adminNote}
               onChange={(e) => setAdminNote(e.target.value)}
               placeholder="Details about this refund decision..."
-              className="w-full p-3 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-brand-dark focus:bg-white transition-all resize-none font-sans shadow-2xs"
+              className="w-full p-3 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all resize-none font-sans shadow-2xs"
             />
           </div>
 
@@ -1404,7 +1404,7 @@ export const UpdateRefundModal = ({
                 value={txnId}
                 onChange={(e) => setTxnId(e.target.value)}
                 placeholder="e.g. UTR12345678 or Razorpay Refund ID"
-                className="w-full p-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark font-mono placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-brand-dark focus:bg-white transition-all shadow-2xs"
+                className="w-full p-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark font-mono placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus focus:bg-white transition-all shadow-2xs"
               />
             </div>
           )}
@@ -1412,13 +1412,13 @@ export const UpdateRefundModal = ({
           {/* ======================================================================= */}
           {/* SECTION 6 — NOTIFY CUSTOMER (Editable Checkbox)                         */}
           {/* ======================================================================= */}
-          <div className="p-3.5 bg-[#FBFBFA] border border-neutral-200/80 rounded-xl flex items-start gap-3">
+          <div className="p-3.5 bg-surface-paper border border-neutral-200/80 rounded-xl flex items-start gap-3">
             <input
               type="checkbox"
               id="notify-customer-checkbox"
               checked={notifyCustomer}
               onChange={(e) => setNotifyCustomer(e.target.checked)}
-              className="mt-0.5 rounded border-neutral-300 text-brand-dark focus:ring-brand-dark cursor-pointer"
+              className="mt-0.5 rounded border-neutral-300 text-brand-dark focus:ring-ui-focus cursor-pointer"
             />
             <label htmlFor="notify-customer-checkbox" className="text-xs select-none cursor-pointer">
               <span className="font-semibold text-brand-dark block font-admin">

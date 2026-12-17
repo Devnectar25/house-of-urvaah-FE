@@ -4,6 +4,13 @@ import { Menu, Search, User, Heart, ShoppingBag } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { Logo } from '../common/Logo';
 
+// Shared layout for both header states (sticky bar is the reference) so icons never shift between them.
+const HEADER_BAR_Y = 'py-1 md:py-1.5';
+const HEADER_ROW = 'max-w-[1800px] mx-auto px-3 sm:px-4 md:px-8 relative flex items-center justify-between min-h-[56px] sm:min-h-[64px] md:min-h-[72px]';
+const HEADER_LEFT = 'flex items-center z-10';
+const HEADER_MENU_BTN = 'p-1.5 min-w-[40px] min-h-[40px] flex items-center justify-center hover:opacity-60 transition-opacity text-brand-dark cursor-pointer';
+const HEADER_RIGHT = 'flex items-center justify-end gap-2.5 sm:gap-4 text-brand-dark z-10';
+
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
@@ -88,24 +95,26 @@ export const Header = () => {
         =====================================================
       */}
       <div
-        className={`w-full pt-3 sm:pt-5 pb-3 px-3 sm:px-6 md:px-12 text-brand-dark transition-all duration-300 ease-in-out ${
+        className={`w-full ${HEADER_BAR_Y} text-brand-dark transition-all duration-300 ease-in-out ${
           !isScrolled
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 -translate-y-2 pointer-events-none absolute inset-x-0 top-0 invisible'
         }`}
       >
-        <div className="max-w-[1800px] mx-auto flex justify-between items-center">
+        <div className={HEADER_ROW}>
           {/* Top-Left: Hamburger Icon Only */}
-          <button
-            onClick={() => setIsMobileMenuOpen(true)}
-            className="p-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center hover:opacity-60 transition-opacity text-brand-dark cursor-pointer"
-            aria-label="Open navigation drawer"
-          >
-            <Menu className="w-5.5 h-5.5 sm:w-6 sm:h-6 stroke-[1.5]" />
-          </button>
+          <div className={HEADER_LEFT}>
+            <button
+              onClick={() => setIsMobileMenuOpen(true)}
+              className={HEADER_MENU_BTN}
+              aria-label="Open navigation drawer"
+            >
+              <Menu className="w-5.5 h-5.5 sm:w-6 sm:h-6 stroke-[1.5]" />
+            </button>
+          </div>
 
           {/* Right Side: Search, Wishlist, Bag, Account Icons */}
-          <div className="flex items-center gap-3 sm:gap-4 text-brand-dark">
+          <div className={HEADER_RIGHT}>
             {/* Search Trigger */}
             <button
               onClick={() => setIsSearchOpen(true)}
@@ -166,18 +175,18 @@ export const Header = () => {
         =====================================================
       */}
       <div
-        className={`w-full text-brand-dark py-1 md:py-1.5 transition-all duration-300 ease-in-out ${
+        className={`w-full text-brand-dark ${HEADER_BAR_Y} transition-all duration-300 ease-in-out ${
           isScrolled
             ? 'bg-white/95 backdrop-blur-md border-b border-neutral-200 shadow-sm opacity-100 translate-y-0 pointer-events-auto relative'
             : 'bg-transparent border-transparent opacity-0 -translate-y-2 pointer-events-none absolute inset-x-0 top-0 invisible'
         }`}
       >
-        <div className="max-w-[1800px] mx-auto px-3 sm:px-4 md:px-8 relative flex items-center justify-between min-h-[56px] sm:min-h-[64px] md:min-h-[72px]">
+        <div className={HEADER_ROW}>
           {/* Left Side: Hamburger Icon */}
-          <div className="flex items-center z-10">
+          <div className={HEADER_LEFT}>
             <button
               onClick={() => setIsMobileMenuOpen(true)}
-              className="p-1.5 min-w-[40px] min-h-[40px] flex items-center justify-center hover:opacity-60 transition-opacity text-brand-dark cursor-pointer"
+              className={HEADER_MENU_BTN}
               aria-label="Open navigation drawer"
             >
               <Menu className="w-5.5 h-5.5 sm:w-6 sm:h-6 stroke-[1.5]" />
@@ -203,7 +212,7 @@ export const Header = () => {
           </div>
 
           {/* Right Side: Search, Wishlist, Bag, Profile Icons */}
-          <div className="flex items-center justify-end gap-2.5 sm:gap-4 text-brand-dark z-10">
+          <div className={HEADER_RIGHT}>
             {/* Search Trigger */}
             <button
               onClick={() => setIsSearchOpen(true)}

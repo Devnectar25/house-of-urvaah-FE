@@ -44,7 +44,7 @@ export const AboutUs = () => {
   }, []);
 
   return (
-    <div className="w-full max-w-full min-h-screen bg-white text-[#111111] font-serif pt-28 sm:pt-32 md:pt-36 pb-0 overflow-x-hidden select-none">
+    <div className="w-full max-w-full min-h-screen bg-white text-brand-dark font-serif pt-28 sm:pt-32 md:pt-36 pb-0 overflow-x-hidden select-none">
       <SEOHead
         title="About Us | House of Urvaah — Contemporary Women's Fashion"
         description="Learn about House of Urvaah: our passion for refined editorial fashion, timeless craftsmanship, and our mission to empower women with elevated wardrobes."
@@ -60,7 +60,7 @@ export const AboutUs = () => {
           className="text-center flex flex-col items-center"
         >
           {/* Page Title Heading */}
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-serif font-normal tracking-wider uppercase text-[#111111]">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-serif font-normal tracking-wider uppercase text-brand-dark">
             ABOUT US
           </h1>
         </motion.div>
@@ -115,14 +115,14 @@ export const AboutUs = () => {
           <span className="text-[10px] sm:text-xs font-serif tracking-[0.3em] uppercase text-neutral-500 mb-1.5 block">
             FOUNDER
           </span>
-          <h3 className="text-lg sm:text-xl md:text-2xl font-serif font-normal tracking-[0.12em] uppercase text-[#111111]">
+          <h3 className="text-lg sm:text-xl md:text-2xl font-serif font-normal tracking-[0.12em] uppercase text-brand-dark">
             MAYURI MHATRE
           </h3>
         </motion.div>
       </section>
 
       {/* 3. DISTINCTIVE STANDARDS GRID */}
-      <section className="w-full bg-[#F5F5F0] py-8 md:py-12 border-t border-neutral-200/80 mb-0 overflow-hidden">
+      <section className="w-full bg-brand-powder-blue-soft py-8 md:py-12 border-t border-neutral-200/80 mb-0 overflow-hidden">
         <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16">
           <div className="text-center mb-10 md:mb-12">
             <h2 className="section-heading font-serif tracking-[0.1em] text-brand-dark">
@@ -142,10 +142,10 @@ export const AboutUs = () => {
                   transition={{ duration: 0.5, delay: index * 0.08 }}
                   className="flex flex-col items-center text-center p-6 sm:p-8 bg-white border border-neutral-200/80 rounded-xs shadow-sm hover:shadow-md transition-shadow"
                 >
-                  <div className="w-12 h-12 rounded-full bg-[#FAF4E8] flex items-center justify-center mb-4 text-neutral-900 border border-neutral-300/60 shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-brand-powder-blue flex items-center justify-center mb-4 text-brand-powder-blue-ink border border-brand-powder-blue-steel/40 shrink-0">
                     <IconComponent className="w-5 h-5 stroke-[1.5]" />
                   </div>
-                  <h3 className="text-sm sm:text-base font-serif tracking-[0.1em] uppercase font-medium text-[#111111] mb-2.5">
+                  <h3 className="text-sm sm:text-base font-serif tracking-[0.1em] uppercase font-medium text-brand-dark mb-2.5">
                     {standard.title}
                   </h3>
                   <p className="text-xs sm:text-sm font-serif text-neutral-600 leading-relaxed font-light">

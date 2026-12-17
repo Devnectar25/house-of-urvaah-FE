@@ -2,7 +2,7 @@ import React from 'react';
 
 export const Button = ({
   children,
-  variant = 'primary', // 'primary', 'secondary', 'outline', 'minimal'
+  variant = 'primary', // 'primary', 'secondary', 'accent', 'outline', 'minimal'
   size = 'md', // 'sm', 'md', 'lg'
   fullWidth = false,
   className = '',
@@ -15,7 +15,9 @@ export const Button = ({
 
   const variants = {
     primary: 'bg-brand-dark text-white border border-brand-dark hover:bg-white hover:text-black hover:border-black transition-colors duration-300',
-    secondary: 'bg-brand-sand text-brand-dark border border-brand-sand hover:bg-black hover:text-white hover:border-black transition-colors duration-300',
+    secondary: 'bg-brand-powder-blue-tint text-brand-dark border border-brand-powder-blue hover:bg-black hover:text-white hover:border-black transition-colors duration-300',
+    // Shopping CTA (Add to Bag, Checkout, Pay): --hou-color-cta* tokens in brand-theme.css
+    accent: 'bg-ui-cta text-ui-cta-text border border-ui-cta hover:bg-ui-cta-hover hover:text-ui-cta-hover-text hover:border-ui-cta-hover transition-colors duration-300',
     outline: 'bg-transparent text-brand-dark border border-brand-dark hover:bg-black hover:text-white hover:border-black transition-colors duration-300',
     outlineWhite: 'bg-transparent text-white border border-white hover:bg-white hover:text-black hover:border-white transition-colors duration-300',
     minimal: 'bg-transparent text-brand-dark hover:text-neutral-500 p-0 tracking-widest relative after:content-[""] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-current',

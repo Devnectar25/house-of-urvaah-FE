@@ -40,7 +40,7 @@ export const StockUnsubscribe = () => {
         description="Manage your House of Urvaah back-in-stock notification preferences."
         noindex={true}
       />
-      <div className="max-w-md w-full bg-[#FAF8F3] border border-neutral-200 p-8 text-center shadow-xs">
+      <div className="max-w-md w-full bg-brand-powder-blue-soft border border-neutral-200 p-8 text-center shadow-xs">
         <span className="text-[10px] tracking-[0.15em] uppercase text-neutral-400 font-serif block mb-2">
           HOUSE OF URVAAH
         </span>

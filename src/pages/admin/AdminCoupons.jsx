@@ -770,7 +770,7 @@ export const AdminCoupons = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by coupon code or description..."
-              className="w-full pl-9 pr-4 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:bg-white focus:ring-1 focus:ring-brand-dark transition-all font-admin"
+              className="w-full pl-9 pr-4 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:bg-white focus:ring-1 focus:ring-ui-focus transition-all font-admin"
             />
           </div>
 
@@ -778,7 +778,7 @@ export const AdminCoupons = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2 focus:outline-none focus:bg-white focus:ring-1 focus:ring-brand-dark transition-all font-medium cursor-pointer font-admin"
+            className="bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2 focus:outline-none focus:bg-white focus:ring-1 focus:ring-ui-focus transition-all font-medium cursor-pointer font-admin"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active</option>
@@ -792,7 +792,7 @@ export const AdminCoupons = () => {
           <select
             value={visibilityFilter}
             onChange={(e) => setVisibilityFilter(e.target.value)}
-            className="bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2 focus:outline-none focus:bg-white focus:ring-1 focus:ring-brand-dark transition-all font-medium cursor-pointer font-admin"
+            className="bg-neutral-50 border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2 focus:outline-none focus:bg-white focus:ring-1 focus:ring-ui-focus transition-all font-medium cursor-pointer font-admin"
           >
             <option value="all">All Visibilities</option>
             <option value="public">Public Only</option>
@@ -804,7 +804,7 @@ export const AdminCoupons = () => {
             type="button"
             onClick={handleClearFilters}
             aria-label="Clear filters"
-            className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-xl border bg-white border-neutral-200 text-neutral-700 hover:bg-neutral-50 hover:border-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark focus-visible:ring-offset-1 transition-all cursor-pointer shadow-2xs"
+            className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-xl border bg-white border-neutral-200 text-neutral-700 hover:bg-neutral-50 hover:border-neutral-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus focus-visible:ring-offset-1 transition-all cursor-pointer shadow-2xs"
             title={isFilterActive ? 'Reset all search and filters' : 'Clear filters'}
           >
             <X className={`w-3.5 h-3.5 transition-colors duration-200 ${isFilterActive ? 'text-rose-600' : 'text-neutral-500'}`} />

@@ -71,6 +71,14 @@ export const broadcastOrderUpdate = (orderData) => {
  * @param {Function} onUpdate - callback receiving updated order payload
  * @returns {Function} unsubscribe cleanup function
  */
+// TEMPORARY client demo (dev server only): live database events for demo orders are ignored
+let isDemoOrderRow = null;
+if (import.meta.env.DEV && import.meta.env.VITE_ORDER_DEMO_MODE === 'true') {
+  import('./orderDemo').then((m) => {
+    isDemoOrderRow = m.isDemoOrderRow;
+  });
+}
+
 export const subscribeToOrderUpdates = (onUpdate) => {
   if (typeof window === 'undefined' || typeof onUpdate !== 'function') {
     return () => {};
@@ -118,7 +126,7 @@ export const subscribeToOrderUpdates = (onUpdate) => {
           { event: '*', schema: 'public', table: 'orders' },
           (payload) => {
             const row = payload.new || payload.record;
-            if (row) {
+            if (row && !(isDemoOrderRow && isDemoOrderRow(row))) {
               onUpdate({
                 id: row.id,
                 order_number: row.order_number,

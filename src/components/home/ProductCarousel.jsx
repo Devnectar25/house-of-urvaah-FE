@@ -51,7 +51,7 @@ export const ProductCarousel = ({ onQuickView }) => {
 
             <a
               href="#new-in"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.2em] uppercase text-brand-dark hover:text-neutral-500 transition-colors group"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.2em] uppercase text-brand-dark hover:text-ui-link-hover transition-colors group"
             >
               VIEW ALL
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

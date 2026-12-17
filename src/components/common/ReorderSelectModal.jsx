@@ -89,12 +89,12 @@ export const ReorderSelectModal = ({ order, onClose, onConfirm }) => {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 sm:px-6 pt-5 pb-4 border-b border-neutral-200 flex items-start justify-between gap-4">
+        <div className="hou-account-surface rounded-t-2xl px-5 sm:px-6 pt-5 pb-4 border-b border-neutral-200 flex items-start justify-between gap-4">
           <div>
             <h2 id="reorder-select-title" className="text-base sm:text-lg font-serif tracking-[0.15em] uppercase text-black font-semibold">
               Reorder Items
             </h2>
-            <p className="text-xs text-neutral-500 font-sans mt-1">
+            <p className="text-xs text-neutral-600 font-sans mt-1">
               {orderLabel ? `Order ${String(orderLabel).startsWith('#') ? orderLabel : `#${orderLabel}`} · ` : ''}
               Choose the pieces you want to add to your bag.
             </p>
@@ -103,7 +103,7 @@ export const ReorderSelectModal = ({ order, onClose, onConfirm }) => {
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="p-1.5 -mr-1.5 rounded-lg text-neutral-400 hover:text-black hover:bg-neutral-100 transition-colors cursor-pointer"
+            className="p-1.5 -mr-1.5 rounded-lg text-neutral-500 hover:text-black hover:bg-white/70 transition-colors cursor-pointer"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -152,7 +152,7 @@ export const ReorderSelectModal = ({ order, onClose, onConfirm }) => {
                         />
                         <span
                           aria-hidden="true"
-                          className={`w-5 h-5 shrink-0 rounded-md border flex items-center justify-center transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-black/30 ${
+                          className={`w-5 h-5 shrink-0 rounded-md border flex items-center justify-center transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-ui-focus/30 ${
                             checked ? 'bg-black border-black text-white' : 'bg-white border-neutral-300'
                           }`}
                         >

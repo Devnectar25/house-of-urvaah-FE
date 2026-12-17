@@ -853,7 +853,7 @@ const DEFAULT_CATEGORIES = [
                 onBlur={() => handleBlur('name')}
                 placeholder="e.g. Silk Anarkali Kurta"
                 className={`w-full px-3.5 py-2.5 bg-neutral-50 border rounded-xl text-xs font-sans text-brand-dark focus:outline-none focus:bg-white focus:ring-1 transition-all ${
-                  errors.name ? 'border-rose-400 focus:ring-rose-400 bg-rose-50/30' : 'border-neutral-200 focus:ring-brand-dark'
+                  errors.name ? 'border-rose-400 focus:ring-rose-400 bg-rose-50/30' : 'border-neutral-200 focus:ring-ui-focus'
                 }`}
               />
               {errors.name && <p className="text-[11px] text-rose-600 font-medium">{errors.name}</p>}
@@ -872,7 +872,7 @@ const DEFAULT_CATEGORIES = [
                 }}
                 onBlur={() => handleBlur('category_id')}
                 className={`w-full px-3.5 py-2.5 bg-neutral-50 border rounded-xl text-xs font-sans text-brand-dark focus:outline-none focus:bg-white focus:ring-1 transition-all ${
-                  errors.category_id ? 'border-rose-400 focus:ring-rose-400' : 'border-neutral-200 focus:ring-brand-dark'
+                  errors.category_id ? 'border-rose-400 focus:ring-rose-400' : 'border-neutral-200 focus:ring-ui-focus'
                 }`}
               >
                 <option value="">Select Category</option>
@@ -902,7 +902,7 @@ const DEFAULT_CATEGORIES = [
               <select
                 value={formData.new_arrival_option || 'auto'}
                 onChange={(e) => setFormData(prev => ({ ...prev, new_arrival_option: e.target.value }))}
-                className="px-3 py-2 bg-white border border-neutral-300 rounded-lg text-xs font-semibold text-neutral-800 focus:outline-none focus:border-black cursor-pointer"
+                className="px-3 py-2 bg-white border border-neutral-300 rounded-lg text-xs font-semibold text-neutral-800 focus:outline-none focus:border-ui-focus cursor-pointer"
               >
                 <option value="auto">Automatic (3 months)</option>
                 <option value="always">Always show</option>
@@ -920,7 +920,7 @@ const DEFAULT_CATEGORIES = [
                 value={formData.shortDescription}
                 onChange={(e) => setFormData(prev => ({ ...prev, shortDescription: e.target.value }))}
                 placeholder="Brief summary"
-                className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-sans text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-brand-dark transition-all"
+                className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs font-sans text-brand-dark focus:outline-none focus:bg-white focus:ring-1 focus:ring-ui-focus transition-all"
               />
             </div>
 
@@ -1025,7 +1025,7 @@ const DEFAULT_CATEGORIES = [
                   value={formData.originalPrice}
                   onChange={handleOriginalPriceChange}
                   placeholder="0.00"
-                  className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                  className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                 />
               </div>
 
@@ -1040,7 +1040,7 @@ const DEFAULT_CATEGORIES = [
                   value={formData.discountPercent}
                   onChange={handleDiscountChange}
                   placeholder="0"
-                  className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                  className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                 />
               </div>
 
@@ -1057,7 +1057,7 @@ const DEFAULT_CATEGORIES = [
                   onBlur={() => handleBlur('price')}
                   placeholder="0.00"
                   className={`w-full px-3 py-2 bg-white border rounded-lg text-xs font-sans font-semibold text-brand-dark focus:outline-none focus:ring-1 ${
-                    errors.price ? 'border-rose-400 focus:ring-rose-400 bg-rose-50' : 'border-neutral-200 focus:ring-brand-dark'
+                    errors.price ? 'border-rose-400 focus:ring-rose-400 bg-rose-50' : 'border-neutral-200 focus:ring-ui-focus'
                   }`}
                 />
                 {errors.price && <p className="text-[10px] text-rose-600">{errors.price}</p>}
@@ -1083,7 +1083,7 @@ const DEFAULT_CATEGORIES = [
                     const parsed = parseInt(sanitized, 10);
                     setFormData(prev => ({ ...prev, stockQuantity: isNaN(parsed) ? '' : parsed }));
                   }}
-                  className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                  className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs font-sans font-medium text-brand-dark focus:outline-none focus:ring-1 focus:ring-ui-focus"
                 />
               </div>
             </div>
@@ -1096,7 +1096,7 @@ const DEFAULT_CATEGORIES = [
                   type="checkbox"
                   checked={formData.active}
                   onChange={(e) => setFormData(prev => ({ ...prev, active: e.target.checked }))}
-                  className="w-4 h-4 rounded text-brand-dark focus:ring-brand-dark border-neutral-300"
+                  className="w-4 h-4 rounded text-brand-dark focus:ring-ui-focus border-neutral-300"
                 />
                 <span className="text-xs font-medium text-brand-dark">Active (Visible on storefront)</span>
               </label>
@@ -1305,7 +1305,7 @@ const DEFAULT_CATEGORIES = [
                                 stockQuantity: newTotal === 0 ? '' : newTotal
                               }));
                             }}
-                            className="w-full px-2.5 py-1.5 bg-white border border-neutral-300 rounded text-xs font-bold text-neutral-900 focus:outline-none focus:ring-1 focus:ring-black"
+                            className="w-full px-2.5 py-1.5 bg-white border border-neutral-300 rounded text-xs font-bold text-neutral-900 focus:outline-none focus:ring-1 focus:ring-ui-focus"
                           />
                         </div>
                       );

@@ -208,7 +208,7 @@ export const ContactUs = () => {
   };
 
   return (
-    <div className="w-full max-w-full min-h-screen bg-white text-[#111111] font-serif pt-24 pb-8 md:pt-32 md:pb-10 overflow-x-hidden select-none">
+    <div className="w-full max-w-full min-h-screen bg-white text-brand-dark font-serif pt-24 pb-8 md:pt-32 md:pb-10 overflow-x-hidden select-none">
       <SEOHead
         title="Contact Us | House of Urvaah — Customer Care & Client Support"
         description="Connect with House of Urvaah customer care for styling advice, order inquiries, returns, and sizing consultations."
@@ -223,7 +223,7 @@ export const ContactUs = () => {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="text-center flex flex-col items-center"
         >
-          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-normal tracking-wider uppercase text-[#111111]">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-normal tracking-wider uppercase text-brand-dark">
             CONTACT US
           </h1>
         </motion.div>
@@ -238,7 +238,7 @@ export const ContactUs = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 bg-[#FAF8F3] p-8 sm:p-10 md:p-12 border border-neutral-200/80 rounded-xs shadow-sm"
+            className="lg:col-span-7 bg-brand-powder-blue-soft p-8 sm:p-10 md:p-12 border border-neutral-200/80 rounded-xs shadow-sm"
           >
             <span className="text-[10px] sm:text-xs font-serif tracking-[0.3em] uppercase text-neutral-800 font-semibold mb-2 block">
               DIRECT ENQUIRY
@@ -277,7 +277,7 @@ export const ContactUs = () => {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. Eleanor Vance"
-                      className="w-full bg-white border border-neutral-300 px-4 py-3 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none focus:border-black transition-colors"
+                      className="w-full bg-white border border-neutral-300 px-4 py-3 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none focus:border-ui-focus transition-colors"
                     />
                   </div>
 
@@ -293,7 +293,7 @@ export const ContactUs = () => {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="eleanor@example.com"
-                      className="w-full bg-white border border-neutral-300 px-4 py-3 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none focus:border-black transition-colors"
+                      className="w-full bg-white border border-neutral-300 px-4 py-3 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none focus:border-ui-focus transition-colors"
                     />
                   </div>
                 </div>
@@ -331,7 +331,7 @@ export const ContactUs = () => {
                             ? 'border-rose-500 focus:border-rose-600'
                             : formData.phone.length === 10 && !phoneError
                             ? 'border-emerald-600 focus:border-emerald-600'
-                            : 'border-neutral-300 focus:border-black'
+                            : 'border-neutral-300 focus:border-ui-focus'
                         } pl-11 pr-9 py-3 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none transition-colors tabular-nums`}
                       />
                       {formData.phone.length === 10 && !phoneError && (
@@ -357,7 +357,7 @@ export const ContactUs = () => {
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
-                      className="w-full bg-white border border-neutral-300 px-4 py-3 text-xs text-neutral-900 font-medium focus:outline-none focus:border-black transition-colors"
+                      className="w-full bg-white border border-neutral-300 px-4 py-3 text-xs text-neutral-900 font-medium focus:outline-none focus:border-ui-focus transition-colors"
                     >
                       <option value="Order & Delivery Inquiry">Order & Delivery Inquiry</option>
                       <option value="Returns, Exchanges & Refunds">Returns, Exchanges & Refunds</option>
@@ -384,7 +384,7 @@ export const ContactUs = () => {
                           className={`w-full bg-white border ${
                             customSubjectError
                               ? 'border-rose-500 focus:border-rose-600'
-                              : 'border-neutral-300 focus:border-black'
+                              : 'border-neutral-300 focus:border-ui-focus'
                           } px-4 py-3 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none transition-colors`}
                         />
                         {customSubjectError && (
@@ -409,7 +409,7 @@ export const ContactUs = () => {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="How may our Customer Care assist you?"
-                    className="w-full bg-white border border-neutral-300 px-4 py-3 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none focus:border-black transition-colors resize-none"
+                    className="w-full bg-white border border-neutral-300 px-4 py-3 text-xs text-neutral-900 placeholder:text-neutral-400 font-medium focus:outline-none focus:border-ui-focus transition-colors resize-none"
                   />
                 </div>
 
@@ -425,7 +425,7 @@ export const ContactUs = () => {
                         setConsentAcceptedAt(checked ? new Date().toISOString() : null);
                         if (submitError) setSubmitError(null);
                       }}
-                      className="mt-0.5 w-4 h-4 accent-black border-neutral-300 rounded-none cursor-pointer shrink-0"
+                      className="mt-0.5 w-4 h-4 accent-ui-selected-control border-neutral-300 rounded-none cursor-pointer shrink-0"
                       required
                     />
                     <span className="text-[11px] sm:text-xs font-sans text-neutral-700 leading-relaxed">
@@ -466,7 +466,7 @@ export const ContactUs = () => {
                 <button
                   type="submit"
                   disabled={submitting || !isConsentChecked}
-                  className="w-full sm:w-auto bg-[#111111] text-white text-xs font-semibold tracking-[0.25em] uppercase px-8 py-4 hover:bg-neutral-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-3 cursor-pointer"
+                  className="w-full sm:w-auto bg-ui-cta text-ui-cta-text text-xs font-semibold tracking-[0.25em] uppercase px-8 py-4 hover:bg-ui-cta-hover hover:text-ui-cta-hover-text disabled:bg-brand-dark disabled:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-3 cursor-pointer"
                 >
                   {submitting ? (
                     <>
@@ -507,7 +507,7 @@ export const ContactUs = () => {
                 <Mail className="w-4 h-4 text-neutral-800 mt-0.5 shrink-0 stroke-[1.75]" />
                 <div>
                   <span className="block font-semibold uppercase text-neutral-900 tracking-wider">EMAIL</span>
-                  <a href={`mailto:${contactInfo.concierge?.email || 'houseofurvaah@yahoo.com'}`} className="hover:underline text-neutral-800 font-medium block mt-0.5">
+                  <a href={`mailto:${contactInfo.concierge?.email || 'houseofurvaah@yahoo.com'}`} className="hover:underline hover:text-ui-link-hover text-neutral-800 font-medium block mt-0.5">
                     {contactInfo.concierge?.email || 'houseofurvaah@yahoo.com'}
                   </a>
                 </div>
@@ -527,7 +527,7 @@ export const ContactUs = () => {
                 <Phone className="w-4 h-4 text-neutral-800 mt-0.5 shrink-0 stroke-[1.75]" />
                 <div>
                   <span className="block font-semibold uppercase text-neutral-900 tracking-wider">CUSTOMER CARE</span>
-                  <a href={`tel:${(contactInfo.concierge?.phone || '+91 98333 25657').replace(/\s+/g, '')}`} className="hover:underline text-neutral-800 font-medium block mt-0.5">
+                  <a href={`tel:${(contactInfo.concierge?.phone || '+91 98333 25657').replace(/\s+/g, '')}`} className="hover:underline hover:text-ui-link-hover text-neutral-800 font-medium block mt-0.5">
                     {contactInfo.concierge?.phone || '+91 98333 25657'}
                   </a>
                 </div>

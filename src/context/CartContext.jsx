@@ -97,6 +97,33 @@ export const CartProvider = ({ children }) => {
     updateSelectedCartItemKeys([itemKey]);
   };
 
+  // Shopping Bag order: when each cart line was last added (newest first in the bag).
+  // Display only and kept apart from the cart data: quantities, prices, selection and checkout are unchanged.
+  const [cartAddedAt, setCartAddedAt] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('urvaah_cart_added_at') || '{}');
+      if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {};
+      return Object.fromEntries(Object.entries(saved).filter(([, stamp]) => Number.isFinite(stamp)));
+    } catch (e) {
+      return {};
+    }
+  });
+
+  const markCartItemAdded = (itemKey) => {
+    setCartAddedAt((prev) => {
+      const stamp = Math.max(Date.now(), Math.max(0, ...Object.values(prev)) + 1); // always increasing
+      const next = Object.fromEntries(
+        Object.entries({ ...prev, [itemKey]: stamp })
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 100) // keep only the latest 100 lines
+      );
+      try {
+        localStorage.setItem('urvaah_cart_added_at', JSON.stringify(next));
+      } catch (e) {}
+      return next;
+    });
+  };
+
   const formatUserData = (userData) => {
     if (!userData) return null;
     if (userData.id === '1' || userData.username === '1' || String(userData.email || userData.emailid || '').includes('@urvaah.local')) {
@@ -737,6 +764,9 @@ export const CartProvider = ({ children }) => {
       ? `${String(product.id).trim()}_${String(sizeToUse).trim()}_${pieceOpt}`
       : `${String(product.id).trim()}_${String(sizeToUse).trim()}`;
 
+    // Newest first in the Shopping Bag (adding a line that is already there moves it back to the top)
+    markCartItemAdded(targetItemKey);
+
     // Automatically set the newly chosen product as the single active purchase item by default!
     if (options.selectOnlyThis !== false) {
       updateSelectedCartItemKeys([targetItemKey]);
@@ -1034,7 +1064,9 @@ export const CartProvider = ({ children }) => {
   const wishlistCount = useMemo(() => wishlist.length, [wishlist]);
 
   const cartCount = useMemo(() => {
-    return cart.reduce((total, item) => total + item.quantity, 0);
+    // Bag count = distinct cart entries (each product/size line), not summed quantity.
+    // Quantities, subtotals and stock checks still use each item's own quantity.
+    return cart.length;
   }, [cart]);
 
   const cartSubtotal = useMemo(() => {
@@ -1095,6 +1127,7 @@ export const CartProvider = ({ children }) => {
         selectAllCartItems,
         selectOnlyCartItem,
         getCartItemKey,
+        cartAddedAt,
         syncCartStock: syncLiveStock,
         addedToBagPopup,
         dismissAddedToBagPopup: () => setAddedToBagPopup(null),

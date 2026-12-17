@@ -217,7 +217,7 @@ export const ProcessRefundModal = ({
                     value={amountPaid}
                     onChange={(e) => setAmountPaid(e.target.value)}
                     placeholder="e.g. 4200.00"
-                    className="w-full pl-8 pr-3 py-2 bg-white border border-neutral-200 rounded-xl text-xs text-brand-dark font-admin font-semibold focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                    className="w-full pl-8 pr-3 py-2 bg-white border border-neutral-200 rounded-xl text-xs text-brand-dark font-admin font-semibold focus:outline-none focus:ring-1 focus:ring-ui-focus"
                   />
                 </div>
                 <p className="text-[10px] text-neutral-400 mt-1">
@@ -239,7 +239,7 @@ export const ProcessRefundModal = ({
                     value={txnId}
                     onChange={(e) => setTxnId(e.target.value)}
                     placeholder="e.g. UTR-20260929-9872 or leave blank for Auto"
-                    className="w-full pl-8 pr-3 py-2 bg-white border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-brand-dark"
+                    className="w-full pl-8 pr-3 py-2 bg-white border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus"
                   />
                 </div>
               </div>
@@ -267,7 +267,7 @@ export const ProcessRefundModal = ({
                     ? 'State why this case is placed on hold...'
                     : 'Add any relevant audit notes for this refund...'
                 }
-                className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-brand-dark resize-none"
+                className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-xl text-xs text-brand-dark placeholder-neutral-400 focus:outline-none focus:ring-1 focus:ring-ui-focus resize-none"
               />
             </div>
 
@@ -278,7 +278,7 @@ export const ProcessRefundModal = ({
                 id="notify-customer-check"
                 checked={notifyCustomer}
                 onChange={(e) => setNotifyCustomer(e.target.checked)}
-                className="w-4 h-4 rounded border-neutral-300 text-brand-dark focus:ring-brand-dark cursor-pointer"
+                className="w-4 h-4 rounded border-neutral-300 text-brand-dark focus:ring-ui-focus cursor-pointer"
               />
               <label
                 htmlFor="notify-customer-check"

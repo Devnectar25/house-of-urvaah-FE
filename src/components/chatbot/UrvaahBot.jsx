@@ -703,7 +703,7 @@ export const UrvaahBot = ({ isOpen, onClose }) => {
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-3 space-y-2 bg-[#FAF9F6]">
+              <div className="flex-1 overflow-y-auto p-3 space-y-2 bg-surface-linen">
                 <div className="grid grid-cols-2 gap-2.5">
                   {activeCatalog.map((prod) => (
                     <div
@@ -823,7 +823,7 @@ export const UrvaahBot = ({ isOpen, onClose }) => {
               scrollbarWidth: 'none',
               msOverflowStyle: 'none'
             }}
-            className="flex-1 overflow-y-auto overscroll-contain px-4 py-3 space-y-3.5 bg-[#FAF9F6] no-scrollbar scrollbar-none"
+            className="flex-1 overflow-y-auto overscroll-contain px-4 py-3 space-y-3.5 bg-surface-linen no-scrollbar scrollbar-none"
           >
             {messages.map((msg) => {
               const isBot = msg.sender === 'bot';
@@ -1011,7 +1011,7 @@ export const UrvaahBot = ({ isOpen, onClose }) => {
                 className={`w-full px-3.5 py-2 text-xs sm:text-sm bg-neutral-50 border rounded-full focus:outline-none transition-all text-neutral-900 placeholder:text-neutral-400 ${
                   isListening
                     ? 'border-rose-500 ring-2 ring-rose-200 bg-rose-50/40 text-rose-950 font-medium'
-                    : 'border-neutral-200 focus:border-black focus:ring-1 focus:ring-black focus:bg-white'
+                    : 'border-neutral-200 focus:border-ui-focus focus:ring-1 focus:ring-ui-focus focus:bg-white'
                 }`}
                 disabled={isLoading}
               />

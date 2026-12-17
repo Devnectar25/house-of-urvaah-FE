@@ -176,7 +176,7 @@ export const PaymentDetailsModal = ({
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 p-1.5 text-neutral-400 hover:text-brand-dark rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark"
+          className="absolute right-4 top-4 p-1.5 text-neutral-400 hover:text-brand-dark rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus"
           aria-label="Close payment details modal"
         >
           <X className="w-5 h-5" />
@@ -238,7 +238,7 @@ export const PaymentDetailsModal = ({
             {hasBankData ? (
               <>
                 {/* Account Holder Name */}
-                <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
+                <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
                   <div className="min-w-0 flex-1">
                     <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider font-admin block leading-tight mb-1">
                       ACCOUNT HOLDER NAME
@@ -251,7 +251,7 @@ export const PaymentDetailsModal = ({
                     <button
                       type="button"
                       onClick={() => handleCopy('holder', holderName)}
-                      className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark"
+                      className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus"
                       title="Copy account holder name"
                       aria-label="Copy account holder name"
                     >
@@ -265,7 +265,7 @@ export const PaymentDetailsModal = ({
                 </div>
 
                 {/* Account Number */}
-                <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
+                <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
                   <div className="min-w-0 flex-1">
                     <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider font-admin block leading-tight mb-1">
                       ACCOUNT NUMBER
@@ -278,7 +278,7 @@ export const PaymentDetailsModal = ({
                     <button
                       type="button"
                       onClick={() => handleCopy('account', rawAccountToCopy)}
-                      className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark"
+                      className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus"
                       title="Copy account number"
                       aria-label="Copy account number"
                     >
@@ -292,7 +292,7 @@ export const PaymentDetailsModal = ({
                 </div>
 
                 {/* IFSC Code */}
-                <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
+                <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
                   <div className="min-w-0 flex-1">
                     <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider font-admin block leading-tight mb-1">
                       IFSC CODE
@@ -305,7 +305,7 @@ export const PaymentDetailsModal = ({
                     <button
                       type="button"
                       onClick={() => handleCopy('ifsc', ifscCode)}
-                      className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark"
+                      className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus"
                       title="Copy IFSC code"
                       aria-label="Copy IFSC code"
                     >
@@ -322,7 +322,7 @@ export const PaymentDetailsModal = ({
               /* 2. UPI DETAILS */
               <>
                 {/* Account Holder */}
-                <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
+                <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
                   <div className="min-w-0 flex-1">
                     <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider font-admin block leading-tight mb-1">
                       ACCOUNT HOLDER / CUSTOMER
@@ -334,7 +334,7 @@ export const PaymentDetailsModal = ({
                 </div>
 
                 {/* UPI ID / Phone */}
-                <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
+                <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
                   <div className="min-w-0 flex-1">
                     <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider font-admin block leading-tight mb-1">
                       UPI ID / PHONE
@@ -347,7 +347,7 @@ export const PaymentDetailsModal = ({
                     <button
                       type="button"
                       onClick={() => handleCopy('upi', upiId)}
-                      className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark"
+                      className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus"
                       title="Copy UPI ID"
                       aria-label="Copy UPI ID"
                     >
@@ -364,7 +364,7 @@ export const PaymentDetailsModal = ({
               /* 3. CARD / ONLINE PAYMENT GATEWAY DETAILS */
               <>
                 {/* Card / Customer Name */}
-                <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
+                <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
                   <div className="min-w-0 flex-1">
                     <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider font-admin block leading-tight mb-1">
                       CARD / ACCOUNT HOLDER
@@ -376,7 +376,7 @@ export const PaymentDetailsModal = ({
                 </div>
 
                 {/* Payment Reference / Razorpay ID */}
-                <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
+                <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
                   <div className="min-w-0 flex-1">
                     <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider font-admin block leading-tight mb-1">
                       PAYMENT / TRANSACTION ID
@@ -389,7 +389,7 @@ export const PaymentDetailsModal = ({
                     <button
                       type="button"
                       onClick={() => handleCopy('payref', paymentReference)}
-                      className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-dark"
+                      className="p-1.5 text-neutral-400 hover:text-brand-dark hover:bg-neutral-200/60 rounded-lg transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ui-focus"
                       title="Copy transaction ID"
                       aria-label="Copy transaction ID"
                     >
@@ -403,7 +403,7 @@ export const PaymentDetailsModal = ({
                 </div>
 
                 {/* Method & Status */}
-                <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
+                <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
                   <div className="min-w-0 flex-1">
                     <span className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider font-admin block leading-tight mb-1">
                       METHOD / STATUS

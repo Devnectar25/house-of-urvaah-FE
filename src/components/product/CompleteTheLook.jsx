@@ -137,7 +137,7 @@ export const CompleteTheLook = ({ currentProduct, currentImage }) => {
           aria-current="page"
           title={`${currentProduct.name}${currentOutOfStock ? ' (Out of Stock)' : ' (Currently Viewing)'}`}
         >
-          <div className="relative w-full aspect-[3/4] bg-[#F5F5F0] border-[1.5px] border-black p-[2px] overflow-hidden shadow-2xs">
+          <div className="relative w-full aspect-[3/4] bg-brand-sand border-[1.5px] border-black p-[2px] overflow-hidden shadow-2xs">
             <img
               src={currentThumb}
               alt={currentProduct.name || 'Current Product'}
@@ -177,7 +177,7 @@ export const CompleteTheLook = ({ currentProduct, currentImage }) => {
               title={`${item.name} — ${formatPrice(item.price)}${item.isOutOfStock ? ' (Out of Stock)' : ''}`}
               className="w-[74px] sm:w-[82px] shrink-0 text-left group cursor-pointer focus:outline-none"
             >
-              <div className="relative w-full aspect-[3/4] bg-[#F5F5F0] border border-neutral-200 group-hover:border-black group-focus-visible:border-black p-[2px] overflow-hidden transition-colors">
+              <div className="relative w-full aspect-[3/4] bg-brand-sand border border-neutral-200 group-hover:border-black group-focus-visible:border-ui-focus p-[2px] overflow-hidden transition-colors">
                 <img
                   src={item.image}
                   alt={getProductImageAlt(item)}

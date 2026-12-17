@@ -5,7 +5,7 @@ import { SEOHead } from '../components/common/SEOHead';
 
 export const TermsAndConditions = () => {
   return (
-    <div className="w-full max-w-full min-h-screen bg-white text-[#111111] font-serif pt-20 pb-16 md:pt-28 md:pb-24 overflow-x-hidden">
+    <div className="w-full max-w-full min-h-screen bg-white text-brand-dark font-serif pt-20 pb-16 md:pt-28 md:pb-24 overflow-x-hidden">
       <SEOHead
         title="Terms & Conditions | House of Urvaah"
         description="Review the official Terms and Conditions governing your access to and use of the House of Urvaah website, orders, payments, and services."
@@ -22,7 +22,7 @@ export const TermsAndConditions = () => {
           <span className="text-[10px] sm:text-xs font-serif uppercase tracking-[0.3em] text-neutral-400 block mb-2">
             LEGAL &amp; COMPLIANCE
           </span>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-normal tracking-wider uppercase text-[#111111] mb-2">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-normal tracking-wider uppercase text-brand-dark mb-2">
             TERMS AND CONDITIONS
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 font-serif italic mb-4">
@@ -47,19 +47,19 @@ export const TermsAndConditions = () => {
             </p>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
               These Terms &amp; Conditions (&quot;Terms&quot;), together with our{' '}
-              <Link to="/privacy-policy" className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors">
+              <Link to="/privacy-policy" className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors">
                 Privacy Policy
               </Link>
               ,{' '}
-              <Link to="/shipping-delivery-policy" className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors">
+              <Link to="/shipping-delivery-policy" className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors">
                 Shipping &amp; Delivery Policy
               </Link>
               ,{' '}
-              <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors">
+              <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors">
                 Cancellation, Return, Exchange &amp; Refund Policy
               </Link>
               , and{' '}
-              <Link to="/cookie-policy" className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors">
+              <Link to="/cookie-policy" className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors">
                 Cookie Policy
               </Link>{' '}
               (collectively, the &quot;Policies&quot;), govern your access to and use of the House of Urvaah website (www.houseofurvaah.com) and mobile application (the &quot;Platform&quot;), including all products, content and services offered through it.
@@ -129,7 +129,7 @@ export const TermsAndConditions = () => {
               </li>
               <li>
                 If you believe your account has been accessed without your permission, contact us immediately at{' '}
-                <a href="mailto:houseofurvaah@yahoo.com" className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors break-all sm:break-normal">
+                <a href="mailto:houseofurvaah@yahoo.com" className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors break-all sm:break-normal">
                   houseofurvaah@yahoo.com
                 </a>
                 . We are not responsible for losses caused by unauthorized use of your account that results from your failure to keep your credentials secure.
@@ -193,7 +193,7 @@ export const TermsAndConditions = () => {
               </li>
               <li>
                 All products are subject to availability. We reserve the right to limit quantities, discontinue a style, or modify product details (including pricing) at any time without prior notice — including after you&apos;ve placed an order, in which case the applicable resolution under our{' '}
-                <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors">
+                <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors">
                   Cancellation, Return, Exchange &amp; Refund Policy
                 </Link>{' '}
                 will apply.
@@ -239,14 +239,14 @@ export const TermsAndConditions = () => {
               </li>
               <li>
                 If we cancel an order for which payment was already made, we&apos;ll refund you in full in accordance with our{' '}
-                <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors">
+                <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors">
                   Cancellation, Return, Exchange &amp; Refund Policy
                 </Link>
                 .
               </li>
               <li>
                 Please verify your order upon delivery. If you receive the wrong, damaged, or incomplete order, notify us within the timeframe specified in our{' '}
-                <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors">
+                <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors">
                   Cancellation, Return, Exchange &amp; Refund Policy
                 </Link>
                 .
@@ -285,7 +285,7 @@ export const TermsAndConditions = () => {
             </h2>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
               Order processing, dispatch, and delivery are governed by our{' '}
-              <Link to="/shipping-delivery-policy" className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors">
+              <Link to="/shipping-delivery-policy" className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors">
                 Shipping &amp; Delivery Policy
               </Link>
               , which forms part of these Terms. By placing an order, you agree to its terms, including estimated delivery timelines, serviceable areas, and delivery procedures.
@@ -302,7 +302,7 @@ export const TermsAndConditions = () => {
             </h2>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
               Order cancellations, product returns, exchanges, and refunds are governed by our{' '}
-              <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors">
+              <Link to="/cancellation-return-refund-policy" className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors">
                 Cancellation, Return, Exchange &amp; Refund Policy
               </Link>
               , which forms part of these Terms. Please review that policy for eligibility windows, product condition requirements, and refund timelines before placing your order. Refunds, where applicable, are made to the original payment method within 7–10 business days of approval.
@@ -425,11 +425,11 @@ export const TermsAndConditions = () => {
             </h2>
             <p className="text-neutral-700 leading-relaxed text-left sm:text-justify [text-justify:inter-word]">
               Your use of the Platform is also governed by our{' '}
-              <Link to="/privacy-policy" className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors">
+              <Link to="/privacy-policy" className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors">
                 Privacy Policy
               </Link>{' '}
               and{' '}
-              <Link to="/cookie-policy" className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors">
+              <Link to="/cookie-policy" className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors">
                 Cookie Policy
               </Link>
               , which explain how we collect, use, and protect your personal information, and how we use cookies to improve your browsing experience. Please review both policies to understand our practices.
@@ -468,14 +468,14 @@ export const TermsAndConditions = () => {
               For complaints, please write to us on{' '}
               <a
                 href="mailto:houseofurvaah@yahoo.com"
-                className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors break-all sm:break-normal"
+                className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors break-all sm:break-normal"
               >
                 houseofurvaah@yahoo.com
               </a>{' '}
               or contact us on{' '}
               <a
                 href="tel:+919833325657"
-                className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors whitespace-nowrap"
+                className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors whitespace-nowrap"
               >
                 9833325657
               </a>
@@ -499,7 +499,7 @@ export const TermsAndConditions = () => {
                 <strong className="font-semibold text-neutral-900">Email:</strong>{' '}
                 <a
                   href="mailto:houseofurvaah@yahoo.com"
-                  className="underline underline-offset-4 font-normal hover:text-neutral-900 transition-colors break-all sm:break-normal"
+                  className="underline underline-offset-4 font-normal hover:text-ui-link-hover transition-colors break-all sm:break-normal"
                 >
                   houseofurvaah@yahoo.com
                 </a>

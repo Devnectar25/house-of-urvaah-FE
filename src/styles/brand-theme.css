@@ -1,0 +1,576 @@
+/* ==========================================================================
+   HOUSE OF URVAAH — BRAND THEME  (single source of truth for ALL colours)
+   --------------------------------------------------------------------------
+   HOW TO CHANGE A COLOUR
+   1. Edit the HEX value of a token below.
+   2. Save and refresh. Every Tailwind class mapped to that token
+      (see tailwind.config.js) and every global rule in index.css updates.
+
+   LAYERS
+   A. Core brand palette         -> Tailwind: brand-*
+   B. Brand surfaces / lines /   -> Tailwind: surface-*, line-*, gilt-*
+      gilt (editorial tones)
+   C. Base + UI palette scales   -> Tailwind: white, black, neutral-*, rose-* ...
+      (Tailwind's default scales, re-pointed here so they are editable)
+   D. Semantic aliases           -> Tailwind: ui-*  and global CSS in index.css
+      (role-based names that point at A–C; prefer these in NEW code)
+
+   Values are plain HEX. Tailwind opacity modifiers (e.g. bg-black/50) keep
+   working via color-mix() in tailwind.config.js.
+   Do NOT hardcode colours in components. See BRAND.md.
+   ========================================================================== */
+
+:root {
+   /* ------------------------------------------------------------------------
+     A. CORE BRAND PALETTE
+     ------------------------------------------------------------------------ */
+   --hou-brand-dark: #111111;
+   /* Primary ink: headings, primary buttons, rings   */
+   --hou-brand-charcoal: #141414;
+   /* Near-black panels / dark modal accents           */
+   --hou-brand-light: #FFFFFF;
+   /* Text on dark backgrounds                         */
+   /* OFFICIAL BRAND PALETTE: black & white dominant, supporting colours used selectively */
+   --hou-brand-ivory: #F7ECDA;
+   /* Ivory: order summary, delivery info, promo cards  */
+   --hou-brand-sand: var(--hou-brand-ivory);
+   /* Secondary: sand backgrounds, scrollbar track (= Ivory) */
+   --hou-brand-accent: var(--hou-brand-deep-maroon);
+   /* Accent: deep maroon highlights & links           */
+   --hou-brand-gold: #E2C06F;
+   /* Gold: premium badges, ratings/stars, small accents */
+   --hou-brand-gray: #767676;
+   /* Muted helper text                                */
+   --hou-brand-border: #E5E5E5;
+   /* Neutral hairline border                          */
+   --hou-brand-carpet-red: #7A1426;
+   /* Carpet Red: shopping CTAs, selected states, promos */
+   --hou-brand-deep-maroon: #600E22;
+   /* Deep Maroon: CTA hover, selected highlights, active shop nav */
+   --hou-brand-powder-blue: #BEE3EE;
+   /* Powder Blue: shopping CTAs, info messages, text selection */
+   --hou-brand-powder-blue-hover: #A4D2E0;
+   /* Powder Blue (deeper): CTA hover */
+   --hou-brand-powder-blue-steel: #6899AB;
+   /* Steel Blue: selected borders */
+   --hou-brand-powder-blue-ink: #365D69;
+   /* Ink Blue: selected radios/checkboxes, interactive links & accent text */
+   --hou-brand-powder-blue-tint: #E2F2F6;
+   /* Pale Blue: selected card / option background */
+   --hou-brand-powder-blue-soft: #F0F8FA;
+   /* Soft Powder Blue: order summary, bag header, Fabric section */
+   --hou-brand-navy: #002B66;
+   /* Admin editor label accent                        */
+
+   /* ------------------------------------------------------------------------
+     B1. SURFACES — section, card, modal & form backgrounds (light -> darker)
+     ------------------------------------------------------------------------ */
+   --hou-surface-snow: #FDFDFD;
+   --hou-surface-cream: #FDFAF5;
+   --hou-surface-chalk: #FCFBFA;
+   --hou-surface-shell: #FCFBF8;
+   --hou-surface-paper: #FBFBFA;
+   /* Admin/content panels                             */
+   --hou-surface-linen: #FAF9F6;
+   --hou-surface-cotton: #FAF9F5;
+   --hou-surface-pearl: #FAF8F5;
+   --hou-surface-ivory: #FBF6EE;
+   /* MAIN cream section / card / input background     */
+   --hou-surface-parchment: #FAF6EE;
+   --hou-surface-bisque: #F7ECDA;
+   --hou-surface-mist: #F0F8FA;
+   --hou-surface-bone: #F8F6F0;
+   --hou-surface-alabaster: #F7F4EE;
+   --hou-surface-oat: #F5F4EF;
+   --hou-surface-dune: #F4F1EA;
+   --hou-surface-wheat: #F3ECE0;
+   --hou-surface-almond: #F0E6D8;
+   --hou-surface-blush: #EDE1E0;
+   --hou-surface-fog: #EBEBE6;
+   --hou-surface-biscuit: #E9DFCF;
+   --hou-surface-latte: #E2D4C3;
+
+   /* ------------------------------------------------------------------------
+     B2. LINES — card borders, dividers, input outlines
+     ------------------------------------------------------------------------ */
+   --hou-line-faint: #F2EDE5;
+   --hou-line-soft: #EFE8DF;
+   --hou-line-light: #EAE3D8;
+   --hou-line: #E7E2D8;
+   /* MAIN warm border / divider                       */
+   --hou-line-neutral: #E5E5DE;
+   --hou-line-warm: #E5E0D8;
+   --hou-line-strong: #E5E0D5;
+   /* Secondary warm border                            */
+   --hou-line-tan: #E2D5C4;
+   --hou-line-taupe: #DFD7CB;
+   --hou-line-stone: #DED6CB;
+   --hou-line-silver: #DCDCDC;
+   --hou-line-gray: #D0D0D0;
+
+   /* ------------------------------------------------------------------------
+     B3. GILT — gold / bronze luxury accents (light -> dark)
+     ------------------------------------------------------------------------ */
+   --hou-gilt-light: #E2C06F;
+   /* Champagne highlight, focus rings                 */
+   --hou-gilt-pale: #E5D3A3;
+   --hou-gilt-sand: #E5CFAB;
+   --hou-gilt: #E2C06F;
+   /* Metallic gold: badges, stars, highlights         */
+   --hou-gilt-muted: #C5A880;
+   --hou-gilt-antique: #B5966C;
+   --hou-gilt-bronze: #8C734B;
+   /* Bronze eyebrow text / labels                     */
+   --hou-gilt-umber: #79593F;
+
+   /* ------------------------------------------------------------------------
+     C. BASE + UI PALETTE SCALES
+     ------------------------------------------------------------------------ */
+   --hou-white: #FFFFFF;
+   --hou-black: #000000;
+
+   /* Gray — Tailwind base defaults (default border colour, form placeholders) */
+   --hou-gray-50: #F9FAFB;
+   --hou-gray-100: #F3F4F6;
+   --hou-gray-200: #E5E7EB;
+   --hou-gray-300: #D1D5DB;
+   --hou-gray-400: #9CA3AF;
+   --hou-gray-500: #6B7280;
+   --hou-gray-600: #4B5563;
+   --hou-gray-700: #374151;
+   --hou-gray-800: #1F2937;
+   --hou-gray-900: #111827;
+   --hou-gray-950: #030712;
+
+   /* Neutral greys — the dominant UI scale (text, borders, panels, buttons) */
+   --hou-neutral-50: #FAFAFA;
+   --hou-neutral-100: #F5F5F5;
+   --hou-neutral-200: #E5E5E5;
+   --hou-neutral-300: #D4D4D4;
+   --hou-neutral-400: #A3A3A3;
+   --hou-neutral-500: #737373;
+   --hou-neutral-600: #525252;
+   --hou-neutral-700: #404040;
+   --hou-neutral-800: #262626;
+   --hou-neutral-900: #171717;
+   --hou-neutral-950: #0A0A0A;
+
+   /* Stone — warm greys */
+   --hou-stone-50: #FAFAF9;
+   --hou-stone-100: #F5F5F4;
+   --hou-stone-200: #E7E5E4;
+   --hou-stone-300: #D6D3D1;
+   --hou-stone-400: #A8A29E;
+   --hou-stone-500: #78716C;
+   --hou-stone-600: #57534E;
+   --hou-stone-700: #44403C;
+   --hou-stone-800: #292524;
+   --hou-stone-900: #1C1917;
+   --hou-stone-950: #0C0A09;
+
+   /* Red — error / destructive states (red-700 is also the wishlist heart red) */
+   --hou-red-50: #FEF2F2;
+   --hou-red-100: #FEE2E2;
+   --hou-red-200: #FECACA;
+   --hou-red-300: #FCA5A5;
+   --hou-red-400: #F87171;
+   --hou-red-500: #EF4444;
+   --hou-red-600: #DC2626;
+   --hou-red-700: #B91C1C;
+   --hou-red-800: #991B1B;
+   --hou-red-900: #7F1D1D;
+   --hou-red-950: #450A0A;
+
+   /* Rose — wishlist hearts, sale & error accents */
+   --hou-rose-50: #FFF1F2;
+   --hou-rose-100: #FFE4E6;
+   --hou-rose-200: #FECDD3;
+   --hou-rose-300: #FDA4AF;
+   --hou-rose-400: #FB7185;
+   --hou-rose-500: #F43F5E;
+   --hou-rose-600: #E11D48;
+   --hou-rose-700: #BE123C;
+   --hou-rose-800: #9F1239;
+   --hou-rose-900: #881337;
+   --hou-rose-950: #4C0519;
+
+   /* Orange — warning accents */
+   --hou-orange-50: #FFF7ED;
+   --hou-orange-100: #FFEDD5;
+   --hou-orange-200: #FED7AA;
+   --hou-orange-300: #FDBA74;
+   --hou-orange-400: #FB923C;
+   --hou-orange-500: #F97316;
+   --hou-orange-600: #EA580C;
+   --hou-orange-700: #C2410C;
+   --hou-orange-800: #9A3412;
+   --hou-orange-900: #7C2D12;
+   --hou-orange-950: #431407;
+
+   /* Amber — warning / pending states, ratings */
+   --hou-amber-50: #FFFBEB;
+   --hou-amber-100: #FEF3C7;
+   --hou-amber-200: #FDE68A;
+   --hou-amber-300: #FCD34D;
+   --hou-amber-400: #FBBF24;
+   --hou-amber-500: #F59E0B;
+   --hou-amber-600: #D97706;
+   --hou-amber-700: #B45309;
+   --hou-amber-800: #92400E;
+   --hou-amber-900: #78350F;
+   --hou-amber-950: #451A03;
+
+   /* Yellow — highlight accents */
+   --hou-yellow-50: #FEFCE8;
+   --hou-yellow-100: #FEF9C3;
+   --hou-yellow-200: #FEF08A;
+   --hou-yellow-300: #FDE047;
+   --hou-yellow-400: #FACC15;
+   --hou-yellow-500: #EAB308;
+   --hou-yellow-600: #CA8A04;
+   --hou-yellow-700: #A16207;
+   --hou-yellow-800: #854D0E;
+   --hou-yellow-900: #713F12;
+   --hou-yellow-950: #422006;
+
+   /* Emerald — success / in-stock / delivered states */
+   --hou-emerald-50: #ECFDF5;
+   --hou-emerald-100: #D1FAE5;
+   --hou-emerald-200: #A7F3D0;
+   --hou-emerald-300: #6EE7B7;
+   --hou-emerald-400: #34D399;
+   --hou-emerald-500: #10B981;
+   --hou-emerald-600: #059669;
+   --hou-emerald-700: #047857;
+   --hou-emerald-800: #065F46;
+   --hou-emerald-900: #064E3B;
+   --hou-emerald-950: #022C22;
+
+   /* Teal — secondary success accents (admin) */
+   --hou-teal-50: #F0FDFA;
+   --hou-teal-100: #CCFBF1;
+   --hou-teal-200: #99F6E4;
+   --hou-teal-300: #5EEAD4;
+   --hou-teal-400: #2DD4BF;
+   --hou-teal-500: #14B8A6;
+   --hou-teal-600: #0D9488;
+   --hou-teal-700: #0F766E;
+   --hou-teal-800: #115E59;
+   --hou-teal-900: #134E4A;
+   --hou-teal-950: #042F2E;
+
+   /* Sky — information states */
+   --hou-sky-50: #F0F9FF;
+   --hou-sky-100: #E0F2FE;
+   --hou-sky-200: #BAE6FD;
+   --hou-sky-300: #7DD3FC;
+   --hou-sky-400: #38BDF8;
+   --hou-sky-500: #0EA5E9;
+   --hou-sky-600: #0284C7;
+   --hou-sky-700: #0369A1;
+   --hou-sky-800: #075985;
+   --hou-sky-900: #0C4A6E;
+   --hou-sky-950: #082F49;
+
+   /* Blue — information / links (admin) */
+   --hou-blue-50: #EFF6FF;
+   --hou-blue-100: #DBEAFE;
+   --hou-blue-200: #BFDBFE;
+   --hou-blue-300: #93C5FD;
+   --hou-blue-400: #60A5FA;
+   --hou-blue-500: #3B82F6;
+   --hou-blue-600: #2563EB;
+   --hou-blue-700: #1D4ED8;
+   --hou-blue-800: #1E40AF;
+   --hou-blue-900: #1E3A8A;
+   --hou-blue-950: #172554;
+
+   /* Indigo — admin dashboard accents */
+   --hou-indigo-50: #EEF2FF;
+   --hou-indigo-100: #E0E7FF;
+   --hou-indigo-200: #C7D2FE;
+   --hou-indigo-300: #A5B4FC;
+   --hou-indigo-400: #818CF8;
+   --hou-indigo-500: #6366F1;
+   --hou-indigo-600: #4F46E5;
+   --hou-indigo-700: #4338CA;
+   --hou-indigo-800: #3730A3;
+   --hou-indigo-900: #312E81;
+   --hou-indigo-950: #1E1B4B;
+
+   /* Purple — admin dashboard accents */
+   --hou-purple-50: #FAF5FF;
+   --hou-purple-100: #F3E8FF;
+   --hou-purple-200: #E9D5FF;
+   --hou-purple-300: #D8B4FE;
+   --hou-purple-400: #C084FC;
+   --hou-purple-500: #A855F7;
+   --hou-purple-600: #9333EA;
+   --hou-purple-700: #7E22CE;
+   --hou-purple-800: #6B21A8;
+   --hou-purple-900: #581C87;
+   --hou-purple-950: #3B0764;
+
+   /* ------------------------------------------------------------------------
+     D. SEMANTIC ALIASES  (role -> palette). Prefer these in new code:
+        Tailwind  bg-ui-page, text-ui-heading, border-ui-border ...
+        CSS       var(--hou-color-page-bg) ...
+     ------------------------------------------------------------------------ */
+   /* Brand roles */
+   --hou-color-primary: var(--hou-brand-dark);
+   --hou-color-secondary: var(--hou-brand-sand);
+   --hou-color-accent: var(--hou-brand-accent);
+   --hou-color-accent-gold: var(--hou-gilt);
+
+   /* Website & section backgrounds */
+   --hou-color-page-bg: var(--hou-white);
+   --hou-color-section-bg: var(--hou-surface-ivory);
+   --hou-color-section-bg-alt: var(--hou-neutral-100);
+   --hou-color-section-bg-sand: var(--hou-brand-sand);
+
+   /* Header & footer */
+   --hou-color-header-bg: var(--hou-white);
+   --hou-color-header-text: var(--hou-brand-dark);
+   --hou-color-announcement-bg: var(--hou-brand-dark);
+   --hou-color-announcement-text: var(--hou-brand-light);
+   --hou-color-footer-bg: var(--hou-white);
+   --hou-color-footer-text: var(--hou-black);
+   --hou-color-footer-muted: var(--hou-neutral-500);
+
+   /* Headings & text */
+   --hou-color-heading: var(--hou-brand-dark);
+   --hou-color-text: var(--hou-brand-dark);
+   --hou-color-text-body: var(--hou-neutral-600);
+   --hou-color-text-muted: var(--hou-neutral-500);
+   --hou-color-text-subtle: var(--hou-neutral-400);
+   --hou-color-text-inverse: var(--hou-white);
+   --hou-color-selection-bg: var(--hou-brand-powder-blue);
+   --hou-color-selection-text: var(--hou-black);
+
+   /* Rich product description (index.css .rich-description-content) */
+   --hou-color-prose-text: #4B5563;
+   --hou-color-prose-heading: #111827;
+   --hou-color-prose-subheading: #1F2937;
+   --hou-color-prose-quote: #374151;
+   --hou-color-prose-quote-bg: #F9FAFB;
+   --hou-color-prose-box-bg: #F8FAFC;
+   --hou-color-prose-box-border: var(--hou-brand-powder-blue);
+   --hou-color-prose-box-text: #334155;
+
+   /* Buttons & hover states */
+   --hou-color-btn-primary-bg: var(--hou-black);
+   --hou-color-btn-primary-text: var(--hou-white);
+   --hou-color-btn-primary-hover-bg: var(--hou-white);
+   --hou-color-btn-primary-hover-text: var(--hou-black);
+   --hou-color-btn-primary-hover-border: var(--hou-black);
+   --hou-color-btn-secondary-hover-bg: var(--hou-black);
+   --hou-color-btn-secondary-hover-text: var(--hou-white);
+   --hou-color-btn-confirm: var(--hou-neutral-900);
+   /* SweetAlert confirm  */
+   --hou-color-btn-cancel: var(--hou-neutral-500);
+   /* SweetAlert cancel   */
+   --hou-color-btn-danger: var(--hou-rose-600);
+   /* Destructive confirm */
+   --hou-color-btn-danger-strong: var(--hou-red-600);
+
+   /* Cards, borders & dividers */
+   --hou-color-card-bg: var(--hou-white);
+   --hou-color-card-bg-cream: var(--hou-surface-ivory);
+   --hou-color-border: var(--hou-neutral-200);
+   --hou-color-border-warm: var(--hou-line);
+   --hou-color-border-strong: var(--hou-brand-dark);
+   --hou-color-divider: var(--hou-neutral-100);
+
+   /* Icons & links */
+   --hou-color-icon: var(--hou-brand-dark);
+   --hou-color-icon-muted: var(--hou-neutral-400);
+   --hou-color-link: var(--hou-brand-dark);
+   --hou-color-link-accent: var(--hou-brand-accent);
+
+   /* Forms & inputs */
+   --hou-color-input-bg: var(--hou-white);
+   --hou-color-input-bg-cream: var(--hou-surface-ivory);
+   --hou-color-input-border: var(--hou-neutral-200);
+   --hou-color-input-focus: var(--hou-color-focus);
+   --hou-color-placeholder: #9CA3AF;
+
+   /* Product prices & badges */
+   --hou-color-price: var(--hou-brand-dark);
+   --hou-color-price-compare: var(--hou-neutral-400);
+   --hou-color-price-sale: var(--hou-brand-carpet-red);
+   --hou-color-badge-bg: var(--hou-black);
+   --hou-color-badge-text: var(--hou-white);
+   --hou-color-badge-gold: var(--hou-gilt);
+
+   /* Cart & wishlist */
+   --hou-color-cart-bg: var(--hou-white);
+   --hou-color-cart-panel: var(--hou-neutral-100);
+   --hou-color-wishlist-active: var(--hou-red-700);
+   /* Wishlist hearts on every page and Shopping Bag checkboxes: the Home page heart red (ProductCard red-700) */
+
+   /* Modals & dropdowns */
+   --hou-color-modal-bg: var(--hou-white);
+   --hou-color-overlay: rgba(0, 0, 0, 0.6);
+   --hou-color-dropdown-bg: var(--hou-white);
+   --hou-color-modal-scroll-track: #F4F4F5;
+   --hou-color-modal-scroll-thumb: #71717A;
+   --hou-color-modal-scroll-thumb-hover: #3F3F46;
+
+   /* Scrollbar */
+   --hou-color-scrollbar-track: var(--hou-brand-sand);
+   --hou-color-scrollbar-thumb: var(--hou-brand-dark);
+   --hou-color-scrollbar-thumb-hover: #444444;
+
+   /* Shopping interactions (coordinated Powder Blue palette) */
+   --hou-color-cta: var(--hou-brand-powder-blue);
+   /* Add to Bag, Proceed to Checkout, Pay, Confirm & Place Order, Apply Coupon */
+   --hou-color-cta-text: var(--hou-black);
+   --hou-color-cta-hover: var(--hou-brand-powder-blue-hover);
+   --hou-color-cta-hover-text: var(--hou-black);
+   --hou-color-selected: var(--hou-brand-powder-blue-steel);
+   /* Selected borders: sizes, product options, delivery addresses, payment methods */
+   --hou-color-selected-bg: var(--hou-brand-powder-blue-tint);
+   /* Selected card / option background */
+   --hou-color-selected-control: var(--hou-brand-powder-blue-ink);
+   /* Selected radio buttons & checkboxes */
+   --hou-color-selected-highlight: var(--hou-brand-powder-blue-ink);
+   --hou-color-nav-active: var(--hou-brand-powder-blue-ink);
+   /* Active navigation indicator (admin sidebar border/icon) */
+   --hou-color-nav-active-bg: var(--hou-brand-powder-blue-tint);
+   /* Active navigation background (admin sidebar) */
+   --hou-color-link-hover: var(--hou-brand-powder-blue-ink);
+   /* Hover colour for text links & text actions (footer, policy, Edit/Change, View All) */
+   --hou-color-focus: var(--hou-brand-powder-blue-ink);
+   /* Focus rings & focused input borders (customer + admin) */
+   /* Active shopping step / tab indicators */
+   --hou-color-shop-link: var(--hou-brand-powder-blue-ink);
+   /* Interactive shopping links & accent text */
+   --hou-color-promo: var(--hou-brand-carpet-red);
+   /* Discount & promotional labels */
+
+   /* Ivory surfaces */
+   --hou-color-summary-bg: var(--hou-brand-powder-blue-soft);
+   /* Order summary panels */
+   --hou-color-bag-header-bg: var(--hou-brand-powder-blue-soft);
+   /* Shopping bag (cart drawer) header */
+   --hou-color-delivery-bg: var(--hou-brand-powder-blue-soft);
+   /* Delivery information sections */
+   --hou-color-fabric-section-bg: var(--hou-brand-powder-blue-soft);
+   /* Soft Powder Blue: homepage "Fabric, Unfiltered" section (EditorialBanner) */
+
+   /* Account: profile, order tracking and status (consumed via .hou-* classes in index.css) */
+   --hou-color-account-surface: var(--hou-brand-powder-blue-soft);
+   /* Order History / Order Details: grey page, white cards with visible borders and a soft shadow */
+   --hou-account-page-bg: var(--hou-white);
+   --hou-order-card-bg: var(--hou-white);
+   --hou-order-card-border: color-mix(in srgb, var(--hou-neutral-200) 60%, var(--hou-neutral-300));
+   --hou-order-card-border-hover: var(--hou-neutral-300);
+   --hou-order-card-shadow: 0 1px 2px color-mix(in srgb, var(--hou-neutral-900) 5%, transparent), 0 6px 16px -8px color-mix(in srgb, var(--hou-neutral-900) 12%, transparent);
+   --hou-order-card-head-bg: var(--hou-brand-powder-blue-tint);
+   --hou-order-card-head-border: color-mix(in srgb, var(--hou-brand-powder-blue) 70%, var(--hou-neutral-200));
+   --hou-order-card-foot-bg: var(--hou-neutral-50);
+   --hou-order-card-divider: var(--hou-neutral-200);
+   /* Privilege member badge: soft champagne gold, muted gold border, umber text */
+   --hou-privilege-bg: color-mix(in srgb, var(--hou-gilt-pale) 32%, var(--hou-white));
+   --hou-privilege-border: color-mix(in srgb, var(--hou-gilt-muted) 70%, var(--hou-white));
+   --hou-privilege-text: var(--hou-gilt-umber);
+   --hou-privilege-icon: var(--hou-gilt-antique);
+   /* Profile header, tab container, tracking panels, info banners */
+   --hou-color-account-active-bg: var(--hou-brand-powder-blue);
+   /* Selected account tab / active highlight (dark text on top) */
+   --hou-color-account-active-text: var(--hou-brand-dark);
+
+   /* Order status badges: bg / text / border */
+   --hou-status-info-bg: var(--hou-white);                        /* Placed, Confirmed (neutral, no blue) */
+   --hou-status-info-text: var(--hou-neutral-800);
+   --hou-status-info-border: var(--hou-neutral-300);
+   --hou-status-pending-bg: var(--hou-amber-50);                 /* Processing, Pending, Requested */
+   --hou-status-pending-text: var(--hou-amber-800);
+   --hou-status-pending-border: var(--hou-amber-200);
+   --hou-status-transit-bg: var(--hou-neutral-100);              /* Shipped, Out for Delivery (neutral, no blue) */
+   --hou-status-transit-text: var(--hou-neutral-900);
+   --hou-status-transit-border: var(--hou-neutral-300);
+   --hou-status-success-bg: var(--hou-emerald-50);               /* Delivered, Refund Completed */
+   --hou-status-success-text: var(--hou-emerald-800);
+   --hou-status-success-border: var(--hou-emerald-200);
+   --hou-status-neutral-bg: var(--hou-neutral-100);              /* Returned, closed states */
+   --hou-status-neutral-text: var(--hou-neutral-700);
+   --hou-status-neutral-border: var(--hou-neutral-200);
+   --hou-status-danger-bg: var(--hou-red-50);                    /* Cancelled, Failed, Rejected */
+   --hou-status-danger-text: var(--hou-red-700);
+   --hou-status-danger-border: var(--hou-red-200);
+
+   /* Order tracking stepper */
+   --hou-step-done: var(--hou-emerald-600);                      /* Completed node, line, label */
+   --hou-step-done-text: var(--hou-emerald-700);
+   --hou-step-current-bg: var(--hou-brand-powder-blue);          /* Current node fill */
+   --hou-step-current: var(--hou-brand-powder-blue-ink);         /* Current node outline */
+   --hou-step-upcoming-bg: var(--hou-neutral-100);               /* Upcoming node fill */
+   --hou-step-upcoming: var(--hou-neutral-400);                  /* Upcoming icon and label */
+   --hou-step-upcoming-border: var(--hou-neutral-200);           /* Upcoming node outline */
+   --hou-step-line: var(--hou-neutral-200);                      /* Line between upcoming stages */
+   /* Customer order tracker: balanced pastel fills (no outlines), muted visible lines */
+   --hou-track-surface: color-mix(in srgb, var(--hou-neutral-100) 65%, var(--hou-white)); /* Soft grey tracker panel */
+   --hou-track-border: var(--hou-neutral-200);
+   --hou-track-done-bg: color-mix(in srgb, var(--hou-emerald-100) 85%, var(--hou-emerald-200)); /* Sage */
+   --hou-track-done-icon: var(--hou-emerald-700);
+   --hou-track-done-line: color-mix(in srgb, var(--hou-emerald-300) 75%, var(--hou-neutral-300));
+   --hou-track-current-bg: var(--hou-brand-powder-blue);          /* Active delivery stage */
+   --hou-track-current-icon: var(--hou-brand-powder-blue-ink);
+   --hou-track-pending-bg: var(--hou-amber-100);                  /* Muted amber */
+   --hou-track-pending-icon: var(--hou-amber-800);
+   --hou-track-pending-line: color-mix(in srgb, var(--hou-amber-300) 50%, var(--hou-neutral-300));
+   --hou-track-danger-bg: color-mix(in srgb, var(--hou-rose-100) 75%, var(--hou-neutral-200)); /* Dusty rose */
+   --hou-track-danger-icon: var(--hou-rose-700);
+   --hou-track-danger-line: color-mix(in srgb, var(--hou-rose-300) 50%, var(--hou-neutral-300));
+   --hou-track-neutral-bg: var(--hou-neutral-200);                /* Returned */
+   --hou-track-neutral-icon: var(--hou-neutral-700);
+   --hou-track-neutral-line: var(--hou-neutral-300);
+   --hou-track-upcoming-bg: var(--hou-neutral-200);               /* Upcoming */
+   --hou-track-upcoming-icon: var(--hou-neutral-500);
+   --hou-track-upcoming-line: var(--hou-neutral-300);
+   --hou-track-label: var(--hou-neutral-800);                     /* Stage labels: charcoal */
+   --hou-track-label-muted: var(--hou-neutral-500);               /* Upcoming stage labels */
+   /* Delivery information sections */
+
+   /* Gold */
+   --hou-color-rating: var(--hou-brand-gold);
+   /* ALL rating stars (reviews, distribution, account, checkout, admin) */
+   --hou-color-rating-card-bg: var(--hou-brand-powder-blue-soft);
+   /* Overall Rating & Rating Distribution cards */
+   --hou-color-rating-bar: var(--hou-brand-powder-blue-ink);
+   /* Filled rating-distribution bars (~5.7:1 against the neutral track) */
+   /* Rating stars */
+   --hou-color-premium: var(--hou-brand-gold);
+   /* Premium badges, selected premium borders */
+
+   /* Status: success / error / warning / info */
+   --hou-color-success: var(--hou-emerald-700);
+   /* Green: successful payments, free delivery, security, savings */
+   --hou-color-success-bg: var(--hou-emerald-50);
+   --hou-color-error: var(--hou-red-600);
+   --hou-color-error-bg: var(--hou-rose-50);
+   --hou-color-warning: var(--hou-amber-700);
+   --hou-color-warning-bg: var(--hou-amber-50);
+   --hou-color-info: var(--hou-sky-900);
+   /* Text on Powder Blue info messages */
+   --hou-color-info-bg: var(--hou-brand-powder-blue);
+
+   /* ------------------------------------------------------------------------
+      E. THIRD-PARTY SOCIAL BRAND COLOURS (footer social icons)
+         Official platform colours. Keep them as the platforms define them.
+         Used by .hou-social--* classes in src/index.css
+      ------------------------------------------------------------------------ */
+   --hou-social-instagram-yellow: #FEDA75;
+   --hou-social-instagram-orange: #F58529;
+   --hou-social-instagram-pink: #DD2A7B;
+   --hou-social-instagram-purple: #8134AF;
+   --hou-social-instagram-blue: #515BD4;
+   --hou-social-facebook: #1877F2;
+   --hou-social-pinterest: #E60023;
+   --hou-social-x: #000000;
+   --hou-social-icon-bg: var(--hou-neutral-100);
+   /* Light circular icon background (unchanged) */
+   --hou-social-hover-tint: 14%;
+   /* Strength of the brand-coloured hover tint on the circle */
+}

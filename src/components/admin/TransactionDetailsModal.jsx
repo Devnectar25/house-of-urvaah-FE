@@ -288,7 +288,7 @@ export const TransactionDetailsModal = ({
           /* Modal Body Content */
           <div className="space-y-4 flex-1 overflow-y-auto custom-modal-scrollbar pr-1">
             {/* Customer Association Card */}
-            <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-3.5 space-y-2 text-xs">
+            <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-3.5 space-y-2 text-xs">
               <div className="flex items-center justify-between border-b border-neutral-200/50 pb-2">
                 <span className="text-[11px] uppercase tracking-wider font-semibold text-neutral-500">
                   Customer &amp; Order
@@ -326,7 +326,7 @@ export const TransactionDetailsModal = ({
             </div>
 
             {/* SECTION 1: TRANSACTION METHOD & PAYMENT DETAILS */}
-            <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-4 space-y-3 text-xs">
+            <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-4 space-y-3 text-xs">
               <div className="flex items-center justify-between border-b border-neutral-200/50 pb-2">
                 <div className="flex items-center gap-2 font-semibold text-brand-dark uppercase tracking-wider text-[11px]">
                   <CreditCard className="w-3.5 h-3.5 text-neutral-500" />
@@ -438,7 +438,7 @@ export const TransactionDetailsModal = ({
             </div>
 
             {/* SECTION 2: REFUND DETAILS */}
-            <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-4 space-y-3 text-xs">
+            <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-4 space-y-3 text-xs">
               <div className="flex items-center justify-between border-b border-neutral-200/50 pb-2">
                 <div className="flex items-center gap-2 font-semibold text-brand-dark uppercase tracking-wider text-[11px]">
                   <ShieldCheck className="w-3.5 h-3.5 text-neutral-500" />
@@ -520,7 +520,7 @@ export const TransactionDetailsModal = ({
 
             {/* SECTION 3: MANUAL REFUND BANK DETAILS (ONLY IF APPLICABLE & AVAILABLE) */}
             {hasBankDetails ? (
-              <div className="bg-[#FBFBFA] border border-neutral-200/80 rounded-xl p-4 space-y-3 text-xs">
+              <div className="bg-surface-paper border border-neutral-200/80 rounded-xl p-4 space-y-3 text-xs">
                 <div className="flex items-center justify-between border-b border-neutral-200/50 pb-2">
                   <div className="flex items-center gap-2 font-semibold text-brand-dark uppercase tracking-wider text-[11px]">
                     <Building className="w-3.5 h-3.5 text-neutral-500" />

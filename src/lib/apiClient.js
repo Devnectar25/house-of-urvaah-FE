@@ -148,6 +148,16 @@ export const clearAdminAuthSession = () => {
 };
 
 export async function apiClient(endpoint, options = {}) {
+  // TEMPORARY client demo (dev server only): sample order states for one demo account, see src/lib/orderDemo.js.
+  // The condition is false in production builds, so the demo module is never bundled there.
+  if (import.meta.env.DEV && import.meta.env.VITE_ORDER_DEMO_MODE === 'true' && !options.isAdmin) {
+    const { handleOrderDemoRequest } = await import('./orderDemo');
+    return handleOrderDemoRequest(endpoint, options, requestApi);
+  }
+  return requestApi(endpoint, options);
+}
+
+async function requestApi(endpoint, options = {}) {
   // Context-aware admin detection: URL path starting with /admin, endpoint with /admin, or options.isAdmin
   const isAdminContext =
     Boolean(options.isAdmin) ||

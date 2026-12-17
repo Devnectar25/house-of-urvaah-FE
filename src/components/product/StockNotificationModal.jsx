@@ -234,7 +234,7 @@ export const StockNotificationModal = ({
                   }}
                   className={`py-2 px-3 border flex items-center justify-center gap-1.5 transition-all cursor-pointer pointer-events-auto select-none ${
                     channel === 'email'
-                      ? 'border-black bg-neutral-900 text-white font-semibold shadow-xs'
+                      ? 'bg-ui-selected-bg text-black border-ui-selected font-semibold shadow-xs'
                       : 'border-neutral-300 text-neutral-700 hover:border-black bg-white hover:bg-neutral-50'
                   }`}
                 >
@@ -252,7 +252,7 @@ export const StockNotificationModal = ({
                   }}
                   className={`py-2 px-3 border flex items-center justify-center gap-1.5 transition-all cursor-pointer pointer-events-auto select-none ${
                     channel === 'both'
-                      ? 'border-black bg-neutral-900 text-white font-semibold shadow-xs'
+                      ? 'bg-ui-selected-bg text-black border-ui-selected font-semibold shadow-xs'
                       : 'border-neutral-300 text-neutral-700 hover:border-black bg-white hover:bg-neutral-50'
                   }`}
                 >
@@ -275,7 +275,7 @@ export const StockNotificationModal = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
-                  className="w-full h-10 px-3.5 text-xs border border-neutral-300 focus:border-black focus:outline-hidden bg-white text-neutral-900 font-sans pointer-events-auto"
+                  className="w-full h-10 px-3.5 text-xs border border-neutral-300 focus:border-ui-focus focus:outline-hidden bg-white text-neutral-900 font-sans pointer-events-auto"
                 />
               </div>
             </div>
@@ -297,7 +297,7 @@ export const StockNotificationModal = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="10-digit mobile number"
-                    className="w-full h-10 px-3.5 text-xs border border-neutral-300 focus:border-black focus:outline-hidden bg-white text-neutral-900 font-sans pointer-events-auto"
+                    className="w-full h-10 px-3.5 text-xs border border-neutral-300 focus:border-ui-focus focus:outline-hidden bg-white text-neutral-900 font-sans pointer-events-auto"
                   />
                 </div>
               </div>

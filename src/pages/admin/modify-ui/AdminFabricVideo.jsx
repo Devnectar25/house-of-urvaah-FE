@@ -362,8 +362,8 @@ export const AdminFabricVideo = () => {
       text: `Are you sure you want to remove "${cardTitle}"?`,
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#dc2626',
-      cancelButtonColor: '#737373',
+      confirmButtonColor: 'var(--hou-color-btn-danger-strong)',
+      cancelButtonColor: 'var(--hou-color-btn-cancel)',
       confirmButtonText: 'Yes, Remove',
       cancelButtonText: 'Cancel',
       reverseButtons: true,
@@ -412,8 +412,8 @@ export const AdminFabricVideo = () => {
       text: 'Reset all videos and editorial text to the default curated values?',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#171717',
-      cancelButtonColor: '#737373',
+      confirmButtonColor: 'var(--hou-color-btn-confirm)',
+      cancelButtonColor: 'var(--hou-color-btn-cancel)',
       confirmButtonText: 'Yes, Reset',
       cancelButtonText: 'Cancel',
       reverseButtons: true,
@@ -478,7 +478,7 @@ export const AdminFabricVideo = () => {
       <AdminPageHeader
         badge={
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wider uppercase bg-white/90 border border-[#E5E0D5] text-neutral-800 shadow-2xs">
+            <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wider uppercase bg-white/90 border border-line-strong text-neutral-800 shadow-2xs">
               Edit Home page
             </span>
             <span className="text-xs text-neutral-400">•</span>
@@ -497,7 +497,7 @@ export const AdminFabricVideo = () => {
             <button
               type="button"
               onClick={handleResetToDefaults}
-              className="px-3 py-2 bg-white border border-[#E5E0D5] hover:bg-neutral-100 text-neutral-700 rounded-xl transition-all cursor-pointer shadow-2xs flex items-center gap-1.5 text-xs font-semibold"
+              className="px-3 py-2 bg-white border border-line-strong hover:bg-neutral-100 text-neutral-700 rounded-xl transition-all cursor-pointer shadow-2xs flex items-center gap-1.5 text-xs font-semibold"
               title="Reset to default 3 videos and copy"
             >
               <RotateCcw className="w-3.5 h-3.5 text-neutral-600" />
@@ -507,7 +507,7 @@ export const AdminFabricVideo = () => {
               type="button"
               onClick={fetchFabricVideo}
               disabled={loading}
-              className="p-2.5 bg-white border border-[#E5E0D5] hover:bg-neutral-50 text-neutral-700 rounded-xl transition-all cursor-pointer shadow-2xs flex items-center gap-2 text-xs font-semibold"
+              className="p-2.5 bg-white border border-line-strong hover:bg-neutral-50 text-neutral-700 rounded-xl transition-all cursor-pointer shadow-2xs flex items-center gap-2 text-xs font-semibold"
               title="Refresh Data"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-neutral-900' : ''}`} />
@@ -553,8 +553,8 @@ export const AdminFabricVideo = () => {
             </div>
           )}
 
-          {/* LIVE SECTION PREVIEW ACCORDION (Matches Storefront bg-brand-sand) */}
-          <div className="bg-[#F5F5F0] border border-[#E5E5DE] rounded-2xl p-5 sm:p-6 shadow-2xs">
+          {/* LIVE SECTION PREVIEW ACCORDION (Matches Storefront bg-white) */}
+          <div className="bg-white border border-line-neutral rounded-2xl p-5 sm:p-6 shadow-2xs">
             <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -572,7 +572,7 @@ export const AdminFabricVideo = () => {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               {/* Left Videos Carousel Preview */}
-              <div className="lg:col-span-8 bg-[#F5F5F0] p-1.5 sm:p-2 rounded-sm border border-[#EBEBE6] relative group/preview overflow-hidden">
+              <div className="lg:col-span-8 relative group/preview overflow-hidden">
                 {/* Preview Navigation Arrows */}
                 {videos.length > 1 && (
                   <>
@@ -643,17 +643,17 @@ export const AdminFabricVideo = () => {
 
               {/* Right Editorial Copy Preview */}
               <div className="lg:col-span-4 px-3 sm:px-5 py-2 space-y-3 font-serif">
-                <span className="text-[10px] tracking-[0.25em] uppercase text-neutral-500 block">
+                <span className="text-[10px] tracking-[0.25em] uppercase text-gilt-umber block">
                   {editorial.subheading || 'EDITORIAL VISION'}
                 </span>
-                <h4 className="text-xl sm:text-2xl tracking-[0.1em] text-neutral-950 uppercase font-serif font-normal leading-tight">
+                <h4 className="text-xl sm:text-2xl tracking-[0.1em] text-neutral-900 uppercase font-serif font-normal leading-tight">
                   {editorial.heading || 'LUXURY TEXTILE ARTISTRY'}
                 </h4>
-                <p className="text-xs text-neutral-600 tracking-wider leading-relaxed font-light">
+                <p className="text-xs text-neutral-600 tracking-normal leading-relaxed font-normal">
                   {editorial.description || 'Discover the sensory elegance of our mastercrafted fabrics: mulberry silk, structured linens, and couture jacquards.'}
                 </p>
                 <div className="flex items-center gap-2.5 pt-2 flex-wrap">
-                  <span className="px-3.5 py-1.5 bg-neutral-950 text-white text-[10px] tracking-widest uppercase font-sans font-semibold">
+                  <span className="px-3.5 py-1.5 bg-neutral-900 text-white text-[10px] tracking-widest uppercase font-sans font-semibold">
                     {editorial.button_text || 'EXPLORE FABRICS'}
                   </span>
                 </div>
@@ -704,7 +704,7 @@ export const AdminFabricVideo = () => {
                       className="bg-white border border-neutral-200/90 rounded-2xl shadow-2xs overflow-hidden flex flex-col"
                     >
                       {/* Card Header Bar */}
-                      <div className="p-4 bg-[#F8FAFC] border-b border-neutral-200/80 flex items-center justify-between flex-wrap gap-2">
+                      <div className="p-4 bg-surface-mist border-b border-neutral-200/80 flex items-center justify-between flex-wrap gap-2">
                         <div className="flex items-center gap-2">
                           <span className="w-6 h-6 rounded-lg bg-neutral-950 text-white text-xs font-bold flex items-center justify-center font-mono">
                             {idx + 1}
@@ -829,7 +829,7 @@ export const AdminFabricVideo = () => {
                               value={vid.tag}
                               onChange={(e) => handleVideoFieldChange(idx, 'tag', e.target.value)}
                               placeholder="e.g. PETAL THREADWORK"
-                              className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-neutral-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-900 transition-all font-admin uppercase"
+                              className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-neutral-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all font-admin uppercase"
                             />
                           </div>
 
@@ -843,7 +843,7 @@ export const AdminFabricVideo = () => {
                               value={vid.title}
                               onChange={(e) => handleVideoFieldChange(idx, 'title', e.target.value)}
                               placeholder="e.g. Blush Pink Embroidered Floral Co-Ord Set"
-                              className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-neutral-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-900 transition-all font-serif"
+                              className="w-full px-3 py-2 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-neutral-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all font-serif"
                             />
                           </div>
 
@@ -908,7 +908,7 @@ export const AdminFabricVideo = () => {
                               value={vid.video_url}
                               onChange={(e) => handleVideoFieldChange(idx, 'video_url', e.target.value)}
                               placeholder="https://... or Supabase Storage URL"
-                              className="w-full px-3 py-1.5 bg-neutral-50 border border-neutral-200 rounded-xl text-[11px] text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-900 transition-all font-mono truncate"
+                              className="w-full px-3 py-1.5 bg-neutral-50 border border-neutral-200 rounded-xl text-[11px] text-neutral-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all font-mono truncate"
                             />
 
                             <div className="flex items-center justify-between text-[10px] text-neutral-500 pt-0.5">
@@ -960,7 +960,7 @@ export const AdminFabricVideo = () => {
                     value={editorial.subheading}
                     onChange={(e) => setEditorial({ ...editorial, subheading: e.target.value })}
                     placeholder="EDITORIAL VISION"
-                    className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs sm:text-sm text-neutral-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-900 transition-all uppercase tracking-wider font-admin"
+                    className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs sm:text-sm text-neutral-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all uppercase tracking-wider font-admin"
                   />
                 </div>
 
@@ -974,7 +974,7 @@ export const AdminFabricVideo = () => {
                     value={editorial.heading}
                     onChange={(e) => setEditorial({ ...editorial, heading: e.target.value })}
                     placeholder="LUXURY TEXTILE ARTISTRY"
-                    className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs sm:text-sm text-neutral-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-900 transition-all uppercase tracking-wider font-admin"
+                    className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs sm:text-sm text-neutral-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all uppercase tracking-wider font-admin"
                   />
                 </div>
               </div>
@@ -989,14 +989,14 @@ export const AdminFabricVideo = () => {
                   value={editorial.description}
                   onChange={(e) => setEditorial({ ...editorial, description: e.target.value })}
                   placeholder="Discover the sensory elegance of our mastercrafted fabrics: mulberry silk, structured linens, and couture jacquards."
-                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs sm:text-sm text-neutral-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-900 transition-all resize-none leading-relaxed font-sans"
+                  className="w-full px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs sm:text-sm text-neutral-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus transition-all resize-none leading-relaxed font-sans"
                 />
               </div>
 
               {/* Buttons Grid */}
               <div className="pt-2 border-t border-neutral-100 max-w-lg">
                 {/* Primary Button */}
-                <div className="space-y-3 p-4 bg-[#F8FAFC] border border-neutral-200/80 rounded-xl">
+                <div className="space-y-3 p-4 bg-surface-mist border border-neutral-200/80 rounded-xl">
                   <span className="text-xs font-bold text-neutral-900 uppercase tracking-wider block font-admin">
                     Explore Fabrics Button
                   </span>
@@ -1009,7 +1009,7 @@ export const AdminFabricVideo = () => {
                       value={editorial.button_text}
                       onChange={(e) => setEditorial({ ...editorial, button_text: e.target.value })}
                       placeholder="EXPLORE FABRICS"
-                      className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-900 font-admin uppercase"
+                      className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs text-neutral-900 focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus font-admin uppercase"
                     />
                   </div>
                   <div>
@@ -1021,7 +1021,7 @@ export const AdminFabricVideo = () => {
                       value={editorial.button_link}
                       onChange={(e) => setEditorial({ ...editorial, button_link: e.target.value })}
                       placeholder="/explore-fabrics"
-                      className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 focus:border-neutral-900 font-mono"
+                      className="w-full px-3 py-2 bg-white border border-neutral-200 rounded-lg text-xs text-neutral-900 focus:outline-none focus:ring-2 focus:ring-ui-focus/10 focus:border-ui-focus font-mono"
                     />
                   </div>
                 </div>

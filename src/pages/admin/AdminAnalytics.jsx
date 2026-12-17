@@ -232,7 +232,7 @@ export const AdminAnalytics = () => {
         actions={
           <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             {/* Date-Range Toggle Pill */}
-            <div className="inline-flex bg-white/80 p-1 rounded-xl border border-[#E5E0D5] text-xs font-semibold select-none shadow-2xs">
+            <div className="inline-flex bg-white/80 p-1 rounded-xl border border-line-strong text-xs font-semibold select-none shadow-2xs">
               <button
                 type="button"
                 onClick={() => setPeriod('today')}
@@ -273,7 +273,7 @@ export const AdminAnalytics = () => {
               type="button"
               onClick={() => fetchAnalyticsData(false)}
               disabled={loading || isRevalidating}
-              className="inline-flex items-center gap-2 px-3.5 py-2 bg-white border border-[#E5E0D5] text-neutral-800 rounded-xl text-xs font-semibold hover:bg-neutral-50 hover:border-neutral-300 transition-colors shadow-2xs cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-3.5 py-2 bg-white border border-line-strong text-neutral-800 rounded-xl text-xs font-semibold hover:bg-neutral-50 hover:border-neutral-300 transition-colors shadow-2xs cursor-pointer disabled:opacity-50"
               title="Refresh analytics data"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRevalidating ? 'animate-spin' : ''}`} />

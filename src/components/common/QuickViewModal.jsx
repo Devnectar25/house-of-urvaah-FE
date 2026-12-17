@@ -249,12 +249,14 @@ export const QuickViewModal = () => {
 
               <button
                 onClick={() => toggleWishlist(quickViewProduct.id)}
-                className={`p-3 border border-neutral-200 hover:border-black transition-colors ${
-                  isWishlisted ? 'bg-red-50 text-red-600 border-red-200' : 'text-neutral-700'
+                className={`p-3 border transition-colors ${
+                  isWishlisted
+                    ? 'border-ui-wishlist-active bg-ui-wishlist-active/5 text-ui-wishlist-active'
+                    : 'border-neutral-200 text-neutral-700 hover:border-black'
                 }`}
                 title="Wishlist"
               >
-                <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-red-600' : ''}`} />
+                <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-ui-wishlist-active text-ui-wishlist-active' : ''}`} />
               </button>
             </div>
           </div>

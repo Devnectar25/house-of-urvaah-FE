@@ -2137,10 +2137,10 @@ export const OrderDetailModal = ({ orderId, isOpen, onClose, onOptimisticPreview
             <button
               type="button"
               onClick={() => setIsInvoiceOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#c5a880] bg-[#faf8f5] hover:bg-neutral-900 hover:text-white text-neutral-900 text-xs font-admin font-semibold tracking-wide transition-colors cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gilt-muted bg-surface-pearl hover:bg-neutral-900 hover:text-white text-neutral-900 text-xs font-admin font-semibold tracking-wide transition-colors cursor-pointer shadow-2xs"
               title="View or Print Official Tax Invoice"
             >
-              <FileText className="w-3.5 h-3.5 text-[#8c734b]" />
+              <FileText className="w-3.5 h-3.5 text-gilt-bronze" />
               <span>Invoice</span>
             </button>
             <button
@@ -2416,7 +2416,7 @@ export const OrderDetailModal = ({ orderId, isOpen, onClose, onOptimisticPreview
                 const anyReject = pendingItems.some(it => itemDecisions[it.id] === 'reject');
                 const allDecided = pendingItems.every(it => ['approve', 'reject'].includes(itemDecisions[it.id]));
                 return (
-                  <div className="bg-[#FAF8F3] border border-[#E7E2D8] rounded-xl p-4 sm:p-5 space-y-3">
+                  <div className="bg-surface-ivory border border-line rounded-xl p-4 sm:p-5 space-y-3">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <h4 className="text-xs sm:text-sm font-admin font-bold text-neutral-900 uppercase tracking-wide">
                         Decide each requested item
@@ -2430,7 +2430,7 @@ export const OrderDetailModal = ({ orderId, isOpen, onClose, onOptimisticPreview
                         const isReturn = (it.return_action || '').toLowerCase() === 'return';
                         const d = itemDecisions[it.id];
                         return (
-                          <div key={it.id} className="flex items-center justify-between gap-3 p-2.5 bg-white border border-[#E7E2D8] rounded-lg flex-wrap">
+                          <div key={it.id} className="flex items-center justify-between gap-3 p-2.5 bg-white border border-line rounded-lg flex-wrap">
                             <div className="min-w-0">
                               <p className="text-xs font-bold text-neutral-900 truncate">{it.name || `Product #${it.product_id}`}</p>
                               <p className="text-[11px] text-neutral-500">
@@ -2469,7 +2469,7 @@ export const OrderDetailModal = ({ orderId, isOpen, onClose, onOptimisticPreview
                           rows={2}
                           maxLength={300}
                           placeholder="e.g. Item shows signs of use / outside the return window"
-                          className="w-full p-2 text-xs border border-[#E7E2D8] rounded-lg bg-white focus:outline-none focus:border-neutral-500"
+                          className="w-full p-2 text-xs border border-line rounded-lg bg-white focus:outline-none focus:border-neutral-500"
                         />
                       </div>
                     )}
@@ -4876,7 +4876,7 @@ export const OrderDetailModal = ({ orderId, isOpen, onClose, onOptimisticPreview
                       <select
                         value={selectedStatus}
                         onChange={(e) => handleOrderStatusChange(e.target.value)}
-                        className="w-full bg-white border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-brand-dark font-medium cursor-pointer"
+                        className="w-full bg-white border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-ui-focus font-medium cursor-pointer"
                       >
                         {ORDER_STATUS_OPTIONS.filter((opt) => {
                           const isPostDelivery = isPostDeliveryOrder(order, confirmedStatus);
@@ -4953,7 +4953,7 @@ export const OrderDetailModal = ({ orderId, isOpen, onClose, onOptimisticPreview
                       <select
                         value={selectedPaymentStatus}
                         onChange={(e) => handlePaymentStatusChange(e.target.value)}
-                        className="w-full bg-white border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-brand-dark font-medium cursor-pointer"
+                        className="w-full bg-white border border-neutral-200 text-brand-dark text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-ui-focus font-medium cursor-pointer"
                       >
                         {PAYMENT_STATUS_OPTIONS.map((opt) => {
                           // COD is collected on delivery: label the pending state that way
