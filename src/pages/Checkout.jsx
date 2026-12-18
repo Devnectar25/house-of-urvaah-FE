@@ -52,6 +52,7 @@ import { startVisiblePolling } from '../lib/livePolling';
 import Swal from 'sweetalert2';
 import { getProductUrl } from '../utils/productUrl';
 import { OrderProgressTracker, OrderStatusJourney, getOrderItemStatuses, getItemJourneySteps } from '../components/orders/OrderTracking';
+import { useOrderThemePreview } from '../lib/orderThemePreview';
 
 const ORDER_SESSION_KEY = 'urvaah_last_placed_order';
 
@@ -321,6 +322,8 @@ const formatOrderDetails = (ord, currentUser) => {
 
 export const Checkout = () => {
   const navigate = useNavigate();
+  // DEV ONLY: colour theme preview chosen on Order History ('' in production)
+  const [, , orderThemeClass] = useOrderThemePreview();
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const orderParamFromUrl = searchParams.get('orderId') || searchParams.get('orderNumber');
@@ -3299,7 +3302,7 @@ export const Checkout = () => {
     };
 
     return (
-      <div className="w-full hou-account-page text-brand-dark pt-24 sm:pt-28 pb-4 sm:pb-6 font-serif selection:bg-brand-dark selection:text-white">
+      <div className={`w-full hou-account-page ${orderThemeClass} text-brand-dark pt-24 sm:pt-28 pb-4 sm:pb-6 font-serif selection:bg-brand-dark selection:text-white`}>
         <SEOHead title="Order Confirmed | House of Urvaah" noindex={true} />
 
         {/* Reorder picker: choose which items of a multi-item order to reorder */}
@@ -3499,7 +3502,7 @@ export const Checkout = () => {
           {/* Top 3 Metric Status Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-8 sm:mb-10">
             {/* Card 1: Order Number */}
-            <div className="hou-order-card rounded-xl p-4 sm:p-5 flex items-start gap-3.5 text-left h-full">
+            <div className="hou-order-card hou-order-summary-card rounded-xl p-4 sm:p-5 flex items-start gap-3.5 text-left h-full">
               <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 border hou-status--info">
                 <Package className="w-5 h-5 stroke-[1.8]" />
               </div>
@@ -3538,7 +3541,7 @@ export const Checkout = () => {
             </div>
 
             {/* Card 2: Tracking Number / Shiprocket Status */}
-            <div className="hou-order-card rounded-xl p-4 sm:p-5 flex items-start gap-3.5 text-left h-full">
+            <div className="hou-order-card hou-order-summary-card rounded-xl p-4 sm:p-5 flex items-start gap-3.5 text-left h-full">
               <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 border ${
                 isOrderCancelled || isReturnQcRejected
                   ? 'hou-status--danger'
@@ -3589,7 +3592,7 @@ export const Checkout = () => {
             </div>
 
             {/* Card 3: Estimated Delivery / Settlement */}
-            <div className="hou-order-card rounded-xl p-4 sm:p-5 flex items-start gap-3.5 text-left h-full">
+            <div className="hou-order-card hou-order-summary-card rounded-xl p-4 sm:p-5 flex items-start gap-3.5 text-left h-full">
               <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 border ${
                 isReturnQcRejected
                   ? 'hou-status--danger'
@@ -4791,7 +4794,7 @@ export const Checkout = () => {
                     <button
                       type="button"
                       onClick={handleCancelOrder}
-                      className="no-global-hover w-full h-12 px-4 rounded-lg border border-neutral-300 bg-white text-neutral-700 hover:border-red-300 hover:bg-red-50 hover:text-red-700 text-xs font-sans font-semibold tracking-[0.2em] uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                      className="no-global-hover w-full h-12 px-4 rounded-lg border border-neutral-300 bg-white text-neutral-700 hover:border-ui-wishlist-active/40 hover:bg-ui-wishlist-active/5 hover:text-ui-wishlist-active text-xs font-sans font-semibold tracking-[0.2em] uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <XCircle className="w-4 h-4" />
                       <span>CANCEL ORDER</span>
@@ -4927,7 +4930,7 @@ export const Checkout = () => {
                     HOUSE OF URVAAH
                   </span>
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-full border border-red-200 bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 rounded-full border border-ui-wishlist-active/25 bg-ui-wishlist-active/5 text-ui-wishlist-active flex items-center justify-center shrink-0">
                       <XCircle className="w-4 h-4" />
                     </div>
                     <h3 className="text-lg sm:text-xl font-serif tracking-[0.12em] uppercase text-neutral-900 font-semibold">
@@ -5248,7 +5251,7 @@ export const Checkout = () => {
                     <button
                       type="submit"
                       disabled={isCancellingOrder}
-                      className="w-full sm:w-1/2 py-3 bg-red-600 text-white text-xs font-bold tracking-[0.2em] uppercase hover:bg-red-700 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shadow-sm"
+                      className="w-full sm:w-1/2 py-3 bg-ui-wishlist-active text-white text-xs font-bold tracking-[0.2em] uppercase hover:bg-ui-wishlist-active/90 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shadow-sm"
                     >
                       {isCancellingOrder ? (
                         <>
@@ -5376,7 +5379,7 @@ export const Checkout = () => {
                                   <div className="min-w-0">
                                     <p className="font-bold text-neutral-900 truncate">{item.name || item.title || 'Store Item'}</p>
                                     <p className="text-[11px] text-neutral-500">
-                                      Size: <strong className="text-neutral-800">{item.size || 'M'}</strong> • Qty: {breakdown.qty}
+                                      {item.size ? <>Size: <strong className="text-neutral-800">{item.size}</strong> • </> : null}Qty: {breakdown.qty}
                                     </p>
                                   </div>
                                 </div>

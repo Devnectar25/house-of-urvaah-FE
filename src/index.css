@@ -630,7 +630,98 @@ body[data-modal-open="true"] .admin-panel-container {
 .hou-order-card:hover { border-color: var(--hou-order-card-border-hover); }
 .hou-order-card-head { background-color: var(--hou-order-card-head-bg); border-bottom: 1px solid var(--hou-order-card-head-border); }
 .hou-order-card-foot { background-color: var(--hou-order-card-foot-bg); border-top: 1px solid var(--hou-order-card-divider); }
-.hou-order-divider { border-color: var(--hou-order-card-divider); }
+/* Order History (Premium Box layout): bordered outer card, inner tracking box, boxed products */
+.hou-order-box { border-color: var(--hou-order-box-border); box-shadow: none; }
+.hou-order-box:hover { border-color: var(--hou-order-box-border); }
+.hou-order-box .hou-order-card-foot { background-color: var(--hou-order-box-foot-bg); border-top-color: var(--hou-order-box-inner-border); }
+.hou-order-summary-card, .hou-order-summary-card:hover { background-color: var(--hou-order-summary-bg); border-color: var(--hou-order-summary-border); }
+.hou-order-box-panel, .hou-order-box-item { border: 1px solid var(--hou-order-box-inner-border); }
+.hou-order-box-panel { background-color: var(--hou-order-box-panel-bg); }
+/* DEV PREVIEW (Powder Blue Theme, .hou-theme-pb): product box tint and intermediate delivery milestones */
+.hou-theme-pb .hou-order-box-panel { border-color: var(--hou-order-box-panel-border); }
+.hou-theme-pb .hou-order-box .hou-track-rail { border-top-color: var(--hou-order-box-panel-border); }
+.hou-theme-pb .hou-track-node--milestone { background-color: var(--hou-track-milestone-bg); color: var(--hou-track-milestone-icon); }
+.hou-theme-pb .hou-track-line--milestone { background-color: var(--hou-track-milestone-line); }
+/* DEV PREVIEW (Signature Luxe Design, .hou-theme-sl): compact full-width card, refined thin-line tracker (shared markup) */
+.hou-theme-sl .hou-order-card { border-radius: 1rem; }
+.hou-theme-sl .hou-order-card-head h3 { font-size: 1.125rem; font-weight: 700; letter-spacing: 0.01em; color: var(--hou-sl-heading); }
+.hou-theme-sl .hou-order-card-head p { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--hou-sl-eyebrow); margin-top: 0.25rem; }
+/* Products first, then the tracking panel, all full width */
+.hou-theme-sl .hou-order-body { display: flex; flex-direction: column; gap: 0.75rem; }
+.hou-theme-sl .hou-order-body > * { margin: 0 !important; }
+.hou-theme-sl .hou-order-body > .hou-order-items { order: 1; }
+.hou-theme-sl .hou-order-body > .hou-order-box-panel { order: 2; border-color: var(--hou-order-box-panel-border); border-radius: 0.75rem; }
+.hou-theme-sl .hou-order-items { display: flex; flex-direction: column; gap: 0.5rem; }
+.hou-theme-sl .hou-order-items > * { margin: 0 !important; }
+.hou-theme-sl .hou-order-box-item { border-radius: 0.75rem; }
+.hou-theme-sl .hou-order-thumb { width: 64px; height: 84px; border-radius: 0.625rem; }
+/* Product row: image, name and size on the left; quantity, price and item status on the right */
+.hou-theme-sl .hou-order-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 1rem; row-gap: 0.375rem; align-items: center; }
+.hou-theme-sl .hou-order-line > :first-child { grid-column: 1; grid-row: 1 / span 2; }
+.hou-theme-sl .hou-item-aside { display: flex; flex-direction: column; align-items: flex-end; gap: 0.125rem; grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; }
+.hou-theme-sl .hou-order-line:has(.hou-item-status) .hou-item-aside { grid-row: 1; align-self: end; }
+.hou-theme-sl .hou-item-status { grid-column: 2; grid-row: 2; align-self: start; justify-self: end; padding-left: 0; }
+.hou-theme-sl .hou-item-price, .hou-theme-sl .hou-item-qty, .hou-theme-sl .hou-item-meta--qty-only { display: none; }
+.hou-theme-sl .hou-order-box .hou-track-rail { border-top-color: var(--hou-order-box-panel-border); }
+.hou-theme-sl .hou-order-card-foot { border-top-color: var(--hou-sl-rule); }
+/* Tracker: thin continuous line from the first to the last icon, refined circles of one size */
+.hou-theme-sl .hou-track-list .hou-track-node { width: 2.25rem; height: 2.25rem; }
+.hou-theme-sl .hou-track-list .hou-track-node svg { width: 1rem; height: 1rem; }
+.hou-theme-sl .hou-track-list > li > div:first-child > span[aria-hidden] { height: 2px; }
+.hou-theme-sl .hou-track-list .hou-track-node--upcoming { background-color: var(--hou-white); box-shadow: inset 0 0 0 1.5px var(--hou-sl-upcoming-ring); }
+.hou-theme-sl .hou-track-node--milestone { background-color: var(--hou-track-milestone-bg); color: var(--hou-track-milestone-icon); }
+.hou-theme-sl .hou-track-line--milestone { background-color: var(--hou-track-milestone-line); }
+/* Cancellation / return / refund journeys: neutral line, status colour on the icons only */
+.hou-theme-sl .hou-track-list:has(.hou-track-node--pending, .hou-track-node--danger, .hou-track-node--neutral) .hou-track-line { background-color: var(--hou-sl-journey-line); }
+.hou-theme-sl .hou-track-list > li[aria-current="step"] > span:nth-child(2) { font-weight: 700; color: var(--hou-sl-heading); }
+/* Signature Luxe compact card: tighter header, body, tracker and footer; products in two columns from 768px when an order has 5+ pieces */
+.hou-theme-sl .hou-order-card { border-radius: 0.75rem; }
+.hou-theme-sl .hou-order-card-head { padding: 0.625rem 1rem; }
+.hou-theme-sl .hou-order-card-head h3 { font-size: 1rem; }
+.hou-theme-sl .hou-order-card-head p { margin-top: 0.125rem; }
+.hou-theme-sl .hou-order-body { padding: 0.75rem 1rem; gap: 0.625rem; }
+.hou-theme-sl .hou-order-items { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.hou-theme-sl .hou-order-box-item, .hou-theme-sl .hou-order-line { border-radius: 0.5rem; }
+.hou-theme-sl .hou-order-line { padding: 0.625rem 0.75rem; column-gap: 0.75rem; row-gap: 0.25rem; }
+.hou-theme-sl .hou-order-line > :first-child { gap: 0.75rem; }
+.hou-theme-sl .hou-order-thumb { width: 52px; height: 68px; border-radius: 0.375rem; }
+.hou-theme-sl .hou-order-line h5 { font-size: 14px; }
+.hou-theme-sl .hou-order-line .hou-item-meta { margin-top: 0.125rem; }
+.hou-theme-sl .hou-item-aside > span:last-child { font-size: 15px; }
+.hou-theme-sl .hou-order-body > .hou-order-box-panel { padding: 0.75rem 0.875rem; border-radius: 0.5rem; }
+.hou-theme-sl .hou-order-box-panel > * + * { margin-top: 0.5rem; }
+.hou-theme-sl .hou-panel-icon { width: 2rem; height: 2rem; }
+.hou-theme-sl .hou-panel-icon svg { width: 1rem; height: 1rem; }
+.hou-theme-sl .hou-order-box .hou-track-rail { margin-top: 0.625rem; padding-top: 0.625rem; }
+.hou-theme-sl .hou-track-list { --hou-track-edge: 2rem; }
+.hou-theme-sl .hou-track-list .hou-track-node { width: 2rem; height: 2rem; }
+.hou-theme-sl .hou-track-list .hou-track-node svg { width: 0.875rem; height: 0.875rem; }
+.hou-theme-sl .hou-track-list > li > span:nth-child(2) { margin-top: 0.375rem; }
+.hou-theme-sl .hou-order-card-foot { padding: 0.625rem 1rem; gap: 0.625rem; }
+@container (min-width: 560px) { .hou-theme-sl .hou-track-list { --hou-track-edge: 3.5rem; } }
+@media (min-width: 640px) {
+  .hou-theme-sl .hou-order-card-head { padding: 0.75rem 1.25rem; align-items: center; }
+  /* Qty, price and piece status centre together against the image */
+  .hou-theme-sl .hou-order-line:has(.hou-item-status) { grid-template-rows: 1fr auto auto 1fr; row-gap: 0; }
+  .hou-theme-sl .hou-order-line:has(.hou-item-status) > :first-child { grid-row: 1 / -1; }
+  .hou-theme-sl .hou-order-line:has(.hou-item-status) .hou-item-aside { grid-row: 2; align-self: end; }
+  .hou-theme-sl .hou-order-line:has(.hou-item-status) .hou-item-status { grid-row: 3; margin-top: 0.25rem; }
+  .hou-theme-sl .hou-order-body { padding: 0.875rem 1.25rem; }
+  .hou-theme-sl .hou-order-card-foot { padding: 0.75rem 1.25rem; }
+}
+@media (min-width: 768px) {
+  /* 1-4 pieces: one full-width card per row; 5+: two columns, an odd last card spans the full width */
+  .hou-theme-sl .hou-order-items:has(> :nth-child(5)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hou-theme-sl .hou-order-items:has(> :nth-child(5)) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .hou-theme-sl .hou-order-card-foot { flex-direction: row; align-items: center; }
+  .hou-theme-sl .hou-order-actions { width: auto; flex-wrap: nowrap; }
+}
+.hou-dot--pending { background-color: var(--hou-track-pending-icon); }
+.hou-text--pending { color: var(--hou-status-pending-text); }
+.hou-order-box .hou-track-rail { background-color: transparent; border: 0; border-top: 1px solid var(--hou-order-box-inner-border); border-radius: 0; padding: 0.875rem 0 0; margin-top: 0.875rem; }
+.hou-order-box .hou-track-node { width: 2rem; height: 2rem; box-shadow: none; transform: none; }
+.hou-order-box .hou-track-node svg { width: 1rem; height: 1rem; }
+.hou-order-box .hou-track-line { height: 2px; }
 .hou-privilege-badge { background-color: var(--hou-privilege-bg); border: 1px solid var(--hou-privilege-border); color: var(--hou-privilege-text); }
 .hou-privilege-badge__icon { color: var(--hou-privilege-icon); }
 .hou-account-active { background-color: var(--hou-color-account-active-bg); }
@@ -673,4 +764,42 @@ body[data-modal-open="true"] .admin-panel-container {
 .hou-track-label--done, .hou-track-label--current, .hou-track-label--neutral, .hou-track-label--pending, .hou-track-label--danger { color: var(--hou-track-label); }
 .hou-track-label--upcoming { color: var(--hou-track-label-muted); }
 .hou-track-caption { color: var(--hou-neutral-600); }
+/* Active stage only: a soft ring that grows and fades from the circle (no blinking, no size change) */
+.hou-track-node--pulse { --hou-track-pulse: var(--hou-track-pulse-current); animation: hou-track-pulse 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.hou-track-node--pulse.hou-track-node--pending { --hou-track-pulse: var(--hou-track-pulse-pending); }
+.hou-track-node--pulse.hou-track-node--danger { --hou-track-pulse: var(--hou-track-pulse-danger); }
+.hou-track-node--pulse.hou-track-node--neutral { --hou-track-pulse: var(--hou-track-pulse-neutral); }
+@keyframes hou-track-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--hou-track-pulse) 85%, transparent); }
+  75%, 100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--hou-track-pulse) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .hou-track-node--pulse { animation: none; } }
 .hou-refund-amount { color: var(--hou-status-success-text); }
+
+/* Order History on phones (all five designs): compact header, stacked product details, tighter tracker and footer */
+@media (max-width: 639.98px) {
+  .hou-order-box .hou-order-card-head { padding: 0.75rem 0.875rem; }
+  .hou-order-box .hou-order-card-head h3 { font-size: 14px; }
+  .hou-head-badges > span { white-space: normal; text-align: right; line-height: 1.25; }
+  .hou-order-box .hou-order-card-head p > span { white-space: nowrap; }
+  .hou-order-box .hou-order-body { padding: 0.75rem 0.875rem; }
+  .hou-order-box .hou-order-body > .hou-order-box-panel { padding: 0.75rem; }
+  .hou-order-box .hou-order-card-foot { padding: 0.75rem 0.875rem; gap: 0.625rem; }
+  .hou-order-box .hou-order-line { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; padding: 0.625rem; }
+  .hou-order-box .hou-order-line > :first-child { align-items: flex-start; gap: 0.75rem; }
+  .hou-order-box .hou-order-thumb { width: 64px; height: 84px; border-radius: 0.5rem; }
+  .hou-order-box .hou-order-line .hou-item-meta { margin-top: 0.25rem; line-height: 1.45; }
+  .hou-order-box .hou-item-meta--qty-only, .hou-order-box .hou-item-qty, .hou-order-box .hou-item-price { display: block; }
+  .hou-order-box .hou-item-sep { display: none; }
+  .hou-order-box .hou-item-price { margin-top: 0.25rem; }
+  .hou-order-box .hou-item-aside { display: none; }
+  .hou-order-box .hou-item-status { padding-left: 76px; justify-content: flex-start; margin: 0; }
+  .hou-order-box .hou-panel-icon { width: 2rem; height: 2rem; }
+  .hou-order-box .hou-panel-icon svg { width: 1rem; height: 1rem; }
+  .hou-order-box .hou-track-rail { padding-left: 0; padding-right: 0; }
+  .hou-order-box .hou-track-list { --hou-track-edge: 1.625rem; }
+  .hou-order-box .hou-track-list .hou-track-node { width: 1.875rem; height: 1.875rem; }
+  .hou-order-box .hou-track-list .hou-track-node svg { width: 0.875rem; height: 0.875rem; }
+  .hou-order-box .hou-track-list > li > span:nth-child(2) { margin-top: 0.375rem; padding-inline: 2px; font-size: 10.5px; line-height: 1.25; }
+  .hou-order-box .hou-track-list > li > span:nth-child(3) { font-size: 10px; }
+}

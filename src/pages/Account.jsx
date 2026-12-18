@@ -20,12 +20,13 @@ import { ReorderSelectModal } from '../components/common/ReorderSelectModal';
 import { subscribeToOrderUpdates, broadcastOrderUpdate } from '../lib/orderSync';
 import Swal from 'sweetalert2';
 import { OrderProgressTracker, OrderStatusJourney, getOrderItemStatuses, getItemJourneySteps } from '../components/orders/OrderTracking';
+import { useOrderThemePreview } from '../lib/orderThemePreview';
 
 // Order history card actions: one Powder Blue primary and consistent outlined secondaries (colours from brand-theme.css)
-const ORDER_ACTION_BTN = 'inline-flex items-center justify-center gap-1.5 min-h-10 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-[13px] font-sans font-medium leading-tight text-center sm:whitespace-nowrap transition-colors cursor-pointer';
+const ORDER_ACTION_BTN = 'inline-flex items-center justify-center gap-1.5 min-h-9 sm:min-h-10 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-[13px] font-sans font-medium leading-tight text-center sm:whitespace-nowrap transition-colors cursor-pointer';
 const ORDER_ACTION_PRIMARY = 'no-global-hover border border-ui-cta bg-ui-cta text-ui-cta-text hover:bg-ui-cta-hover hover:border-ui-cta-hover';
 const ORDER_ACTION_SECONDARY = 'hou-account-action no-global-hover border border-neutral-300 bg-white text-neutral-800';
-const ORDER_ACTION_DANGER = 'no-global-hover border border-neutral-300 bg-white text-neutral-600 hover:border-red-300 hover:bg-red-50 hover:text-red-700';
+const ORDER_ACTION_DANGER = 'no-global-hover border border-neutral-300 bg-white text-neutral-600 hover:border-ui-wishlist-active/40 hover:bg-ui-wishlist-active/5 hover:text-ui-wishlist-active';
 const ORDER_ACTION_HALF = 'flex-1 basis-[calc(50%-0.25rem)] sm:flex-none sm:basis-auto';
 
 const ALL_CATALOG_PRODUCTS = [...BEST_SELLERS_PRODUCTS, ...MOCK_PRODUCTS];
@@ -70,6 +71,8 @@ export { getOrderGstInfo, getItemGstBreakdown, getReturnGstBreakdown };
 
 export const Account = () => {
   const navigate = useNavigate();
+  // DEV ONLY: Order History colour theme preview ('current' by default and always in production)
+  const [orderTheme, setOrderTheme, orderThemeClass] = useOrderThemePreview();
   const location = useLocation();
   const { user, authLoading, logoutUser, updateUserProfile, openAuthModal, wishlist, addToCart, setSelectedCartItemKeys } = useCart();
   const [selectedOrderModal, setSelectedOrderModal] = useState(null);
@@ -1893,7 +1896,7 @@ export const Account = () => {
               {/* Header */}
               <div className="flex items-center gap-2.5 mb-1.5">
                 <div className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 shadow-2xs ${
-                  isDeliveredModalOrder ? 'border-neutral-800 bg-neutral-900 text-white' : 'border-red-200 bg-red-50 text-red-600'
+                  isDeliveredModalOrder ? 'border-neutral-800 bg-neutral-900 text-white' : 'border-ui-wishlist-active/25 bg-ui-wishlist-active/5 text-ui-wishlist-active'
                 }`}>
                   {isDeliveredModalOrder ? <RotateCcw className="w-4 h-4 stroke-[2.2]" /> : <XCircle className="w-4 h-4 stroke-[2.2]" />}
                 </div>
@@ -1951,7 +1954,7 @@ export const Account = () => {
                             <div
                               className={`w-5 h-5 rounded-full flex items-center justify-center transition-colors shrink-0 ${
                                 isSelected
-                                  ? (isDeliveredModalOrder ? 'bg-black text-white' : 'bg-red-600 text-white')
+                                  ? (isDeliveredModalOrder ? 'bg-black text-white' : 'bg-ui-wishlist-active text-white')
                                   : 'border-2 border-neutral-300 bg-white'
                               }`}
                             >
@@ -1987,7 +1990,7 @@ export const Account = () => {
                             <span className={`shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${
                               isDeliveredModalOrder
                                 ? 'text-neutral-800 border-neutral-300 bg-neutral-100'
-                                : 'text-red-500 border-red-200 bg-red-50'
+                                : 'text-ui-wishlist-active border-ui-wishlist-active/25 bg-ui-wishlist-active/5'
                             }`}>
                               {isDeliveredModalOrder ? 'Returning' : 'Cancelling'}
                             </span>
@@ -2318,7 +2321,7 @@ export const Account = () => {
                       onClick={handleSubmitCancellation}
                       disabled={isSubmittingCancellation}
                       className={`px-6 py-3 text-white text-xs font-sans font-bold tracking-[0.2em] uppercase rounded-xl shadow-xs transition-colors cursor-pointer disabled:opacity-50 ${
-                        isDeliveredModalOrder ? 'bg-neutral-900 hover:bg-black' : 'bg-red-600 hover:bg-red-700'
+                        isDeliveredModalOrder ? 'bg-neutral-900 hover:bg-black' : 'bg-ui-wishlist-active hover:bg-ui-wishlist-active/90'
                       }`}
                     >
                       {isSubmittingCancellation
@@ -3425,34 +3428,35 @@ export const Account = () => {
         )}
       </AnimatePresence>
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12">
-        {/* Profile header: compact white card, avatar initial, name, membership and email */}
-        <div className="mb-4 sm:mb-5 px-4 py-4 sm:px-6 sm:py-5 bg-brand-powder-blue-tint border border-brand-powder-blue rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+        {/* Profile header: rectangular Powder Blue box, large avatar initial, membership badge above the name, email */}
+        <div className={`hou-profile-header mb-3 sm:mb-8 p-4 sm:p-8 bg-brand-powder-blue-tint border border-brand-powder-blue flex flex-col md:flex-row items-start md:items-center justify-between gap-6`}>
+          <div className="flex items-center gap-4 sm:gap-5 min-w-0 w-full sm:w-auto">
             {/* Avatar / Initial Circle */}
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-brand-powder-blue flex items-center justify-center text-xl sm:text-2xl font-serif font-semibold text-brand-powder-blue-ink shrink-0">
+            <div className={`hou-profile-avatar w-14 h-14 sm:w-20 sm:h-20 tracking-widest rounded-full bg-white border border-brand-powder-blue flex items-center justify-center text-lg sm:text-2xl font-serif font-semibold text-brand-powder-blue-ink shrink-0`}>
               {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
             </div>
 
-            <div className="min-w-0">
-              <div className="flex items-center gap-x-2.5 gap-y-1 flex-wrap">
-                <h1 className="text-lg sm:text-xl font-serif text-neutral-900 font-semibold truncate">
+            <div className="min-w-0 space-y-0.5 sm:space-y-1">
+              {/* Premium Box Design: badge sits above the name (column-reverse keeps one badge in the markup) */}
+              <div className="flex flex-col-reverse items-start gap-1 sm:gap-1.5">
+                <h1 className="max-w-full text-lg sm:text-2xl font-serif tracking-[0.12em] uppercase text-neutral-900 font-semibold truncate">
                   {user?.name || 'Store member'}
                 </h1>
-                <span className="hou-privilege-badge inline-flex items-center gap-1 px-2.5 py-[3px] rounded-full text-[10.5px] sm:text-[11px] font-sans font-medium tracking-[0.04em] leading-none whitespace-nowrap">
-                  <Crown aria-hidden="true" className="hou-privilege-badge__icon w-3 h-3 stroke-[2]" />
+                <span className="hou-privilege-badge inline-flex items-center gap-1 px-2.5 py-[3px] rounded-full text-[10.5px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.12em] leading-none whitespace-nowrap">
+                  <Crown aria-hidden="true" className="hou-privilege-badge__icon w-3 h-3 stroke-[2] -mt-px" />
                   Privilege member
                 </span>
               </div>
-              <p className="text-xs sm:text-[13px] text-neutral-500 font-sans truncate mt-0.5">
+              <p className="text-xs sm:text-sm text-neutral-600 font-sans font-light truncate">
                 {user?.email || 'member@houseofurvaah.com'}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="hou-profile-divider hidden sm:flex items-center gap-3 w-full md:w-auto border-t md:border-t-0 border-brand-powder-blue pt-4 md:pt-0">
             <button
               onClick={() => setShowSignOutModal(true)}
-              className="hou-account-action no-global-hover w-full sm:w-auto h-10 px-5 bg-white border border-neutral-300 rounded-lg text-neutral-800 text-[13px] font-sans font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="hou-account-action no-global-hover w-full md:w-auto px-6 py-3 bg-white border border-neutral-300 text-neutral-800 text-xs font-sans font-bold tracking-[0.2em] uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <LogOut className="w-4 h-4 stroke-[1.5]" />
               Sign out
@@ -3461,9 +3465,10 @@ export const Account = () => {
         </div>
 
         {/* 1. Premium Luxury House Navigation Bar */}
-        <div className="mb-5 sm:mb-6 p-1 sm:p-1.5 bg-white border border-neutral-200 rounded-2xl">
-          {/* Phones: equal 3-column bar with icon above a short label. sm+: one row with full labels */}
-          <div className="grid grid-cols-3 sm:flex sm:items-center w-full sm:justify-between gap-1 sm:gap-2" role="tablist">
+        <div className="mb-5 sm:mb-10 p-1 sm:p-2 bg-white border border-neutral-200 rounded-2xl">
+          {/* Phones: equal 4-column bar (three tabs + Sign out), icon above a short label. sm+: one row with full labels, Sign out stays in the profile box */}
+          <div className="grid grid-cols-4 sm:block gap-1">
+          <div className="col-span-3 grid grid-cols-3 sm:flex sm:items-center w-full sm:justify-between gap-1 sm:gap-2" role="tablist">
             {tabConfig.map((item) => {
               const isActive = activeTab === item.name;
               const Icon = item.icon;
@@ -3474,7 +3479,7 @@ export const Account = () => {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleTabClick(item.name)}
-                  className={`relative sm:flex-1 flex items-center justify-center px-2 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-sans transition-all duration-200 cursor-pointer whitespace-nowrap select-none min-w-0 ${
+                  className={`relative sm:flex-1 flex items-center justify-center px-1 sm:px-5 py-2 sm:py-3 text-[9.5px] sm:text-xs tracking-[0.08em] sm:tracking-[0.18em] uppercase rounded-xl font-sans transition-all duration-200 cursor-pointer whitespace-nowrap select-none min-w-0 ${
                     isActive
                       ? 'text-brand-dark font-semibold'
                       : item.isDanger
@@ -3491,7 +3496,7 @@ export const Account = () => {
                   )}
                   <span className="relative z-10 flex flex-col sm:flex-row items-center gap-1 sm:gap-2 min-w-0">
                     <span className="relative">
-                      <Icon className={`w-4 h-4 sm:w-3.5 sm:h-3.5 stroke-[1.6] shrink-0 transition-colors ${
+                      <Icon className={`w-3.5 h-3.5 stroke-[1.6] shrink-0 transition-colors ${
                         isActive ? 'text-brand-dark' : item.isDanger ? 'text-neutral-400 group-hover:text-red-600' : 'text-neutral-500'
                       }`} />
                       {/* Phone: count badge sits on the icon corner */}
@@ -3504,7 +3509,7 @@ export const Account = () => {
                       )}
                     </span>
                     <span className="sm:hidden truncate">{item.shortLabel || item.name}</span>
-                    <span className="hidden sm:inline">{item.label || item.name}</span>
+                    <span className="hidden sm:inline">{item.name}</span>
                     {typeof item.badge === 'number' && item.badge > 0 && (
                       <span className={`hidden sm:inline px-1.5 py-0.5 rounded-full text-[10px] font-sans font-semibold leading-none tabular-nums ${
                         isActive ? 'bg-white/70 text-brand-dark' : 'bg-neutral-200/80 text-neutral-800'
@@ -3516,6 +3521,19 @@ export const Account = () => {
                 </button>
               );
             })}
+          </div>
+            {/* Phones only: compact Sign out beside the tabs (opens the same confirmation as the profile button) */}
+            <button
+              type="button"
+              onClick={() => setShowSignOutModal(true)}
+              aria-label="Sign out"
+              className="group sm:hidden relative flex items-center justify-center px-1 py-2 text-[9.5px] tracking-[0.08em] uppercase rounded-xl font-sans font-medium text-neutral-600 hover:text-ui-wishlist-active hover:bg-brand-powder-blue-soft transition-all duration-200 cursor-pointer whitespace-nowrap select-none min-w-0"
+            >
+              <span className="relative z-10 flex flex-col items-center gap-1 min-w-0">
+                <LogOut aria-hidden="true" className="w-3.5 h-3.5 stroke-[1.6] shrink-0 text-neutral-500 transition-colors group-hover:text-ui-wishlist-active" />
+                <span className="truncate">Sign out</span>
+              </span>
+            </button>
           </div>
         </div>
 
@@ -4014,7 +4032,8 @@ export const Account = () => {
 
         {/* OTHER TAB PANELS */}
         {activeTab === 'VIEW ORDERS' && (
-          <div className="w-full space-y-6 font-sans text-left">
+          <div className={`w-full space-y-4 sm:space-y-6 font-sans text-left ${orderThemeClass}`}>
+            <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-xl sm:text-2xl font-serif text-neutral-900 font-semibold">
                 My orders
@@ -4022,6 +4041,24 @@ export const Account = () => {
               <p className="text-xs sm:text-[13px] text-neutral-500 font-sans mt-0.5">
                 Track, manage and reorder your pieces
               </p>
+            </div>
+              {/* DEV ONLY: colour theme preview (Current Theme / Powder Blue Theme); also applies to Order Details */}
+              {import.meta.env.DEV && (
+                <div className="max-w-full overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden inline-flex items-center gap-1 p-1 rounded-xl border border-neutral-200 bg-white font-sans" role="group" aria-label="Order colour theme (development preview)">
+                  {[['current', 'Current Theme'], ['pb', 'Powder Blue Theme'], ['sl', 'Signature Luxe Design']].map(([key, text]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      data-order-theme={key}
+                      aria-pressed={orderTheme === key}
+                      onClick={() => setOrderTheme(key)}
+                      className={`shrink-0 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border text-[11px] sm:text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${orderTheme === key ? 'border-brand-powder-blue bg-brand-powder-blue text-neutral-900' : 'border-transparent bg-white text-neutral-600 hover:bg-neutral-50'}`}
+                    >
+                      {text}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             {ordersLoading ? (
@@ -4324,13 +4361,13 @@ export const Account = () => {
                   const netAmount = Math.max(0, orderTotal - refundedAmount);
 
                   return (
-                    <div key={ord.id || idx} className="hou-order-card rounded-2xl font-sans text-left overflow-hidden">
+                    <div key={ord.id || idx} className={`hou-order-card hou-order-box rounded-xl font-sans text-left overflow-hidden`}>
                       {/* Header: order reference, date and one overall status */}
-                      <div className="hou-order-card-head px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col-reverse items-start gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-                        <div className="min-w-0 w-full sm:w-auto">
+                      <div className="hou-order-card-head px-4 sm:px-6 py-3.5 sm:py-4 flex flex-row items-start justify-between gap-3 sm:gap-4">
+                        <div className="min-w-0 flex-1 sm:flex-none sm:w-auto">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="text-[15px] sm:text-base font-sans text-neutral-900 font-semibold whitespace-nowrap">
-                              Order #{orderNum}
+                            <h3 className="text-[15px] sm:text-base font-sans text-neutral-900 font-semibold sm:whitespace-nowrap">
+                              Order <span className="inline-block max-w-full [overflow-wrap:anywhere]">#{orderNum}</span>
                             </h3>
                             {isReplacementForwardOrder && (
                               <span className="px-2 py-0.5 text-[11px] font-sans font-medium rounded-full hou-status--info border">
@@ -4345,7 +4382,7 @@ export const Account = () => {
                           </p>
                         </div>
 
-                        <div className="flex items-center gap-2 flex-wrap">
+                        <div className="hou-head-badges flex flex-col items-end gap-1.5 shrink-0 max-w-[46%] sm:max-w-none sm:shrink sm:flex-row sm:items-center sm:gap-2 sm:flex-wrap">
                           {/* Status Badge */}
                           <span className={`px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-sans font-medium rounded-full border bg-white flex items-center gap-1.5 whitespace-nowrap ${
                             isCancellationRejected
@@ -4443,7 +4480,9 @@ export const Account = () => {
                       </div>
 
                       {/* Card body: status, tracking and products */}
-                      <div className="px-4 sm:px-6 pt-4 pb-4 sm:pb-5 space-y-4">
+                      <div className="hou-order-body px-4 sm:px-6 pt-4 pb-4 sm:pb-5 space-y-3">
+                      {/* Premium Box layout: status message and timeline sit in their own bordered box */}
+                      <div className="hou-order-box-panel rounded-lg p-3.5 sm:p-4 space-y-3">
                       {/* Status, tracking and products sit on one soft panel; pieces with different statuses name the one tracked */}
                       {isMixedItems && trackedItem && (
                         <p className="text-xs font-sans text-neutral-500 -mb-1 truncate">
@@ -4485,7 +4524,7 @@ export const Account = () => {
                           return (
                             <div>
                               <div className="flex items-start gap-3">
-                                <span className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 border hou-status--${trackedInfo.tone}`}>
+                                <span className={`hou-panel-icon w-10 h-10 rounded-full flex items-center justify-center shrink-0 border hou-status--${trackedInfo.tone}`}>
                                   <PIcon className="w-[18px] h-[18px] stroke-[1.8]" />
                                 </span>
                                 <div className="min-w-0 flex-1 pt-0.5">
@@ -4626,7 +4665,7 @@ export const Account = () => {
                           <div>
                             {/* Status: icon, message and step / date */}
                             <div className="flex items-start gap-3">
-                              <span className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${badgeClasses}`}>
+                              <span className={`hou-panel-icon w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${badgeClasses}`}>
                                 <StatusIcon className="w-[18px] h-[18px] stroke-[1.8]" />
                               </span>
                               <div className="min-w-0 flex-1 pt-0.5">
@@ -4653,13 +4692,18 @@ export const Account = () => {
                           </div>
                         );
                       })()}
+                      </div>
 
-                      {/* Products List */}
-                      <div className={`border-t hou-order-divider ${isMixedItems ? 'pt-3 space-y-1.5' : 'divide-y divide-neutral-200'}`}>
+                      {/* Products List (Premium Box layout: one bordered box per piece) */}
+                      <div className="hou-order-items space-y-2.5">
                         {itemsList.map((item, itemIdx) => {
                           const itemImg = getSupabaseMediaUrl(item.image || (item.product && item.product.image) || item.image_url);
                           const itemPrice = Number(item.price || item.unit_price || 0);
                           const isTracked = isMixedItems && itemIdx === trackedIdx;
+                          // Colour is shown only when the order item carries a readable colour name (not a raw hex code)
+                          const itemColour = [item.color, item.colour, item.selected_color].find((c) => typeof c === 'string' && c.trim() && !c.trim().startsWith('#'));
+                          const itemSize = item.size || item.selectedSize || item.selected_size;
+                          const itemVariant = [itemSize && `Size ${itemSize}`, itemColour && `Colour ${itemColour.trim()}`].filter(Boolean).join(' · ');
                           // Cancelled or returned pieces of a partly active order are shown muted
                           const isInactivePiece = isMixedItems && ['cancel', 'return'].includes(itemInfos[itemIdx]?.kind) && itemInfos[itemIdx]?.step !== 'requested' && (itemInfos[itemIdx]?.kind !== 'return' || itemInfos[itemIdx]?.returned);
                           // Pieces with different statuses can be selected to show their journey above
@@ -4682,14 +4726,12 @@ export const Account = () => {
                             <div
                               key={itemIdx}
                               {...selectProps}
-                              className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 ${
-                                isMixedItems
-                                  ? `p-2.5 -mx-2.5 rounded-lg border cursor-pointer transition-colors outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${isTracked ? 'border-brand-powder-blue bg-brand-powder-blue-soft' : 'border-transparent [&:not(:last-child)]:border-b-neutral-200 rounded-b-none hover:bg-neutral-50'}`
-                                  : 'py-3.5 sm:py-4 last:pb-1'
-                              }`}
+                              className={`hou-order-line flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 p-3 rounded-lg ${isMixedItems
+                                ? `border cursor-pointer transition-colors outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${isTracked ? 'border-brand-powder-blue bg-brand-powder-blue-soft' : 'hou-order-box-item hover:bg-neutral-50'}`
+                                : 'hou-order-box-item'}`}
                             >
                               <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                                <div className={`w-[72px] h-24 sm:w-20 sm:h-[106px] bg-neutral-50 rounded-lg overflow-hidden shrink-0 ${isInactivePiece ? 'opacity-55 grayscale-[35%]' : ''}`}>
+                                <div className={`hou-order-thumb w-[72px] h-24 sm:w-20 sm:h-[106px] bg-neutral-50 rounded-lg overflow-hidden shrink-0 ${isInactivePiece ? 'opacity-55 grayscale-[35%]' : ''}`}>
                                   <img
                                     src={itemImg}
                                     alt={item.name || item.title || 'Product'}
@@ -4701,23 +4743,33 @@ export const Account = () => {
                                   />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <h5 className={`text-sm sm:text-[15px] font-sans font-medium leading-snug line-clamp-2 ${isInactivePiece ? 'text-neutral-500' : 'text-neutral-900'}`} title={item.name || item.title}>
+                                  <h5 className={`text-sm sm:text-[15px] font-sans font-medium leading-snug sm:line-clamp-2 ${isInactivePiece ? 'text-neutral-500' : 'text-neutral-900'}`} title={item.name || item.title}>
                                     {item.name || item.title || 'Store item'}
                                   </h5>
-                                  <p className="text-xs sm:text-[13px] text-neutral-500 font-sans mt-1">
-                                    {item.size ? `Size ${item.size} · ` : ''}Qty {item.quantity || 1}
+                                  <p className={`hou-item-meta ${itemVariant ? '' : 'hou-item-meta--qty-only'} text-xs sm:text-[13px] text-neutral-500 font-sans mt-1`}>
+                                    {itemVariant}<span className="hou-item-qty">{itemVariant ? <span className="hou-item-sep"> · </span> : ''}Qty {item.quantity || 1}</span>
                                   </p>
                                   {itemPrice > 0 && (
-                                    <p className={`text-sm font-sans font-semibold mt-1.5 tabular-nums ${isInactivePiece ? 'text-neutral-400 line-through' : 'text-neutral-900'}`}>
+                                    <p className={`hou-item-price text-sm font-sans font-semibold mt-1.5 tabular-nums ${isInactivePiece ? 'text-neutral-400 line-through' : 'text-neutral-900'}`}>
                                       ₹{(itemPrice * (Number(item.quantity) || 1)).toLocaleString('en-IN')}
                                     </p>
                                   )}
                                 </div>
                               </div>
 
+                              {/* Quantity and price on the right: shown only by the Signature Luxe design (dev preview), hidden elsewhere */}
+                              <div className="hou-item-aside hidden">
+                                <span className="text-xs text-neutral-500 font-sans">Qty {item.quantity || 1}</span>
+                                {itemPrice > 0 && (
+                                  <span className={`text-base sm:text-[17px] font-sans font-semibold tabular-nums ${isInactivePiece ? 'text-neutral-400 line-through' : 'text-neutral-900'}`}>
+                                    ₹{(itemPrice * (Number(item.quantity) || 1)).toLocaleString('en-IN')}
+                                  </span>
+                                )}
+                              </div>
+
                               {/* Item status badge only when the pieces' statuses differ (otherwise the header already says it) */}
                               {isMixedItems && (
-                                <div className="flex items-center gap-2 shrink-0 flex-wrap sm:justify-end self-start sm:self-center pl-[84px] sm:pl-0">
+                                <div className="hou-item-status flex items-center gap-2 shrink-0 flex-wrap sm:justify-end self-start sm:self-center pl-[84px] sm:pl-0">
                                   <span className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-sans font-medium border shrink-0 inline-block lowercase first-letter:uppercase ${
                                     itemInfos[itemIdx]
                                       ? `hou-status--${itemInfos[itemIdx].tone}`
@@ -4770,7 +4822,7 @@ export const Account = () => {
                           </div>
                         )}
 
-                        <div className="flex flex-wrap gap-2 w-full lg:w-auto sm:justify-end">
+                        <div className="hou-order-actions flex flex-wrap gap-2 w-full lg:w-auto sm:justify-end">
                           <button
                             type="button"
                             onClick={() => {
@@ -5461,10 +5513,10 @@ export const Account = () => {
                       <div>
                         <span className="text-neutral-400 block text-[10px] font-bold uppercase">ORDER STATUS</span>
                         <div className="flex items-center gap-1.5 mt-0.5">
-                          {isModalCancelled && <span className="w-2 h-2 rounded-full bg-red-600" />}
-                          {isModalCancelRequested && <span className="w-2 h-2 rounded-full bg-amber-600 animate-pulse" />}
+                          {isModalCancelled && <span className="w-2 h-2 rounded-full bg-ui-wishlist-active" />}
+                          {isModalCancelRequested && <span className="w-2 h-2 rounded-full hou-dot--pending animate-pulse" />}
                           {isModalReturnFlow && <span className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse" />}
-                          <span className={`font-bold ${isModalCancelled ? 'text-red-700' : isModalCancelRequested ? 'text-amber-700' : isModalReturnFlow ? 'text-indigo-900' : 'text-neutral-900'}`}>{modalStatus}</span>
+                          <span className={`font-bold ${isModalCancelled ? 'text-ui-wishlist-active' : isModalCancelRequested ? 'hou-text--pending' : isModalReturnFlow ? 'text-indigo-900' : 'text-neutral-900'}`}>{modalStatus}</span>
                         </div>
                       </div>
                       <div>
@@ -5562,7 +5614,7 @@ export const Account = () => {
                           </span>
                           <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full border uppercase ${
                             (modalIsPaid || isModalOnline)
-                              ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
+                              ? 'hou-status--success'
                               : 'text-neutral-700 bg-neutral-100 border-neutral-200'
                           }`}>
                             {(modalIsPaid || isModalOnline) ? '100% Refund Initiated' : 'COD • Zero Due'}
@@ -5642,7 +5694,7 @@ export const Account = () => {
                             }
                             if (act === 'keep') {
                               return (
-                                <span className="text-[9px] font-bold text-emerald-700 uppercase bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded mt-0.5 inline-block">
+                                <span className="text-[9px] font-bold hou-status--success uppercase border px-1.5 py-0.5 rounded mt-0.5 inline-block">
                                   Kept
                                 </span>
                               );
@@ -5656,14 +5708,14 @@ export const Account = () => {
                             }
                             if (act === 'return' || stat.includes('return')) {
                               return (
-                                <span className="text-[9px] font-bold text-amber-700 uppercase bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded mt-0.5 inline-block">
+                                <span className="text-[9px] font-bold hou-status--pending uppercase border px-1.5 py-0.5 rounded mt-0.5 inline-block">
                                   Return Requested
                                 </span>
                               );
                             }
                             if (stat.includes('cancel')) {
                               return (
-                                <span className="text-[9px] font-bold text-red-600 uppercase bg-red-50 border border-red-200 px-1.5 py-0.5 rounded mt-0.5 inline-block">
+                                <span className="text-[9px] font-bold text-ui-wishlist-active uppercase bg-ui-wishlist-active/5 border border-ui-wishlist-active/25 px-1.5 py-0.5 rounded mt-0.5 inline-block">
                                   Cancelled
                                 </span>
                               );

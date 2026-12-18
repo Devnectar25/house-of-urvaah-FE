@@ -491,7 +491,7 @@ export const AdminLayout = () => {
 
                       {/* Sub-items list */}
                       {modifyUiOpen && (
-                        <div className="pl-6 pr-1 py-1 space-y-1 border-l-2 border-brand-powder-blue/70 ml-5 animate-in fade-in slide-in-from-top-1">
+                        <div className="pl-6 pr-1 py-1 space-y-1 border-l-2 border-brand-powder-blue ml-5 animate-in fade-in slide-in-from-top-1">
                           {item.children.map((sub) => {
                             const SubIcon = sub.icon;
                             const isSubActive = location.pathname === sub.path;

@@ -382,7 +382,7 @@ export const AdminDashboard = () => {
                 <div
                   key={card.id}
                   onClick={isCustomerCard ? () => setIsUsersModalOpen(true) : undefined}
-                  className={`bg-white border border-ui-card-border rounded-xl p-3.5 sm:p-4 shadow-2xs hover:border-ui-accent-border hover:bg-brand-powder-blue-soft/50 hover:shadow-xs transition-all flex flex-col justify-between group ${
+                  className={`bg-white border border-ui-card-border rounded-xl p-3.5 sm:p-4 shadow-2xs hover:border-ui-accent-border hover:bg-brand-powder-blue-soft hover:shadow-xs transition-all flex flex-col justify-between group ${
                     isCustomerCard ? 'cursor-pointer' : ''
                   }`}
                 >

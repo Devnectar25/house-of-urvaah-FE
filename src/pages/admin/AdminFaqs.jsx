@@ -428,7 +428,7 @@ export const AdminFaqs = () => {
           </div>
 
           {/* Status Segmented Filter */}
-          <div className="flex items-center gap-1 bg-brand-powder-blue-soft/80 border border-neutral-200/90 p-1 rounded-xl self-start md:self-center">
+          <div className="flex items-center gap-1 bg-brand-powder-blue-soft border border-neutral-200/90 p-1 rounded-xl self-start md:self-center">
             <button
               onClick={() => setStatusFilter('all')}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
@@ -544,7 +544,7 @@ export const AdminFaqs = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-brand-powder-blue-soft/80 border-b border-neutral-200/80 text-[11px] font-admin font-semibold uppercase tracking-wider text-neutral-600">
+                <tr className="bg-brand-powder-blue-soft border-b border-neutral-200/80 text-[11px] font-admin font-semibold uppercase tracking-wider text-neutral-600">
                   <th className="py-3.5 px-4 sm:px-6 w-16">Order</th>
                   <th className="py-3.5 px-4 sm:px-6">Question & Answer</th>
                   <th className="py-3.5 px-4 sm:px-6 w-44">Category</th>
@@ -556,7 +556,7 @@ export const AdminFaqs = () => {
                 {paginatedFaqs.map((faq) => (
                   <tr
                     key={faq.id}
-                    className="hover:bg-brand-powder-blue-soft/70 transition-colors group"
+                    className="hover:bg-brand-powder-blue-soft transition-colors group"
                   >
                     {/* Display Order */}
                     <td className="py-4 px-4 sm:px-6 align-top">
@@ -641,7 +641,7 @@ export const AdminFaqs = () => {
 
         {/* Pagination Footer */}
         {!loading && !error && filteredFaqs.length > 0 && (
-          <div className="border-t border-neutral-200/80 bg-brand-powder-blue-soft/80 px-4 sm:px-6 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="border-t border-neutral-200/80 bg-brand-powder-blue-soft px-4 sm:px-6 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
             {/* Left: Summary Count & Page Size Dropdown */}
             <div className="flex items-center gap-3 text-xs text-neutral-600 font-sans flex-wrap">
               <div>
@@ -848,7 +848,7 @@ export const AdminFaqs = () => {
                   <label className="text-xs font-semibold uppercase tracking-wider text-neutral-700 block">
                     Storefront Visibility
                   </label>
-                  <label className="flex items-center gap-2.5 bg-brand-powder-blue-soft/60 border border-neutral-300 rounded-xl p-2.5 cursor-pointer hover:bg-brand-powder-blue-soft transition-colors">
+                  <label className="flex items-center gap-2.5 bg-brand-powder-blue-soft border border-neutral-300 rounded-xl p-2.5 cursor-pointer hover:bg-brand-powder-blue-soft transition-colors">
                     <input
                       type="checkbox"
                       checked={modalFormData.is_active}

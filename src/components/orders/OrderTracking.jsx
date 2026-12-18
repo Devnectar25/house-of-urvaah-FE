@@ -22,6 +22,8 @@ const FORWARD_STEPS = [
  * so the line always passes through the centre of every circle.
  * steps: [{ key, label, Icon, node, lineIn, caption, date, current }]
  *   node: done | current | upcoming | pending | danger | neutral (circle style)
+ *   active: the stage in progress gets a soft pulse ring (never completed or upcoming stages)
+ *   milestone: an intermediate delivery stage (not Delivered); themes may colour it apart from delivery / refund success
  *   lineIn: done | pending | danger | neutral | upcoming (line arriving at this stage)
  */
 // The first and last circles sit a fixed distance (--hou-track-edge, wider in wide panels) from the edges, with the
@@ -53,11 +55,11 @@ const StageRail = ({ steps, className = '', label }) => (
           aria-current={s.current ? 'step' : undefined}
         >
           <div className="row-start-1 flex items-center w-full">
-            <span aria-hidden="true" className={`h-[3px] flex-1 ${i === 0 ? 'invisible' : `hou-track-line hou-track-line--${s.lineIn}`}`} />
-            <span className={`hou-track-node hou-track-node--${s.node} w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0`}>
+            <span aria-hidden="true" className={`h-[3px] flex-1 ${i === 0 ? 'invisible' : `hou-track-line hou-track-line--${s.lineIn}${s.milestone && s.lineIn === 'done' ? ' hou-track-line--milestone' : ''}`}`} />
+            <span className={`hou-track-node hou-track-node--${s.node}${s.milestone && s.node === 'done' ? ' hou-track-node--milestone' : ''}${s.active ? ' hou-track-node--pulse' : ''} w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0`}>
               <Icon className={`w-[18px] h-[18px] sm:w-5 sm:h-5 ${s.node === 'done' ? 'stroke-[2.6]' : 'stroke-[2]'}`} />
             </span>
-            <span aria-hidden="true" className={`h-[3px] flex-1 ${!next ? 'invisible' : `hou-track-line hou-track-line--${next.lineIn}`}`} />
+            <span aria-hidden="true" className={`h-[3px] flex-1 ${!next ? 'invisible' : `hou-track-line hou-track-line--${next.lineIn}${next.milestone && next.lineIn === 'done' ? ' hou-track-line--milestone' : ''}`}`} />
           </div>
           <span className={`row-start-2 self-start w-full${edgeCap} hou-track-label--${s.node} mt-1.5 px-1 text-[11px] sm:text-xs font-sans font-medium leading-tight break-words`}>
             {s.label}
@@ -94,6 +96,9 @@ export const OrderProgressTracker = ({ stage = 1, complete = false, dates = [], 
       node: isDone ? 'done' : isCurrent ? 'current' : 'upcoming',
       lineIn: n <= reached ? 'done' : 'upcoming',
       current: isCurrent,
+      active: isCurrent,
+      // Once delivered the whole journey reads as success (green); before that, passed stages are milestones
+      milestone: !complete && s.key !== 'delivered',
       caption: isCurrent ? caption : '',
       date: isDone || isCurrent ? fmtShort(dates[i]) : null,
     };
@@ -126,6 +131,8 @@ export const OrderStatusJourney = ({ steps = [], className = '' }) => {
     node: s.reached ? (s.tone === 'success' ? 'done' : toneOf(s.tone)) : 'upcoming',
     lineIn: s.reached ? (s.tone === 'success' ? 'done' : toneOf(s.tone)) : 'upcoming',
     current: i === lastReached,
+    // A finished journey (its last stage reached) has nothing in progress, so nothing pulses
+    active: i === lastReached && lastReached < steps.length - 1 && !(s.tone === 'success'),
     date: s.reached ? fmtShort(s.date) : null,
   }));
   const current = steps[lastReached];

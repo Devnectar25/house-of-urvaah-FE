@@ -122,6 +122,13 @@
    --hou-gilt-bronze: #8C734B;
    /* Bronze eyebrow text / labels                     */
    --hou-gilt-umber: #79593F;
+   /* Order status accents: rich amber (pending / requested), emerald (delivered / completed / refunded) */
+   --hou-amber-rich: #A66B12;
+   --hou-amber-rich-tint: #FCEBCB;
+   --hou-emerald-rich: #32805B;
+   --hou-emerald-rich-tint: #D9EFDF;
+   /* Cool grey surface inside the order tracking box */
+   --hou-cool-grey-50: #F8F9FA;
 
    /* ------------------------------------------------------------------------
      C. BASE + UI PALETTE SCALES
@@ -439,8 +446,8 @@
    --hou-color-selected-highlight: var(--hou-brand-powder-blue-ink);
    --hou-color-nav-active: var(--hou-brand-powder-blue-ink);
    /* Active navigation indicator (admin sidebar border/icon) */
-   --hou-color-nav-active-bg: var(--hou-brand-powder-blue-tint);
-   /* Active navigation background (admin sidebar) */
+   --hou-color-nav-active-bg: var(--hou-brand-powder-blue);
+   /* Active navigation background (admin sidebar): primary Powder Blue, as the customer account tabs */
    --hou-color-link-hover: var(--hou-brand-powder-blue-ink);
    /* Hover colour for text links & text actions (footer, policy, Edit/Change, View All) */
    --hou-color-focus: var(--hou-brand-powder-blue-ink);
@@ -473,6 +480,14 @@
    --hou-order-card-head-border: var(--hou-color-accent-border);
    --hou-order-card-foot-bg: var(--hou-neutral-50);
    --hou-order-card-divider: var(--hou-neutral-200);
+   /* Order History (Premium Box layout): existing neutrals only */
+   --hou-order-box-border: color-mix(in srgb, var(--hou-neutral-300) 65%, var(--hou-neutral-400));
+   --hou-order-box-inner-border: color-mix(in srgb, var(--hou-neutral-200) 40%, var(--hou-neutral-300));
+   --hou-order-box-panel-bg: var(--hou-cool-grey-50);
+   --hou-order-box-foot-bg: var(--hou-white);
+   /* Order Details summary cards (Order number, Tracking, Estimated delivery): soft Powder Blue */
+   --hou-order-summary-bg: var(--hou-brand-powder-blue-soft);
+   --hou-order-summary-border: var(--hou-order-card-head-border);
    /* Privilege member badge: soft champagne gold, muted gold border, umber text */
    --hou-privilege-bg: color-mix(in srgb, var(--hou-gilt-pale) 32%, var(--hou-white));
    --hou-privilege-border: color-mix(in srgb, var(--hou-gilt-muted) 70%, var(--hou-white));
@@ -487,25 +502,26 @@
    --hou-status-info-bg: var(--hou-white);                        /* Placed, Confirmed (neutral, no blue) */
    --hou-status-info-text: var(--hou-neutral-800);
    --hou-status-info-border: var(--hou-neutral-300);
-   --hou-status-pending-bg: var(--hou-amber-50);                 /* Processing, Pending, Requested */
-   --hou-status-pending-text: var(--hou-amber-800);
-   --hou-status-pending-border: var(--hou-amber-200);
+   --hou-status-pending-bg: var(--hou-amber-rich-tint);          /* Processing, Pending, Requested: rich amber */
+   --hou-status-pending-text: color-mix(in srgb, var(--hou-amber-rich) 82%, var(--hou-neutral-900)); /* a touch deeper so small text stays readable */
+   --hou-status-pending-border: color-mix(in srgb, var(--hou-amber-rich) 45%, var(--hou-white));
    --hou-status-transit-bg: var(--hou-neutral-100);              /* Shipped, Out for Delivery (neutral, no blue) */
    --hou-status-transit-text: var(--hou-neutral-900);
    --hou-status-transit-border: var(--hou-neutral-300);
-   --hou-status-success-bg: var(--hou-emerald-50);               /* Delivered, Refund Completed */
-   --hou-status-success-text: var(--hou-emerald-800);
-   --hou-status-success-border: var(--hou-emerald-200);
+   --hou-status-success-bg: var(--hou-emerald-rich-tint);        /* Delivered, Refund Completed: emerald */
+   --hou-status-success-text: color-mix(in srgb, var(--hou-emerald-rich) 82%, var(--hou-neutral-900));
+   --hou-status-success-border: color-mix(in srgb, var(--hou-emerald-rich) 40%, var(--hou-white));
    --hou-status-neutral-bg: var(--hou-neutral-100);              /* Returned, closed states */
    --hou-status-neutral-text: var(--hou-neutral-700);
    --hou-status-neutral-border: var(--hou-neutral-200);
-   --hou-status-danger-bg: var(--hou-red-50);                    /* Cancelled, Failed, Rejected */
-   --hou-status-danger-text: var(--hou-red-700);
-   --hou-status-danger-border: var(--hou-red-200);
+   /* Cancelled, Failed, Rejected: the wishlist-heart red (--hou-color-wishlist-active) with soft tints */
+   --hou-status-danger-bg: color-mix(in srgb, var(--hou-color-wishlist-active) 5%, var(--hou-white));
+   --hou-status-danger-text: var(--hou-color-wishlist-active);
+   --hou-status-danger-border: color-mix(in srgb, var(--hou-color-wishlist-active) 35%, var(--hou-white));
 
    /* Order tracking stepper */
-   --hou-step-done: var(--hou-emerald-600);                      /* Completed node, line, label */
-   --hou-step-done-text: var(--hou-emerald-700);
+   --hou-step-done: var(--hou-emerald-rich);                     /* Completed node, line, label */
+   --hou-step-done-text: var(--hou-status-success-text);
    --hou-step-current-bg: var(--hou-brand-powder-blue);          /* Current node fill */
    --hou-step-current: var(--hou-brand-powder-blue-ink);         /* Current node outline */
    --hou-step-upcoming-bg: var(--hou-neutral-100);               /* Upcoming node fill */
@@ -513,25 +529,30 @@
    --hou-step-upcoming-border: var(--hou-neutral-200);           /* Upcoming node outline */
    --hou-step-line: var(--hou-neutral-200);                      /* Line between upcoming stages */
    /* Customer order tracker: balanced pastel fills (no outlines), muted visible lines */
-   --hou-track-surface: color-mix(in srgb, var(--hou-neutral-100) 65%, var(--hou-white)); /* Soft grey tracker panel */
+   --hou-track-surface: var(--hou-cool-grey-50);                  /* Cool grey tracker panel */
    --hou-track-border: var(--hou-neutral-200);
-   --hou-track-done-bg: color-mix(in srgb, var(--hou-emerald-100) 85%, var(--hou-emerald-200)); /* Sage */
-   --hou-track-done-icon: var(--hou-emerald-700);
-   --hou-track-done-line: color-mix(in srgb, var(--hou-emerald-300) 75%, var(--hou-neutral-300));
+   --hou-track-done-bg: var(--hou-emerald-rich-tint);             /* Emerald */
+   --hou-track-done-icon: var(--hou-emerald-rich);
+   --hou-track-done-line: color-mix(in srgb, var(--hou-emerald-rich) 60%, var(--hou-white));
    --hou-track-current-bg: var(--hou-brand-powder-blue);          /* Active delivery stage */
    --hou-track-current-icon: var(--hou-brand-powder-blue-ink);
-   --hou-track-pending-bg: var(--hou-amber-100);                  /* Muted amber */
-   --hou-track-pending-icon: var(--hou-amber-800);
-   --hou-track-pending-line: color-mix(in srgb, var(--hou-amber-300) 50%, var(--hou-neutral-300));
-   --hou-track-danger-bg: color-mix(in srgb, var(--hou-rose-100) 75%, var(--hou-neutral-200)); /* Dusty rose */
-   --hou-track-danger-icon: var(--hou-rose-700);
-   --hou-track-danger-line: color-mix(in srgb, var(--hou-rose-300) 50%, var(--hou-neutral-300));
+   --hou-track-pending-bg: var(--hou-amber-rich-tint);            /* Rich amber */
+   --hou-track-pending-icon: var(--hou-amber-rich);
+   --hou-track-pending-line: color-mix(in srgb, var(--hou-amber-rich) 55%, var(--hou-white));
+   --hou-track-danger-bg: color-mix(in srgb, var(--hou-color-wishlist-active) 15%, var(--hou-white)); /* Cancelled: wishlist red, soft */
+   --hou-track-danger-icon: var(--hou-color-wishlist-active);
+   --hou-track-danger-line: color-mix(in srgb, var(--hou-color-wishlist-active) 50%, var(--hou-white));
    --hou-track-neutral-bg: var(--hou-neutral-200);                /* Returned */
    --hou-track-neutral-icon: var(--hou-neutral-700);
    --hou-track-neutral-line: var(--hou-neutral-300);
    --hou-track-upcoming-bg: var(--hou-neutral-200);               /* Upcoming */
    --hou-track-upcoming-icon: var(--hou-neutral-500);
    --hou-track-upcoming-line: var(--hou-neutral-300);
+   /* Soft pulse ring around the active stage only (delivery: Powder Blue; journeys: their status colour) */
+   --hou-track-pulse-current: color-mix(in srgb, var(--hou-brand-powder-blue) 70%, var(--hou-brand-powder-blue-ink));
+   --hou-track-pulse-pending: var(--hou-track-pending-line);
+   --hou-track-pulse-danger: var(--hou-track-danger-line);
+   --hou-track-pulse-neutral: var(--hou-track-neutral-line);
    --hou-track-label: var(--hou-neutral-800);                     /* Stage labels: charcoal */
    --hou-track-label-muted: var(--hou-neutral-500);               /* Upcoming stage labels */
    /* Delivery information sections */
@@ -576,4 +597,72 @@
    /* Light circular icon background (unchanged) */
    --hou-social-hover-tint: 14%;
    /* Strength of the brand-coloured hover tint on the circle */
+}
+
+/* ==========================================================================
+   DEV PREVIEW — "Powder Blue Theme" for Order History and Order Details.
+   Applied only inside .hou-theme-pb (development switch, src/lib/orderThemePreview.js).
+   Balance: ~70% white (card body, product boxes, footer), ~25% Powder Blue (headers, tracking box,
+   active stage, selected product, primary buttons), ~5% status colour (emerald, amber, wishlist red).
+   ========================================================================== */
+.hou-theme-pb {
+   /* White surfaces with crisp neutral edges */
+   --hou-order-card-border: color-mix(in srgb, var(--hou-neutral-300) 55%, var(--hou-neutral-400));
+   --hou-order-card-border-hover: var(--hou-order-card-border);
+   --hou-order-box-border: var(--hou-order-card-border);
+   --hou-order-box-inner-border: color-mix(in srgb, var(--hou-neutral-300) 85%, var(--hou-neutral-400)); /* product boxes, footer divider */
+   --hou-order-box-foot-bg: var(--hou-white);
+   /* Tracking box: very light Powder Blue with a clear Powder Blue edge */
+   --hou-order-box-panel-bg: color-mix(in srgb, var(--hou-brand-powder-blue-soft) 65%, var(--hou-white));
+   --hou-order-box-panel-border: var(--hou-brand-powder-blue);
+   --hou-track-surface: var(--hou-order-box-panel-bg);
+   --hou-track-border: var(--hou-brand-powder-blue);
+   /* Active stage: the strongest Powder Blue, with the pulse */
+   --hou-track-current-bg: color-mix(in srgb, var(--hou-brand-powder-blue) 82%, var(--hou-brand-powder-blue-ink));
+   --hou-track-current-icon: var(--hou-brand-powder-blue-ink);
+   --hou-track-pulse-current: color-mix(in srgb, var(--hou-brand-powder-blue) 55%, var(--hou-brand-powder-blue-ink));
+   /* Completed delivery milestones: a lighter Powder Blue step below the active stage */
+   --hou-track-milestone-bg: var(--hou-brand-powder-blue-tint);
+   --hou-track-milestone-icon: var(--hou-brand-powder-blue-ink);
+   --hou-track-milestone-line: var(--hou-brand-powder-blue);
+}
+
+/* ==========================================================================
+   DEV PREVIEW — "Signature Luxe Design" for Order History and Order Details.
+   Applied only inside .hou-theme-sl (development switch). Besides colour, index.css re-arranges the
+   existing markup for this design: compact full-width card (Powder Blue header, products, then the
+   tracking panel, then the footer) and a refined tracker: thin continuous line, circular milestone icons.
+   ========================================================================== */
+.hou-theme-sl {
+   --hou-sl-accent: var(--hou-brand-powder-blue);
+   --hou-sl-heading: var(--hou-black);
+   --hou-sl-eyebrow: var(--hou-neutral-500);
+   --hou-sl-rule: var(--hou-neutral-200);
+   /* Card: #BEBEBE edge, white header and body, neutral footer band */
+   --hou-order-card-border: color-mix(in srgb, var(--hou-neutral-300) 55%, var(--hou-neutral-400));
+   --hou-order-card-border-hover: var(--hou-order-card-border);
+   --hou-order-box-border: var(--hou-order-card-border);
+   --hou-order-card-head-bg: var(--hou-brand-powder-blue-tint);   /* Powder Blue order header */
+   --hou-order-card-head-border: color-mix(in srgb, var(--hou-brand-powder-blue) 70%, var(--hou-neutral-200));
+   --hou-order-box-inner-border: color-mix(in srgb, var(--hou-neutral-300) 85%, var(--hou-neutral-400)); /* #CDCDCD */
+   --hou-order-box-foot-bg: var(--hou-neutral-50);
+   --hou-order-card-foot-bg: var(--hou-neutral-50);
+   /* Tracking sidebar: soft Powder Blue */
+   --hou-order-box-panel-bg: var(--hou-brand-powder-blue-soft);
+   --hou-order-box-panel-border: var(--hou-brand-powder-blue);
+   --hou-track-surface: var(--hou-white);
+   --hou-track-border: var(--hou-sl-rule);
+   /* Milestones: active Powder Blue with the pulse, passed stages lighter, upcoming outlined */
+   --hou-track-current-bg: var(--hou-brand-powder-blue);
+   --hou-track-current-icon: var(--hou-brand-powder-blue-ink);
+   --hou-track-pulse-current: color-mix(in srgb, var(--hou-brand-powder-blue) 55%, var(--hou-brand-powder-blue-ink));
+   --hou-track-milestone-bg: var(--hou-brand-powder-blue-tint);
+   --hou-track-milestone-icon: var(--hou-brand-powder-blue-ink);
+   --hou-track-milestone-line: color-mix(in srgb, var(--hou-brand-powder-blue) 72%, var(--hou-brand-powder-blue-ink)); /* deeper Powder Blue: completed delivery progress */
+   --hou-track-upcoming-line: color-mix(in srgb, var(--hou-neutral-300) 70%, var(--hou-neutral-400)); /* clearly visible grey: upcoming */
+   --hou-sl-upcoming-ring: var(--hou-neutral-300);
+   --hou-sl-journey-line: color-mix(in srgb, var(--hou-neutral-300) 55%, var(--hou-neutral-400)); /* cancellation / return journeys: neutral connecting line */
+   /* Order Details summary cards */
+   --hou-order-summary-bg: var(--hou-white);
+   --hou-order-summary-border: var(--hou-order-box-inner-border);
 }

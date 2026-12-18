@@ -11,7 +11,10 @@
  * While active, for that account only:
  *   - real orders are still read from the API (GET only); up to nine of them are shown as sample
  *     lifecycle stages in lifecycle sequence, oldest order first (see SCENARIOS); the demo list is shown in
- *     that sequence. IDs, items, images, quantities, prices, dates and payment methods are kept;
+ *     that sequence. Order IDs, quantities, sizes, dates and payment methods are kept;
+ *   - every line item of every order shows one of the seven DEMO_PRODUCT_IDS catalogue products (name, ID,
+ *     image, price and sizes as GET /api/products returns them); totals and refunds are recalculated from those
+ *     prices. Orders without a sample scenario keep their status;
  *   - order actions on those orders (cancel, return, exchange, address, refund bank details) and cart
  *     writes (reorder) are answered here and never sent;
  *   - every other write request is refused, so nothing reaches the database, Razorpay, Shiprocket
@@ -377,10 +380,107 @@ const productDetails = (it) => ({
 
 const itemSum = (items) => items.reduce((s, it) => s + Number(it.price || it.unit_price || 0) * (Number(it.quantity) || 1), 0);
 
+// ---------------------------------------------------------------------------
+// Product catalogue: sample line items show only real House of Urvaah products
+// (name, ID, image and price exactly as the live catalogue has them). Read-only GET.
+// ---------------------------------------------------------------------------
+
+let catalogue = null; // [{ product_id, name, price, image, image_url, sizes }] once loaded
+
+// The only products sample orders may show (catalogue IDs). Name, image, price and sizes always come from the catalogue.
+const DEMO_PRODUCT_IDS = ['101', '96', '109', '102', '104', '81', '103'];
+// Products that are not in the catalogue, shown as a named catalogue product instead (lower-case name → catalogue ID)
+const DEMO_PRODUCT_SWAPS = { 'dark blue wide leg tailored set': '102' };
+let cataloguePromise = null;
+
+const loadCatalogue = (request) => {
+  if (catalogue) return Promise.resolve(catalogue);
+  if (!cataloguePromise) {
+    cataloguePromise = Promise.resolve()
+      .then(() => request('/api/products?limit=500', { method: 'GET' }))
+      .then((res) => {
+        const list = Array.isArray(res?.data) ? res.data : Array.isArray(res?.data?.data) ? res.data.data : Array.isArray(res) ? res : [];
+        const items = list
+          .filter((p) => p && p.id != null && DEMO_PRODUCT_IDS.includes(String(p.id)) && p.name && Number(p.price) > 0 && (p.image || p.image_url) && p.is_active !== false && p.active !== false)
+          .map((p) => ({ product_id: String(p.id), name: p.name, price: Number(p.price), image: p.image || p.image_url, image_url: p.image || p.image_url, sizes: Array.isArray(p.sizes) ? p.sizes.filter(Boolean).map(String) : [] }));
+        if (items.length) catalogue = items;
+        else cataloguePromise = null;
+        return catalogue;
+      })
+      .catch(() => {
+        cataloguePromise = null;
+        return null;
+      });
+  }
+  return cataloguePromise;
+};
+
+const catalogueEntry = (it) => {
+  const id = String(it?.product_id || it?.productId || (it?.product && (it.product.id || it.product.product_id)) || '');
+  return (catalogue || []).find((p) => p.product_id === id) || null;
+};
+
+/** The item's purchased size when the product offers it; otherwise one of the product's own catalogue sizes
+ *  (picked by position, so it never changes between loads). No size when the catalogue lists none. */
+const sizeFor = (it, p, n) => {
+  const own = it && (it.size || it.selectedSize);
+  const list = Array.isArray(p?.sizes) ? p.sizes : [];
+  if (!list.length) return own || null;
+  const hit = own && list.find((s) => s.toUpperCase() === String(own).trim().toUpperCase());
+  return hit || list[Math.abs(n) % list.length];
+};
+
+/** One line item with the catalogue's product details (quantity, id and status fields are kept; size checked against the product). */
+const withProduct = (it, p, n = 0) => {
+  const { product, product_name, title, unit_price, ...rest } = it;
+  return {
+    ...rest,
+    product_id: p.product_id,
+    ...(it.productId !== undefined ? { productId: p.product_id } : {}),
+    name: p.name,
+    ...(product_name !== undefined ? { product_name: p.name } : {}),
+    ...(title !== undefined ? { title: p.name } : {}),
+    price: p.price,
+    ...(unit_price !== undefined ? { unit_price: p.price } : {}),
+    image: p.image,
+    image_url: p.image_url,
+    size: sizeFor(it, p, n),
+    ...(it.selectedSize !== undefined ? { selectedSize: sizeFor(it, p, n) } : {}),
+  };
+};
+
+/** The order's own items mapped onto catalogue products; an item whose product is not in the catalogue
+ *  is replaced by a catalogue product not already in the order. */
+const catalogueItems = (own, k) => {
+  if (!catalogue) return own;
+  const used = new Set(own.map((it) => catalogueEntry(it)?.product_id).filter(Boolean));
+  const seed = [...String(k)].reduce((a, c) => a + c.charCodeAt(0), 0);
+  return own.map((it, i) => {
+    const hit = catalogueEntry(it);
+    if (hit) return withProduct(it, hit, seed + i);
+    const swapId = DEMO_PRODUCT_SWAPS[String(it?.name || it?.product_name || it?.title || '').trim().toLowerCase()];
+    const swap = swapId && catalogue.find((p) => p.product_id === swapId);
+    if (swap) {
+      used.add(swap.product_id);
+      return withProduct(it, swap, seed + i);
+    }
+    const free = catalogue.filter((p) => !used.has(p.product_id));
+    const pick = (free.length ? free : catalogue)[(seed + i) % (free.length || catalogue.length)];
+    used.add(pick.product_id);
+    return withProduct(it, pick, seed + i);
+  });
+};
+
 /** The order's items, padded to `count` with sample products, and totals that match them. */
 const sampleItems = (o, count, pool, k) => {
-  const own = Array.isArray(o.items) ? o.items : [];
-  if (!count || own.length >= count) return { items: own, totals: {} };
+  const original = Array.isArray(o.items) ? o.items : [];
+  // Keep any shipping / tax / discount difference of the real order, recompute the item amounts
+  const originalSum = itemSum(original);
+  const originalTotal = Number(o.total || o.total_amount || o.grandTotal || 0);
+  const charges = originalTotal > 0 && originalSum > 0 ? originalTotal - originalSum : 0;
+  const own = catalogueItems(original, k);
+  if ((!count || own.length >= count) && !catalogue) return { items: own, totals: {} };
+  if (catalogue) pool = catalogue;
   const used = new Set(own.map(productKey));
   const candidates = pool.filter((p) => !used.has(productKey(p)));
   const fallback = own.length ? own.map(productDetails) : pool;
@@ -388,13 +488,10 @@ const sampleItems = (o, count, pool, k) => {
   for (let i = 0; own.length + extra.length < count && (candidates.length || fallback.length); i++) {
     const src = candidates[i] || fallback[i % fallback.length];
     if (!src) break;
-    extra.push({ ...productDetails(src), id: `sample-${k}-${own.length + extra.length + 1}`, quantity: 1, is_demo_sample_item: true });
+    const n = own.length + extra.length + 1;
+    extra.push({ ...productDetails(src), size: sizeFor(src, src, [...String(k)].reduce((a, c) => a + c.charCodeAt(0), 0) + n), id: `sample-${k}-${n}`, quantity: 1, is_demo_sample_item: true });
   }
   const items = [...own, ...extra];
-  // Keep any shipping / tax / discount difference of the real order, recompute the item amounts
-  const ownSum = itemSum(own);
-  const ownTotal = Number(o.total || o.total_amount || o.grandTotal || 0);
-  const charges = ownTotal > 0 && ownSum > 0 ? ownTotal - ownSum : 0;
   const subtotal = itemSum(items);
   const total = Math.max(0, subtotal + charges);
   return {
@@ -414,15 +511,35 @@ const itemMatches = (it, ids) => {
   return [it.id, it._id, it.product_id, it.productId, it.order_item_id].filter(Boolean).map(String).some((v) => ids.includes(v));
 };
 
+/** An order of the demo account without a sample scenario: its status is kept, but its items show catalogue
+ *  products and its total and any refund are recalculated from their prices. */
+const catalogueOnlyOrder = (o, k) => {
+  if (!catalogue || !Array.isArray(o.items) || o.items.length === 0) return o;
+  const { items, totals } = sampleItems(o, 0, null, k);
+  const line = (it) => (Number(it.price) || 0) * (Number(it.quantity) || 1);
+  const pieces = items.map((it) => (Number(it.refund_amount) > 0 ? { ...it, refund_amount: line(it) } : it));
+  const pieceRefund = pieces.reduce((sum, it) => sum + (Number(it.refund_amount) > 0 ? Number(it.refund_amount) : 0), 0);
+  const refund = (v) => (Number(v) > 0 ? Math.min(totals.total, pieceRefund || totals.total) : v);
+  return {
+    ...o,
+    ...totals,
+    ...(o.refund_amount !== undefined ? { refund_amount: refund(o.refund_amount) } : {}),
+    ...(o.refund_eligible_amount !== undefined ? { refund_eligible_amount: refund(o.refund_eligible_amount) } : {}),
+    items: pieces,
+  };
+};
+
 const overlayOrder = (o) => {
   if (!o || typeof o !== 'object') return o;
   const st = loadStore();
   const k = keyOf(o);
   const sc = st.assignments[k];
-  if (!sc) return o;
-  const { order, item, itemCount } = buildScenario(sc, o, st.anchor);
+  if (!sc) return catalogueOnlyOrder(o, k);
+  const { itemCount } = buildScenario(sc, o, st.anchor);
   const { itemStatus, itemReturnAction, itemIds, itemActions, ...orderPatch } = st.patches[k] || {};
   const { items: baseItems, totals } = sampleItems(o, itemCount, st.itemPool, k);
+  // Scenario amounts (refunds) follow the recalculated totals
+  const { order, item } = buildScenario(sc, { ...o, ...totals }, st.anchor);
   const items = Array.isArray(baseItems)
     ? baseItems.map((it, i, all) => {
         let next = { ...it, return_action: null, cancel_reason: null, return_reason: null, ...item(it, i, all) };
@@ -549,6 +666,7 @@ export const handleOrderDemoRequest = async (endpoint, options, request) => {
     if (path === '/api/orders/my-orders') {
       const res = await request(endpoint, options);
       if (res && res.success && Array.isArray(res.data)) {
+        await loadCatalogue(request);
         ensureAssignments(res.data);
         // Demo orders in lifecycle sequence (top to bottom), any other orders after them in their usual order
         const st = loadStore();
@@ -573,6 +691,7 @@ export const handleOrderDemoRequest = async (endpoint, options, request) => {
         } catch (e) {}
       }
       const res = await request(endpoint, options);
+      await loadCatalogue(request);
       if (res && (res.data || res.order)) {
         return { ...res, ...(res.data ? { data: overlayOrder(res.data) } : {}), ...(res.order ? { order: overlayOrder(res.order) } : {}) };
       }

@@ -591,7 +591,7 @@ export const AdminSettings = () => {
                     aria-checked={settings.cod_charge_enabled}
                     onClick={() => handleChange('cod_charge_enabled', !settings.cod_charge_enabled)}
                     className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                      settings.cod_charge_enabled ? 'bg-sky-700' : 'bg-neutral-300'
+                      settings.cod_charge_enabled ? 'bg-emerald-600' : 'bg-neutral-300'
                     }`}
                   >
                     <span
@@ -799,7 +799,7 @@ export const AdminSettings = () => {
                         onClick={() => setSimPaymentMethod('cod')}
                         className={`text-xs py-2 px-3 rounded-lg border font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                           simPaymentMethod === 'cod'
-                            ? 'bg-sky-800 text-white border-sky-800 shadow-2xs'
+                            ? 'bg-neutral-900 text-white border-neutral-900 shadow-2xs'
                             : 'bg-white text-neutral-700 border-neutral-200 hover:border-neutral-300'
                         }`}
                       >
